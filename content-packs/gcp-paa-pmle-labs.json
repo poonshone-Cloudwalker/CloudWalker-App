@@ -1,0 +1,661 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-paa-pmle-labs",
+ "packVersion": "2026.11.31",
+ "title": "Google Cloud PAA and PMLE scenario labs",
+ "publishedAt": "2026-11-28",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "83a89dd88dcbbecb831943c7a56732db001b1229860dede0d313799aa008ed3d"
+ },
+ "content": {
+  "exams": [],
+  "questions": [],
+  "lessons": [],
+  "labs": [
+   {
+    "id": "lab-11",
+    "title": "HR policy assistant built with low-code tools",
+    "cloud": "Google Cloud",
+    "level": "Mid",
+    "minutes": 35,
+    "tags": [
+     "low-code",
+     "grounding",
+     "enterprise-data",
+     "multimodal"
+    ],
+    "exams": [
+     "PAA"
+    ],
+    "brief": "An HR team of six, with no developers, wants an employee assistant that answers questions about leave, benefits, and expenses. The answers must come from about 400 policy documents (PDF and Word) that change monthly, plus 60 recorded onboarding videos. Some policies apply only to certain countries, and employees must not see documents meant for managers. The assistant must also walk new hires through a fixed sequence: confirm their start date, collect their country, then show the right onboarding checklist.",
+    "requirements": [
+     "Answers cite the current policy and reflect monthly changes within a day",
+     "Manager-only documents are never shown to regular employees",
+     "Country-specific answers: employees see their own country's rules",
+     "The onboarding walkthrough follows a fixed sequence and handles timeouts or off-topic input",
+     "Built and maintained by HR staff without writing code"
+    ],
+    "rubric": [
+     [
+      "Grounds answers in the company's own data through a managed connection (Gemini Enterprise with Agent Search) rather than pasting policy text into prompts",
+      14
+     ],
+     [
+      "Keeps document-level access control so manager-only content is filtered by who is asking",
+      14
+     ],
+     [
+      "Handles the multimodal content: includes the onboarding videos in what the assistant can search and answer from",
+      10
+     ],
+     [
+      "Uses a state-based workflow (pages, transition routes, event handlers) for the fixed onboarding sequence, including timeouts and unexpected input",
+      14
+     ],
+     [
+      "Uses system instructions and prompt templates deliberately (few-shot examples for format, chain-of-thought where reasoning matters, refusal when no source supports an answer)",
+      10
+     ],
+     [
+      "Plans freshness: how monthly policy changes reach the assistant without manual rework",
+      8
+     ],
+     [
+      "Builds a golden question set with expected answers, including country-specific and manager-only edge cases, and re-runs it after each change",
+      12
+     ],
+     [
+      "Says when low-code stops being enough and what would trigger moving to a coded agent",
+      8
+     ],
+     [
+      "States trade-offs explicitly (convenience of managed connections vs. control, answer coverage vs. strict grounding)",
+      10
+     ]
+    ],
+    "model": {
+     "requirements": "Six non-developers must own it. About 400 documents and 60 videos, updated monthly. Assume a few hundred questions a day, answers must cite a source, and access follows existing document permissions. Assume the onboarding flow has three stages. No fixed latency target beyond a conversational feel; budget favors managed services.",
+     "architecture": "Employees chat with an assistant built in a low-code console. A state-based workflow handles onboarding: one page per stage (start date, country, checklist), transition routes that move on when the needed value is captured, and event handlers for timeouts and unrecognized input. Free-form policy questions go to a grounded answer step that queries the connected data through Gemini Enterprise and Agent Search and returns an answer with its source.",
+     "data": "Documents stay in their existing repositories and are connected rather than copied. The videos are ingested as multimodal content so their spoken and visual content is searchable. Country and role come from the user's identity or a captured value, not from guessing. A small golden set of questions with expected answers is kept alongside the assistant.",
+     "security": "The connection respects source permissions, so manager-only documents are filtered by who asks. The assistant instructions say to answer only from retrieved sources and to say when nothing supports an answer. Personal data in questions is not stored beyond what the workflow needs.",
+     "reliability": "If retrieval returns nothing, the assistant says so and offers an HR contact instead of guessing. Event handlers cover timeouts so the onboarding flow can resume. Because content is connected, monthly changes are picked up by refreshing the connection rather than by editing prompts.",
+     "cost": "Managed connection and workflow keep operations effort low for a six-person team. Track answer quality on the golden set, share of questions with no source, and escalations to HR. A rise in no-source answers signals missing content, not a model problem.",
+     "tradeoffs": "Chose managed connection and low-code over a coded agent because the team has no developers and the need is document Q&A plus a fixed flow. Rejected pasting policies into the prompt (stale, oversized, ignores permissions). Revisit if the flow needs custom logic, calls to internal systems, or evaluation beyond what the console supports."
+    },
+    "pitfalls": [
+     "Pasting policy text into the system prompt",
+     "Ignoring document permissions so managers' files leak",
+     "One long prompt in place of an explicit workflow for the onboarding steps",
+     "No test set, so nobody knows whether a change made answers worse"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-12",
+    "title": "Multi-agent insurance claims assistant in code",
+    "cloud": "Google Cloud",
+    "level": "Senior",
+    "minutes": 45,
+    "tags": [
+     "custom-agents",
+     "adk",
+     "multi-agent",
+     "mcp",
+     "a2a",
+     "evaluation"
+    ],
+    "exams": [
+     "PAA"
+    ],
+    "brief": "An insurer wants an agentic claims assistant. A customer submits photos and a description. The system must extract the facts, check policy coverage in a policy database, look for fraud signals, estimate the repair cost with an external partner's service, and either approve small claims or hand larger ones to an adjuster. About 3,000 claims arrive a day. Customers expect a status update within a minute. The development team of eight writes Python and wants to use Google Cloud agent tooling and not run clusters. Earlier prototypes sometimes looped on repeated searches and once approved a claim for a lapsed policy.",
+    "requirements": [
+     "Status update within one minute of submission",
+     "No claim over a set amount is approved without a person",
+     "A lapsed policy can never be approved",
+     "Agent behavior is tested before each release and watched in production",
+     "Small team, low operations burden"
+    ],
+    "rubric": [
+     [
+      "Chooses a model strategy deliberately: smaller model for extraction and routing, larger model for hard reasoning, with reasons tied to cost, latency, and data sensitivity",
+      10
+     ],
+     [
+      "Builds the agents with a code framework (ADK) and defines clear roles: extraction, coverage check, fraud check, estimation, decision",
+      10
+     ],
+     [
+      "Chooses a sensible orchestration pattern: independent checks in parallel, dependent steps in sequence, and a graph with conditions for routing, retries, and handoff to an adjuster",
+      14
+     ],
+     [
+      "Uses agentic protocols correctly: MCP for tools and data (policy database, partner estimate service), and A2A or equivalent where agents from other teams must collaborate",
+      10
+     ],
+     [
+      "Handles state: managed sessions for the claim in progress and long-term memory only where it helps, not for facts that must come from the policy system",
+      8
+     ],
+     [
+      "Enforces business rules in code or tools (lapsed policy check, amount threshold with human approval) and not in prompt text alone",
+      14
+     ],
+     [
+      "Chooses a runtime with reasons (Agent Runtime, Cloud Run, or GKE) and says why the others were rejected",
+      8
+     ],
+     [
+      "Designs evaluation: golden claims, edge cases such as lapsed policies, tool-use checks against success criteria, and a pipeline that runs on every change",
+      14
+     ],
+     [
+      "Plans production monitoring: traces for latency, loop detection with step limits, hallucination checks, cost per claim",
+      12
+     ]
+    ],
+    "model": {
+     "requirements": "3,000 claims a day, first status within one minute, human approval above a threshold, hard block on lapsed policies. Assume most claims are small and routine, so cost per claim matters. The team writes Python and has no capacity to run clusters.",
+     "architecture": "A coordinating agent receives the claim and runs the checks. Extraction runs first. Coverage check, fraud check, and repair estimate are independent, so they run in parallel. A decision step combines the results and either approves a small claim or hands off to an adjuster workflow. The coordinator is a graph, so it can branch on claim size, retry a failed tool, and end only when the claim reaches a final state. Agents are built with ADK.",
+     "data": "Policy facts come from the policy system through an MCP tool, not from memory or prompts. The partner estimate service is wrapped as an MCP tool with a narrow interface. Claim state lives in a managed session. Long-term memory is limited to non-authoritative helpers, never to coverage or amounts. Photos go to object storage and are passed to a multimodal model.",
+     "security": "Each agent has its own identity with least privilege: the coverage agent can read policies but not write them. The approval rule and lapsed-policy rule are enforced in the decision tool, which refuses to approve on a lapsed policy or above the threshold without an adjuster. Prompts and responses are screened for injection and sensitive data.",
+     "reliability": "Step limits and stop conditions stop reasoning loops. Tool timeouts and retries with a fallback status keep the one-minute expectation: the customer gets an acknowledgment fast and the final decision follows. A failed partner call routes to an adjuster instead of guessing an estimate.",
+     "cost": "A smaller model handles extraction and routing; the larger model is used only for ambiguous cases. Track cost per claim, latency per step from traces, loop count, and the share of claims routed to humans. Run on a managed agent runtime to keep operations effort low for eight developers.",
+     "tradeoffs": "Chose a graph over a single large agent because routing, retries, and human handoff need explicit control. Rejected relying on prompts to block lapsed policies (not enforceable). Chose a managed runtime over GKE because the team does not need cluster control. Revisit if volume or networking needs grow beyond the managed runtime."
+    },
+    "pitfalls": [
+     "Letting the prompt, not code, enforce the lapsed-policy and approval rules",
+     "Running independent checks sequentially and missing the one-minute goal",
+     "No loop protection, so a stuck agent burns cost",
+     "Storing coverage facts in agent memory instead of reading the policy system"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-13",
+    "title": "Governing a fleet of agents across the company",
+    "cloud": "Google Cloud",
+    "level": "Senior",
+    "minutes": 45,
+    "tags": [
+     "governance",
+     "agent-identity",
+     "agent-gateway",
+     "model-armor",
+     "oauth",
+     "hitl"
+    ],
+    "exams": [
+     "PAA"
+    ],
+    "brief": "A company has 40 agents built by eight teams. Some read finance data, some call third-party SaaS tools, and a few issue refunds and customer credits. A recent audit found shared administrator credentials in two agents, no list of which agents exist, and an internal agent that returned salary data to an employee who should not see it. An external agent also has to call a calendar service on behalf of individual users. Leadership wants to keep teams moving but add central control, an audit trail, and human approval for high-impact actions.",
+    "requirements": [
+     "Every agent action can be attributed to that agent",
+     "Agents can reach only the resources they need, even if a project owner over-grants",
+     "Central view of which agents exist, who owns them, and what traffic they send",
+     "Employees see only data they are allowed to see, even through an agent",
+     "High-impact actions (refunds, deletions) need human approval"
+    ],
+    "rubric": [
+     [
+      "Gives each agent its own identity (Agent Identity) with least-privilege permissions and removes shared administrator credentials",
+      14
+     ],
+     [
+      "Adds an organization-level guardrail with Principal Access Boundary policies so agent identities cannot exceed an approved set of resources",
+      12
+     ],
+     [
+      "Creates a central inventory and governance point with Agent Registry (owner, status, approval before use)",
+      10
+     ],
+     [
+      "Uses Agent Gateway to monitor agent traffic and track agents, and to enforce policy on calls",
+      12
+     ],
+     [
+      "Fixes the salary-data leak with identity propagation, so the agent acts with the requesting user's permissions rather than its own broad account",
+      14
+     ],
+     [
+      "Uses OAuth 2.0 delegated authorization for the agent-to-calendar calls so users grant scoped access and no long-lived shared secret is stored",
+      10
+     ],
+     [
+      "Adds guardrails on prompts and responses (Model Armor) for injection and sensitive data",
+      8
+     ],
+     [
+      "Requires human-in-the-loop approval for refunds and deletions, with amounts or actions that trigger it",
+      10
+     ],
+     [
+      "States trade-offs and rollout (governance friction for teams vs. risk, phased adoption starting with the riskiest agents)",
+      10
+     ]
+    ],
+    "model": {
+     "requirements": "40 agents, eight teams, audit findings on credentials, inventory, and data exposure. Assume a mix of internal agents and agents calling third-party SaaS. Goals: attribution, least privilege, central visibility, user-permission enforcement, and approval for high-impact actions.",
+     "architecture": "Every agent gets its own identity. All agents register in Agent Registry with an owner and status. Agent traffic flows through Agent Gateway, which monitors calls and applies policy. Agents reach tools through MCP servers with narrow operations. A human approval step sits in front of refund and deletion actions.",
+     "data": "Data access follows the requesting user: the agent passes the user's identity through, so existing permissions decide what can be returned. Finance and HR sources keep their own access controls. Secrets are not stored in agents; delegated access uses OAuth.",
+     "security": "Agent Identity gives attribution and least privilege. Principal Access Boundary policies set a ceiling on what agent identities can access, even if a project owner grants more. OAuth 2.0 handles agent-to-tool calls to the calendar service with scoped, user-granted access. Model Armor screens prompts and responses. Shared administrator credentials are removed and rotated out.",
+     "reliability": "Gateway and registry become critical controls, so define what happens if they are unavailable: high-impact actions fail closed, low-risk read-only calls follow an agreed policy. Approval queues have owners and time limits so refunds are not stuck.",
+     "cost": "Governance adds engineering and review effort. Control it by starting with the riskiest agents (refund and finance), using templates for identity and policy, and tracking: agents without an owner, calls blocked by policy, approvals pending, and exceptions granted.",
+     "tradeoffs": "Chose central guardrails over trusting each team's configuration because the audit showed inconsistent practice. Accepted some friction for teams in return for attribution and a ceiling on access. Rejected relying on prompt instructions to protect data (not a control). Revisit the approval thresholds if humans become a bottleneck or if incidents show the boundary is too wide."
+    },
+    "pitfalls": [
+     "Giving a broad shared account to many agents",
+     "Trusting a prompt to stop agents from sharing restricted data",
+     "Registering agents but never enforcing policy at the gateway",
+     "Approval for everything, so reviewers rubber-stamp and real risks hide"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-14",
+    "title": "Rolling out coding agents to 300 developers",
+    "cloud": "Google Cloud",
+    "level": "Mid",
+    "minutes": 35,
+    "tags": [
+     "coding-agents",
+     "mcp",
+     "skills",
+     "sandbox",
+     "antigravity"
+    ],
+    "exams": [
+     "PAA"
+    ],
+    "brief": "An engineering organization wants coding agents available to 300 developers. Leaders want faster refactors, runtime optimization, and patches for application-layer vulnerabilities. Developers want the agents to read tickets from the internal tracker, follow the company's coding conventions, run checks automatically after edits, and delegate to specialists for security review and tests. Security insists that agents run in isolated environments, cannot touch production, and use only the credentials they need. Past experiments let an agent push straight to the main branch.",
+    "requirements": [
+     "Agents run in isolated sandboxes with no production access",
+     "Agents follow shared conventions and run lint and tests automatically",
+     "Agents can read tickets but cannot change the tracker or databases",
+     "Every change is reviewed by a person before merge",
+     "Reusable by all teams without each team starting from scratch"
+    ],
+    "rubric": [
+     [
+      "Runs agents in secure sandboxes (for example GKE, Cloud Workstations, or Antigravity) with limited network and credential access",
+      14
+     ],
+     [
+      "Connects tools through MCP servers with read-only, least-privilege credentials (tracker, database schema inspection)",
+      14
+     ],
+     [
+      "Encodes shared conventions as skills and standing rules, and packages them as plugins for reuse",
+      12
+     ],
+     [
+      "Uses hooks to run lint and tests automatically after edits",
+      10
+     ],
+     [
+      "Uses subagents for focused roles (security review, test writing, documentation) and explains why that beats one large prompt",
+      10
+     ],
+     [
+      "Keeps tests and human review in the loop: agents propose changes, they do not merge to main",
+      14
+     ],
+     [
+      "Uses Agents CLI with Antigravity where building, scaling, governing, and optimizing deployed agents is needed",
+      6
+     ],
+     [
+      "Plans rollout and measurement: pilot team, metrics such as review time and defects, and feedback loop",
+      10
+     ],
+     [
+      "States trade-offs (speed vs. control, sandbox friction, review load)",
+      10
+     ]
+    ],
+    "model": {
+     "requirements": "300 developers, three goals (refactor, optimize runtime, patch vulnerabilities), strict isolation, least-privilege credentials, mandatory human review. Assume code lives in a central repository and the tracker has an API that can be exposed through MCP.",
+     "architecture": "Each developer session runs the coding agent in an isolated sandbox. An MCP server exposes read-only ticket access. Organization-wide skills and rules capture conventions; hooks run lint and tests after edits. Subagents handle security review, tests, and docs. The agent opens a change for review; branch protection prevents direct pushes to main.",
+     "data": "Source code is checked out into the sandbox only for the task. The database MCP server exposes schemas read-only. No production data is reachable from the sandbox. Conventions live as versioned skills and rules in a shared repository so changes are reviewed like code.",
+     "security": "The sandbox has no production network path. Credentials are read-only and scoped; the agent never uses a developer's personal credentials. Branch protection and required reviews block direct merges. Hooks and rules enforce checks consistently.",
+     "reliability": "Tests and lint run automatically after edits, so regressions show up before review. If a hook fails, the agent fixes the issue or stops and reports. Sandboxes are disposable, so a bad run is discarded with no lasting effect.",
+     "cost": "Costs come from model usage and sandbox compute. Limit by using sandboxes that shut down when idle and by choosing the model size to the task. Track accepted changes, review time, test failures after agent edits, and security findings fixed.",
+     "tradeoffs": "Chose isolated sandboxes and mandatory review over faster direct merges because earlier experiments showed the risk. Chose shared skills and plugins over per-team setup to keep conventions consistent. Revisit review rules for low-risk change types once the data shows low defect rates."
+    },
+    "pitfalls": [
+     "Letting the agent push directly to main",
+     "Reusing a developer's personal credentials for tools",
+     "Relying on a prompt to enforce conventions that rules and hooks can enforce",
+     "Skipping the pilot and rolling out to everyone at once"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-15",
+    "title": "Demand forecasting and churn: pick the simplest model that meets the need",
+    "cloud": "Google Cloud",
+    "level": "Mid",
+    "minutes": 35,
+    "tags": [
+     "low-code",
+     "bigquery-ml",
+     "automl",
+     "interpretability",
+     "model-selection"
+    ],
+    "exams": [
+     "PMLE"
+    ],
+    "brief": "A subscription retailer keeps five years of sales, customer, and support data in BigQuery. The analytics team of five knows SQL and has no ML engineers. They need two things: a daily sales forecast per store, and a churn prediction that customer-success can explain to customers and to the compliance team. A previous consultant proposed a large custom deep-learning platform on GPUs. Leadership wants results in six weeks and a low running cost.",
+    "requirements": [
+     "Daily forecast per store from data already in BigQuery",
+     "Churn model whose drivers can be explained to compliance",
+     "Delivered in six weeks by a SQL-skilled team",
+     "Low cost to build and run",
+     "A clear path to improve the models later"
+    ],
+    "rubric": [
+     [
+      "Frames each problem as an ML task: forecasting for sales, binary classification for churn, and checks that a non-ML approach would not do",
+      10
+     ],
+     [
+      "Chooses BigQuery ML or AutoML for both problems and says why the custom GPU platform is not justified yet",
+      14
+     ],
+     [
+      "Selects fitting model types: a time-series model such as ARIMA for the forecast and an interpretable classifier such as boosted trees or logistic regression for churn",
+      12
+     ],
+     [
+      "Meets the explanation requirement: uses feature attributions or interpretable models, and keeps explanations available for individual predictions",
+      12
+     ],
+     [
+      "Plans feature engineering and selection in BigQuery ML, and prevents data leakage (using only information available at prediction time)",
+      12
+     ],
+     [
+      "Handles evaluation correctly: time-based split for the forecast, class imbalance and a business-aligned metric for churn",
+      12
+     ],
+     [
+      "Generates predictions in BigQuery and describes how results reach the business (scheduled queries, dashboards)",
+      8
+     ],
+     [
+      "Handles privacy for customer data (de-identify what the model does not need)",
+      8
+     ],
+     [
+      "States trade-offs and when to move to custom training",
+      12
+     ]
+    ],
+    "model": {
+     "requirements": "Two models, six weeks, SQL-only team, explainability for churn, low cost. Assume data quality is reasonable and customers' personal identifiers are not needed as features.",
+     "architecture": "Both models are built where the data lives. The forecast is a time-series model in BigQuery ML trained per store. Churn is a classification model in BigQuery ML or AutoML trained on labeled history. Scheduled queries generate predictions daily and write them to tables that dashboards and customer-success tools read.",
+     "data": "Features are engineered in SQL: recent purchase counts, support contacts, tenure, seasonality indicators. Features use only data available at prediction time to avoid leakage. Personal identifiers are removed from training tables. The forecast uses a time-based split; churn uses a stratified split with attention to class imbalance.",
+     "security": "Training and prediction stay inside the warehouse under existing access controls. Identifiers the model does not need are dropped or de-identified. Access to prediction tables follows the same roles as the source data.",
+     "reliability": "Scheduled predictions run with alerts on failed jobs. Evaluate on holdout periods and compare with a simple baseline so a model that is no better than the baseline is not shipped. Keep the previous model until the new one beats it.",
+     "cost": "BigQuery ML keeps costs low by avoiding data movement and separate infrastructure. Control query cost with partitioned tables and scheduled, incremental scoring. Monitor accuracy against actuals and the share of stores with poor forecasts.",
+     "tradeoffs": "Chose BigQuery ML and AutoML over a custom GPU platform because the data is tabular, the team knows SQL, and the deadline is short. Chose interpretable models for churn because compliance needs explanations. Revisit if accuracy plateaus below the business need or the problem needs custom architectures."
+    },
+    "pitfalls": [
+     "Building a deep-learning platform for a tabular problem",
+     "Random split on time-series data, leaking the future into training",
+     "Using features not available at prediction time",
+     "Picking an opaque model when explanations are required"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-16",
+    "title": "Real-time fraud scoring: serve, scale, and roll out safely",
+    "cloud": "Google Cloud",
+    "level": "Senior",
+    "minutes": 45,
+    "tags": [
+     "serving",
+     "online-inference",
+     "feature-store",
+     "canary",
+     "scaling"
+    ],
+    "exams": [
+     "PMLE"
+    ],
+    "brief": "A payments company scores every card transaction for fraud. The scoring service must answer within a tight latency budget at peak, using recent customer features such as spend in the last hour. A new model version tests better offline, but a previous release once degraded fraud catch rates for a week before anyone noticed. The model must be callable only from internal services. A separate nightly job rescores the last day's transactions for investigators.",
+    "requirements": [
+     "Real-time scoring within a tight latency budget at peak",
+     "Recent features available at request time and consistent with training",
+     "New models roll out with limited blast radius and quick rollback",
+     "Only internal services can call the model",
+     "Nightly rescoring of a day's transactions at low cost"
+    ],
+    "rubric": [
+     [
+      "Separates online inference (real-time endpoint) from batch inference (nightly job) and matches each to its requirement",
+      12
+     ],
+     [
+      "Serves recent features from a feature store with low-latency access and keeps training and serving features consistent",
+      14
+     ],
+     [
+      "Deploys to a private endpoint so only internal services can call it",
+      10
+     ],
+     [
+      "Scales the serving backend for peak throughput and chooses hardware (CPU, GPU, or other) with reasons",
+      12
+     ],
+     [
+      "Packages the model with the right container approach (prebuilt vs. custom) and handles inference preprocessing and postprocessing",
+      10
+     ],
+     [
+      "Versions models in a model registry and rolls out with canary or A/B traffic splitting, with a defined rollback",
+      14
+     ],
+     [
+      "Monitors the model in production: skew, drift, and the business metric, with alerts that would have caught the week-long degradation",
+      14
+     ],
+     [
+      "Estimates and controls cost (right-sized endpoints, batch for the nightly job)",
+      6
+     ],
+     [
+      "States trade-offs (latency vs. model complexity, cost of always-on capacity)",
+      8
+     ]
+    ],
+    "model": {
+     "requirements": "Tight latency at peak, recent features, safe rollout, private access, nightly batch rescoring. Assume traffic has predictable daily peaks and that features are computed from a stream of transactions.",
+     "architecture": "Transaction services call a private online endpoint. The endpoint's serving container applies the same preprocessing used in training and reads fresh features from the feature store. Models are registered with versions; a new version receives a small share of traffic through a canary before a full rollout. A scheduled batch inference job rescoring the previous day's transactions writes results to a table for investigators.",
+     "data": "The feature store holds online features for low-latency reads and the same definitions for training, which reduces training-serving skew. Transaction history in BigQuery feeds training and the batch job. Model versions and their training data references are recorded in the registry.",
+     "security": "Private endpoint limits callers to internal networks and identities. The serving identity has only the access it needs to the feature store and model. Sensitive card data is minimized in features and logs.",
+     "reliability": "Autoscaling handles peaks; minimum capacity covers the baseline. The canary compares the new version with the old on live traffic, and rollback is a traffic change, not a redeploy. Monitoring tracks input skew and drift plus the fraud-catch metric as labels arrive, with alerts that trigger rollback review.",
+     "cost": "Always-on endpoints cost most. Size hardware to the model; use CPU if latency allows. The nightly job uses batch inference instead of the real-time endpoint. Track cost per thousand predictions, latency percentiles, and utilization.",
+     "tradeoffs": "Chose a canary over a full cutover because offline results do not guarantee production behavior. Chose a feature store over recomputing features per request for latency and consistency. Accepted always-on cost for the real-time path. Revisit hardware choice if a larger model is needed or latency headroom grows."
+    },
+    "pitfalls": [
+     "Replacing the old model for all traffic at once",
+     "Recomputing features differently at serving than in training",
+     "Using the real-time endpoint for the nightly bulk job",
+     "Monitoring infrastructure health but not model quality"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-17",
+    "title": "Automated retraining pipeline with drift monitoring",
+    "cloud": "Google Cloud",
+    "level": "Senior",
+    "minutes": 40,
+    "tags": [
+     "pipelines",
+     "retraining",
+     "monitoring",
+     "drift",
+     "cicd"
+    ],
+    "exams": [
+     "PMLE"
+    ],
+    "brief": "A logistics company's delivery-time model was trained manually in a notebook and has been deployed for a year. Accuracy has slowly declined as routes and customer behavior changed, and nobody noticed until operations complained. Preprocessing in production was rewritten by a different team and does not match the notebook. Last month a scheduled load of mostly empty data was used to retrain by mistake. Leadership wants a repeatable pipeline, a defined retraining policy, and early warning when the model degrades.",
+    "requirements": [
+     "Repeatable, tracked pipeline from data to deployed model",
+     "Preprocessing identical between training and serving",
+     "Bad data stopped before training",
+     "Retraining on a defined policy, deployed through a controlled process",
+     "Early warning when the model degrades"
+    ],
+    "rubric": [
+     [
+      "Designs an end-to-end pipeline with defined, tracked steps (data validation, training, evaluation, registration, deployment) using a pipeline service",
+      14
+     ],
+     [
+      "Adds data validation and model validation gates so bad data and worse models do not ship",
+      14
+     ],
+     [
+      "Keeps preprocessing consistent between training and serving through shared transformation logic",
+      12
+     ],
+     [
+      "Sets a retraining policy with a rationale (schedule, drift or accuracy threshold) and balances freshness and cost",
+      12
+     ],
+     [
+      "Uses CI/CD/CT with automated tests and a controlled deployment (for example Cloud Build), including canary or rollback",
+      12
+     ],
+     [
+      "Tracks experiments, artifacts, and lineage so any production model can be traced to its data and code",
+      8
+     ],
+     [
+      "Configures model monitoring for skew and drift (data and concept) with alerts, plus delayed-label accuracy tracking",
+      14
+     ],
+     [
+      "Includes responsible AI checks where relevant and a decision on who responds to alerts",
+      6
+     ],
+     [
+      "States trade-offs (retraining frequency vs. cost, automation vs. human approval)",
+      8
+     ]
+    ],
+    "model": {
+     "requirements": "Repeatable pipeline, consistent preprocessing, data validation, retraining policy, CI/CD/CT, monitoring. Assume delivery outcomes arrive with a delay, so accuracy can be measured only after deliveries complete.",
+     "architecture": "A pipeline runs on a schedule and on monitoring triggers: validate data, preprocess with shared logic, train, evaluate against the current model, register, and deploy through a gated process. Code changes go through CI/CD tests; training is triggered by policy as CT. Model monitoring watches the deployed model for skew and drift and feeds the retraining policy.",
+     "data": "Training data comes from the warehouse with a validation step that checks completeness, ranges, and schema. Preprocessing is one shared component used for training and serving. Experiments, artifacts, and lineage are recorded so each model version can be traced to its inputs.",
+     "security": "Pipeline and deployment identities have only the permissions they need. Approval is required before a new model replaces the production model unless it passes defined checks. Data used for training excludes identifiers the model does not need.",
+     "reliability": "Validation gates stop mostly empty loads before training. A candidate model must beat or match the current one on a holdout set before registration. Rollback means redeploying the previous registered version. Monitoring alerts on input skew and drift immediately and on accuracy once delivery outcomes arrive.",
+     "cost": "Retrain on a schedule plus drift triggers rather than constantly. Use incremental data where possible. Track retraining cost, failed validation runs, drift alerts, and time to detect degradation.",
+     "tradeoffs": "Chose policy-based retraining over retraining on every data arrival to control cost. Chose a manual approval step for the first quarter, then automatic promotion when the checks prove reliable. Revisit the policy if drift alerts and accuracy loss disagree or if retraining cost outweighs the gain."
+    },
+    "pitfalls": [
+     "Retraining automatically with no data validation",
+     "Different preprocessing code in training and serving",
+     "Monitoring only system uptime, not model quality",
+     "No rollback path to the previous model"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "lab-18",
+    "title": "Customer-facing generative AI assistant: risk, tuning, and cost",
+    "cloud": "Google Cloud",
+    "level": "Senior",
+    "minutes": 40,
+    "tags": [
+     "generative-ai",
+     "model-armor",
+     "fine-tuning",
+     "evaluation",
+     "cost"
+    ],
+    "exams": [
+     "PMLE"
+    ],
+    "brief": "A bank wants a customer-facing assistant built on a foundation model to answer questions about accounts and products. Early testing found users pasting card numbers into the chat, a prompt that talked the model into ignoring its instructions, and answers in an off-brand tone. Costs are rising because every request sends a very long prompt to the largest model. The team is debating fine-tuning to fix the tone. A regulator will review how the bank monitors bias and safety.",
+    "requirements": [
+     "Sensitive data and malicious prompts are screened",
+     "Answers follow the bank's tone and policy",
+     "Cost and latency reduced without hurting quality on hard questions",
+     "Decision on tuning is justified by evidence",
+     "Ongoing monitoring of quality, safety, and bias that a regulator can review"
+    ],
+    "rubric": [
+     [
+      "Protects against malicious prompts, data exfiltration, and sensitive data sent to the model using layered controls (safety filters, pattern checks, Model Armor)",
+      14
+     ],
+     [
+      "Chooses a model deliberately from a model catalog and routes simple questions to a smaller model while reserving the larger one for hard cases",
+      12
+     ],
+     [
+      "Optimizes cost, latency, and availability: shorter prompts, reuse of repeated content, and a plan for capacity",
+      10
+     ],
+     [
+      "Decides on fine-tuning with evidence: tries prompting and grounding first and tunes only if the evaluation shows a gap",
+      12
+     ],
+     [
+      "Grounds factual answers in approved product content so answers do not rely on the model's memory",
+      10
+     ],
+     [
+      "Builds an evaluation set and uses LLM-as-a-judge with a rubric for tone and policy, plus human spot checks to calibrate the judge",
+      14
+     ],
+     [
+      "Applies responsible AI practice: bias monitoring, explainability where relevant, and documented review",
+      10
+     ],
+     [
+      "Monitors production quality continuously and defines escalation to a human",
+      8
+     ],
+     [
+      "States trade-offs (strictness vs. helpfulness, cost of tuning vs. prompting)",
+      10
+     ]
+    ],
+    "model": {
+     "requirements": "Screen inputs and outputs, enforce tone and policy, cut cost and latency, justify the tuning decision, and keep evidence for a regulator. Assume customers use text chat and that product facts change regularly.",
+     "architecture": "Requests pass through an input screen (safety filters, sensitive-data checks, and Model Armor) before reaching the model. A router sends simple questions to a smaller model and hard ones to a larger model. Factual answers use retrieval from approved product content. Responses pass an output screen before they reach the customer.",
+     "data": "Approved product and policy content feeds retrieval. Prompts are shortened by moving stable instructions into reusable content. Conversations are logged with sensitive data redacted. An evaluation set covers tone, policy, factual accuracy, and attack attempts.",
+     "security": "Screening blocks or redacts card numbers and detects instruction-override attempts. The assistant cannot take account actions on its own; sensitive actions go to authenticated flows or a human. Access to logs is restricted because they can still hold sensitive context.",
+     "reliability": "Plan capacity and a fallback model for availability. If screening or retrieval fails, the assistant answers with a safe fallback and an option to reach a person. Regression tests on the evaluation set run on every prompt or model change.",
+     "cost": "Main drivers are prompt length and model size. Shorter prompts and routing cut both. Track cost per conversation, latency percentiles, blocked-prompt rate, groundedness, tone-score from the judge, and escalations to humans.",
+     "tradeoffs": "Chose prompting and grounding before tuning because the evaluation shows whether tone gaps remain; tuning adds cost and upkeep. Chose layered screening because no single control catches everything, accepting some over-blocking. Revisit tuning if the judge and human review show a persistent tone gap after prompt improvements."
+    },
+    "pitfalls": [
+     "Assuming the foundation model is safe by default",
+     "Fine-tuning before testing prompting and grounding",
+     "Using one large model for every request",
+     "No monitoring after launch, so drift in quality goes unseen"
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   }
+  ],
+  "examProfiles": {}
+ }
+}
