@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "b095c2b1e4aa1c81ab1ba621160b8b07a55f1a173a65a731f17e2dadedb63706"
+  "value": "368c97e70e6f1e85a4a30350c6b09eecdeda5ffb7c30a9f9036ccad1c7c2a5a9"
  },
  "content": {
   "exams": [
@@ -3376,6 +3376,2417 @@
      {
       "title": "Introduction to Agent Platform ML Metadata | Gemini Enterprise Agent Platform",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/ml-metadata/introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-112",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "model-type",
+     "obj-3-1a"
+    ],
+    "question": "A team must classify product photos into 30 categories, and it has hundreds of thousands of labeled images. Which model type is the natural fit?",
+    "options": [
+     "ARIMA, a time series forecasting model.",
+     "Linear regression on the average pixel color.",
+     "K-means clustering on the file sizes of the images.",
+     "A deep neural network designed for images."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Image classification on large labeled datasets is a classic deep learning task: neural networks learn visual features directly from pixels. Time series, linear, or clustering models do not capture image structure.",
+    "distractor_rationales": [
+     "ARIMA forecasts values over time; it does not classify images.",
+     "An average color throws away nearly all visual information.",
+     "Clustering file sizes ignores image content and uses no labels.",
+     ""
+    ],
+    "distractor_summary": "Large labeled image sets point to deep neural networks.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-113",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "model-type",
+     "interpretability",
+     "tabular",
+     "obj-3-1a"
+    ],
+    "question": "A credit union predicts loan default from 20 tabular features and 15,000 rows. Loan officers must see which features drive each decision. Which model type should the team try first?",
+    "options": [
+     "A boosted tree or logistic regression model, with feature attributions.",
+     "A very deep neural network with millions of parameters.",
+     "A large language model prompted with each applicant's data.",
+     "An image classification model trained on scanned applications."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Small tabular data with an interpretability requirement favors simpler models such as logistic regression or boosted trees, whose predictions can be explained with feature attributions such as Shapley values or Tree SHAP.",
+    "distractor_rationales": [
+     "",
+     "A very deep network needs more data and is harder to explain.",
+     "An LLM adds cost and variability to a structured prediction task.",
+     "The data is tabular; scanned images add a needless step."
+    ],
+    "distractor_summary": "Small, regulated tabular problems favor interpretable models.",
+    "docLinks": [
+     {
+      "title": "BigQuery Explainable AI overview",
+      "url": "https://docs.cloud.google.com/bigquery/docs/xai-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-114",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini"
+    ],
+    "tags": [
+     "model-type",
+     "llm",
+     "obj-3-1a"
+    ],
+    "question": "A legal team wants concise summaries of long contracts. It has no labeled summaries and needs a working solution within weeks. Which model choice is most practical?",
+    "options": [
+     "Train a new sequence-to-sequence network from scratch on the team's contracts.",
+     "Use a pretrained large language model, such as Gemini, with careful prompting.",
+     "Use ARIMA on the length of each contract section to predict summary length.",
+     "Train a k-means model to group contract sentences and pick one per cluster."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Summarization is a generative language task. With no labeled summaries and little time, a pretrained LLM with prompting gives a working baseline; tuning can follow if prompting is not enough.",
+    "distractor_rationales": [
+     "Training from scratch needs large labeled data and time the team does not have.",
+     "",
+     "Forecasting lengths does not produce summaries.",
+     "Picking one sentence per cluster is crude extraction, not summarization."
+    ],
+    "distractor_summary": "Generative text tasks without labels start with a pretrained LLM.",
+    "docLinks": [
+     {
+      "title": "Introduction to tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-115",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "model-type",
+     "forecasting",
+     "obj-3-1a"
+    ],
+    "question": "A retailer forecasts daily store sales, and known future promotions and temperature forecasts strongly affect demand. Which BigQuery ML model type can use these extra variables when forecasting?",
+    "options": [
+     "ARIMA_PLUS, which uses only the sales series itself.",
+     "K-means, which groups stores by their sales levels.",
+     "ARIMA_PLUS_XREG, which accepts external regressors.",
+     "Matrix factorization, which models store-product pairs."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "ARIMA_PLUS_XREG supports external regressors, and ML.FORECAST for it takes a table of future feature values. ARIMA_PLUS forecasts from the series alone.",
+    "distractor_rationales": [
+     "ARIMA_PLUS ignores the promotion and weather variables.",
+     "Clustering does not forecast.",
+     "",
+     "Matrix factorization is for recommendations."
+    ],
+    "distractor_summary": "Use ARIMA_PLUS_XREG when external variables drive the series.",
+    "docLinks": [
+     {
+      "title": "The ML.FORECAST function | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-116",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "model-type",
+     "complexity",
+     "obj-3-1a"
+    ],
+    "question": "When is a deep neural network usually preferable to a linear model?",
+    "options": [
+     "When the data is small and a simple, explainable model is required.",
+     "When the only goal is the lowest possible training cost.",
+     "When the label is a straight-line function of a few numeric features.",
+     "When there is a lot of data with complex, non-linear patterns or unstructured inputs."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Deep neural networks shine with large datasets, complex non-linear relationships, and unstructured inputs such as images or text. Linear models suit small data, simple relationships, and strict explainability.",
+    "distractor_rationales": [
+     "Small data and strict explainability favor simpler models.",
+     "DNNs usually cost more to train.",
+     "A linear relationship is exactly what a linear model captures.",
+     ""
+    ],
+    "distractor_summary": "Choose DNNs for large, complex, or unstructured data.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-117",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "product-choice",
+     "obj-3-1b"
+    ],
+    "question": "Analysts who know SQL, but not Python, need a churn model on data that already lives in BigQuery. Which product fits?",
+    "options": [
+     "BigQuery ML, training and predicting with SQL where the data lives.",
+     "Custom training with a hand-written PyTorch training loop.",
+     "Kubeflow Pipelines on a self-managed GKE cluster.",
+     "A Compute Engine VM with scikit-learn installed by hand."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "BigQuery ML lets SQL practitioners build, evaluate, and use models with SQL, without moving data out of the warehouse.",
+    "distractor_rationales": [
+     "",
+     "Custom training requires Python skills the team does not have.",
+     "Self-managed Kubeflow adds heavy infrastructure work.",
+     "A hand-built VM adds setup and data movement."
+    ],
+    "distractor_summary": "SQL teams with data in BigQuery use BigQuery ML.",
+    "docLinks": [
+     {
+      "title": "Introduction to ML in BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/bqml-introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-118",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AutoML"
+    ],
+    "tags": [
+     "product-choice",
+     "automl",
+     "obj-3-1b"
+    ],
+    "question": "A small team must detect defective parts in photos. It has labeled images but no deep learning expertise and wants a strong model without designing architectures. Which product fits?",
+    "options": [
+     "BigQuery ML linear regression on image metadata.",
+     "AutoML image object detection or classification.",
+     "A custom TPU training job with a hand-coded model.",
+     "Dataflow with a rules engine that checks pixel values."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AutoML trains high-quality models with minimal ML expertise, and supports image classification and object detection.",
+    "distractor_rationales": [
+     "Metadata regression cannot see defects in the images.",
+     "",
+     "Hand-coding a model needs the expertise the team lacks.",
+     "Pixel rules are brittle and not a learned model."
+    ],
+    "distractor_summary": "AutoML suits image tasks for teams without deep learning expertise.",
+    "docLinks": [
+     {
+      "title": "AutoML training overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-119",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform",
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "product-choice",
+     "custom-training",
+     "obj-3-1b"
+    ],
+    "question": "A research team needs a novel PyTorch architecture with a custom loss, trained repeatedly through preprocessing, training, evaluation, and registration steps. Which product combination fits?",
+    "options": [
+     "AutoML, which lets the team supply its own architecture and loss.",
+     "BigQuery ML deep neural network models with default settings.",
+     "Custom training jobs, orchestrated with Agent Platform Pipelines.",
+     "A single notebook that runs every step by hand each time."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom architectures and losses need custom training, which runs your own code in prebuilt or custom containers. Agent Platform Pipelines orchestrates the repeated multi-step workflow.",
+    "distractor_rationales": [
+     "AutoML searches architectures for you; it is not for supplying your own.",
+     "BigQuery ML DNNs do not support arbitrary custom architectures and losses.",
+     "",
+     "Manual notebook runs are not repeatable or tracked."
+    ],
+    "distractor_summary": "Custom models use custom training; repeatable steps use Pipelines.",
+    "docLinks": [
+     {
+      "title": "Custom containers overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     },
+     {
+      "title": "Introduction to Agent Platform Pipelines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-120",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Tabular Workflows"
+    ],
+    "tags": [
+     "product-choice",
+     "tabular-workflows",
+     "obj-3-1b"
+    ],
+    "question": "What are Tabular Workflows on Agent Platform?",
+    "options": [
+     "Spreadsheets that analysts edit to label tabular training data.",
+     "A BigQuery feature that turns SQL queries into dashboards.",
+     "A notebook template for exploring CSV files interactively.",
+     "Managed, scalable pipelines for end-to-end ML on tabular data."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Tabular Workflows is a set of integrated, fully managed, scalable pipelines for end-to-end ML with tabular data. Each workflow is a managed instance of Agent Platform Pipelines.",
+    "distractor_rationales": [
+     "Tabular Workflows are pipelines, not spreadsheets.",
+     "They are not a BI or dashboard feature.",
+     "They are not notebook templates.",
+     ""
+    ],
+    "distractor_summary": "Tabular Workflows are managed pipelines for tabular ML.",
+    "docLinks": [
+     {
+      "title": "Tabular Workflows on Agent Platform | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/tabular-workflows/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-121",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "BigQuery ML",
+     "AutoML"
+    ],
+    "tags": [
+     "product-choice",
+     "automl",
+     "obj-3-1b"
+    ],
+    "question": "A SQL-only team wants AutoML-quality classification on a BigQuery table, with automatic feature engineering and hyperparameter tuning, but does not want to leave SQL. What fits?",
+    "options": [
+     "An AutoML classification model created with CREATE MODEL in BigQuery ML.",
+     "A Workbench notebook that trains an AutoML model with the Python SDK.",
+     "A Dataflow pipeline that runs AutoML on each row as it streams.",
+     "A logistic regression model, which already does automatic tuning."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "BigQuery ML supports AutoML classification and regression models with CREATE MODEL; AutoML performs feature engineering and hyperparameter tuning automatically.",
+    "distractor_rationales": [
+     "",
+     "The notebook route requires Python, which the team wants to avoid.",
+     "Dataflow does not run AutoML training per row.",
+     "Logistic regression is not AutoML, and its tuning is not automatic by default."
+    ],
+    "distractor_summary": "BigQuery ML can create AutoML models with SQL.",
+    "docLinks": [
+     {
+      "title": "End-to-end user journeys for ML models | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/e2e-journey"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-122",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "deployment-strategy",
+     "hybrid",
+     "obj-3-1c"
+    ],
+    "question": "A streaming service shows each existing subscriber recommendations precomputed overnight, but brand-new subscribers need recommendations within seconds of signing up, before any nightly run. Which deployment strategy fits?",
+    "options": [
+     "Batch inference only, and new subscribers wait until the next nightly run.",
+     "Batch inference for existing subscribers, plus an online endpoint for new ones.",
+     "An online endpoint called for every subscriber on every page view.",
+     "Manual recommendations written by editors for each new subscriber."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Batch inference is efficient for accumulated data that doesn't need an immediate response, while online inference serves requests that need timely results. Combining them keeps costs low for the bulk while serving new users immediately.",
+    "distractor_rationales": [
+     "New subscribers would get no recommendations when they most need them.",
+     "",
+     "Calling the endpoint for everyone on every view raises cost for predictions that rarely change.",
+     "Manual curation does not scale."
+    ],
+    "distractor_summary": "Combine batch for the bulk with online for time-sensitive cases.",
+    "docLinks": [
+     {
+      "title": "AutoML training overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-123",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "deployment-strategy",
+     "online",
+     "obj-3-1c"
+    ],
+    "question": "A payment system must score each transaction for fraud during checkout, before the purchase completes. Which serving approach fits?",
+    "options": [
+     "Batch inference that runs every hour on the day's transactions.",
+     "A weekly report that lists the riskiest transactions.",
+     "Online inference from a deployed endpoint, called synchronously.",
+     "A BigQuery ML query run by an analyst each morning."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Online inferences are synchronous requests to a model endpoint, used when predictions are needed in response to application input or in a timely way.",
+    "distractor_rationales": [
+     "Hourly batches arrive after the purchase has completed.",
+     "Weekly reports cannot block a fraudulent purchase.",
+     "",
+     "Morning queries are far too late."
+    ],
+    "distractor_summary": "Decisions during a user request need online inference.",
+    "docLinks": [
+     {
+      "title": "AutoML training overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-124",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "deployment-strategy",
+     "bigquery",
+     "obj-3-1c"
+    ],
+    "question": "Business analysts want churn predictions to appear in their BigQuery-based dashboards, refreshed daily. The model was trained in BigQuery ML. What is the simplest deployment approach?",
+    "options": [
+     "Export the model to a container and deploy it to an online endpoint.",
+     "Rebuild the model in another framework and serve it on GKE.",
+     "Copy the dashboards' data to Cloud Storage for a batch job to read.",
+     "Run ML.PREDICT in a scheduled query and write the results to a table."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "BigQuery ML models generate predictions with ML.PREDICT directly in BigQuery. Scheduling the query and writing the output to a table keeps predictions where the dashboards already read data.",
+    "distractor_rationales": [
+     "An online endpoint adds infrastructure that daily dashboard refreshes do not need.",
+     "Rebuilding and serving on GKE is far more work than needed.",
+     "Moving data out of BigQuery adds steps without benefit.",
+     ""
+    ],
+    "distractor_summary": "Serve BigQuery ML predictions with ML.PREDICT in BigQuery.",
+    "docLinks": [
+     {
+      "title": "The ML.PREDICT function | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-125",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "deployment-strategy",
+     "obj-3-1c"
+    ],
+    "question": "How do online and batch inferences differ on Agent Platform?",
+    "options": [
+     "Online calls a deployed endpoint synchronously; batch is asynchronous with no endpoint.",
+     "Online inferences run only on CPUs, while batch inferences can run only on GPUs.",
+     "Online needs a BigQuery ML model, while batch inference needs an AutoML model.",
+     "There is no difference; both terms describe exactly the same type of request."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Online inferences are synchronous requests made to a model endpoint. Batch inferences are asynchronous requests made directly from the model resource, without deploying the model to an endpoint.",
+    "distractor_rationales": [
+     "",
+     "Hardware is a separate choice for each.",
+     "Both work with models trained in different ways.",
+     "They differ in timing and in whether an endpoint is needed."
+    ],
+    "distractor_summary": "Online is synchronous via an endpoint; batch is asynchronous without one.",
+    "docLinks": [
+     {
+      "title": "AutoML training overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-126",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "deployment-strategy",
+     "edge",
+     "obj-3-1c"
+    ],
+    "question": "Field inspectors use a tablet app to flag equipment damage from photos in remote sites with no reliable network. Predictions are needed on the spot. Which deployment strategy fits?",
+    "options": [
+     "An online endpoint in the nearest cloud region, called for each photo.",
+     "A model deployed to the device for on-device (edge) inference.",
+     "Batch inference that runs when the inspector is back in the office.",
+     "A BigQuery ML query that the inspector runs from the tablet."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When connectivity is unreliable and predictions are needed immediately, the model must run where the data is: on the device. Cloud endpoints and warehouse queries need a network connection.",
+    "distractor_rationales": [
+     "Online endpoints need connectivity the site lacks.",
+     "",
+     "Batch scoring later does not give answers on the spot.",
+     "Running BigQuery queries also needs connectivity."
+    ],
+    "distractor_summary": "Offline, immediate predictions call for edge deployment.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-127",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "interpretability",
+     "feature-attributions",
+     "obj-3-1d"
+    ],
+    "question": "A model predicts bike-ride duration, and the team requests explanations. Attribution scores are measured relative to a baseline. What baseline does the documentation's example recommend?",
+    "options": [
+     "A baseline of zero for every feature, whatever the model does.",
+     "The longest ride in the dataset, to highlight extreme values.",
+     "A meaningful baseline for the model, such as the median ride duration.",
+     "A random ride selected afresh for each explanation request."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Attribution scores show how much each feature changed the prediction relative to a baseline you specify. The documentation advises choosing a meaningful baseline, such as the median bike ride duration in its example.",
+    "distractor_rationales": [
+     "Zero may be meaningless for features like temperature or distance.",
+     "An extreme baseline distorts the attributions.",
+     "",
+     "A random baseline makes explanations inconsistent between requests."
+    ],
+    "distractor_summary": "Choose a meaningful baseline for feature attributions.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-128",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "interpretability",
+     "shapley",
+     "obj-3-1d"
+    ],
+    "question": "For structured (tabular) data models, which feature attribution method does Agent Platform use?",
+    "options": [
+     "XRAI, which highlights regions of an image.",
+     "Principal component analysis of the training data.",
+     "Grad-CAM heat maps over convolutional layers.",
+     "Sampled Shapley, an approximation of Shapley values."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "For structured data models, Agent Platform uses Sampled Shapley, a sampling approximation of exact Shapley values. Increasing the number of paths improves the approximation.",
+    "distractor_rationales": [
+     "XRAI is for images.",
+     "PCA reduces dimensions; it does not attribute predictions.",
+     "Grad-CAM is an image technique and is not the documented method here.",
+     ""
+    ],
+    "distractor_summary": "Tabular models use Sampled Shapley attributions.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-129",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "interpretability",
+     "regulation",
+     "obj-3-1d"
+    ],
+    "question": "A regulator requires a lender to explain both which features matter most overall and why each individual application was declined. The model is a boosted tree in BigQuery ML. What should the team use?",
+    "options": [
+     "ML.GLOBAL_EXPLAIN for overall importance and ML.EXPLAIN_PREDICT for each decision.",
+     "ML.EVALUATE for overall importance and ML.PREDICT for each decision.",
+     "ML.FORECAST for both overall importance and individual decisions.",
+     "ML.TRAINING_INFO, which reports explanations at each training iteration."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "ML.GLOBAL_EXPLAIN gives global explainability, a feature's overall influence, and ML.EXPLAIN_PREDICT gives local feature attributions for each prediction. Both support boosted tree models.",
+    "distractor_rationales": [
+     "",
+     "ML.EVALUATE returns metrics, and ML.PREDICT returns predictions without attributions.",
+     "ML.FORECAST is for time series models.",
+     "Training info describes training iterations, not explanations."
+    ],
+    "distractor_summary": "Combine global and local explanations for regulated decisions.",
+    "docLinks": [
+     {
+      "title": "BigQuery Explainable AI overview",
+      "url": "https://docs.cloud.google.com/bigquery/docs/xai-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-130",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.1 Building models considering cost, complexity, latency, and scalability",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AutoML"
+    ],
+    "tags": [
+     "interpretability",
+     "feature-importance",
+     "obj-3-1d"
+    ],
+    "question": "After training an AutoML tabular model, a product manager asks which features had the most impact on the model overall. Where can the team find this?",
+    "options": [
+     "In the request logs of the model's online endpoint.",
+     "In the global feature importance with the evaluation metrics.",
+     "In the billing report for the model's training job.",
+     "In the schema of the source dataset in BigQuery."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Global feature importance, or model feature attributions, shows each feature's impact as a percentage and is viewed with the model's evaluation metrics.",
+    "distractor_rationales": [
+     "Request logs show traffic, not feature importance.",
+     "",
+     "Billing reports show cost.",
+     "A schema lists columns, not their impact."
+    ],
+    "distractor_summary": "Global feature importance appears with evaluation metrics.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-131",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "training-data",
+     "unstructured",
+     "obj-3-2a"
+    ],
+    "question": "A team trains a video model on raw video files totaling hundreds of terabytes, using distributed training. Where should the training data live?",
+    "options": [
+     "In a BigQuery table, with each video stored as a single cell.",
+     "On the local disk of the primary training replica.",
+     "In Cloud Storage, accessed from the training job.",
+     "In a Firestore collection, with one document per frame."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Storage is recommended for unstructured data such as image, text, and video, for large files, and for distributed training. Training jobs can read it as a mounted file system.",
+    "distractor_rationales": [
+     "Table cells are not a practical store for large raw video.",
+     "A single replica's disk cannot hold the data or serve other replicas.",
+     "",
+     "A document database does not suit large binary training files."
+    ],
+    "distractor_summary": "Store large unstructured training data in Cloud Storage.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-132",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform",
+     "Cloud Storage"
+    ],
+    "tags": [
+     "training-data",
+     "latency",
+     "obj-3-2a"
+    ],
+    "question": "Where does the Agent Platform documentation recommend storing training data to simplify authentication and reduce latency?",
+    "options": [
+     "On any public website that the training job is able to download from.",
+     "On a developer's laptop, synced to the job at the start of each run.",
+     "With a different cloud provider, to keep a redundant copy of the data.",
+     "In a Google Cloud store in the same project and region as the job."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "To simplify authentication and reduce latency, the documentation recommends storing training data in Cloud Storage, Bigtable, or another Google Cloud storage service in the same project and region used for Agent Platform.",
+    "distractor_rationales": [
+     "Public websites add latency and lack access control.",
+     "Laptops are neither reliable nor scalable sources.",
+     "Cross-cloud storage adds latency and authentication complexity.",
+     ""
+    ],
+    "distractor_summary": "Keep training data in the same project and region.",
+    "docLinks": [
+     {
+      "title": "Custom containers overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-133",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "training-data",
+     "tfrecord",
+     "obj-3-2a"
+    ],
+    "question": "A team stores structured training examples as large TFRecord files and runs distributed training across many workers. Which storage approach does the documentation recommend?",
+    "options": [
+     "Cloud Storage, which suits TFRecord files and distributed training.",
+     "A Cloud SQL table with one TFRecord per row, queried by each worker.",
+     "Memorystore, loading every file into the cache before training starts.",
+     "A Git repository that each of the workers clones when it starts up."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud Storage is recommended for structured data in formats such as TFRecord, for large files, and for distributed training, with high throughput for large sequential reads through Cloud Storage FUSE.",
+    "distractor_rationales": [
+     "",
+     "Cloud SQL is not designed to serve large binary training files.",
+     "A cache is not durable training storage for large datasets.",
+     "Git is not built for large binary datasets."
+    ],
+    "distractor_summary": "TFRecord and distributed training data belong in Cloud Storage.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-134",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AutoML",
+     "Agent Platform"
+    ],
+    "tags": [
+     "training-data",
+     "managed-datasets",
+     "obj-3-2a"
+    ],
+    "question": "A team plans to train one model with AutoML and another with custom training. Which statement about Agent Platform managed datasets is accurate?",
+    "options": [
+     "Managed datasets are forbidden for custom training.",
+     "Managed datasets are required for AutoML and optional for custom training.",
+     "Managed datasets are optional for AutoML and required for custom training.",
+     "Neither AutoML nor custom training can use managed datasets."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AutoML trains from managed datasets, which it requires, while custom training can read data directly from storage and may use managed datasets optionally.",
+    "distractor_rationales": [
+     "Custom training can use managed datasets.",
+     "",
+     "This reverses the requirement.",
+     "Both can use managed datasets."
+    ],
+    "distractor_summary": "AutoML requires managed datasets; custom training does not.",
+    "docLinks": [
+     {
+      "title": "AutoML training overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-135",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage",
+     "BigQuery"
+    ],
+    "tags": [
+     "training-data",
+     "speech",
+     "obj-3-2a"
+    ],
+    "question": "A team builds a speech model from 200,000 recorded calls plus transcripts, speaker attributes, and labels. Analysts also need to query the labels. How should the data be organized?",
+    "options": [
+     "Store everything in one huge CSV file in a single bucket folder.",
+     "Encode the audio as text and store it in BigQuery alongside the labels.",
+     "Audio files in Cloud Storage; transcripts, attributes, and labels in BigQuery with file URIs.",
+     "Keep audio on the call-recording system and copy labels into a spreadsheet."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Unstructured audio fits Cloud Storage, while structured, queryable metadata fits BigQuery. Linking rows to file URIs keeps the dataset coherent for training and for analysts.",
+    "distractor_rationales": [
+     "A single CSV cannot hold audio and is hard to query.",
+     "Encoding audio as text inflates storage and slows training input.",
+     "",
+     "Leaving audio in another system and labels in a spreadsheet fragments the dataset."
+    ],
+    "distractor_summary": "Unstructured files in Cloud Storage; metadata in BigQuery.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-136",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage FUSE",
+     "Agent Platform"
+    ],
+    "tags": [
+     "ingestion",
+     "gcs-fuse",
+     "obj-3-2b"
+    ],
+    "question": "A training job spends its first 40 minutes downloading image data from Cloud Storage onto each replica before training begins. What change addresses this?",
+    "options": [
+     "Use bigger boot disks so that the download completes faster.",
+     "Copy the images into the container image at build time.",
+     "Reduce the number of replicas so that fewer downloads happen.",
+     "Read the data through Cloud Storage FUSE, which streams it."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cloud Storage FUSE lets a training job access buckets as a mounted file system. Data is streamed to the job instead of downloaded to replicas, which can make loading and setup faster.",
+    "distractor_rationales": [
+     "Disk size does not remove the download step.",
+     "Baking data into images makes them huge and ties the data to the code.",
+     "Fewer replicas slow training and still download data.",
+     ""
+    ],
+    "distractor_summary": "Stream training data with Cloud Storage FUSE.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-137",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Storage FUSE"
+    ],
+    "tags": [
+     "ingestion",
+     "gcs-fuse",
+     "obj-3-2b"
+    ],
+    "question": "Inside an Agent Platform serverless training job, how can Python code read gs://example-bucket/data.csv using ordinary file operations?",
+    "options": [
+     "By opening /gcs/example-bucket/data.csv.",
+     "By opening ~/example-bucket/data.csv.",
+     "By opening C:/gcs/data.csv.",
+     "By opening /tmp/data.csv after it is uploaded there."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Serverless training jobs can access Cloud Storage buckets as subdirectories of the root /gcs directory, so gs://example-bucket/data.csv is read at /gcs/example-bucket/data.csv.",
+    "distractor_rationales": [
+     "",
+     "The home directory is not where buckets are mounted.",
+     "This is not the mount path.",
+     "/tmp is not automatically populated with bucket data."
+    ],
+    "distractor_summary": "Buckets are mounted under /gcs in training jobs.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-138",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Storage",
+     "IAM"
+    ],
+    "tags": [
+     "ingestion",
+     "permissions",
+     "obj-3-2b"
+    ],
+    "question": "A serverless training job reads a bucket in its own project without problems, but fails with permission errors when reading a bucket in another project. What explains this?",
+    "options": [
+     "Training jobs can only read buckets that use the Archive storage class.",
+     "Jobs reach same-project buckets by default; other projects must grant access.",
+     "The bucket name is too long for Cloud Storage FUSE to mount it correctly.",
+     "Buckets in other projects can only be read by notebooks, never by jobs."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "By default, a serverless training job can access buckets within the same project through the Agent Platform Custom Code Service Agent. Buckets elsewhere need access granted, for example to that service agent or to a service account the job runs as.",
+    "distractor_rationales": [
+     "Storage class does not cause this permission error.",
+     "",
+     "Name length is not the issue.",
+     "Jobs can read other projects' buckets once access is granted."
+    ],
+    "distractor_summary": "Cross-project buckets need explicit access for the training identity.",
+    "docLinks": [
+     {
+      "title": "Use Cloud Storage as a mounted file system | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/cloud-storage-file-system"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-139",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Document AI"
+    ],
+    "tags": [
+     "ingestion",
+     "unstructured",
+     "obj-3-2b"
+    ],
+    "question": "A team wants to train a classifier on the text of 500,000 scanned PDF invoices. The training pipeline expects text. What ingestion step should come first?",
+    "options": [
+     "Feed the raw PDF bytes straight into the text classifier.",
+     "Convert each PDF to a JPEG and train an image model instead.",
+     "Extract text and fields with Document AI, then store them for training.",
+     "Ask staff to retype the invoices into a spreadsheet."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Document AI transforms unstructured documents into structured data, such as text and fields, which can then feed a text training pipeline.",
+    "distractor_rationales": [
+     "Raw PDF bytes are not usable text features.",
+     "Switching to an image model ignores the stated text pipeline and loses structure.",
+     "",
+     "Manual retyping does not scale."
+    ],
+    "distractor_summary": "Extract text from documents before text training.",
+    "docLinks": [
+     {
+      "title": "Document AI overview",
+      "url": "https://docs.cloud.google.com/document-ai/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-140",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines",
+     "BigQuery"
+    ],
+    "tags": [
+     "ingestion",
+     "automation",
+     "obj-3-2b"
+    ],
+    "question": "New labeled records land in BigQuery every day, and the team retrains weekly. Engineers currently export data by hand before each run. What is the better ingestion design?",
+    "options": [
+     "Keep exporting by hand, but write the steps down in a wiki page.",
+     "Email the BigQuery results to the training engineers each Friday.",
+     "Train only on last year's data so that no new ingestion is needed.",
+     "Make data extraction a step in the training pipeline that reads BigQuery."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Pipelines automate ML workflows as steps such as splitting and transforming data and training a model, so data ingestion runs the same way every time, without manual exports.",
+    "distractor_rationales": [
+     "Documented manual steps are still manual and error-prone.",
+     "Email is not a data pipeline.",
+     "Stale data defeats retraining.",
+     ""
+    ],
+    "distractor_summary": "Automate ingestion as a pipeline step.",
+    "docLinks": [
+     {
+      "title": "Introduction to Agent Platform Pipelines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-141",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "custom-training",
+     "sdk",
+     "obj-3-2c"
+    ],
+    "question": "How does custom training on Agent Platform run your training code?",
+    "options": [
+     "In containers, using a prebuilt container or a custom one you build.",
+     "Only in notebooks, by attaching the code to a Workbench instance.",
+     "Only as SQL inside BigQuery ML CREATE MODEL statements.",
+     "Directly on the developer's machine, with results uploaded later."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Custom training jobs on Agent Platform run with containers. You can use prebuilt containers for supported frameworks, or build a custom container with your own dependencies.",
+    "distractor_rationales": [
+     "",
+     "Notebooks can launch jobs, but the jobs run in containers.",
+     "BigQuery ML is a separate product.",
+     "Custom training runs on Google Cloud resources, not the developer's machine."
+    ],
+    "distractor_summary": "Custom training runs your code in containers.",
+    "docLinks": [
+     {
+      "title": "Custom training beginner's guide | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/training-guide"
+     },
+     {
+      "title": "Training classes | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/training-classes"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-142",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "custom-training",
+     "containers",
+     "obj-3-2c"
+    ],
+    "question": "A team's training code uses PyTorch only, with no unusual system libraries. What is the least effort way to run it as a custom training job?",
+    "options": [
+     "Build a custom container from a minimal base image.",
+     "Use a prebuilt PyTorch training container.",
+     "Rewrite the code in TensorFlow first.",
+     "Run it on a self-managed VM instead."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Agent Platform provides prebuilt training containers for frameworks including PyTorch, TensorFlow, XGBoost, and scikit-learn. Custom containers are for frameworks or dependencies the prebuilt ones lack.",
+    "distractor_rationales": [
+     "A custom container is extra work when a prebuilt one fits.",
+     "",
+     "Rewriting is unnecessary.",
+     "A self-managed VM adds operations work."
+    ],
+    "distractor_summary": "Use prebuilt containers when they cover your framework.",
+    "docLinks": [
+     {
+      "title": "Supported frameworks | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks"
+     },
+     {
+      "title": "Custom containers overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-143",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "custom-training",
+     "custom-containers",
+     "obj-3-2c"
+    ],
+    "question": "A team's training code needs a compiled C++ library and a framework version not offered in the prebuilt containers. How should it run on Agent Platform?",
+    "options": [
+     "Ask Agent Platform support to add the library to the prebuilt containers.",
+     "Install the library at the start of every run with a shell command.",
+     "Build a custom container with the dependencies and push it to Artifact Registry.",
+     "Remove the dependency and accept lower model quality."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A custom container is a Docker image you build to use frameworks, libraries, and binaries that are not otherwise supported. You push it to Artifact Registry or Docker Hub where Agent Platform can access it.",
+    "distractor_rationales": [
+     "Prebuilt containers are not customized on request.",
+     "Installing at every start is slow and fragile.",
+     "",
+     "Dropping a needed dependency harms the model."
+    ],
+    "distractor_summary": "Unsupported dependencies call for a custom container.",
+    "docLinks": [
+     {
+      "title": "Custom containers overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-144",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "Kubeflow"
+    ],
+    "tags": [
+     "custom-training",
+     "kubeflow",
+     "obj-3-2c"
+    ],
+    "question": "An organization already runs a large GKE platform with Kubeflow, custom schedulers, and strict network policies, and wants training to share that infrastructure. When is Kubeflow on GKE preferable to serverless custom training?",
+    "options": [
+     "When the team wants no infrastructure management of any kind at all.",
+     "When the training data is small enough to process in a single notebook.",
+     "When the model is trained with BigQuery ML using only SQL statements.",
+     "When training must run on clusters the team already controls."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Serverless custom training removes infrastructure management. Kubeflow on GKE fits when the organization wants training on clusters it already runs and controls, with its own scheduling and networking, accepting the operational work.",
+    "distractor_rationales": [
+     "No infrastructure management points to serverless custom training.",
+     "Small data in a notebook needs neither.",
+     "BigQuery ML runs in BigQuery.",
+     ""
+    ],
+    "distractor_summary": "Kubeflow on GKE fits teams that operate their own clusters.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-145",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "custom-training",
+     "worker-pools",
+     "obj-3-2c"
+    ],
+    "question": "In a serverless custom training job, what do worker pool specs define?",
+    "options": [
+     "The machine type, replica count, and container image for each pool.",
+     "The IAM roles that analysts need in order to view the trained model.",
+     "The BigQuery tables that the training job will read its data from.",
+     "The maximum price that the job is allowed to spend per hour."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Serverless training jobs are defined by worker pool specs that set the machine type, replica count, and container image for each pool.",
+    "distractor_rationales": [
+     "",
+     "IAM roles are set separately.",
+     "Data sources are handled by your training code.",
+     "Worker pool specs do not set budgets."
+    ],
+    "distractor_summary": "Worker pool specs define machines, replicas, and images.",
+    "docLinks": [
+     {
+      "title": "Create a serverless training job | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-custom-job"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-146",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Compute Engine"
+    ],
+    "tags": [
+     "troubleshooting",
+     "spot-vms",
+     "obj-3-2d"
+    ],
+    "question": "A training job on Spot VMs fails with a STOCKOUT error, restarts, and loses hours of progress each time. How should the team make Spot VMs work for this job?",
+    "options": [
+     "Switch the job to the console, which avoids Spot VM preemption.",
+     "Make the job fault-tolerant by saving checkpoints and resuming from them.",
+     "Request a larger Spot VM, which is never preempted.",
+     "Disable restarts so that the job fails once and stops."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Spot VMs can be preempted at any time; a preempted job fails with a STOCKOUT error and is restarted. Jobs should be fault-tolerant, such as by checkpointing and resuming, to get the most benefit.",
+    "distractor_rationales": [
+     "Submitting Spot VM jobs through the console is not supported, and it would not stop preemption.",
+     "",
+     "Any Spot VM can be preempted regardless of size.",
+     "Disabling restarts wastes the savings and the progress."
+    ],
+    "distractor_summary": "Checkpoint jobs that run on Spot VMs.",
+    "docLinks": [
+     {
+      "title": "Use Spot VMs with training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/use-spot-vms"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-147",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "troubleshooting",
+     "divergence",
+     "obj-3-2d"
+    ],
+    "question": "After a team raised the learning rate to speed up training, the loss jumps to NaN within the first few hundred steps. What is the most likely cause, and a first fix?",
+    "options": [
+     "The dataset is too small, so double its size before the next run.",
+     "The batch size is too small, so increase it tenfold for the next run.",
+     "The training is diverging; lower the learning rate or clip gradients.",
+     "The model is underfitting, so add more layers and train for longer."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A sudden NaN loss right after raising the learning rate points to divergence: updates are too large and values overflow. Lowering the learning rate, or clipping gradients, is the usual first fix.",
+    "distractor_rationales": [
+     "Dataset size does not cause an immediate NaN after a learning-rate change.",
+     "A tenfold batch change does not address the update size directly.",
+     "",
+     "Underfitting does not produce NaN losses."
+    ],
+    "distractor_summary": "NaN loss after raising the learning rate signals divergence.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-148",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "troubleshooting",
+     "custom-containers",
+     "obj-3-2d"
+    ],
+    "question": "A custom training job fails immediately because its container image cannot be pulled. The image is in an Artifact Registry repository in another project. What should the team check first?",
+    "options": [
+     "Whether the training data bucket is in the same region as the job.",
+     "Whether the learning rate is set within a valid range.",
+     "Whether the model has too many parameters for one GPU.",
+     "Whether Agent Platform has permission to read that registry."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Custom container images must be pushed to a registry that Agent Platform can access. A pull failure at start points to registry access, not to data, hyperparameters, or model size.",
+    "distractor_rationales": [
+     "Data location does not stop an image pull.",
+     "Hyperparameters are read only after the container starts.",
+     "Model size affects memory, not the image pull.",
+     ""
+    ],
+    "distractor_summary": "Image pull failures point to registry access.",
+    "docLinks": [
+     {
+      "title": "Custom containers overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-149",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "troubleshooting",
+     "overfitting",
+     "obj-3-2d"
+    ],
+    "question": "A model reaches 99% accuracy on training data but only 70% on validation data, and the gap grows with each epoch. What is happening, and what helps?",
+    "options": [
+     "Overfitting; use regularization, more data, or early stopping.",
+     "Underfitting; make the model larger and train longer.",
+     "Data leakage in the validation set; delete the validation set.",
+     "A hardware fault; move the job to another region."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "High training accuracy with poor and worsening validation accuracy is overfitting. Regularization, more or more varied data, and early stopping reduce it.",
+    "distractor_rationales": [
+     "",
+     "Underfitting shows poor training accuracy too.",
+     "Deleting validation data removes the signal that shows the problem.",
+     "Hardware does not cause a growing generalization gap."
+    ],
+    "distractor_summary": "A growing train-validation gap is overfitting.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-150",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "troubleshooting",
+     "distributed-training",
+     "obj-3-2d"
+    ],
+    "question": "A team configures a distributed training job with workerPoolSpecs[0] holding four replicas of the workers, and the job is rejected. What does the documentation require?",
+    "options": [
+     "The first pool must hold the parameter servers, with at least two replicas.",
+     "The first pool is the primary replica and must have replicaCount set to 1.",
+     "Every worker pool must have exactly four replicas.",
+     "Distributed jobs cannot use the first worker pool at all."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The first worker pool specification is for the primary replica only, with replicaCount 1; workers go in the second pool, parameter servers or Reduction Server in the third, and evaluators in the fourth.",
+    "distractor_rationales": [
+     "Parameter servers belong in the third pool.",
+     "",
+     "Replica counts vary by pool.",
+     "The first pool is required for the primary replica."
+    ],
+    "distractor_summary": "workerPoolSpecs[0] is the single primary replica.",
+    "docLinks": [
+     {
+      "title": "Distributed training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-151",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hyperparameter-tuning",
+     "obj-3-2e"
+    ],
+    "question": "Which of these is a hyperparameter rather than a model parameter?",
+    "options": [
+     "The weight learned for a connection between two neurons.",
+     "The bias value learned for a neuron during training.",
+     "The number of hidden layers chosen before training starts.",
+     "A coefficient that the training process fits to a feature."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Hyperparameters govern the training process itself, such as the number of hidden layers and nodes, and are usually fixed during a job. Parameters, such as weights and biases, are learned from the data.",
+    "distractor_rationales": [
+     "Weights are learned parameters.",
+     "Biases are learned parameters.",
+     "",
+     "Fitted coefficients are learned parameters."
+    ],
+    "distractor_summary": "Hyperparameters configure training; parameters are learned.",
+    "docLinks": [
+     {
+      "title": "Overview of hyperparameter tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-152",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hyperparameter-tuning",
+     "search-algorithms",
+     "obj-3-2e"
+    ],
+    "question": "A team starts a hyperparameter tuning job without choosing a search algorithm. What does Agent Platform use by default?",
+    "options": [
+     "Grid search over every combination of values.",
+     "Random search with a fixed number of samples.",
+     "Manual search, waiting for a person to pick each trial.",
+     "Its default algorithm, which applies Bayesian optimization."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "If no algorithm is specified, the job uses the default Agent Platform algorithm, which applies Bayesian optimization to reach good values more efficiently. Grid search and random search can be chosen explicitly.",
+    "distractor_rationales": [
+     "Grid search must be selected explicitly.",
+     "Random search must be selected explicitly.",
+     "Tuning is automated.",
+     ""
+    ],
+    "distractor_summary": "Default hyperparameter tuning uses Bayesian optimization.",
+    "docLinks": [
+     {
+      "title": "Overview of hyperparameter tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-153",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hyperparameter-tuning",
+     "grid-search",
+     "obj-3-2e"
+    ],
+    "question": "A team wants to use grid search to tune the number of layers (integer), the optimizer (categorical), and the learning rate as a continuous value between 0.0001 and 0.1. Why will this not work as specified?",
+    "options": [
+     "Grid search needs INTEGER, CATEGORICAL, or DISCRETE parameters.",
+     "Grid search can tune only a single hyperparameter in each job.",
+     "Grid search is available only when tuning BigQuery ML models.",
+     "Grid search requires every one of the parameters to be continuous."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "To use grid search, all parameters must be of type INTEGER, CATEGORICAL, or DISCRETE. A continuous learning rate must be expressed as discrete values, or another algorithm used.",
+    "distractor_rationales": [
+     "",
+     "Grid search can cover several parameters.",
+     "Grid search is an option for Agent Platform tuning jobs.",
+     "This reverses the requirement."
+    ],
+    "distractor_summary": "Grid search needs integer, categorical, or discrete parameters.",
+    "docLinks": [
+     {
+      "title": "Overview of hyperparameter tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-154",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hyperparameter-tuning",
+     "metrics",
+     "obj-3-2e"
+    ],
+    "question": "A hyperparameter tuning job runs all its trials, but every trial shows the same objective value of zero, and no best configuration emerges. What is the likely cause?",
+    "options": [
+     "The job ran too few trials to compute any objective value.",
+     "The training code is not reporting the target metric to the tuning service.",
+     "Bayesian optimization only works with exactly one hyperparameter.",
+     "The machine type is too small to compute the metric."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Hyperparameter tuning needs explicit communication between Agent Platform and the training application: the application must report the target metric used to evaluate each trial.",
+    "distractor_rationales": [
+     "Even a few trials report objective values when the metric is reported.",
+     "",
+     "Bayesian optimization handles multiple hyperparameters.",
+     "Machine size does not stop metric reporting."
+    ],
+    "distractor_summary": "Training code must report the tuning metric.",
+    "docLinks": [
+     {
+      "title": "Overview of hyperparameter tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-155",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini"
+    ],
+    "tags": [
+     "fine-tuning",
+     "rlft",
+     "obj-3-2f"
+    ],
+    "question": "A team wants Gemini to solve multi-step tax calculations whose final answers can be checked automatically against reference values. Labeled step-by-step solutions are scarce, but dozens to a few hundred prompts with references exist. Which tuning method fits?",
+    "options": [
+     "Supervised fine-tuning on the few step-by-step solutions available.",
+     "Preference tuning on pairs of chosen and rejected answers.",
+     "Reinforcement learning fine-tuning with reward functions that check answers.",
+     "Hyperparameter tuning of the model's sampling temperature."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Reinforcement learning fine-tuning generates candidate reasoning and responses and maximizes scores from reward functions. It suits multi-step reasoning, complex domain rules, and verifiable outcomes, with dozens to a few hundred prompts with references.",
+    "distractor_rationales": [
+     "Too few labeled solutions exist, and SFT is not aimed at multi-step reasoning.",
+     "Preference pairs capture subjective preferences, not verifiable correctness.",
+     "",
+     "Temperature is a sampling setting, not a tuning method."
+    ],
+    "distractor_summary": "Verifiable multi-step reasoning fits reinforcement learning fine-tuning.",
+    "docLinks": [
+     {
+      "title": "Introduction to tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-156",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Gemini"
+    ],
+    "tags": [
+     "fine-tuning",
+     "benefits",
+     "obj-3-2f"
+    ],
+    "question": "Besides higher quality on specific tasks, what benefit of model tuning does the tuning overview list?",
+    "options": [
+     "Lower inference latency and cost, because prompts can be shorter.",
+     "Unlimited context windows for the tuned model.",
+     "Removal of the need for any evaluation after tuning.",
+     "Automatic access to live data without retrieval."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The tuning overview lists higher quality for specific tasks, increased robustness, and lower inference latency and cost due to shorter prompts.",
+    "distractor_rationales": [
+     "",
+     "Tuning does not change the context window.",
+     "Tuned models still need evaluation.",
+     "Tuning does not connect a model to live data."
+    ],
+    "distractor_summary": "Tuning can cut latency and cost by shortening prompts.",
+    "docLinks": [
+     {
+      "title": "Introduction to tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-157",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini"
+    ],
+    "tags": [
+     "fine-tuning",
+     "preference-tuning",
+     "obj-3-2f"
+    ],
+    "question": "A team wants its Gemini assistant to match the conversational tone users prefer. It has thousands of pairs of responses labeled as \"chosen\" or \"rejected\" but no single correct answer per prompt. Which tuning method fits?",
+    "options": [
+     "Supervised fine-tuning on the chosen responses only.",
+     "Reinforcement learning fine-tuning with verifiable rewards.",
+     "Hyperparameter tuning of the model's temperature.",
+     "Preference tuning on the chosen and rejected pairs."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Preference tuning optimizes pairwise preferences between chosen and rejected responses, and suits aligning behavior with subjective preferences such as helpfulness or conversational tone.",
+    "distractor_rationales": [
+     "Training only on chosen responses discards the comparison signal.",
+     "Reinforcement learning fine-tuning targets multi-step reasoning and verifiable domain rules.",
+     "Temperature is a sampling setting, not a tuning method.",
+     ""
+    ],
+    "distractor_summary": "Chosen-versus-rejected pairs call for preference tuning.",
+    "docLinks": [
+     {
+      "title": "Introduction to tuning | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-158",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.2 Training models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Gemini"
+    ],
+    "tags": [
+     "fine-tuning",
+     "sft",
+     "obj-3-2f"
+    ],
+    "question": "Which statement about the data that can be used for supervised fine-tuning of Gemini models is accurate?",
+    "options": [
+     "Only text can be used; other data must first be converted into text.",
+     "Text, image, audio, video, and document data can all be used.",
+     "Only images can be used, because tuning targets visual tasks.",
+     "Only structured tables can be used, exported from BigQuery."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Supervised fine-tuning for Gemini supports text, image, audio, video, and document data types.",
+    "distractor_rationales": [
+     "Supervised fine-tuning supports more than text.",
+     "",
+     "Supervised fine-tuning supports more than images.",
+     "Tables are not the documented scope."
+    ],
+    "distractor_summary": "Gemini SFT supports multimodal data.",
+    "docLinks": [
+     {
+      "title": "About supervised fine-tuning for Gemini models | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-159",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud TPU"
+    ],
+    "tags": [
+     "hardware",
+     "tpu",
+     "obj-3-3a"
+    ],
+    "question": "A team trains a very large transformer dominated by matrix multiplications, with large batch sizes and no custom operations in the training loop. Training will take weeks. Which hardware fits best?",
+    "options": [
+     "CPUs, for maximum flexibility during development.",
+     "A single small GPU, to keep costs low.",
+     "Cloud TPUs, designed for large matrix computations.",
+     "Edge devices, to distribute the training."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "TPUs suit models dominated by matrix computations, with no custom operations in the main training loop, that train for weeks or months with large effective batch sizes.",
+    "distractor_rationales": [
+     "CPUs suit quick prototyping and small models.",
+     "One small GPU would make weeks of training far longer.",
+     "",
+     "Edge devices are for inference, not large-scale training."
+    ],
+    "distractor_summary": "Large, matrix-heavy, long training runs fit TPUs.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-160",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "hardware",
+     "gpu",
+     "obj-3-3a"
+    ],
+    "question": "A medium-sized PyTorch model includes many custom operations that must run at least partly on CPUs. Which accelerator does the TPU documentation suggest for this case?",
+    "options": [
+     "TPUs, which run any custom operation faster.",
+     "CPUs only, with no accelerator attached.",
+     "Edge TPUs, running on mobile devices.",
+     "GPUs, which handle these operations well."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The documentation suggests GPUs for models with many custom PyTorch or JAX operations that must run at least partially on CPUs, and for medium-to-large models with larger batch sizes. TPUs are not suited to custom operations in the main training loop.",
+    "distractor_rationales": [
+     "TPUs are not suited to custom operations in the training loop.",
+     "CPU-only training would be slow for a medium-sized model.",
+     "Edge TPUs are for on-device inference.",
+     ""
+    ],
+    "distractor_summary": "Custom PyTorch operations point to GPUs.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-161",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "hardware",
+     "cpu",
+     "obj-3-3a"
+    ],
+    "question": "For which workload does the Cloud TPU guidance suggest CPUs?",
+    "options": [
+     "Quick prototyping that needs maximum flexibility, and small models.",
+     "Large models trained for months with large batch sizes.",
+     "Models with ultra-large embeddings for ranking.",
+     "Models dominated by large matrix multiplications."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "CPUs are suggested for quick prototyping that needs maximum flexibility, simple models that train quickly, and small models with small batch sizes.",
+    "distractor_rationales": [
+     "",
+     "Long, large-scale training suits TPUs.",
+     "Ultra-large embeddings suit TPUs.",
+     "Matrix-dominated models suit TPUs."
+    ],
+    "distractor_summary": "CPUs suit quick prototyping and small models.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-162",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud TPU"
+    ],
+    "tags": [
+     "hardware",
+     "tpu-limits",
+     "obj-3-3a"
+    ],
+    "question": "A scientific model relies on high-precision arithmetic and frequent branching in its main computation. An engineer proposes moving it to TPUs to speed it up. What should the architect advise?",
+    "options": [
+     "Move to TPUs, which suit all ML workloads equally well.",
+     "Keep it off TPUs; such workloads are poorly suited to them.",
+     "Move to TPUs, but only after converting every operation to integers.",
+     "Move to TPUs, which remove the need for the XLA compiler."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud TPUs are not suited to linear algebra with frequent branching or many element-wise operations, or to workloads that need high-precision arithmetic. Code on TPUs must also be compiled with XLA.",
+    "distractor_rationales": [
+     "TPUs are optimized for specific workloads, not all.",
+     "",
+     "Integer conversion would break the required precision.",
+     "TPU code requires XLA compilation."
+    ],
+    "distractor_summary": "High-precision, branch-heavy work is a poor fit for TPUs.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-163",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "distributed-training",
+     "model-parallelism",
+     "obj-3-3b"
+    ],
+    "question": "A model is too large to fit in the memory of a single accelerator. Which distributed training strategy addresses this?",
+    "options": [
+     "Data parallelism, which copies the full model to every device.",
+     "Larger batch sizes on one device.",
+     "Model parallelism, which splits the model across devices.",
+     "Hyperparameter tuning with more trials."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Model parallelism splits the model itself across devices, so models too large for one accelerator can be trained. Data parallelism keeps a full copy on each device and splits the data.",
+    "distractor_rationales": [
+     "Data parallelism needs the whole model to fit on each device.",
+     "A bigger batch needs more memory, not less.",
+     "",
+     "Tuning trials do not change memory per device."
+    ],
+    "distractor_summary": "Models too big for one device need model parallelism.",
+    "docLinks": [
+     {
+      "title": "Distributed training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-164",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "distributed-training",
+     "reduction-server",
+     "obj-3-3b"
+    ],
+    "question": "A multi-node, data-parallel PyTorch job on GPUs uses NCCL all-reduce, and profiling shows gradient communication between nodes dominates step time. Which Agent Platform feature targets this?",
+    "options": [
+     "Spot VMs, which reduce the cost of each training node.",
+     "Cloud Storage FUSE, which streams the training data.",
+     "Grid search hyperparameter tuning across node counts.",
+     "Reduction Server, an all-reduce algorithm for GPUs."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Reduction Server is an all-reduce algorithm that can increase throughput and reduce latency for distributed training. It runs in a worker pool and requires multi-host data-parallel GPU training with NCCL all-reduce.",
+    "distractor_rationales": [
+     "Spot VMs reduce cost, not communication time.",
+     "FUSE speeds data loading, not gradient exchange.",
+     "Tuning does not change how gradients are communicated.",
+     ""
+    ],
+    "distractor_summary": "Reduction Server speeds gradient all-reduce for GPU data parallelism.",
+    "docLinks": [
+     {
+      "title": "Distributed training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-165",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "distributed-training",
+     "configuration",
+     "obj-3-3b"
+    ],
+    "question": "In a distributed training job on Agent Platform, how can the training code discover its own role and the other replicas in the cluster?",
+    "options": [
+     "Through the CLUSTER_SPEC or TF_CONFIG environment variables.",
+     "By reading a file the user uploads to each VM by hand.",
+     "By querying Cloud DNS for every replica's IP address.",
+     "By asking the primary replica over email at startup."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In distributed training, your code can use the CLUSTER_SPEC or TF_CONFIG environment variables to reference specific parts of the training cluster.",
+    "distractor_rationales": [
+     "",
+     "Manual uploads are not how the cluster is described.",
+     "DNS lookups are not the documented mechanism.",
+     "This is not a real mechanism."
+    ],
+    "distractor_summary": "Replicas read CLUSTER_SPEC or TF_CONFIG.",
+    "docLinks": [
+     {
+      "title": "Distributed training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-166",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "domain_number": 3,
+    "subdomain": "3.3 Choosing appropriate hardware for training",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud TPU"
+    ],
+    "tags": [
+     "distributed-training",
+     "tpu",
+     "obj-3-3b"
+    ],
+    "question": "A team's model trains well on a single TPU device but needs to scale out. What does Cloud TPU provide for scaling, and what must the code go through?",
+    "options": [
+     "Edge TPUs grouped into a mobile mesh, with no compiler involved.",
+     "TPU slices that scale with little code change, with code compiled by XLA.",
+     "Automatic conversion of TPU code to run on CPUs.",
+     "GPU clusters attached automatically to the TPU host."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "TPUs can be connected in groups called slices that scale workloads with little to no code change. Code that runs on TPUs must be compiled by the XLA compiler.",
+    "distractor_rationales": [
+     "Edge TPUs are for inference on devices.",
+     "",
+     "TPU scaling does not convert code to CPUs.",
+     "GPUs are not attached to TPU hosts this way."
+    ],
+    "distractor_summary": "TPU slices scale out; TPU code is compiled by XLA.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
      }
     ],
     "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
