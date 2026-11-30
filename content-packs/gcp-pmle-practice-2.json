@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "2865de8683d4fea9243c570b2006a4ce8d9fc933a00766b3b7bdf669721a798b"
+  "value": "b77f199631887437cd3cfd77c3a0ccb7a91c907dab61ecba89dc524bea6aba25"
  },
  "content": {
   "exams": [
@@ -10260,6 +10260,1464 @@
      {
       "title": "Introduction to Model Registry | Gemini Enterprise Agent Platform",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-268",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Armor"
+    ],
+    "tags": [
+     "security",
+     "prompt-injection",
+     "obj-6-1a"
+    ],
+    "question": "A support chatbot built on a foundation model receives prompts that try to override its instructions, and some users paste customer card numbers into it. Which service screens both prompts and responses for these risks?",
+    "options": [
+     "Cloud Armor, configured with a web application firewall rule set.",
+     "Model Armor, with prompt injection and sensitive data filters.",
+     "Cloud CDN, caching approved responses so prompts are not processed.",
+     "Cloud NAT, so the chatbot reaches the model through fixed IP addresses."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Model Armor inspects prompts before they reach the model and responses before they reach the user. It detects prompt injection and jailbreak attempts and can redact sensitive data, such as PII, using Sensitive Data Protection.",
+    "distractor_rationales": [
+     "Cloud Armor protects web traffic at the load balancer; it doesn't inspect LLM prompts.",
+     "",
+     "Caching does not screen prompt content.",
+     "NAT controls egress addresses, not content."
+    ],
+    "distractor_summary": "Model Armor screens prompts and responses for injection and sensitive data.",
+    "docLinks": [
+     {
+      "title": "Model Armor overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/model-armor/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-269",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Model Armor"
+    ],
+    "tags": [
+     "security",
+     "model-armor",
+     "obj-6-1a"
+    ],
+    "question": "What are Model Armor templates used for?",
+    "options": [
+     "Defining the filters and confidence thresholds used to screen prompts and responses.",
+     "Defining the machine types used to serve a model on an endpoint.",
+     "Defining the training container and hyperparameters for a tuning job.",
+     "Defining the budget alerts for a project's generative AI spending."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model Armor templates configure how prompts and responses are screened: sets of customized filters and thresholds for different safety and security confidence levels.",
+    "distractor_rationales": [
+     "",
+     "Machine types are part of deployment, not Model Armor.",
+     "Training configuration is unrelated to Model Armor.",
+     "Budget alerts are set in Cloud Billing."
+    ],
+    "distractor_summary": "Templates set Model Armor's filters and thresholds.",
+    "docLinks": [
+     {
+      "title": "Model Armor overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/model-armor/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-270",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "VPC Service Controls",
+     "Agent Platform"
+    ],
+    "tags": [
+     "security",
+     "exfiltration",
+     "obj-6-1a"
+    ],
+    "question": "A bank fears that a compromised credential could be used from the internet to copy training data and models out of its Agent Platform project. IAM is already in place. Which additional control limits this exfiltration risk?",
+    "options": [
+     "Grant the Owner role to fewer people and rotate passwords monthly.",
+     "Enable Cloud CDN in front of every prediction endpoint in the project.",
+     "Place the project in a VPC Service Controls perimeter that protects Agent Platform.",
+     "Move all training data into a public bucket with a randomized name."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "IAM alone leaves the public APIs reachable from the internet. Adding Agent Platform to a VPC Service Controls perimeter blocks public access, so callers outside the perimeter are denied unless allowlisted.",
+    "distractor_rationales": [
+     "Fewer owners helps, but a stolen credential can still call public APIs.",
+     "A CDN does not restrict API access.",
+     "",
+     "A public bucket increases exposure."
+    ],
+    "distractor_summary": "VPC Service Controls blocks access from outside the perimeter.",
+    "docLinks": [
+     {
+      "title": "VPC Service Controls with Gemini Enterprise Agent Platform | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-271",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud KMS",
+     "Agent Platform"
+    ],
+    "tags": [
+     "security",
+     "cmek",
+     "obj-6-1a"
+    ],
+    "question": "A compliance team requires that it can control, rotate, and revoke the encryption keys protecting the data in its Agent Platform training jobs and datasets. What should it configure?",
+    "options": [
+     "Nothing; Google-managed default encryption meets this requirement.",
+     "Client-side encryption of every file, decrypted inside the model code.",
+     "A signed URL policy on every Cloud Storage object used in training.",
+     "Customer-managed encryption keys in Cloud KMS for the Agent Platform resources."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Agent Platform encrypts content at rest by default with Google-managed keys. To control the keys yourself, you use customer-managed encryption keys (CMEK) in Cloud KMS with CMEK-integrated services such as Agent Platform.",
+    "distractor_rationales": [
+     "Default encryption does not give the customer key control.",
+     "Custom encryption breaks managed training and adds risk.",
+     "Signed URLs control access, not encryption keys.",
+     ""
+    ],
+    "distractor_summary": "Use CMEK to control the encryption keys.",
+    "docLinks": [
+     {
+      "title": "CMEK | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-272",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Sensitive Data Protection"
+    ],
+    "tags": [
+     "security",
+     "pii",
+     "obj-6-1a"
+    ],
+    "question": "Chat transcripts used to tune a model contain names and phone numbers that must not reach the training set. What should the team do before tuning?",
+    "options": [
+     "Keep the data but limit the number of tuning epochs.",
+     "De-identify the transcripts with Sensitive Data Protection.",
+     "Encrypt the transcripts and tune on the encrypted text.",
+     "Tune on the raw data and filter the model's outputs later."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Sensitive Data Protection can de-identify sensitive data in text, masking, deleting, or otherwise obscuring values such as names and phone numbers before the data is used.",
+    "distractor_rationales": [
+     "Fewer epochs does not remove sensitive data.",
+     "",
+     "A model cannot learn from encrypted text.",
+     "The model could still memorize and reveal the data."
+    ],
+    "distractor_summary": "De-identify sensitive data before training.",
+    "docLinks": [
+     {
+      "title": "De-identifying sensitive data | Sensitive Data Protection",
+      "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-273",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "security",
+     "abuse-monitoring",
+     "obj-6-1a"
+    ],
+    "question": "Under Google's abuse monitoring for generative AI services, what happens to prompts logged after automated classifiers flag suspicious activity?",
+    "options": [
+     "They are stored for up to 90 days for policy review and not used to train models.",
+     "They are kept indefinitely and used to improve Google's foundation models.",
+     "They are encrypted with the customer's CMEK key and sent back to the customer.",
+     "They are deleted at once without any review by Google staff."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Flagged prompts may be logged solely to examine policy violations, stored securely for up to 90 days in the customer's selected region, and not used to train or fine-tune models. These logs are not encrypted with CMEK.",
+    "distractor_rationales": [
+     "",
+     "They are not used for training and are not kept indefinitely.",
+     "The documentation states these logs are not encrypted with CMEK.",
+     "Authorized employees may review flagged prompts."
+    ],
+    "distractor_summary": "Abuse-monitoring logs are kept up to 90 days and not used for training.",
+    "docLinks": [
+     {
+      "title": "Abuse monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-274",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "bias",
+     "obj-6-1b"
+    ],
+    "question": "A content model is used worldwide, but users writing in less common English dialects report noticeably worse answers. Which limitation of generative models does this reflect?",
+    "options": [
+     "The model's maximum output token limit being exceeded.",
+     "A billing quota that throttles some regions more than others.",
+     "Inconsistent quality for groups underrepresented in the training data.",
+     "A network latency problem affecting some users' requests."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Responsible AI page notes that generative models can provide inconsistent service quality to different users; performance can be worse for dialects or language varieties underrepresented in training data.",
+    "distractor_rationales": [
+     "Token limits are not tied to dialect.",
+     "Quotas do not lower answer quality.",
+     "",
+     "Latency does not change answer quality."
+    ],
+    "distractor_summary": "Underrepresented groups can get lower-quality outputs.",
+    "docLinks": [
+     {
+      "title": "Responsible AI | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-275",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "bias-amplification",
+     "obj-6-1b"
+    ],
+    "question": "What is bias amplification in a generative AI model?",
+    "options": [
+     "The model producing longer responses for some prompts.",
+     "The model's latency increasing as traffic grows.",
+     "The model learning faster when given more data.",
+     "The model reinforcing biases present in its training data."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Bias amplification means generative models can inadvertently amplify existing biases in their training data, producing outputs that reinforce societal prejudices and unequal treatment.",
+    "distractor_rationales": [
+     "Response length is not bias.",
+     "Latency is a performance issue.",
+     "Learning speed is not bias.",
+     ""
+    ],
+    "distractor_summary": "Models can amplify biases in their training data.",
+    "docLinks": [
+     {
+      "title": "Responsible AI | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-276",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "fairness",
+     "obj-6-1b"
+    ],
+    "question": "A credit model's overall false-negative rate is acceptable, but sliced evaluation shows it is twice as high for applicants over 60. The model doesn't use age as a feature. What is the most responsible next step?",
+    "options": [
+     "Investigate proxies and data imbalance, then mitigate and recheck slices.",
+     "Ship the model as it is, since age is not one of its input features.",
+     "Add age as a feature so that the model can correct for it directly.",
+     "Report only the overall metric, which already meets the agreed target."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Removing a sensitive attribute does not remove bias; other features can act as proxies, and imbalanced data can cause unequal errors. The team should find the cause, mitigate it, and re-check the affected slices.",
+    "distractor_rationales": [
+     "",
+     "Bias can arise through proxy features even without age.",
+     "Adding age may increase discrimination and is not a fix by itself.",
+     "Hiding slice results ignores the harm."
+    ],
+    "distractor_summary": "Excluding a sensitive feature doesn't prevent biased outcomes.",
+    "docLinks": [
+     {
+      "title": "Model evaluation components | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/model-evaluation-component"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-277",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "human-oversight",
+     "obj-6-1b"
+    ],
+    "question": "A team plans to use a general foundation model to draft eligibility decisions for social benefits, which materially affect people's lives. What does Google's Responsible AI guidance recommend?",
+    "options": [
+     "Use the model unchanged, because general models already know the rules.",
+     "Tune on domain data and keep meaningful human supervision of decisions.",
+     "Remove all logging so that applicants' privacy is fully protected.",
+     "Raise the temperature so that answers are more varied and fair."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guidance says models can lack specialized domain expertise; for complex use cases, they should be tuned on domain-specific data, with meaningful human supervision where outputs could materially affect individual rights.",
+    "distractor_rationales": [
+     "General models can lack the needed depth.",
+     "",
+     "Removing logs prevents audits and does not address accuracy.",
+     "Temperature changes randomness, not fairness."
+    ],
+    "distractor_summary": "High-impact uses need domain tuning and human oversight.",
+    "docLinks": [
+     {
+      "title": "Responsible AI | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-278",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "grounding",
+     "obj-6-1b"
+    ],
+    "question": "A policy assistant sometimes states rules that don't exist in the company handbook. Which Responsible AI practice most directly reduces this?",
+    "options": [
+     "Lowering the safety filter thresholds for harassment.",
+     "Running the model in a region closer to its users.",
+     "Grounding the model's answers in the company's own handbook data.",
+     "Increasing the maximum output token limit for responses."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Hallucinations are a known limitation; generative models need context grounded in real information and your specific data to reduce inaccurate or nonsensical outputs.",
+    "distractor_rationales": [
+     "Safety filters do not stop factual errors.",
+     "Region affects latency, not accuracy.",
+     "",
+     "Longer outputs do not improve factuality."
+    ],
+    "distractor_summary": "Grounding reduces hallucinations.",
+    "docLinks": [
+     {
+      "title": "Responsible AI | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-279",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "responsible-ai",
+     "limits",
+     "obj-6-1b"
+    ],
+    "question": "According to Google's Responsible AI documentation, what happens to safety classification when a request's input or output exceeds the model's token limit?",
+    "options": [
+     "The request is automatically split, and every part is classified.",
+     "The strictest safety thresholds are applied to compensate.",
+     "The model refuses the request and returns no content at all.",
+     "The safety classifiers are not applied to that content."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The Responsible AI page states that if the input or output exceeds the token limit, the safety classifiers are not applied, which could lead to poor model performance.",
+    "distractor_rationales": [
+     "No automatic splitting is described.",
+     "No stricter fallback is described.",
+     "The documented effect is that classifiers are not applied.",
+     ""
+    ],
+    "distractor_summary": "Safety classifiers don't apply beyond token limits.",
+    "docLinks": [
+     {
+      "title": "Responsible AI | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-280",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "explainability",
+     "local-global",
+     "obj-6-1c"
+    ],
+    "question": "What is the difference between local and global explainability?",
+    "options": [
+     "Local explains each prediction; global shows each feature's overall influence.",
+     "Local runs on a laptop; global runs in the cloud across regions.",
+     "Local is for images only; global is for tabular models only.",
+     "Local explains training loss; global explains serving latency."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Local explainability returns feature attributions for each explained example; global explainability returns each feature's overall influence on the model.",
+    "distractor_rationales": [
+     "",
+     "It isn't about where the computation runs.",
+     "Both apply beyond a single data type.",
+     "Neither explains loss or latency."
+    ],
+    "distractor_summary": "Local is per prediction; global is model-wide.",
+    "docLinks": [
+     {
+      "title": "BigQuery Explainable AI overview | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/xai-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-281",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "explainability",
+     "global-importance",
+     "obj-6-1c"
+    ],
+    "question": "Before launch, a product owner wants to confirm that an AutoML tabular model relies mostly on sensible features rather than on an ID column. What should the team examine?",
+    "options": [
+     "The endpoint's request latency chart over the last week.",
+     "The model's global feature importance from its evaluation.",
+     "The training job's machine type and accelerator count.",
+     "The size of the model artifact stored in the registry."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Global feature importance shows how much each feature affected the model overall, which reveals whether the model leans on a meaningless feature such as an ID.",
+    "distractor_rationales": [
+     "Latency does not show feature use.",
+     "",
+     "Hardware does not show feature use.",
+     "Artifact size says nothing about features."
+    ],
+    "distractor_summary": "Check global feature importance for suspicious features.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-282",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "explainability",
+     "leakage",
+     "obj-6-1c"
+    ],
+    "question": "Global feature importance shows that a hospital readmission model relies overwhelmingly on a \"discharge_followup_scheduled\" flag that is set after the readmission decision. What does this suggest?",
+    "options": [
+     "The model is well calibrated and ready for production.",
+     "The model needs more layers to use the other features.",
+     "The serving endpoint needs more replicas for the load.",
+     "Possible target leakage that inflates offline accuracy."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A feature recorded after the outcome can leak the label. Explainability tools surface such over-reliance, a signal that offline metrics are inflated and the feature must be removed.",
+    "distractor_rationales": [
+     "Leakage makes offline metrics misleading.",
+     "Depth does not fix leaked features.",
+     "Replica counts don't relate to feature importance.",
+     ""
+    ],
+    "distractor_summary": "Explanations can reveal target leakage.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-283",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "explainability",
+     "baseline",
+     "obj-6-1c"
+    ],
+    "question": "A forecasting team reviews local feature attributions and finds them hard to interpret because they compare against an all-zeros input that never occurs. What should the team change?",
+    "options": [
+     "Disable explanations and rely only on accuracy.",
+     "Use a smaller model so attributions are faster.",
+     "Choose a meaningful baseline that makes sense for the model.",
+     "Retrain the model on fewer features to simplify it."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Local attributions measure the effect of each feature relative to a baseline. The documentation advises choosing a meaningful baseline that makes sense for your model.",
+    "distractor_rationales": [
+     "Dropping explanations loses insight.",
+     "Model size doesn't make attributions meaningful.",
+     "",
+     "Fewer features doesn't fix the reference point."
+    ],
+    "distractor_summary": "Choose a meaningful baseline for attributions.",
+    "docLinks": [
+     {
+      "title": "Feature attributions for classification and regression | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/classification-explanations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-284",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.1 Identifying risks to AI solutions",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "explainability",
+     "attributions",
+     "obj-6-1c"
+    ],
+    "question": "In feature-based explanations, what property do the attribution scores for one prediction have?",
+    "options": [
+     "They are always positive and sum to exactly one.",
+     "They are signed and add up to the model's inference score.",
+     "They are the same for every prediction the model makes.",
+     "They are computed only for the single most important feature."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Attribution scores are proportional to each feature's contribution, are typically signed to show whether a feature pushes the inference up or down, and across all features add up to the model's inference score.",
+    "distractor_rationales": [
+     "They can be negative and need not sum to one.",
+     "",
+     "Local attributions differ per instance.",
+     "Every feature receives an attribution."
+    ],
+    "distractor_summary": "Attributions are signed and sum to the inference score.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-285",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "monitoring",
+     "versions",
+     "obj-6-2a"
+    ],
+    "question": "A team needs production-level support to monitor a model already deployed on an Agent Platform endpoint. Which Model Monitoring offering does the documentation recommend?",
+    "options": [
+     "Model Monitoring v2, because it is configured on endpoints.",
+     "Neither; endpoints cannot be monitored by Model Monitoring.",
+     "Cloud Trace, which replaces Model Monitoring for endpoints.",
+     "Model Monitoring v1, which is generally available on endpoints."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Model Monitoring v1 is generally available and configured on endpoints. The documentation recommends it when you need production-level support for an endpoint-deployed model; v2 is in Preview and associates monitoring with a model version.",
+    "distractor_rationales": [
+     "v2 is tied to model versions and is in Preview.",
+     "Endpoints can be monitored.",
+     "Cloud Trace measures latency, not data drift.",
+     ""
+    ],
+    "distractor_summary": "Use v1 for GA support on endpoints.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-286",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "monitoring",
+     "alerts",
+     "obj-6-2a"
+    ],
+    "question": "A team configured skew detection for an endpoint model. How will it learn that a feature's distribution exceeded the threshold it set?",
+    "options": [
+     "Model Monitoring emails an alert and can notify Cloud Monitoring channels.",
+     "The endpoint stops serving traffic until someone reviews the feature.",
+     "The model is automatically retrained and redeployed straight away.",
+     "Nothing is sent, so the team must check the console every day."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "When skew or drift for a feature exceeds the alerting threshold, Model Monitoring sends an email alert; you can also add Cloud Monitoring notification channels.",
+    "distractor_rationales": [
+     "",
+     "Monitoring does not stop serving.",
+     "Retraining is a separate pipeline decision.",
+     "Alerts are sent automatically."
+    ],
+    "distractor_summary": "Threshold breaches send alerts by email or Cloud Monitoring.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     },
+     {
+      "title": "Monitor feature skew and drift | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/using-model-monitoring"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-287",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Model Monitoring",
+     "BigQuery"
+    ],
+    "tags": [
+     "monitoring",
+     "sampling",
+     "obj-6-2a"
+    ],
+    "question": "A high-traffic endpoint handles millions of requests per day, and monitoring costs are rising because every request is logged and analyzed. Which setting reduces cost while keeping a representative view?",
+    "options": [
+     "Lower the prediction sampling rate so only a fraction of requests is analyzed.",
+     "Monitor only the single most important feature of the model to save cost.",
+     "Turn off request logging entirely and rely on customer complaints instead.",
+     "Raise every alert threshold so that far fewer alert emails are sent."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model Monitoring takes a sampling rate: the fraction of incoming prediction requests logged to BigQuery and analyzed. A lower rate cuts cost while still sampling the traffic.",
+    "distractor_rationales": [
+     "",
+     "Monitoring one feature misses problems in others.",
+     "Without logging there is nothing to analyze.",
+     "Thresholds change alerts, not the volume analyzed."
+    ],
+    "distractor_summary": "Use the sampling rate to control monitoring cost.",
+    "docLinks": [
+     {
+      "title": "Monitor feature skew and drift | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/using-model-monitoring"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-288",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Monitoring",
+     "Agent Platform"
+    ],
+    "tags": [
+     "monitoring",
+     "batch",
+     "obj-6-2a"
+    ],
+    "question": "A model scores customers weekly with batch inference jobs and has no endpoint. The team still wants a skew analysis of each batch's inputs. What can it do?",
+    "options": [
+     "Deploy the model to an endpoint only so it can be monitored.",
+     "Include Model Monitoring analysis in the batch inference job request.",
+     "Export the results to a spreadsheet and compare them by hand.",
+     "Skip monitoring, since batch jobs cannot drift or skew."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Batch inference job requests can include a one-time Model Monitoring analysis, so batch-scored models can be checked without an endpoint.",
+    "distractor_rationales": [
+     "An endpoint is not required.",
+     "",
+     "Manual comparison is slow and unreliable.",
+     "Batch inputs can skew just like online inputs."
+    ],
+    "distractor_summary": "Batch inference jobs can include monitoring analysis.",
+    "docLinks": [
+     {
+      "title": "Gemini Enterprise Agent Platform Model Monitoring for batch inferences | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/model-monitoring-batch-predictions"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-289",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "monitoring",
+     "metrics",
+     "obj-6-2a"
+    ],
+    "question": "Which distance measures does Model Monitoring v1 use to score skew and drift for categorical and numerical features?",
+    "options": [
+     "L-infinity distance for categorical and Jensen-Shannon divergence for numerical.",
+     "Euclidean distance for categorical and cosine similarity for numerical.",
+     "Accuracy for categorical and mean squared error for numerical.",
+     "BLEU for categorical and ROUGE for numerical features."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model Monitoring v1 uses TensorFlow Data Validation to compute distributions, then uses L-infinity distance for categorical features and Jensen-Shannon divergence for numerical features.",
+    "distractor_rationales": [
+     "",
+     "These are not the documented measures.",
+     "These are model quality metrics, not distribution distances.",
+     "These are text-generation metrics."
+    ],
+    "distractor_summary": "L-infinity for categorical, Jensen-Shannon for numerical.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-290",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Monitoring",
+     "Model Registry"
+    ],
+    "tags": [
+     "monitoring",
+     "v2",
+     "obj-6-2a"
+    ],
+    "question": "A team serves a model on its own infrastructure outside Google Cloud but wants Model Monitoring v2. What must it do first?",
+    "options": [
+     "Move serving to an Agent Platform endpoint, which v2 requires.",
+     "Retrain the model inside Agent Platform before monitoring.",
+     "Register the model in Model Registry, without uploading the artifact.",
+     "Export all predictions to Cloud Storage as image files."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Model Monitoring v2 requires the model to be registered in Model Registry; for models served outside Agent Platform, you don't need to upload the artifact. You then create a model monitor for the model version.",
+    "distractor_rationales": [
+     "v2 supports models served elsewhere.",
+     "Retraining is not required.",
+     "",
+     "Image exports are not part of setup."
+    ],
+    "distractor_summary": "v2 starts by registering the model, even if served elsewhere.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-291",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "drift",
+     "skew",
+     "obj-6-2b"
+    ],
+    "question": "In Model Monitoring v1, what baseline is used for skew detection, compared with drift detection?",
+    "options": [
+     "Both use the most recent hour of production data as their baseline.",
+     "Skew uses the test set; drift uses the validation set.",
+     "Skew uses random data; drift uses the model's own predictions.",
+     "Skew uses the training data; drift uses past production data."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "For skew detection, the baseline is the feature's distribution in the training data; for drift detection, it's the distribution seen in production in the past.",
+    "distractor_rationales": [
+     "The baselines differ between skew and drift.",
+     "Test and validation sets are not the documented baselines.",
+     "Neither uses random data.",
+     ""
+    ],
+    "distractor_summary": "Skew compares to training data; drift compares to past production.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-292",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "drift",
+     "obj-6-2b"
+    ],
+    "question": "A team inherited a deployed model, but the original training data is no longer available. Which kind of Model Monitoring detection can it still enable?",
+    "options": [
+     "Skew detection only, using the production data as training data.",
+     "Drift detection, comparing production inputs against earlier production data.",
+     "Neither, because all monitoring requires the training data.",
+     "Only latency monitoring, which uses no feature data."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Skew detection needs the training data as a baseline. When it isn't available, drift detection monitors production inputs for changes over time.",
+    "distractor_rationales": [
+     "Skew detection needs the original training data.",
+     "",
+     "Drift detection works without training data.",
+     "Feature drift can still be monitored."
+    ],
+    "distractor_summary": "Without training data, use drift detection.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-293",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "attribution-drift",
+     "obj-6-2b"
+    ],
+    "question": "Input distributions for a fraud model look stable, yet the attribution score of \"merchant_category\", once its most important feature, has dropped sharply. What does Model Monitoring treat this as?",
+    "options": [
+     "Nothing to worry about, since the input distributions are stable.",
+     "A billing anomaly that Cloud Billing should investigate.",
+     "A feature attribution change that often signals a risk to accuracy.",
+     "Evidence that the model has become more accurate than before."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Feature attribution monitoring tracks changes in a feature's contribution to inferences. A drop in a key feature's attribution often signals that the feature changed in a way that can affect accuracy.",
+    "distractor_rationales": [
+     "Attribution changes can matter even with stable inputs.",
+     "This isn't a billing issue.",
+     "",
+     "A drop in key feature importance doesn't indicate better accuracy."
+    ],
+    "distractor_summary": "Attribution drift is a warning sign, even with stable inputs.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-294",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "concept-drift",
+     "obj-6-2b"
+    ],
+    "question": "A demand model's input features and their distributions are unchanged, but after a competitor's launch the same inputs now lead to different sales. Which problem is this, and what helps most?",
+    "options": [
+     "Concept drift; evaluate against fresh labels and retrain on recent data.",
+     "Training-serving skew; fix the serving preprocessing code.",
+     "A schema skew; stop the pipeline and add the missing columns.",
+     "Feature drift; tighten the input drift alert thresholds."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "When the relationship between inputs and the target changes while inputs look the same, this is concept drift. Input monitoring won't show it; evaluating against new labels and retraining on recent data addresses it.",
+    "distractor_rationales": [
+     "",
+     "There is no mismatch in preprocessing.",
+     "The schema hasn't changed.",
+     "Input distributions are stable, so drift alerts won't fire."
+    ],
+    "distractor_summary": "Concept drift needs fresh labels and retraining.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-295",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Model Monitoring"
+    ],
+    "tags": [
+     "drift",
+     "output",
+     "obj-6-2b"
+    ],
+    "question": "Besides input feature drift, which other monitoring objective does Model Monitoring v2 offer for tracking changes over time?",
+    "options": [
+     "Endpoint CPU utilization drift.",
+     "Container image size drift.",
+     "Training job duration drift.",
+     "Output inference data drift."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Model Monitoring v2 objectives include input feature drift, output inference drift, which compares the distribution of the model's inferences with a baseline, and feature attribution.",
+    "distractor_rationales": [
+     "CPU use is an infrastructure metric.",
+     "Image size isn't a monitoring objective.",
+     "Job duration isn't a monitoring objective.",
+     ""
+    ],
+    "distractor_summary": "v2 also monitors output inference drift.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Monitoring | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-296",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "genai-eval",
+     "rubrics",
+     "obj-6-2c"
+    ],
+    "question": "What are adaptive rubrics in the Gen AI evaluation service?",
+    "options": [
+     "Tailored pass or fail tests generated for each individual prompt.",
+     "Fixed scoring criteria applied the same way to every prompt.",
+     "Deterministic metrics such as BLEU that need a ground truth.",
+     "Thresholds that block harmful content in model responses."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Adaptive rubrics are a set of tailored pass or fail tests generated for each individual prompt, similar to unit tests. Static rubrics apply fixed criteria; computation-based metrics such as ROUGE or BLEU need ground truth.",
+    "distractor_rationales": [
+     "",
+     "That describes static rubrics.",
+     "That describes computation-based metrics.",
+     "That describes safety filters."
+    ],
+    "distractor_summary": "Adaptive rubrics are per-prompt pass or fail tests.",
+    "docLinks": [
+     {
+      "title": "Gen AI evaluation service overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-297",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "genai-eval",
+     "computation-based",
+     "obj-6-2c"
+    ],
+    "question": "A summarization team has a reference summary for every test document and wants a deterministic score that measures overlap with those references. What should it use?",
+    "options": [
+     "Adaptive rubrics generated by a judge model.",
+     "Safety ratings from the content filters.",
+     "A computation-based metric such as ROUGE.",
+     "Feature attributions from Explainable AI."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Computation-based metrics use deterministic algorithms, such as ROUGE or BLEU, when a ground truth is available.",
+    "distractor_rationales": [
+     "Rubric-based evaluation uses an LLM judge, not deterministic overlap.",
+     "Safety ratings measure harm, not summary quality.",
+     "",
+     "Attributions explain predictions, not text quality."
+    ],
+    "distractor_summary": "Use ROUGE or BLEU when references exist.",
+    "docLinks": [
+     {
+      "title": "Gen AI evaluation service overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-298",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini API"
+    ],
+    "tags": [
+     "genai",
+     "safety-filters",
+     "obj-6-2c"
+    ],
+    "question": "A medical education app's legitimate answers about medication overdoses are being blocked as dangerous content. The team wants to block only content rated high for that category. Which setting fits?",
+    "options": [
+     "BLOCK_NONE for every harm category in the request.",
+     "BLOCK_LOW_AND_ABOVE for the dangerous content category.",
+     "A higher temperature so answers are worded differently.",
+     "BLOCK_ONLY_HIGH for the dangerous content category."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The Gemini API lets you set a blocking threshold per harm category. BLOCK_ONLY_HIGH blocks only when the probability or severity score is HIGH, reducing false blocks while still filtering the most harmful content.",
+    "distractor_rationales": [
+     "Removing all filters for every category goes too far.",
+     "This blocks more, not less.",
+     "Temperature does not change safety scoring.",
+     ""
+    ],
+    "distractor_summary": "Set BLOCK_ONLY_HIGH for the over-blocked category.",
+    "docLinks": [
+     {
+      "title": "Safety and content filters | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-299",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Gemini API"
+    ],
+    "tags": [
+     "genai",
+     "safety-scores",
+     "obj-6-2c"
+    ],
+    "question": "Content filters on Agent Platform score each harm category with a probability score and a severity score. How do they differ?",
+    "options": [
+     "Probability measures response length; severity measures latency.",
+     "Probability is the likelihood of harm; severity is how harmful it might be.",
+     "They are identical and always have the same value.",
+     "Probability applies to prompts only; severity applies to images only."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The probability score reflects the likelihood that content is associated with a harm; the severity score reflects how harmful it might be. Content can have a low probability and high severity, or the reverse.",
+    "distractor_rationales": [
+     "Neither measures length or latency.",
+     "",
+     "They can differ, such as low probability with high severity.",
+     "Both apply to the harm categories assessed."
+    ],
+    "distractor_summary": "Probability is likelihood; severity is magnitude.",
+    "docLinks": [
+     {
+      "title": "Safety and content filters | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-300",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "domain_number": 6,
+    "subdomain": "6.2 Monitoring, testing, and troubleshooting AI solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "genai-eval",
+     "regression",
+     "obj-6-2c"
+    ],
+    "question": "A team is about to change the system prompt of a production assistant. It wants to detect regressions in response quality before release, across hundreds of representative prompts. What should it do?",
+    "options": [
+     "Release the change and watch social media for user complaints.",
+     "Ask one engineer to try five prompts in the console before release.",
+     "Evaluate both versions on representative prompts with the Gen AI evaluation service.",
+     "Raise the safety thresholds so that poor-quality answers are blocked."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Gen AI evaluation service evaluates responses on an evaluation dataset of prompt instances that reflect the use case, using rubric-based or computation-based metrics, so versions can be compared before release.",
+    "distractor_rationales": [
+     "Waiting for complaints exposes users to regressions.",
+     "Five prompts aren't a representative test.",
+     "",
+     "Safety thresholds don't measure quality."
+    ],
+    "distractor_summary": "Evaluate prompt changes on a representative dataset first.",
+    "docLinks": [
+     {
+      "title": "Gen AI evaluation service overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
      }
     ],
     "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
