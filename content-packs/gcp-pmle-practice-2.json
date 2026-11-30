@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "3b3ef112654e06d557680002b53aa2b9d0aa57dea8fd10c74b8b1f4e46a0b2e6"
+  "value": "2865de8683d4fea9243c570b2006a4ce8d9fc933a00766b3b7bdf669721a798b"
  },
  "content": {
   "exams": [
@@ -8147,6 +8147,2119 @@
      {
       "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-220",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "data-validation",
+     "mlops",
+     "obj-5-1a"
+    ],
+    "question": "In an automated continuous training pipeline, what is the purpose of the data validation step that runs before training?",
+    "options": [
+     "To tune the model's hyperparameters on the new data.",
+     "To deploy the previous model again if the data is large.",
+     "To decide whether to retrain on the new data or stop the pipeline.",
+     "To compress the data so that training finishes faster."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The MLOps guide says data validation runs before training to decide whether to retrain the model or stop the pipeline, based on anomalies such as schema skews or significant changes in data values.",
+    "distractor_rationales": [
+     "Hyperparameter tuning is a separate training activity.",
+     "Redeploying is not the purpose of data validation.",
+     "",
+     "Compression is not validation."
+    ],
+    "distractor_summary": "Data validation decides whether training should proceed.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-221",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "data-validation",
+     "schema-skew",
+     "obj-5-1a"
+    ],
+    "question": "A nightly pipeline receives a data file that is missing two expected feature columns and contains an unexpected new column. What should the data validation step do?",
+    "options": [
+     "Stop the pipeline so the team can investigate the schema change.",
+     "Fill the missing columns with zeros and continue training.",
+     "Drop the unexpected column and continue as normal.",
+     "Retrain twice to average out the effect of the change."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Receiving unexpected features or missing expected ones is a data schema skew, treated as an anomaly. The guide says to stop the pipeline so the data science team can investigate and fix the pipeline or the data.",
+    "distractor_rationales": [
+     "",
+     "Silently filling columns trains on corrupted data.",
+     "Ignoring the problem still trains without the missing features.",
+     "Retraining twice does not address bad input data."
+    ],
+    "distractor_summary": "Schema skews should stop the pipeline for investigation.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-222",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "data-validation",
+     "value-skew",
+     "obj-5-1a"
+    ],
+    "question": "Incoming data has the correct schema, but the distribution of several key features has shifted significantly since the last training run. According to the MLOps guide, what does this indicate?",
+    "options": [
+     "A schema anomaly that should stop the pipeline indefinitely.",
+     "A sign that the model's code has a bug that must be fixed first.",
+     "Nothing; distribution changes do not matter if the schema is valid.",
+     "A data values skew, meaning patterns are changing and retraining is warranted."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Data values skews are significant changes in the statistical properties of data, which mean data patterns are changing and retraining is needed to capture them.",
+    "distractor_rationales": [
+     "The schema is valid; this is a value skew, not a schema skew.",
+     "Distribution shifts come from the data, not from code bugs.",
+     "Distribution changes can degrade the model even with a valid schema.",
+     ""
+    ],
+    "distractor_summary": "Significant distribution shifts call for retraining.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-223",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "model-validation",
+     "obj-5-1a"
+    ],
+    "question": "In an automated pipeline, what does offline model validation check before a newly trained model is promoted?",
+    "options": [
+     "Only that the training job finished without errors.",
+     "That the new model performs better than the current production or baseline model.",
+     "That the model's file size is smaller than the previous version's.",
+     "That the model was trained on the largest available dataset."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Offline model validation computes evaluation metrics on a test set and compares them with the current model, such as the production or a baseline model, so a new model is promoted only if it performs better.",
+    "distractor_rationales": [
+     "A successful job can still produce a worse model.",
+     "",
+     "File size is not a quality measure.",
+     "More data does not guarantee a better model."
+    ],
+    "distractor_summary": "Promote a new model only if it beats the current one.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-224",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "model-validation",
+     "slices",
+     "obj-5-1a"
+    ],
+    "question": "A retrained churn model improves overall accuracy, but its accuracy in one region dropped sharply while other regions improved. The pipeline promoted it automatically. What validation was missing?",
+    "options": [
+     "A check that the model trained for more epochs than the last version did.",
+     "A check that the overall accuracy improved by a large margin this time.",
+     "A check that performance is consistent across data segments, such as regions.",
+     "A check that the new training dataset was larger than the previous one."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The MLOps guide lists checking that performance is consistent across segments of the data. It uses this exact example: a churn model with better overall accuracy whose per-region accuracy varies widely.",
+    "distractor_rationales": [
+     "Epoch counts say nothing about segment quality.",
+     "A larger overall gain can still hide a weak segment.",
+     "",
+     "More data does not ensure consistency across segments."
+    ],
+    "distractor_summary": "Validate per segment, not only overall.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-225",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "model-validation",
+     "evaluation-components",
+     "obj-5-1a"
+    ],
+    "question": "A pipeline must compute classification metrics for a newly trained custom tabular model as one of its steps. What do Agent Platform's model evaluation components take as input?",
+    "options": [
+     "Ground truth data and batch prediction results.",
+     "Only the model's training logs.",
+     "The model's source code and container image.",
+     "Live online traffic from a deployed endpoint."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model evaluation components, such as ModelEvaluationClassificationOp, take ground truth and batch prediction results as input and generate evaluation metrics.",
+    "distractor_rationales": [
+     "",
+     "Training logs do not contain predictions on test data.",
+     "Code and images are not evaluation inputs.",
+     "These components use batch prediction results, not live traffic."
+    ],
+    "distractor_summary": "Evaluation components compare batch predictions with ground truth.",
+    "docLinks": [
+     {
+      "title": "Model evaluation components | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/model-evaluation-component"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-226",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "model-validation",
+     "conditional-deployment",
+     "obj-5-1a"
+    ],
+    "question": "A Kubeflow pipeline on Agent Platform trains and evaluates a model on every run. The team wants deployment to happen only when the evaluation metric beats a threshold. How should this be built?",
+    "options": [
+     "Always deploy, then undeploy manually if metrics look poor.",
+     "Run two separate pipelines and compare the logs by hand afterward.",
+     "Deploy in a notebook after each run, if the engineer approves it.",
+     "Use a conditional block in the pipeline, such as dsl.If, around the deploy step."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Kubeflow Pipelines supports conditional execution, such as dsl.If, so a deploy step runs only when a condition holds, as the continuous-training tutorial shows.",
+    "distractor_rationales": [
+     "Deploying first exposes users to a bad model.",
+     "Manual log comparison is slow and error-prone.",
+     "Manual notebook deployment breaks the automation.",
+     ""
+    ],
+    "distractor_summary": "Gate deployment with a condition on the evaluation metric.",
+    "docLinks": [
+     {
+      "title": "Build a pipeline for continuous model training | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/continuous-training-tutorial"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-227",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "model-validation",
+     "online-validation",
+     "obj-5-1a"
+    ],
+    "question": "After a new model passes offline validation, what additional validation does the MLOps guide describe once it is deployed?",
+    "options": [
+     "None; offline validation is always sufficient on its own.",
+     "Online validation, through a canary deployment or an A/B test.",
+     "Retraining the model on the test set to confirm results.",
+     "A manual code review of the model's weights."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "In addition to offline validation, a newly deployed model undergoes online validation, in a canary deployment or an A/B testing setup, before it serves all traffic.",
+    "distractor_rationales": [
+     "Offline metrics can miss real-world behavior.",
+     "",
+     "Training on the test set invalidates the test.",
+     "Weights cannot be meaningfully code reviewed."
+    ],
+    "distractor_summary": "Online validation follows offline validation.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-228",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "model-validation",
+     "infrastructure",
+     "obj-5-1a"
+    ],
+    "question": "A retrained model has better metrics, but after deployment, the serving API rejects requests because the model now expects a differently named input field. Which validation step would have caught this?",
+    "options": [
+     "A larger hyperparameter search before the model is registered.",
+     "A check that the training dataset grew since the last run.",
+     "Deployment testing, including consistency with the prediction service API.",
+     "A comparison of training loss curves across the last few runs."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The MLOps guide includes testing the model for deployment, including infrastructure compatibility and consistency with the prediction service API, as part of model validation.",
+    "distractor_rationales": [
+     "Tuning does not check API compatibility.",
+     "Dataset size is unrelated to the input contract.",
+     "",
+     "Loss curves do not test the serving interface."
+    ],
+    "distractor_summary": "Validate infrastructure and API compatibility before promotion.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-229",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "model-validation",
+     "sliced-metrics",
+     "obj-5-1a"
+    ],
+    "question": "A team evaluating a tabular model with Agent Platform's evaluation components wants metrics broken down for specific subsets, such as each country. What does the evaluation feature support?",
+    "options": [
+     "Configured slices, producing sliced metrics for subsets of the data.",
+     "Only one overall metric, with no breakdown possible.",
+     "Breakdowns only for image models, not for tabular data.",
+     "Breakdowns only after the model is deployed to production."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model evaluation supports configuring slices, subsets of tabular data with specified characteristics, to produce sliced metrics. This capability is in Preview.",
+    "distractor_rationales": [
+     "",
+     "Slices provide breakdowns beyond the overall metric.",
+     "Slices are documented for tabular datasets.",
+     "Sliced metrics are part of offline evaluation."
+    ],
+    "distractor_summary": "Use sliced metrics to evaluate subsets.",
+    "docLinks": [
+     {
+      "title": "Model evaluation components | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/model-evaluation-component"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-230",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "orchestration",
+     "gcpc",
+     "obj-5-1b"
+    ],
+    "question": "A team is building a pipeline that creates a dataset, trains an AutoML model, and deploys it to an endpoint. It wants production-quality building blocks rather than writing each step. What should it use?",
+    "options": [
+     "Bash scripts run on a VM, one per step.",
+     "A single notebook cell that calls every API in sequence.",
+     "Custom components written from scratch for every service.",
+     "Google Cloud Pipeline Components, prebuilt for these tasks."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Google Cloud Pipeline Components provide prebuilt, production-quality Kubeflow Pipelines components for tasks such as creating datasets, AutoML training, custom training, and deploying models to endpoints.",
+    "distractor_rationales": [
+     "Scripts on a VM lack pipeline tracking and lineage.",
+     "A single cell is not an orchestrated pipeline.",
+     "Writing everything from scratch duplicates existing components.",
+     ""
+    ],
+    "distractor_summary": "Use Google Cloud Pipeline Components for common steps.",
+    "docLinks": [
+     {
+      "title": "Introduction to Google Cloud Pipeline Components | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/components-introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-231",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines",
+     "ML Metadata"
+    ],
+    "tags": [
+     "orchestration",
+     "lineage",
+     "obj-5-1b"
+    ],
+    "question": "What is one benefit of using Google Cloud Pipeline Components in Agent Platform Pipelines?",
+    "options": [
+     "They remove the need for any IAM permissions on pipeline steps.",
+     "They use standard artifact types tracked in ML Metadata for lineage.",
+     "They run every step on the developer's laptop to save on cost.",
+     "They replace the need to evaluate models before deployment."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Google Cloud Pipeline Components provide standardized artifact types for inputs and outputs, which ML Metadata tracks, making it easier to analyze the lineage of pipeline artifacts.",
+    "distractor_rationales": [
+     "Permissions are still required.",
+     "",
+     "Steps run on Google Cloud services, not laptops.",
+     "Evaluation is still needed."
+    ],
+    "distractor_summary": "Pipeline components use standard artifacts tracked for lineage.",
+    "docLinks": [
+     {
+      "title": "Introduction to Google Cloud Pipeline Components | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/components-introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-232",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "orchestration",
+     "caching",
+     "obj-5-1b"
+    ],
+    "question": "Which mechanism lets execution caching in Agent Platform Pipelines cut pipeline cost?",
+    "options": [
+     "By compressing pipeline artifacts stored in Cloud Storage buckets.",
+     "By running each step on cheaper Spot VMs automatically at runtime.",
+     "By skipping tasks whose outputs are already known for the same inputs.",
+     "By deleting old pipeline runs and their artifacts every night."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Execution caching skips pipeline tasks where the output is already known for the current inputs, matched through ML Metadata. Only pipelines with the same name share a cache.",
+    "distractor_rationales": [
+     "Compression is not how caching saves cost.",
+     "Caching does not choose VM types.",
+     "",
+     "Deleting runs is unrelated to caching."
+    ],
+    "distractor_summary": "Caching skips steps with known outputs.",
+    "docLinks": [
+     {
+      "title": "Configure execution caching | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-caching"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-233",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "orchestration",
+     "caching",
+     "obj-5-1b"
+    ],
+    "question": "A pipeline step pulls the latest data from an external API, with no input parameters. After the first run, the step never seems to fetch new data on later runs. What explains this, and what is the fix?",
+    "options": [
+     "Execution caching reuses the earlier output for identical inputs; disable it for that task.",
+     "The external API blocks repeated calls from Google Cloud; add a longer timeout to the step.",
+     "Pipelines can call an external API only once per project; move the step to a new project.",
+     "The step can read only static files; rewrite it in SQL so it can query new data."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Caching skips tasks whose cache key matches an earlier execution. Non-deterministic components, such as one that fetches changing data with the same inputs, can be unexpectedly skipped. Disabling caching for that task, or the run, fixes it.",
+    "distractor_rationales": [
+     "",
+     "Timeouts do not explain a skipped step.",
+     "There is no such per-project limit.",
+     "Rewriting in SQL does not address caching."
+    ],
+    "distractor_summary": "Disable caching for non-deterministic steps.",
+    "docLinks": [
+     {
+      "title": "Configure execution caching | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-caching"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-234",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "orchestration",
+     "scheduling",
+     "obj-5-1b"
+    ],
+    "question": "A team wants a training pipeline to run every Sunday at 02:00, never with more than one run at a time, and paused during a holiday freeze. What should it use?",
+    "options": [
+     "A cron job on a developer's laptop that calls the pipeline API every Sunday.",
+     "A Workbench notebook kept open all week with a sleep loop between runs.",
+     "Manual runs started by whoever is on call that week, following a runbook.",
+     "The Agent Platform Pipelines scheduler, with cron and maximum concurrency."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The pipelines Scheduler API creates runs from a cron expression, supports a maximum concurrent run count, and can be paused and resumed.",
+    "distractor_rationales": [
+     "A laptop is not a reliable scheduler.",
+     "A notebook loop is fragile and wasteful.",
+     "Manual runs are easy to miss.",
+     ""
+    ],
+    "distractor_summary": "Use the pipelines scheduler for recurring runs.",
+    "docLinks": [
+     {
+      "title": "Schedule a pipeline run with scheduler API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/schedule-pipeline-run"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-235",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines",
+     "Pub/Sub",
+     "Cloud Run"
+    ],
+    "tags": [
+     "orchestration",
+     "event-driven",
+     "obj-5-1b"
+    ],
+    "question": "New labeled data arrives at irregular times, and the team wants a training pipeline to start whenever a message announcing new data is published. What design fits?",
+    "options": [
+     "A daily schedule, whether or not new data has arrived.",
+     "A Pub/Sub-triggered function that starts the compiled pipeline.",
+     "An engineer who checks the bucket each morning.",
+     "A pipeline that runs in a loop forever, polling for data."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A pipeline can be triggered by an event-driven Cloud Run function with a Pub/Sub trigger, which submits a run of the compiled pipeline when a message is published.",
+    "distractor_rationales": [
+     "A fixed schedule runs needlessly or late when data is irregular.",
+     "",
+     "Manual checks add delay and are error-prone.",
+     "Endless polling wastes resources."
+    ],
+    "distractor_summary": "Trigger pipelines from Pub/Sub when data arrives.",
+    "docLinks": [
+     {
+      "title": "Trigger a pipeline run with Pub/Sub | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/trigger-pubsub"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-236",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "orchestration",
+     "templates",
+     "obj-5-1b"
+    ],
+    "question": "A team wants to start quickly from a Google-authored pipeline for a common tabular workflow instead of writing one from scratch. Where can it find one?",
+    "options": [
+     "In the Cloud Storage public datasets list.",
+     "In the IAM roles reference.",
+     "In the Agent Platform Pipelines Template Gallery.",
+     "In the Cloud Billing reports."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Template Gallery contains Google-authored pipeline templates and components that you can run directly or embed in your own pipelines.",
+    "distractor_rationales": [
+     "Public datasets are data, not pipelines.",
+     "IAM documentation lists roles.",
+     "",
+     "Billing reports show costs."
+    ],
+    "distractor_summary": "Start from the Pipelines Template Gallery.",
+    "docLinks": [
+     {
+      "title": "Use a prebuilt template from the Template Gallery | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/use-template-gallery"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-237",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Managed Service for Apache Airflow"
+    ],
+    "tags": [
+     "orchestration",
+     "airflow",
+     "obj-5-1b"
+    ],
+    "question": "An organization needs to orchestrate workflows that span on-premises databases, another cloud, and Google Cloud ML steps, using Python DAGs and the Airflow web interface. What fits?",
+    "options": [
+     "Managed Service for Apache Airflow.",
+     "Agent Platform Pipelines only.",
+     "BigQuery scheduled queries.",
+     "Cloud Run jobs started by hand."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Managed Airflow is a fully managed workflow orchestration service for creating, scheduling, and monitoring pipelines that span clouds and on-premises data centers, built on Apache Airflow with Python DAGs.",
+    "distractor_rationales": [
+     "",
+     "Agent Platform Pipelines targets ML workflows within Google Cloud.",
+     "Scheduled queries run SQL, not cross-environment workflows.",
+     "Manual jobs are not orchestration."
+    ],
+    "distractor_summary": "Use Managed Airflow for cross-environment workflows.",
+    "docLinks": [
+     {
+      "title": "Managed Airflow overview | Managed Service for Apache Airflow",
+      "url": "https://docs.cloud.google.com/composer/docs/composer-3/composer-overview"
+     },
+     {
+      "title": "Introduction to Agent Platform Pipelines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-238",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Ray on Agent Platform"
+    ],
+    "tags": [
+     "orchestration",
+     "ray",
+     "obj-5-1b"
+    ],
+    "question": "A team has existing Ray code for distributed data processing and training, and wants to run it on Agent Platform with minimal changes, integrating with BigQuery. It will submit similar jobs many times a day. What fits, and what is the cost trade-off?",
+    "options": [
+     "Rewrite everything in Kubeflow Pipelines, because Ray code cannot run on Agent Platform.",
+     "Run it on BigQuery ML, which executes Ray code natively inside SQL queries at no extra cost.",
+     "Use Cloud Run functions, one per Ray task, to avoid paying for any idle cluster time.",
+     "Use Ray on Agent Platform; a long-running cluster suits repeat jobs but bills until deleted."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Ray on Agent Platform runs open source Ray code with minimal changes and integrates with services such as BigQuery. Ray clusters remain available until deleted, which helps repeated jobs reuse cached data and images, but they are billed while running.",
+    "distractor_rationales": [
+     "Ray runs on Agent Platform.",
+     "BigQuery ML does not run Ray code.",
+     "Functions are not a Ray runtime.",
+     ""
+    ],
+    "distractor_summary": "Ray on Agent Platform runs existing Ray code; persistent clusters cost while running.",
+    "docLinks": [
+     {
+      "title": "Ray on Agent Platform overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-239",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Ray on Agent Platform"
+    ],
+    "tags": [
+     "orchestration",
+     "ray",
+     "obj-5-1b"
+    ],
+    "question": "How does the resource lifecycle of a Ray cluster on Agent Platform differ from that of a custom training job?",
+    "options": [
+     "Ray clusters release their resources after each task, just as custom jobs do.",
+     "Ray clusters remain until deleted; custom jobs release resources when done.",
+     "Custom jobs keep running forever unless the whole project is deleted.",
+     "Both Ray clusters and custom jobs are deleted automatically after one hour."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Unlike custom jobs, where the training service releases resources after the job completes, Ray clusters remain available until they are deleted.",
+    "distractor_rationales": [
+     "Ray clusters persist between tasks.",
+     "",
+     "Custom jobs release resources on completion.",
+     "Neither has a fixed one-hour lifetime."
+    ],
+    "distractor_summary": "Ray clusters persist; custom jobs release resources.",
+    "docLinks": [
+     {
+      "title": "Ray on Agent Platform overview | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-240",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "obj-5-1c"
+    ],
+    "question": "What is training-serving skew?",
+    "options": [
+     "A model that was trained for too many epochs and memorized its data.",
+     "A long delay between the end of training and the model's deployment.",
+     "A difference between how features are produced in training and serving.",
+     "A model that is too large for the memory of its serving machine."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Training-serving skew is a mismatch between the data or transformations used during training and those used at serving time, which degrades predictions.",
+    "distractor_rationales": [
+     "That describes possible overfitting.",
+     "A delay is not skew.",
+     "",
+     "Model size is a capacity problem."
+    ],
+    "distractor_summary": "Skew means training and serving features differ.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-241",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Feature Store"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "feature-store",
+     "obj-5-1c"
+    ],
+    "question": "Training uses features computed in BigQuery, while the serving team reimplemented the same features in application code, and the values sometimes differ. What does the MLOps guide recommend to avoid this?",
+    "options": [
+     "Use a feature store as the shared data source for training and online serving.",
+     "Retrain more often so the model adapts to the different values.",
+     "Have the serving team review the BigQuery SQL each quarter.",
+     "Remove the features that differ from the model."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The MLOps guide recommends a feature store as the data source for experimentation, continuous training, and online serving, which helps avoid training-serving skew.",
+    "distractor_rationales": [
+     "",
+     "Retraining does not fix mismatched definitions.",
+     "Reviews do not guarantee identical implementations.",
+     "Removing useful features loses accuracy."
+    ],
+    "distractor_summary": "A shared feature store avoids skew.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     },
+     {
+      "title": "About Feature Store on Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-242",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Dataflow"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "mltransform",
+     "obj-5-1c"
+    ],
+    "question": "A Beam-based pipeline computes a vocabulary and scales numeric features for training, and the same transformations must be applied later to new data without recomputing different statistics. Which Dataflow capability helps?",
+    "options": [
+     "A separate SQL view written by each team for its own environment.",
+     "Hand-copying the computed statistics into the serving application code.",
+     "A larger worker machine type so the pipeline finishes more quickly.",
+     "MLTransform, which chains preprocessing transforms in Beam pipelines."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "MLTransform combines multiple data processing transforms in one class, such as computing a vocabulary or scaling, so preprocessing is applied consistently in Apache Beam pipelines.",
+    "distractor_rationales": [
+     "Separate views per environment risk divergence.",
+     "Hand-copying statistics is error-prone.",
+     "Machine size does not affect consistency.",
+     ""
+    ],
+    "distractor_summary": "MLTransform applies consistent preprocessing in Beam.",
+    "docLinks": [
+     {
+      "title": "Preprocess data with MLTransform | Cloud Dataflow",
+      "url": "https://docs.cloud.google.com/dataflow/docs/machine-learning/ml-preprocess-data"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-243",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "statistics",
+     "obj-5-1c"
+    ],
+    "question": "Normalization statistics, such as the mean and standard deviation of a feature, are used in preprocessing. Where should those statistics come from for serving?",
+    "options": [
+     "From each incoming serving request, recomputed on the fly.",
+     "From the training data, saved with the model and reused at serving.",
+     "From the test set, recomputed after every deployment.",
+     "From a fixed value of zero and one for every feature."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Preprocessing parameters learned from training data must be saved and reused at serving, so new data is transformed exactly as in training. Recomputing on serving data creates skew.",
+    "distractor_rationales": [
+     "Per-request statistics differ from training and change the feature values.",
+     "",
+     "Using the test set this way leaks it and still differs from training.",
+     "Fixed values ignore the actual feature scales."
+    ],
+    "distractor_summary": "Reuse training-time preprocessing parameters at serving.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-244",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "custom-inference-routines",
+     "obj-5-1c"
+    ],
+    "question": "A team trains in Python with a feature-engineering module and serves with custom inference routines. How can it keep serving preprocessing identical to training?",
+    "options": [
+     "Rewrite the preprocessing for serving in a faster, different language.",
+     "Document the steps and ask the serving team to follow them carefully.",
+     "Import the same preprocessing module in the Predictor's preprocess step.",
+     "Skip preprocessing at serving and send raw inputs directly to the model."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom inference routines let you put preprocessing code in the Predictor. Importing the same module used in training ensures identical transformations.",
+    "distractor_rationales": [
+     "A rewrite invites differences.",
+     "Documentation does not guarantee identical code.",
+     "",
+     "Raw inputs do not match what the model was trained on."
+    ],
+    "distractor_summary": "Reuse the training preprocessing code at serving.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-245",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "mlops",
+     "symmetry",
+     "obj-5-1c"
+    ],
+    "question": "What does the MLOps guide mean by experimental-operational symmetry?",
+    "options": [
+     "The pipeline used in experimentation is also used in preproduction and production.",
+     "Experiments and production must always run on exactly the same hardware.",
+     "Every experiment must be run twice so that its results can be confirmed.",
+     "Production models must be trained by the same person who ran the experiments."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Experimental-operational symmetry means the pipeline implementation used in development or experimentation is also used in preproduction and production, a key part of unifying DevOps and ML.",
+    "distractor_rationales": [
+     "",
+     "Hardware may differ; the pipeline is what stays the same.",
+     "Repeated runs are not the meaning.",
+     "It concerns code, not people."
+    ],
+    "distractor_summary": "Use the same pipeline from experiments to production.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-246",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Artifact Registry"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "packaging",
+     "obj-5-1c"
+    ],
+    "question": "Two teams maintain feature code separately, one for training and one for serving, and bugs keep appearing in one but not the other. What is the simplest structural fix?",
+    "options": [
+     "Hold a weekly meeting to compare the two code bases.",
+     "Let each team keep its own copy, but add more comments.",
+     "Freeze both code bases and stop adding new features.",
+     "Package the feature code as one versioned library used by both."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A single, versioned feature library used by both training and serving removes duplicate implementations, the root cause of divergence.",
+    "distractor_rationales": [
+     "Meetings do not prevent divergence.",
+     "Comments do not keep two copies identical.",
+     "Freezing development is not a solution.",
+     ""
+    ],
+    "distractor_summary": "One shared feature library prevents divergence.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-247",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "detection",
+     "obj-5-1c"
+    ],
+    "question": "A model's online accuracy is lower than offline accuracy. Comparing logged serving inputs with training data shows that one feature's values are systematically about 100 times larger online. What is the likely cause?",
+    "options": [
+     "Concept drift caused by gradual changes in customer behavior over time.",
+     "A unit or scaling mismatch between training and serving preprocessing.",
+     "Overfitting caused by training the model for too many epochs.",
+     "A hardware fault on the serving machines that corrupts the inputs."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A systematic, constant-factor difference in a feature between training and serving points to a preprocessing mismatch, such as different units or scaling, which is training-serving skew rather than drift.",
+    "distractor_rationales": [
+     "Drift changes distributions gradually, not by an exact constant factor.",
+     "",
+     "Overfitting does not change input values.",
+     "Hardware faults do not scale one feature consistently."
+    ],
+    "distractor_summary": "Constant-factor feature differences indicate preprocessing skew.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-248",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.1 Developing end-to-end ML pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Feature Store",
+     "BigQuery"
+    ],
+    "tags": [
+     "training-serving-skew",
+     "feature-definitions",
+     "obj-5-1c"
+    ],
+    "question": "A \"spend in the last 30 days\" feature is computed by calendar month in the training SQL, but as a rolling 30 days in the online service. Predictions suffer. What should the team do?",
+    "options": [
+     "Keep both definitions and let the model learn to reconcile them.",
+     "Use the calendar month online and accept a slower service.",
+     "Drop the feature entirely from both training and serving.",
+     "Define the feature once in the shared feature source used for both."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "One definition, maintained in the shared feature source that training and serving both read, removes the mismatch. A feature store backed by BigQuery serves the same feature data offline and online.",
+    "distractor_rationales": [
+     "The model cannot reconcile two different definitions.",
+     "Any definition can work if it is the same in both places.",
+     "Dropping a useful feature loses signal.",
+     ""
+    ],
+    "distractor_summary": "Define each feature once for both training and serving.",
+    "docLinks": [
+     {
+      "title": "About Feature Store on Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-249",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "retraining",
+     "triggers",
+     "obj-5-2a"
+    ],
+    "question": "Which list matches the pipeline retraining triggers described in the MLOps guide?",
+    "options": [
+     "On demand, on a schedule, on new data, on degradation, or on distribution changes.",
+     "Only on a fixed annual schedule chosen by the finance team each year.",
+     "Only when the training code changes in the source repository.",
+     "Only when a customer files a complaint about a bad prediction."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide lists triggers: on demand, on a schedule, on availability of new training data, on model performance degradation, and on significant changes in data distributions.",
+    "distractor_rationales": [
+     "",
+     "An annual schedule is one narrow option, not the list.",
+     "Code changes trigger CI/CD, but retraining also follows data and performance.",
+     "Complaints are not a defined trigger."
+    ],
+    "distractor_summary": "Retraining can be triggered by demand, schedule, data, or degradation.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-250",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "retraining",
+     "schedule",
+     "obj-5-2a"
+    ],
+    "question": "New labeled data lands every Monday, and the data patterns change gradually over weeks. Retraining costs are moderate. What retraining policy fits?",
+    "options": [
+     "Retrain every hour to always use the newest data.",
+     "Never retrain, and rely on the original model.",
+     "Retrain only when a customer reports a problem.",
+     "Retrain on a weekly schedule aligned with the new data."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A schedule fits when new labeled data arrives systematically. The guide says the frequency depends on how fast data patterns change and how costly retraining is.",
+    "distractor_rationales": [
+     "Hourly retraining adds cost with no new labels to learn from.",
+     "The model will grow stale as patterns change.",
+     "Complaints are a late, unreliable signal.",
+     ""
+    ],
+    "distractor_summary": "Schedule retraining to match data arrival and change rate.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-251",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "retraining",
+     "new-data",
+     "obj-5-2a"
+    ],
+    "question": "Labeled data for a medical imaging model arrives in irregular batches, sometimes weeks apart. What retraining trigger fits best?",
+    "options": [
+     "A fixed daily schedule.",
+     "Retraining when new training data becomes available.",
+     "Retraining only once a year.",
+     "Retraining on every online prediction request."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When new data isn't systematically available but arrives ad hoc, the guide suggests triggering retraining on the availability of new training data.",
+    "distractor_rationales": [
+     "Daily runs would mostly retrain on unchanged data.",
+     "",
+     "Yearly retraining ignores new data for months.",
+     "Retraining per request is impractical."
+    ],
+    "distractor_summary": "Irregular data arrival suits a new-data trigger.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-252",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "retraining",
+     "drift",
+     "obj-5-2a"
+    ],
+    "question": "A loan default model only learns true outcomes 12 months after each prediction, so accuracy cannot be measured quickly. What signal can trigger retraining sooner?",
+    "options": [
+     "Significant changes in the distributions of the input features.",
+     "The number of predictions the endpoint serves each day.",
+     "The model's file size as recorded in the model registry.",
+     "The cost of the serving endpoint over the previous month."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "When it's hard to assess online performance, the guide notes you can watch for significant changes in the distributions of the features used for predictions and retrain when they shift.",
+    "distractor_rationales": [
+     "",
+     "Traffic volume does not show model quality.",
+     "File size does not change with data.",
+     "Cost does not measure accuracy."
+    ],
+    "distractor_summary": "With delayed labels, use feature distribution changes as a trigger.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-253",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "retraining",
+     "cost",
+     "obj-5-2a"
+    ],
+    "question": "A large model costs a lot to retrain, and its data patterns are very stable. A team member proposes daily retraining. What does the MLOps guidance suggest weighing?",
+    "options": [
+     "Retrain daily regardless of cost, because a newer model is always better.",
+     "Never retrain, because stable patterns mean the model will stay perfect.",
+     "Set the frequency by how often patterns change and how costly retraining is.",
+     "Retrain whenever the team has spare budget at the end of each quarter."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide says retraining frequency depends on how frequently the data patterns change and how expensive it is to retrain.",
+    "distractor_rationales": [
+     "Daily retraining wastes money when patterns are stable.",
+     "Stable patterns still drift eventually.",
+     "",
+     "Budget timing is not a quality-based policy."
+    ],
+    "distractor_summary": "Balance retraining frequency against change rate and cost.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-254",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "retraining",
+     "staleness",
+     "obj-5-2a"
+    ],
+    "question": "Why do production ML models usually need to be retrained over time?",
+    "options": [
+     "Because model files become corrupted after a few months.",
+     "Because serving hardware gets slower each year.",
+     "Because cloud providers require it for billing.",
+     "Because data patterns evolve and models become stale."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Models in production can degrade because the environment changes. Retraining with recent data captures evolving and emerging patterns and counters staleness.",
+    "distractor_rationales": [
+     "Model files do not degrade on their own.",
+     "Hardware speed is not the reason.",
+     "Billing does not require retraining.",
+     ""
+    ],
+    "distractor_summary": "Retrain to keep up with changing data patterns.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-255",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines",
+     "Model Registry"
+    ],
+    "tags": [
+     "retraining",
+     "validation-gate",
+     "obj-5-2a"
+    ],
+    "question": "An automated retraining run produced a model that scores lower than the current production model, because the new week's data was unusually noisy. What should the pipeline do?",
+    "options": [
+     "Deploy it anyway, because newer models should always replace older ones.",
+     "Block promotion through model validation and keep the current model serving.",
+     "Delete the current production model to force a fresh start.",
+     "Retrain repeatedly until the score happens to be higher."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Model validation compares the new model with the current production model and promotes it only if it performs better, so a worse retrained model is not deployed.",
+    "distractor_rationales": [
+     "Newer is not automatically better.",
+     "",
+     "Deleting the production model causes an outage.",
+     "Repeated retraining until a lucky result overfits to noise."
+    ],
+    "distractor_summary": "Model validation stops worse models from being promoted.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-256",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "retraining",
+     "training-window",
+     "obj-5-2a"
+    ],
+    "question": "A fashion retailer's purchase patterns from three years ago no longer reflect current customer behavior, and including them hurts the retrained model. What retraining design helps?",
+    "options": [
+     "Always train on all historical data, however old.",
+     "Train only on a single day of the most recent data.",
+     "Train on a recent time window that reflects current patterns.",
+     "Stop retraining and freeze the current model."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "When older data no longer represents current behavior, retraining on a recent window, sized to keep enough examples, captures current patterns better. This is a general retraining-design choice.",
+    "distractor_rationales": [
+     "Outdated data teaches obsolete patterns.",
+     "One day of data is too little and too noisy.",
+     "",
+     "Freezing guarantees staleness."
+    ],
+    "distractor_summary": "Use a recent training window when old data is obsolete.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-257",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "retraining",
+     "monitoring",
+     "obj-5-2a"
+    ],
+    "question": "Monitoring shows a model's accuracy on recently labeled data fell well below an agreed threshold. What should the retraining policy do?",
+    "options": [
+     "Trigger the retraining pipeline because performance has degraded.",
+     "Wait until the next annual model review before taking any action.",
+     "Raise the alert threshold so that the alert stops firing so often.",
+     "Turn off model monitoring for now to reduce the alert noise."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Performance degradation is one of the documented retraining triggers. Active monitoring detects degradation and acts as the cue for retraining.",
+    "distractor_rationales": [
+     "",
+     "Waiting a year leaves a poor model in production.",
+     "Moving the threshold hides the problem.",
+     "Removing monitoring removes the signal."
+    ],
+    "distractor_summary": "Degradation past a threshold should trigger retraining.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-258",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "retraining",
+     "scheduling",
+     "obj-5-2a"
+    ],
+    "question": "A scheduled retraining pipeline sometimes runs longer than its interval, and overlapping runs compete for resources and write conflicting outputs. Which scheduler setting prevents this?",
+    "options": [
+     "A shorter cron interval so runs finish faster.",
+     "A higher model learning rate.",
+     "A maximum concurrent run count of 1 on the schedule.",
+     "Disabling execution caching."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Pipeline schedules support a maximum concurrent run count, which limits how many runs from the schedule can execute at once.",
+    "distractor_rationales": [
+     "A shorter interval makes overlaps more likely.",
+     "Learning rate is unrelated to scheduling.",
+     "",
+     "Caching does not control concurrency."
+    ],
+    "distractor_summary": "Limit schedule concurrency to prevent overlapping runs.",
+    "docLinks": [
+     {
+      "title": "Schedule a pipeline run with scheduler API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/schedule-pipeline-run"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-259",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Build",
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "cicd",
+     "mlops-level-2",
+     "obj-5-2b"
+    ],
+    "question": "In the MLOps level 2 CI/CD pipeline, what is the output of the pipeline continuous integration stage?",
+    "options": [
+     "A trained model that has been pushed to the model registry.",
+     "Pipeline components, such as packages and executables, to deploy.",
+     "A deployed prediction service that is serving online traffic.",
+     "Live monitoring statistics collected from the production model."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "In pipeline continuous integration, you build source code and run tests; the outputs are pipeline components, such as packages, executables, and artifacts, deployed in a later stage.",
+    "distractor_rationales": [
+     "Trained models come from automated triggering of the deployed pipeline.",
+     "",
+     "Serving is the output of model continuous delivery.",
+     "Statistics come from monitoring."
+    ],
+    "distractor_summary": "Pipeline CI produces deployable pipeline components.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-260",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Build"
+    ],
+    "tags": [
+     "cicd",
+     "cloud-build",
+     "obj-5-2b"
+    ],
+    "question": "A team wants tests, container builds, and pipeline deployment to run automatically whenever code is pushed to the ML repository. How does the reference architecture use Cloud Build?",
+    "options": [
+     "Cloud Build trains every model directly on its build machines.",
+     "Cloud Build monitors model drift in production.",
+     "A build trigger runs the steps in cloudbuild.yaml on changes to the source.",
+     "Cloud Build replaces Agent Platform Pipelines entirely."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Build runs builds as a series of steps defined in cloudbuild.yaml, each in a Docker container. Build triggers run them automatically when changes are pushed to the source repository.",
+    "distractor_rationales": [
+     "Training runs in pipelines, not on build machines.",
+     "Drift monitoring is a separate capability.",
+     "",
+     "Cloud Build works alongside Pipelines."
+    ],
+    "distractor_summary": "Cloud Build triggers run CI/CD steps on code changes.",
+    "docLinks": [
+     {
+      "title": "Architecture for MLOps using TFX, Agent Platform Pipelines, and Cloud Build | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/architecture-for-mlops-using-tfx-kubeflow-pipelines-and-cloud-build"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-261",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "mlops-level-1",
+     "continuous-training",
+     "obj-5-2b"
+    ],
+    "question": "What is the goal of MLOps level 1, according to the MLOps guide?",
+    "options": [
+     "Continuous training of the model by automating the ML pipeline.",
+     "Manual training of models a few times a year.",
+     "Replacing data scientists with automated code review.",
+     "Serving models without any monitoring."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The goal of level 1 is continuous training of the model by automating the ML pipeline, which enables continuous delivery of the prediction service.",
+    "distractor_rationales": [
+     "",
+     "Manual, infrequent training is level 0.",
+     "This is not part of the guide's levels.",
+     "Monitoring is part of mature MLOps."
+    ],
+    "distractor_summary": "Level 1 automates the pipeline for continuous training.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-262",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines",
+     "Cloud Build"
+    ],
+    "tags": [
+     "cicd",
+     "mlops-level-2",
+     "obj-5-2b"
+    ],
+    "question": "In MLOps level 2, which statement correctly distinguishes pipeline continuous delivery from model continuous delivery?",
+    "options": [
+     "They are two names for deploying the same model artifact.",
+     "Pipeline CD deploys a trained model, and model CD deploys pipeline code.",
+     "Neither stage exists; level 2 only adds monitoring.",
+     "Pipeline CD deploys the pipeline; model CD serves the model that the pipeline produces."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Pipeline continuous delivery deploys the CI artifacts, giving a deployed pipeline with the new implementation. The pipeline then runs on triggers to produce a model, and model continuous delivery serves that model as a prediction service.",
+    "distractor_rationales": [
+     "They deliver different things.",
+     "This reverses the two stages.",
+     "Level 2 defines both stages.",
+     ""
+    ],
+    "distractor_summary": "Pipeline CD ships the pipeline; model CD ships the model.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-263",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Build"
+    ],
+    "tags": [
+     "cicd",
+     "testing",
+     "obj-5-2b"
+    ],
+    "question": "Beyond unit and integration tests of code, which extra tests does the MLOps guide say an ML system needs?",
+    "options": [
+     "Only manual user acceptance testing at the very end of the project.",
+     "Data validation, model quality evaluation, and model validation.",
+     "Only load tests of the training cluster under peak traffic.",
+     "Only spelling and style checks on the code comments."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Testing an ML system goes beyond unit and integration tests: you also need data validation, trained model quality evaluation, and model validation.",
+    "distractor_rationales": [
+     "Manual acceptance alone is not enough.",
+     "",
+     "Load tests alone miss data and model quality.",
+     "Spelling checks are not ML testing."
+    ],
+    "distractor_summary": "ML CI adds data, model quality, and model validation tests.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-264",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Build",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "cicd",
+     "cloud-build",
+     "obj-5-2b"
+    ],
+    "question": "A team is new to Cloud Build. What runs each build step defined in its cloudbuild.yaml file?",
+    "options": [
+     "A BigQuery SQL query generated from each step's definition.",
+     "A cell in a shared notebook that the build service executes.",
+     "A Docker container, as defined in the build configuration.",
+     "The developer's local machine, through a build agent."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Build executes a build as a series of steps defined in a build configuration file, and each step runs in a Docker container. It produces artifacts such as containers or Python packages.",
+    "distractor_rationales": [
+     "Build steps are not SQL queries.",
+     "Notebooks are not the build mechanism.",
+     "",
+     "Builds run in Cloud Build, not on laptops."
+    ],
+    "distractor_summary": "Cloud Build runs each step in a container.",
+    "docLinks": [
+     {
+      "title": "Architecture for MLOps using TFX, Agent Platform Pipelines, and Cloud Build | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/architecture-for-mlops-using-tfx-kubeflow-pipelines-and-cloud-build"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-265",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform Pipelines",
+     "Cloud Build"
+    ],
+    "tags": [
+     "mlops-level-0",
+     "maturity",
+     "obj-5-2b"
+    ],
+    "question": "A team trains models manually in notebooks, hands model files to engineers, deploys a couple of times a year, and has no production monitoring. Which MLOps level is this, and what is the next step?",
+    "options": [
+     "Level 0; automate the ML pipeline for continuous training with validation.",
+     "Level 2; add more manual approvals to slow down the pace of releases.",
+     "Level 1; remove the remaining automation to reduce overall complexity.",
+     "Level 3; the team has already reached the guide's full maturity level."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Manual, script-driven processes, handoffs, infrequent releases, and no monitoring describe level 0. The next step is level 1: automate the ML pipeline for continuous training, with data and model validation, triggers, and metadata.",
+    "distractor_rationales": [
+     "",
+     "This is not level 2, and more manual steps go backward.",
+     "This is not level 1, which already automates pipelines.",
+     "The guide describes levels 0 to 2."
+    ],
+    "distractor_summary": "Move from level 0 to level 1 by automating training pipelines.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-266",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Build",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "cicd",
+     "promotion",
+     "obj-5-2b"
+    ],
+    "question": "A pipeline container is built and tested in staging. For production, an engineer proposes rebuilding the container from source. What is the safer practice?",
+    "options": [
+     "Rebuild for production so it has the newest dependencies.",
+     "Build a separate image by hand for each environment.",
+     "Skip staging and build only for production.",
+     "Promote the same tested artifact from staging to production."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Continuous delivery deploys the artifacts produced by CI to target environments. Promoting the same tested artifact ensures production runs exactly what was validated.",
+    "distractor_rationales": [
+     "A rebuild can pull different dependencies than were tested.",
+     "Hand-built images are not reproducible.",
+     "Skipping staging removes validation.",
+     ""
+    ],
+    "distractor_summary": "Promote tested artifacts rather than rebuilding.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-267",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "domain_number": 5,
+    "subdomain": "5.2 Automating model retraining",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Registry",
+     "Agent Platform Pipelines"
+    ],
+    "tags": [
+     "continuous-training",
+     "model-registry",
+     "obj-5-2b"
+    ],
+    "question": "In an automated continuous training setup, where should each newly trained model be placed so that model continuous delivery can deploy it?",
+    "options": [
+     "On the training VM's local disk until someone copies it.",
+     "In an email attachment sent to the deployment team.",
+     "In the model registry, pushed automatically by the pipeline.",
+     "In a shared spreadsheet with a link to its file."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "In the CI/CD pipeline, automated triggering produces a trained model that is pushed to the model registry, from which model continuous delivery serves it.",
+    "distractor_rationales": [
+     "Local disks are ephemeral and not shared.",
+     "Email is not a deployment channel.",
+     "",
+     "A spreadsheet is not a registry."
+    ],
+    "distractor_summary": "Pipelines push trained models to the model registry.",
+    "docLinks": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning | Cloud Architecture Center",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     },
+     {
+      "title": "Introduction to Model Registry | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction"
      }
     ],
     "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
