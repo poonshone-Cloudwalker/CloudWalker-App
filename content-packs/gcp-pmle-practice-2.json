@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "368c97e70e6f1e85a4a30350c6b09eecdeda5ffb7c30a9f9036ccad1c7c2a5a9"
+  "value": "3b3ef112654e06d557680002b53aa2b9d0aa57dea8fd10c74b8b1f4e46a0b2e6"
  },
  "content": {
   "exams": [
@@ -5787,6 +5787,2366 @@
      {
       "title": "Introduction to Cloud TPU",
       "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-167",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Model Garden"
+    ],
+    "tags": [
+     "serving",
+     "model-garden",
+     "obj-4-1a"
+    ],
+    "question": "A team picked an open model in Model Garden and wants it served on an endpoint in its own project, choosing the region and machine type, without writing deployment code. What should it do?",
+    "options": [
+     "Download the weights and build a serving stack on a VM by hand.",
+     "Ask Google support to host the model for the team.",
+     "Click Deploy on the model card and set the endpoint, region, and machine type.",
+     "Copy the model into BigQuery and call it with SQL."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Model Garden lets you deploy a supported model from its model card, specifying the model and endpoint names, location, and machine type, or programmatically with the SDK or gcloud.",
+    "distractor_rationales": [
+     "Hand-building a serving stack is unnecessary work.",
+     "Deployment is self-service.",
+     "",
+     "BigQuery is not where open models are deployed for serving."
+    ],
+    "distractor_summary": "Deploy Model Garden models from the model card.",
+    "docLinks": [
+     {
+      "title": "Use models in Model Garden | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/use-models"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-168",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "BigQuery"
+    ],
+    "tags": [
+     "serving",
+     "batch-inference",
+     "obj-4-1a"
+    ],
+    "question": "A team runs batch inference with a custom model in us-central1. The input is a BigQuery table in the US multi-region, and they want output written to a dataset in europe-west4. What does the documentation say?",
+    "options": [
+     "Any combination of regions works, because batch jobs copy data globally.",
+     "Batch inference can read from BigQuery but can only write to Cloud Storage.",
+     "Batch inference supports only Cloud Storage input, not BigQuery tables.",
+     "Input and output must be in the same region or multi-region as the model."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Batch inference takes an input source and writes results to Cloud Storage or BigQuery. Input and output must be in the same region or multi-region as the model, so a europe-west4 output does not work here.",
+    "distractor_rationales": [
+     "Location rules apply; regions cannot be mixed freely.",
+     "BigQuery is a supported output location.",
+     "BigQuery is a supported input source.",
+     ""
+    ],
+    "distractor_summary": "Batch inference input, output, and model must share a location.",
+    "docLinks": [
+     {
+      "title": "Get batch inferences from a custom trained model | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-169",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "serving",
+     "batch-inference",
+     "obj-4-1a"
+    ],
+    "question": "A batch inference job is configured with a starting replica count of 4 and a max replica count of 20. During the run, how many replicas does Agent Platform use?",
+    "options": [
+     "It uses the starting replica count; batch jobs don't autoscale and ignore the max.",
+     "It grows up to 20 replicas as the job runs, like an online endpoint.",
+     "It always uses a single replica, whatever the settings say.",
+     "It scales down to zero replicas between input rows."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Unlike online inference, batch inference jobs don't autoscale. All input is known up front, so the system partitions the data to each replica when the job starts, using the starting replica count and ignoring the max replica count.",
+    "distractor_rationales": [
+     "",
+     "Batch jobs don't autoscale; the max replica count is ignored.",
+     "Batch jobs can use several replicas.",
+     "Batch jobs do not scale per row."
+    ],
+    "distractor_summary": "Batch inference uses a fixed starting replica count.",
+    "docLinks": [
+     {
+      "title": "Get batch inferences from a custom trained model | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-170",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery ML",
+     "Model Registry"
+    ],
+    "tags": [
+     "serving",
+     "bigquery-ml",
+     "obj-4-1a"
+    ],
+    "question": "A team wants to run Agent Platform batch inference, and also online serving, for a model trained in BigQuery ML. What must happen first, according to the documentation?",
+    "options": [
+     "The model must be retrained with custom training on Agent Platform.",
+     "The model must be registered in Agent Platform Model Registry.",
+     "The model must be converted to ONNX and uploaded to Cloud Storage.",
+     "Nothing; Agent Platform reads BigQuery ML models automatically."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "BigQuery ML models can be registered in Model Registry without exporting them. Registered models can be versioned, evaluated, and deployed for online prediction without a serving container, and batch inference from Agent Platform requires the model to be registered.",
+    "distractor_rationales": [
+     "Retraining is unnecessary.",
+     "",
+     "Conversion is not required for registration.",
+     "Registration is an explicit step, not automatic."
+    ],
+    "distractor_summary": "Register BigQuery ML models in Model Registry to serve them on Agent Platform.",
+    "docLinks": [
+     {
+      "title": "Manage BigQuery ML models in Gemini Enterprise Agent Platform | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/managing-models-vertex"
+     },
+     {
+      "title": "Get batch inferences from a custom trained model | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-171",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "serving",
+     "gke",
+     "obj-4-1a"
+    ],
+    "question": "An organization serves models on its own GKE platform, needs full control over the serving framework and accelerators, and wants to colocate inference with existing services. Where should it deploy the new model?",
+    "options": [
+     "BigQuery ML, using ML.PREDICT for every request.",
+     "Cloud Workstations, one per application team.",
+     "GKE, following GKE inference best practices.",
+     "A batch inference job that runs once per request."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "GKE suits teams that need granular control over the serving environment, including model servers, accelerators, and optimizations such as quantization, alongside existing Kubernetes services. Google publishes inference best practices for GKE.",
+    "distractor_rationales": [
+     "ML.PREDICT is warehouse inference, not application serving.",
+     "Workstations are developer environments.",
+     "",
+     "Batch jobs are not a per-request serving path."
+    ],
+    "distractor_summary": "Choose GKE when you need full control and colocation.",
+    "docLinks": [
+     {
+      "title": "Overview of inference best practices on GKE | GKE AI/ML",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/best-practices/machine-learning/inference"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-172",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Compute Engine"
+    ],
+    "tags": [
+     "serving",
+     "reservations",
+     "obj-4-1a"
+    ],
+    "question": "A retailer's online inference must have GPU capacity available during a known holiday peak, and the team wants high assurance that the VMs can be created when needed. What should it use?",
+    "options": [
+     "Spot VMs, which are always available at a lower price.",
+     "A larger default autoscaling target for the endpoint.",
+     "Batch inference instead of online inference for shoppers.",
+     "Compute Engine reservations used by the deployment."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Compute Engine reservations give a high level of assurance that the VMs, including GPUs, are available for online inference when needed. Reserved resources are charged at on-demand rates until the reservation is deleted.",
+    "distractor_rationales": [
+     "Spot VMs can be preempted and give no availability guarantee.",
+     "Autoscaling targets do not guarantee capacity.",
+     "Batch inference does not serve online shoppers.",
+     ""
+    ],
+    "distractor_summary": "Reservations assure capacity for critical online inference.",
+    "docLinks": [
+     {
+      "title": "Use reservations with online inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-reservations"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-173",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "serving",
+     "prebuilt-containers",
+     "obj-4-1b"
+    ],
+    "question": "A team has a trained scikit-learn model and a PyTorch model, both using standard framework features. What is the least effort way to serve them on Agent Platform?",
+    "options": [
+     "Use the prebuilt inference containers for scikit-learn and PyTorch.",
+     "Write a custom HTTP server for each model from scratch.",
+     "Rewrite both models in TensorFlow to use one container.",
+     "Serve both from a notebook kept running all the time."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Agent Platform provides prebuilt containers for inference for supported frameworks, including scikit-learn and PyTorch, in CPU and GPU variants.",
+    "distractor_rationales": [
+     "",
+     "A custom server is unnecessary when prebuilt containers fit.",
+     "Rewriting models is wasted effort.",
+     "Notebooks are not production serving."
+    ],
+    "distractor_summary": "Use prebuilt inference containers when frameworks are supported.",
+    "docLinks": [
+     {
+      "title": "Prebuilt containers for inference and explanation | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/pre-built-containers"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-174",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "serving",
+     "custom-containers",
+     "obj-4-1b"
+    ],
+    "question": "By default, where does Agent Platform send liveness checks, health checks, and inference requests to a custom serving container?",
+    "options": [
+     "To a Pub/Sub topic that the container subscribes to at startup.",
+     "To the first port in the container spec, or port 8080 by default.",
+     "To a Cloud Storage bucket that the container polls for new requests.",
+     "To a random port that is chosen each time the container starts."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Agent Platform sends liveness checks, health checks, and inference requests to the first port listed in the container spec, or 8080 by default. A custom health route can also be specified.",
+    "distractor_rationales": [
+     "Requests are sent over HTTP to the container, not through Pub/Sub.",
+     "",
+     "Containers serve requests over HTTP, not by polling storage.",
+     "The port is configured or defaults to 8080."
+    ],
+    "distractor_summary": "Custom containers receive requests on the first listed port, default 8080.",
+    "docLinks": [
+     {
+      "title": "Use a custom container for inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-custom-container"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-175",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "serving",
+     "custom-inference-routines",
+     "obj-4-1b"
+    ],
+    "question": "A model needs input normalization and output formatting around the prediction. The team does not want to write an HTTP server or a Dockerfile. What should it use?",
+    "options": [
+     "A prebuilt container, editing its server code after deployment.",
+     "A batch inference job with a SQL view that does the preprocessing.",
+     "Custom inference routines with your pre- and postprocessing code.",
+     "A notebook that receives each request and then calls the model."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom inference routines let you build custom containers with preprocessing and postprocessing code without setting up an HTTP server or writing a Dockerfile; the model server is provided.",
+    "distractor_rationales": [
+     "Prebuilt containers are not edited after deployment.",
+     "Batch jobs do not serve online requests.",
+     "",
+     "Notebooks are not serving infrastructure."
+    ],
+    "distractor_summary": "Custom inference routines add pre/post-processing without a server.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-176",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "serving",
+     "cost",
+     "tensorflow",
+     "obj-4-1b"
+    ],
+    "question": "Serving a large TensorFlow model on prebuilt open source TensorFlow Serving containers is slow and costly. The team wants faster, cheaper inference without rewriting the model. What should it evaluate?",
+    "options": [
+     "A custom PyTorch container after converting the model.",
+     "BigQuery ML, by importing the TensorFlow model there.",
+     "A larger CPU-only machine type with more memory.",
+     "The optimized TensorFlow runtime for Agent Platform inference."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The optimized TensorFlow runtime optimizes models for faster and lower-cost inference than open source based prebuilt TensorFlow Serving containers, using Google's proprietary and open source technologies.",
+    "distractor_rationales": [
+     "Converting frameworks is a rewrite the team wants to avoid.",
+     "BigQuery ML is not the serving path for this model.",
+     "A bigger CPU machine raises cost without addressing efficiency.",
+     ""
+    ],
+    "distractor_summary": "Try the optimized TensorFlow runtime for cheaper, faster TF inference.",
+    "docLinks": [
+     {
+      "title": "Optimized TensorFlow runtime | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/optimized-tensorflow-runtime"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-177",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "serving",
+     "custom-containers",
+     "obj-4-1b"
+    ],
+    "question": "A team built a custom serving container for an XGBoost model with extra system libraries. What must happen before it can be used for a deployment on Agent Platform?",
+    "options": [
+     "Push it to a registry Agent Platform can read, then create a Model using it.",
+     "Upload the image to a public website and paste its link into the endpoint.",
+     "Convert the image into a ZIP file and attach it to the endpoint directly.",
+     "Run the image on a VM and register that VM's IP address as the model."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Custom container images are pushed to Artifact Registry, and a Model resource is created, by import or by a training pipeline, with a container spec referencing the image. The Model is then deployed to an endpoint.",
+    "distractor_rationales": [
+     "",
+     "Public websites are not supported image sources for this purpose.",
+     "Endpoints deploy Models, not ZIP files.",
+     "A VM's IP address is not a Model."
+    ],
+    "distractor_summary": "Custom serving images live in a registry and are referenced by a Model.",
+    "docLinks": [
+     {
+      "title": "Use a custom container for inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-custom-container"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-178",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Model Registry"
+    ],
+    "tags": [
+     "model-registry",
+     "aliases",
+     "obj-4-1c"
+    ],
+    "question": "In Model Registry, which version receives the default alias when a new model is created, and what is the alias used for?",
+    "options": [
+     "The newest version always, used for billing reports.",
+     "The first version, used when a command doesn't specify a version.",
+     "No version, until a person assigns one manually.",
+     "The version with the best evaluation score, chosen automatically."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When a new model is created, its first version automatically gets the default alias. The default alias references the version used when a command runs on the model without specifying a version.",
+    "distractor_rationales": [
+     "The alias does not move to newer versions automatically and is not for billing.",
+     "",
+     "The first version gets it automatically.",
+     "The alias is not assigned by evaluation score."
+    ],
+    "distractor_summary": "The first version gets the default alias automatically.",
+    "docLinks": [
+     {
+      "title": "How to use model version aliases | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/model-alias"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-179",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Registry"
+    ],
+    "tags": [
+     "model-registry",
+     "aliases",
+     "obj-4-1c"
+    ],
+    "question": "A team wants its deployment scripts to always deploy \"the current champion\" model version without editing version IDs after each promotion. What should they use?",
+    "options": [
+     "A spreadsheet that lists the current version ID for scripts to read.",
+     "A new model resource for every version, named by date.",
+     "A custom alias such as champion, referenced as model@champion and moved on promotion.",
+     "The version with the most recent creation time, found by sorting."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Model aliases are mutable, user-defined names that can move between versions. A version can be referenced as model@alias, similar to Docker tags or Git branches, so scripts don't need version IDs.",
+    "distractor_rationales": [
+     "A spreadsheet is a manual, error-prone indirection.",
+     "Separate models per version lose the version history.",
+     "",
+     "The newest version is not necessarily the approved one."
+    ],
+    "distractor_summary": "Use aliases to reference promoted versions.",
+    "docLinks": [
+     {
+      "title": "How to use model version aliases | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/model-alias"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-180",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Model Registry"
+    ],
+    "tags": [
+     "model-registry",
+     "aliases",
+     "obj-4-1c"
+    ],
+    "question": "An engineer tries to delete the model version that currently holds the default alias, and the console warns against it. What must the engineer do?",
+    "options": [
+     "Delete the whole model and re-import the versions to keep.",
+     "Remove the default alias, leaving the model with no default.",
+     "Rename the version so it no longer matches the default.",
+     "Set another version as the default first, then delete the old one."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Exactly one version must hold the default alias. To delete the default version, you first set another version as default.",
+    "distractor_rationales": [
+     "Deleting the model is unnecessary and destructive.",
+     "A model must always have a default version.",
+     "Renaming does not move the alias.",
+     ""
+    ],
+    "distractor_summary": "Reassign the default alias before deleting the default version.",
+    "docLinks": [
+     {
+      "title": "How to use model version aliases | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/model-alias"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-181",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery ML",
+     "Model Registry"
+    ],
+    "tags": [
+     "model-registry",
+     "bigquery-ml",
+     "obj-4-1c"
+    ],
+    "question": "A team trains models both in BigQuery ML and with custom training, and wants to version and manage all of them in one place without exporting the BigQuery ML models. What fits?",
+    "options": [
+     "Register the BigQuery ML models in Model Registry alongside the custom models.",
+     "Export every BigQuery ML model to Cloud Storage and track the files in a spreadsheet.",
+     "Keep two separate catalogs, one per training tool, maintained by hand.",
+     "Retrain the BigQuery ML models with custom training so they share one tool."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Model Registry supports custom models, AutoML models, and BigQuery ML models. BigQuery ML models can be registered without exporting or importing them.",
+    "distractor_rationales": [
+     "",
+     "Exporting is unnecessary and the spreadsheet is not a registry.",
+     "Separate catalogs defeat the goal of one place.",
+     "Retraining is unnecessary."
+    ],
+    "distractor_summary": "Model Registry can manage BigQuery ML models without exporting them.",
+    "docLinks": [
+     {
+      "title": "Introduction to Model Registry | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction"
+     },
+     {
+      "title": "Manage BigQuery ML models in Gemini Enterprise Agent Platform | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/managing-models-vertex"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-182",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Registry"
+    ],
+    "tags": [
+     "model-registry",
+     "versioning",
+     "obj-4-1c"
+    ],
+    "question": "A team retrains its churn model monthly on fresh data. It wants each retrained model kept together with earlier ones, so performance can be compared and the stable one deployed. How should new models be added?",
+    "options": [
+     "As a brand-new model resource each month, with a new name.",
+     "As a new version of the existing model in Model Registry.",
+     "By overwriting the existing model's files in Cloud Storage.",
+     "By deleting the previous model before uploading the new one."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Model Registry lets you import a model as a new version of an existing model, so versions can be compared and a chosen one set as default for deployment.",
+    "distractor_rationales": [
+     "Separate models scatter the history and complicate comparison.",
+     "",
+     "Overwriting files loses earlier versions.",
+     "Deleting earlier models removes the rollback option."
+    ],
+    "distractor_summary": "Add retrained models as new versions of the same model.",
+    "docLinks": [
+     {
+      "title": "Model versioning with Model Registry | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/versioning"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-183",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "rollouts",
+     "canary",
+     "obj-4-1d"
+    ],
+    "question": "A team wants to expose a new model version to 10% of live traffic on its existing endpoint while 90% stays on the current version. How is this done on Agent Platform?",
+    "options": [
+     "Deploy the new model to a separate project and use DNS weighting.",
+     "Replace the current model on the endpoint and monitor errors.",
+     "Deploy the new model to the same endpoint with a traffic split of 10 and 90.",
+     "Send all traffic to the new model for 10% of each hour."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An endpoint can host multiple deployed models with a traffic split. Deploying the new model with a split such as 10 to the new model and 90 to the existing one creates a canary.",
+    "distractor_rationales": [
+     "Cross-project DNS weighting is more complex and unnecessary.",
+     "Replacing outright gives no canary protection.",
+     "",
+     "Time slicing is not how endpoint traffic splits work."
+    ],
+    "distractor_summary": "Canary with a traffic split on the same endpoint.",
+    "docLinks": [
+     {
+      "title": "Deploy a model by using the gcloud CLI or Gemini Enterprise API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-184",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "rollouts",
+     "traffic-split",
+     "obj-4-1d"
+    ],
+    "question": "When an endpoint serves several deployed models, what must be true of the traffic split percentages?",
+    "options": [
+     "They can add up to any number; the endpoint normalizes them.",
+     "Each deployed model must receive exactly the same share.",
+     "The newest model must always receive at least 50 percent.",
+     "They must add up to 100 (or be empty if the endpoint takes no traffic)."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Traffic split values across deployed models must add up to 100, or the map can be empty if the endpoint doesn't accept traffic.",
+    "distractor_rationales": [
+     "Values must sum to 100.",
+     "Shares can differ.",
+     "There is no minimum for the newest model.",
+     ""
+    ],
+    "distractor_summary": "Traffic splits must total 100.",
+    "docLinks": [
+     {
+      "title": "Deploy a model by using the gcloud CLI or Gemini Enterprise API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-185",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "rollouts",
+     "rollback",
+     "obj-4-1d"
+    ],
+    "question": "During a canary, a new model on an endpoint receives 20% of traffic and starts showing elevated error rates. The team needs the fastest rollback with minimal risk. What design makes this possible?",
+    "options": [
+     "Keep the previous model deployed during the canary and set its traffic back to 100.",
+     "Retrain the previous model from scratch and redeploy it to the endpoint.",
+     "Delete the endpoint and create a new one with the previous model.",
+     "Wait for autoscaling to add replicas until the errors go away."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With both models deployed on the endpoint and traffic split between them, rolling back is a traffic update: send 100 percent to the previous model. No redeployment is needed.",
+    "distractor_rationales": [
+     "",
+     "Retraining and redeploying is slow and risky.",
+     "Recreating endpoints changes addresses and takes time.",
+     "More replicas do not fix a faulty model."
+    ],
+    "distractor_summary": "Keep the old model deployed so rollback is a traffic change.",
+    "docLinks": [
+     {
+      "title": "Deploy a model by using the gcloud CLI or Gemini Enterprise API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-186",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "rollouts",
+     "ab-testing",
+     "obj-4-1d"
+    ],
+    "question": "A recommendations team must decide whether a new model increases purchases, not just offline accuracy. Both versions are ready to serve. What approach answers the business question?",
+    "options": [
+     "Compare offline accuracy on last year's test set and ship the better model.",
+     "Split live traffic between the versions and compare purchase metrics for each group.",
+     "Ask a panel of employees which model's recommendations they prefer.",
+     "Deploy the new model to everyone and compare against last month's revenue."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An A/B test splits live traffic between versions and compares the business outcome for each group under the same conditions. Offline accuracy and before-and-after comparisons do not isolate the model's effect.",
+    "distractor_rationales": [
+     "Offline accuracy does not measure purchases.",
+     "",
+     "Employee preferences are not customer behavior.",
+     "Before-and-after comparisons mix in seasonality and other changes."
+    ],
+    "distractor_summary": "A/B tests compare business metrics on live traffic.",
+    "docLinks": [
+     {
+      "title": "Deploy a model by using the gcloud CLI or Gemini Enterprise API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-187",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "rollouts",
+     "progressive",
+     "obj-4-1d"
+    ],
+    "question": "A new model's canary at 5% looks healthy after a day. The team wants to keep limiting risk while gaining confidence. What is a sound next step?",
+    "options": [
+     "Move straight to 100% because the canary passed once.",
+     "Stop the rollout, because canaries cannot be extended.",
+     "Increase its traffic share in steps, checking metrics before each increase.",
+     "Remove the old model so the new one gets all traffic sooner."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Progressive rollouts raise the new version's traffic share in stages, adjusting the endpoint's traffic split while monitoring metrics, so problems at higher volumes are caught before full exposure.",
+    "distractor_rationales": [
+     "One day at 5% may miss issues that appear at higher load.",
+     "Traffic splits can be updated at any time.",
+     "",
+     "Removing the old model eliminates the rollback path."
+    ],
+    "distractor_summary": "Increase canary traffic in monitored steps.",
+    "docLinks": [
+     {
+      "title": "Deploy a model by using the gcloud CLI or Gemini Enterprise API | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-188",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "preprocessing",
+     "custom-inference-routines",
+     "obj-4-1e"
+    ],
+    "question": "With custom inference routines, where should a team put code that scales raw inputs before prediction and converts raw scores into labeled results afterward?",
+    "options": [
+     "In the client applications, each implementing its own logic.",
+     "In a separate batch job that runs after every online request.",
+     "In the model's training code only, so serving needs no changes.",
+     "In the Predictor interface's preprocess and postprocess logic."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Custom inference routines have you implement a Predictor, where preprocessing normalizes and transforms inputs and postprocessing formats the inference or runs business logic, inside the serving container.",
+    "distractor_rationales": [
+     "Logic in every client duplicates code and risks inconsistency.",
+     "Batch jobs cannot post-process online responses in time.",
+     "Training code does not run at serving time.",
+     ""
+    ],
+    "distractor_summary": "Pre/post-processing belongs in the CPR Predictor.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-189",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "preprocessing",
+     "custom-inference-routines",
+     "obj-4-1e"
+    ],
+    "question": "In custom inference routines, when is a custom Handler, rather than only a Predictor, useful?",
+    "options": [
+     "When you need web-server logic, such as extra headers or non-JSON bodies.",
+     "When you want to change the model's learned weights at serving time.",
+     "When you want to schedule batch inference jobs to run automatically.",
+     "When you need to train the model inside the serving container itself."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Custom Handlers have access to the raw request, which is useful in rare cases such as supporting additional headers or deserializing non-JSON requests. The recommended split is web-server logic in the Handler and ML logic in the Predictor.",
+    "distractor_rationales": [
+     "",
+     "Handlers do not change model weights.",
+     "Scheduling batch jobs is unrelated to Handlers.",
+     "Serving containers are not for training."
+    ],
+    "distractor_summary": "Handlers customize web-server logic; Predictors hold ML logic.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-190",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery ML"
+    ],
+    "tags": [
+     "preprocessing",
+     "training-serving-skew",
+     "obj-4-1e"
+    ],
+    "question": "A BigQuery ML model trained on bucketized and crossed features gives wrong predictions online because the serving app sends raw columns. What design removes this skew for the model's predictions?",
+    "options": [
+     "Ask every client team to copy the bucketing code into its own app.",
+     "Define the preprocessing in the TRANSFORM clause so it runs at prediction.",
+     "Retrain the model on raw columns only and accept the lower accuracy.",
+     "Document the expected input format and validate the requests by hand."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Preprocessing in the TRANSFORM clause is applied automatically when the model is used with ML.EVALUATE and ML.PREDICT, so predictions get the same transformations as training.",
+    "distractor_rationales": [
+     "Copying code into each client is how skew creeps in.",
+     "",
+     "Dropping useful features trades accuracy for a fix that TRANSFORM provides.",
+     "Manual validation does not transform inputs."
+    ],
+    "distractor_summary": "Bake preprocessing into the model to avoid skew.",
+    "docLinks": [
+     {
+      "title": "Perform feature engineering with the TRANSFORM clause | BigQuery",
+      "url": "https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-191",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "postprocessing",
+     "obj-4-1e"
+    ],
+    "question": "A classifier returns class IDs such as 0 to 4, but client apps need readable labels and should never show predictions below a confidence threshold. Where is the cleanest place to apply this?",
+    "options": [
+     "In each client app's user interface code.",
+     "In the training data, by renaming the classes.",
+     "In serving postprocessing, such as a custom inference routine.",
+     "In a nightly report that fixes yesterday's outputs."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Postprocessing formats inferences and runs business logic in the serving container, so every client gets consistent labels and threshold handling.",
+    "distractor_rationales": [
+     "Per-client logic duplicates rules and drifts.",
+     "Renaming classes in training does not apply thresholds at serving time.",
+     "",
+     "Nightly fixes are too late for online clients."
+    ],
+    "distractor_summary": "Apply label mapping and thresholds in serving postprocessing.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-192",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.1 Serving models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "preprocessing",
+     "enrichment",
+     "obj-4-1e"
+    ],
+    "question": "Requests to a pricing model contain only a product ID, but the model also needs the product's current inventory level from an internal service. Where can this enrichment happen at serving time?",
+    "options": [
+     "In the training pipeline, which runs once a week.",
+     "In BigQuery, by joining the request with a static table.",
+     "In the endpoint's traffic split configuration.",
+     "In preprocessing, which can call external services for more data."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With custom inference routines, preprocessing can transform inputs and also call external services to get additional data before prediction.",
+    "distractor_rationales": [
+     "Weekly training does not enrich live requests.",
+     "A static table would not reflect current inventory.",
+     "Traffic splits route requests; they do not enrich them.",
+     ""
+    ],
+    "distractor_summary": "Enrich requests in preprocessing at serving time.",
+    "docLinks": [
+     {
+      "title": "Custom inference routines | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-prediction-routines"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-193",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Feature Store"
+    ],
+    "tags": [
+     "feature-store",
+     "online-serving",
+     "obj-4-2a"
+    ],
+    "question": "At prediction time, a fraud service has a customer ID and needs that customer's latest feature values from Agent Platform Feature Store. Which call fits?",
+    "options": [
+     "Fetch feature values from the feature view for that entity ID.",
+     "Run a BigQuery query against the source table for each request.",
+     "Read the latest export file from Cloud Storage for each request.",
+     "Call the model's training job to recompute the features."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Online serving fetches the latest feature values for an entity ID from a feature view, through the fetchFeatureValues method.",
+    "distractor_rationales": [
+     "",
+     "Per-request BigQuery queries are not low-latency online serving.",
+     "Export files are stale and slow to read per request.",
+     "Training jobs do not serve features."
+    ],
+    "distractor_summary": "Fetch online features from a feature view by entity ID.",
+    "docLinks": [
+     {
+      "title": "Serve features from online store | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/serve-feature-values"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-194",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Feature Store",
+     "BigQuery"
+    ],
+    "tags": [
+     "feature-store",
+     "data-semantics",
+     "obj-4-2a"
+    ],
+    "question": "A feature view's BigQuery source has several rows for the same entity ID, written over time, some with null values. What does Feature Store return for that entity when serving online?",
+    "options": [
+     "The first row ever written for the entity, nulls included.",
+     "The most recent non-null feature values, based on the feature timestamp.",
+     "An error, because entity IDs must be unique in every source.",
+     "The average of the numeric values across all of the rows."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "If multiple records share the same ID, Feature Store fetches the most recent non-null feature values, based on the feature_timestamp column.",
+    "distractor_rationales": [
+     "Serving uses the latest values, not the first.",
+     "",
+     "Multiple records per ID are handled when registered through feature groups.",
+     "Values are not averaged."
+    ],
+    "distractor_summary": "Online serving returns the latest non-null values by timestamp.",
+    "docLinks": [
+     {
+      "title": "Serve features from online store | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/serve-feature-values"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-195",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Feature Store"
+    ],
+    "tags": [
+     "feature-store",
+     "entity-ids",
+     "obj-4-2a"
+    ],
+    "question": "A feature view is keyed by both store ID and product ID, because features describe a product at a particular store. How does a client locate one feature record?",
+    "options": [
+     "By passing only the product ID and filtering the results in code.",
+     "By passing a SQL WHERE clause in the online request.",
+     "By specifying the values of both entity ID columns together.",
+     "By fetching every record and picking the right one client-side."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "If a feature view has multiple entity ID columns, you locate a record by specifying the values in those columns, which together form the unique entity ID.",
+    "distractor_rationales": [
+     "Product ID alone does not identify the record.",
+     "Online fetches take entity keys, not SQL.",
+     "",
+     "Fetching everything defeats low-latency serving."
+    ],
+    "distractor_summary": "Composite keys need all entity ID columns.",
+    "docLinks": [
+     {
+      "title": "Serve features from online store | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/serve-feature-values"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-196",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Feature Store",
+     "Bigtable"
+    ],
+    "tags": [
+     "feature-store",
+     "online-serving",
+     "obj-4-2a"
+    ],
+    "question": "A team must serve terabytes of feature data online with high data durability. Which Feature Store online serving type fits?",
+    "options": [
+     "A Memorystore cache kept in sync by hand.",
+     "A CSV file on each node, reloaded hourly.",
+     "Direct BigQuery reads for every prediction.",
+     "Bigtable online serving in Feature Store."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Bigtable online serving is suitable for large data volumes, on the order of terabytes, with high data durability.",
+    "distractor_rationales": [
+     "A hand-synced cache is not a managed Feature Store serving type.",
+     "Local CSV files are stale and unscalable.",
+     "Direct BigQuery reads are not designed for low-latency serving.",
+     ""
+    ],
+    "distractor_summary": "Bigtable online serving handles terabyte-scale features.",
+    "docLinks": [
+     {
+      "title": "Online serving types | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/online-serving-types"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-197",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Feature Store",
+     "BigQuery"
+    ],
+    "tags": [
+     "feature-store",
+     "consistency",
+     "obj-4-2a"
+    ],
+    "question": "How does Agent Platform Feature Store help keep the features used for training consistent with those used for online serving?",
+    "options": [
+     "Both use the same BigQuery source: offline for training, synced to serving.",
+     "It trains the model itself, so the features never need to be served.",
+     "It keeps a separate, hand-maintained copy of features for each model.",
+     "It converts all features to strings so that their types always match."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The BigQuery tables or views holding feature data form the offline store used for training data, and Feature Store serves the latest values from those sources online, so both use the same feature definitions.",
+    "distractor_rationales": [
+     "",
+     "Feature Store does not train models.",
+     "Separate hand-maintained copies cause inconsistency.",
+     "Converting types does not create consistency."
+    ],
+    "distractor_summary": "One BigQuery source feeds training and online serving.",
+    "docLinks": [
+     {
+      "title": "About Feature Store on Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-198",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Feature Store"
+    ],
+    "tags": [
+     "feature-store",
+     "resources",
+     "obj-4-2a"
+    ],
+    "question": "A platform engineer is planning serving capacity. Several models need different subsets of features from different BigQuery tables. How do online stores and feature views relate in this design?",
+    "options": [
+     "A feature view contains many online stores.",
+     "An online store can contain multiple feature views, each linked to a data source.",
+     "Online stores and feature views are two names for the same resource.",
+     "Feature views are only used for offline training data."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An online store is the serving cluster. An online store instance can contain multiple feature views, each associated with a feature data source and materialized to the online store.",
+    "distractor_rationales": [
+     "The relationship is the other way around.",
+     "",
+     "They are distinct resources.",
+     "Feature views exist to serve features online."
+    ],
+    "distractor_summary": "Online stores contain feature views.",
+    "docLinks": [
+     {
+      "title": "About Feature Store on Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-199",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "endpoints",
+     "dedicated",
+     "obj-4-2b"
+    ],
+    "question": "Why does the documentation recommend dedicated public endpoints over shared public endpoints for online inference?",
+    "options": [
+     "They are the only endpoints that can serve tuned Gemini models.",
+     "They require a VPC network and Private Service Connect.",
+     "They offer production isolation, larger payloads, and longer request timeouts.",
+     "They are free of charge for any amount of traffic."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A dedicated public endpoint is faster, provides production isolation, supports larger payload sizes and longer request timeouts, and isolates requests from other users' traffic.",
+    "distractor_rationales": [
+     "Tuned Gemini models can only be deployed to shared public endpoints.",
+     "Public endpoints don't require private networking.",
+     "",
+     "They are not free."
+    ],
+    "distractor_summary": "Dedicated public endpoints add isolation, bigger payloads, and longer timeouts.",
+    "docLinks": [
+     {
+      "title": "Choose an endpoint type | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-200",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Private Service Connect"
+    ],
+    "tags": [
+     "endpoints",
+     "private",
+     "obj-4-2b"
+    ],
+    "question": "An insurer's on-premises applications must call an online model privately, with requests and responses never crossing the public internet. Which endpoint type is recommended for production?",
+    "options": [
+     "A shared public endpoint with an API key.",
+     "A dedicated public endpoint behind a firewall rule.",
+     "A batch inference job triggered from on-premises.",
+     "A dedicated private endpoint using Private Service Connect."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Dedicated private endpoints using Private Service Connect provide secure, private communication between on-premises networks and Google Cloud and are recommended for production enterprise applications.",
+    "distractor_rationales": [
+     "Public endpoints are reachable over the internet.",
+     "A firewall does not make a public endpoint private.",
+     "Batch jobs do not serve online requests.",
+     ""
+    ],
+    "distractor_summary": "Use PSC dedicated private endpoints for private production access.",
+    "docLinks": [
+     {
+      "title": "Choose an endpoint type | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     },
+     {
+      "title": "Use dedicated private endpoints based on Private Service Connect for online inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/private-service-connect"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-201",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini",
+     "Agent Platform"
+    ],
+    "tags": [
+     "endpoints",
+     "tuned-gemini",
+     "obj-4-2b"
+    ],
+    "question": "A team tuned a Gemini model and wants to deploy it to a dedicated private endpoint for network isolation. What does the documentation say?",
+    "options": [
+     "Tuned Gemini models can only be deployed to shared public endpoints.",
+     "Tuned Gemini models can only be deployed to dedicated private endpoints.",
+     "Tuned Gemini models must be served on GKE.",
+     "Tuned Gemini models can only be used for batch inference."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The endpoint types documentation notes that tuned Gemini models can only be deployed to shared public endpoints.",
+    "distractor_rationales": [
+     "",
+     "This is the opposite of the documented restriction.",
+     "GKE is not required.",
+     "Online serving is supported on shared public endpoints."
+    ],
+    "distractor_summary": "Tuned Gemini models deploy to shared public endpoints.",
+    "docLinks": [
+     {
+      "title": "Choose an endpoint type | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-202",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "VPC"
+    ],
+    "tags": [
+     "endpoints",
+     "private-services-access",
+     "obj-4-2b"
+    ],
+    "question": "How do private endpoints based on private services access differ from dedicated private endpoints using Private Service Connect?",
+    "options": [
+     "Private services access endpoints are reachable from the public internet.",
+     "Private services access endpoints use a VPC Network Peering connection.",
+     "Private services access endpoints are only for batch inference.",
+     "There is no difference; the two names describe the same endpoint."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Private endpoints use private services access over a VPC Network Peering connection. Dedicated private endpoints use Private Service Connect and are the recommended option.",
+    "distractor_rationales": [
+     "Both types are private.",
+     "",
+     "Both are for online inference.",
+     "They use different networking mechanisms."
+    ],
+    "distractor_summary": "Private services access uses VPC peering; PSC is the recommended private option.",
+    "docLinks": [
+     {
+      "title": "Choose an endpoint type | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     },
+     {
+      "title": "Use private services access endpoints for online inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-203",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "endpoints",
+     "public",
+     "obj-4-2b"
+    ],
+    "question": "A startup's mobile app calls a model directly over the internet, and the team has no private network infrastructure. Which endpoint type is simplest?",
+    "options": [
+     "A private services access endpoint with VPC peering.",
+     "A dedicated private endpoint using Private Service Connect.",
+     "A public endpoint, which needs no private network infrastructure.",
+     "A batch inference job run once per app request."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Public endpoints can be accessed over the public internet and are easier to use because no private network infrastructure is required. Dedicated public endpoints are the recommended public option.",
+    "distractor_rationales": [
+     "VPC peering requires private network setup.",
+     "Private Service Connect also requires private networking.",
+     "",
+     "Batch jobs are not per-request serving."
+    ],
+    "distractor_summary": "Public endpoints need no private networking.",
+    "docLinks": [
+     {
+      "title": "Choose an endpoint type | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-204",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "endpoints",
+     "cost",
+     "co-hosting",
+     "obj-4-2b"
+    ],
+    "question": "A company serves 40 small regional models, each with sparse traffic. Each currently has its own VM, and most VMs are nearly idle. What reduces cost while keeping the models online?",
+    "options": [
+     "Undeploy most models and serve them only on weekends.",
+     "Merge all 40 models into one model by retraining on combined data.",
+     "Move every model to batch inference that runs once a day.",
+     "Co-host the models on shared VMs with a deployment resource pool."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Model co-hosting groups deployments in a DeploymentResourcePool that shares a VM. It works well when many deployed models have sparse traffic, improving utilization and cost.",
+    "distractor_rationales": [
+     "Undeploying breaks availability.",
+     "Merging models changes their behavior and needs retraining.",
+     "Daily batch jobs cannot serve online requests.",
+     ""
+    ],
+    "distractor_summary": "Co-host many sparse-traffic models on shared VMs.",
+    "docLinks": [
+     {
+      "title": "Share resources across deployments | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/model-co-hosting"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-205",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "hardware",
+     "gpu",
+     "cloud-run",
+     "obj-4-2c"
+    ],
+    "question": "A team wants to serve a small open LLM in a container on GPUs, fully managed, without reserving capacity or installing drivers. Which option fits?",
+    "options": [
+     "Cloud Run with GPU, which is fully managed and on demand.",
+     "A Compute Engine VM where the team installs drivers itself.",
+     "BigQuery ML with a remote model that runs on the warehouse.",
+     "A Workbench instance left running as the server."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "GPU on Cloud Run is fully managed, needs no extra drivers or libraries, and offers on-demand availability without reservations. It works well for AI inference such as LLMs.",
+    "distractor_rationales": [
+     "",
+     "Managing drivers on a VM is the work the team wants to avoid.",
+     "BigQuery ML does not serve containerized LLMs to apps.",
+     "Notebooks are not production servers."
+    ],
+    "distractor_summary": "Cloud Run GPUs offer managed, on-demand GPU serving.",
+    "docLinks": [
+     {
+      "title": "Configure GPU for Cloud Run services | Cloud Run",
+      "url": "https://docs.cloud.google.com/run/docs/configuring/services/gpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-206",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud TPU",
+     "Agent Platform"
+    ],
+    "tags": [
+     "hardware",
+     "tpu",
+     "obj-4-2c"
+    ],
+    "question": "A team serves a large language model on Agent Platform and wants TPUs for online inference to improve cost-efficiency. Is this supported?",
+    "options": [
+     "No; TPUs can be used only for training jobs.",
+     "Yes; models can be deployed to Cloud TPU VMs for online inference.",
+     "Only through BigQuery ML remote models that call TPUs.",
+     "Only on developer laptops with attached Edge TPUs."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "TPUs accelerate both training and inference, and Agent Platform supports deploying models to Cloud TPU VMs for online inference.",
+    "distractor_rationales": [
+     "TPUs also serve inference.",
+     "",
+     "BigQuery ML is not the path for this.",
+     "Laptop Edge TPUs are not Agent Platform serving."
+    ],
+    "distractor_summary": "Agent Platform can deploy models to Cloud TPUs for inference.",
+    "docLinks": [
+     {
+      "title": "Deploy a model to Cloud TPU VMs | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-207",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hardware",
+     "cpu",
+     "obj-4-2c"
+    ],
+    "question": "A small scikit-learn model receives a few requests per minute and answers in milliseconds on a CPU. Which serving hardware is the sensible default?",
+    "options": [
+     "A multi-GPU machine, just to be safe.",
+     "A TPU slice, for the lowest latency.",
+     "CPU-only machines of a modest size.",
+     "An edge device in the data center."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Small models with light traffic run efficiently on CPUs. Accelerators add cost without benefit when the model is small and fast already.",
+    "distractor_rationales": [
+     "GPUs add cost a small model does not need.",
+     "TPUs are for large, matrix-heavy models.",
+     "",
+     "Edge devices are for on-device inference."
+    ],
+    "distractor_summary": "Small, light-traffic models serve well on CPUs.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-208",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hardware",
+     "edge",
+     "obj-4-2c"
+    ],
+    "question": "A wearable device must detect falls within milliseconds, even with no network connection, and must protect sensor data privacy. Where should the model run?",
+    "options": [
+     "On a GPU endpoint in the nearest cloud region.",
+     "In a nightly batch inference job in the cloud.",
+     "In BigQuery ML, queried from the device.",
+     "On the device itself, as an edge model."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "When latency must be minimal, connectivity is unreliable, and data should stay on the device, the model runs at the edge on the device itself.",
+    "distractor_rationales": [
+     "A cloud endpoint needs a network and adds round-trip latency.",
+     "Nightly batch is far too late for fall detection.",
+     "Querying BigQuery needs connectivity.",
+     ""
+    ],
+    "distractor_summary": "Offline, millisecond, private inference runs at the edge.",
+    "docLinks": [],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-209",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "hardware",
+     "autoscaling",
+     "gpu",
+     "obj-4-2c"
+    ],
+    "question": "A GPU-backed endpoint uses default autoscaling. GPU usage is high, but CPU usage stays low. How does Agent Platform decide when to add replicas?",
+    "options": [
+     "It scales on CPU usage only, so any GPU saturation is ignored.",
+     "It never scales deployments that use GPUs automatically.",
+     "It scales on request count only and ignores any utilization.",
+     "It targets 60% of CPU or GPU usage, whichever is higher."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "For deployments with GPUs, default autoscaling adjusts replicas so that CPU or GPU usage, whichever is higher, matches a default 60% target. High GPU usage triggers scale-up even with low CPU.",
+    "distractor_rationales": [
+     "GPU usage is considered for GPU deployments.",
+     "GPU deployments autoscale.",
+     "The default is utilization-based.",
+     ""
+    ],
+    "distractor_summary": "GPU endpoints autoscale on the higher of CPU or GPU usage.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-210",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "autoscaling",
+     "obj-4-2d"
+    ],
+    "question": "A team wants an endpoint to run at least 2 replicas and scale up to 10 as traffic grows. How should the deployment be configured?",
+    "options": [
+     "Set minReplicaCount and maxReplicaCount both to 10.",
+     "Set minReplicaCount to 2 and maxReplicaCount to 10.",
+     "Set maxReplicaCount to 2 and minReplicaCount to 10.",
+     "Set only a machine type; replica counts cannot be configured."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Autoscaling is enabled by setting maxReplicaCount higher than minReplicaCount. The minimum is the floor and the maximum the ceiling.",
+    "distractor_rationales": [
+     "Equal counts give a fixed size, not autoscaling, and pay for 10 always.",
+     "",
+     "This reverses the floor and ceiling.",
+     "Replica counts are configurable."
+    ],
+    "distractor_summary": "Autoscale by setting max replicas above min replicas.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-211",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "autoscaling",
+     "quota",
+     "obj-4-2d"
+    ],
+    "question": "A project's endpoints normally run few replicas, yet deploying a new model fails with a serving quota error. Several existing deployments have a very high maxReplicaCount. What explains this?",
+    "options": [
+     "Quota is reserved by each model's maxReplicaCount, not by active replicas.",
+     "Quota is consumed only by the replicas that have failed health checks.",
+     "Quota errors mean that the new model's container image is too large.",
+     "Quota is shared with other customers who deploy in the same region."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Serving quota is reserved based on each deployed model's maxReplicaCount in the project and region, not on active replicas; billing follows active replicas. Lowering maxReplicaCount releases reserved quota.",
+    "distractor_rationales": [
+     "",
+     "Quota is not tied to failed health checks.",
+     "Image size is unrelated to serving quota.",
+     "Quota is per project and region."
+    ],
+    "distractor_summary": "maxReplicaCount reserves serving quota.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-212",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "autoscaling",
+     "scale-to-zero",
+     "obj-4-2d"
+    ],
+    "question": "Can a deployed model on Agent Platform scale down to zero replicas when it has no traffic?",
+    "options": [
+     "Yes, always; every deployment scales to zero replicas by default.",
+     "No; the minimum is 1 unless the Preview scale-to-zero option is used.",
+     "Only for batch inference jobs, which never use any replicas at all.",
+     "Only if the model has been deployed to a private endpoint instead."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Normally minReplicaCount must be at least 1, so a deployed model cannot scale to zero. With the Scale To Zero feature, in Preview, the minimum can be set to 0.",
+    "distractor_rationales": [
+     "The default minimum is 1.",
+     "",
+     "Batch inference is a different mechanism.",
+     "Endpoint type does not control scale to zero."
+    ],
+    "distractor_summary": "Scale-to-zero is a Preview option; the default minimum is 1.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-213",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "autoscaling",
+     "billing",
+     "obj-4-2d"
+    ],
+    "question": "For an autoscaled online deployment, what is the deployment billed on?",
+    "options": [
+     "The maximum replica count, at all times.",
+     "The number of requests only, with no compute charge.",
+     "The active replicas that are running.",
+     "A flat monthly fee per endpoint."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Billing is based on the active replicas that are running, while quota is reserved based on maxReplicaCount.",
+    "distractor_rationales": [
+     "The maximum affects quota, not billing.",
+     "Compute for replicas is billed.",
+     "",
+     "Billing is not a flat fee per endpoint."
+    ],
+    "distractor_summary": "Billing follows active replicas.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-214",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "autoscaling",
+     "deployment",
+     "obj-4-2d"
+    ],
+    "question": "A large model deployment needs 20 replicas, but capacity arrives slowly, and deployments keep timing out before all replicas are ready. The team would accept the deployment once 12 replicas are serving. What setting helps?",
+    "options": [
+     "Lower maxReplicaCount to 12 permanently.",
+     "Switch to batch inference so replicas are not needed.",
+     "Increase the model's container image size.",
+     "Set requiredReplicaCount to 12, below minReplicaCount of 20."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Setting requiredReplicaCount below minReplicaCount marks the deployment successful once the required number of replicas is reached, while deployment continues toward the minimum.",
+    "distractor_rationales": [
+     "Lowering the maximum caps capacity rather than easing the rollout.",
+     "Batch inference does not serve online traffic.",
+     "Image size is not the issue.",
+     ""
+    ],
+    "distractor_summary": "requiredReplicaCount allows partially successful deployments.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-215",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform",
+     "Compute Engine"
+    ],
+    "tags": [
+     "production-tuning",
+     "spot-vms",
+     "obj-4-2e"
+    ],
+    "question": "A team serves a non-critical internal model whose requests can be retried, and it wants to cut serving costs significantly. What option fits?",
+    "options": [
+     "Use Spot VMs for the inference deployment.",
+     "Use the largest GPU machine type available.",
+     "Use reservations to pay for unused capacity.",
+     "Use a dedicated endpoint for every request."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Spot VMs are discounted excess capacity that can be preempted. They suit fault-tolerant workloads that can withstand interruptions, reducing cost.",
+    "distractor_rationales": [
+     "",
+     "A bigger machine increases cost.",
+     "Reservations assure capacity at on-demand rates; they do not cut cost.",
+     "Endpoints are not created per request."
+    ],
+    "distractor_summary": "Spot VMs cut cost for fault-tolerant serving.",
+    "docLinks": [
+     {
+      "title": "Use Spot VMs with inference | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-spot-vms"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-216",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AutoML",
+     "Tabular Workflows"
+    ],
+    "tags": [
+     "production-tuning",
+     "distillation",
+     "obj-4-2e"
+    ],
+    "question": "A tabular AutoML ensemble meets quality targets but is too slow and large for the serving budget. Which End-to-End AutoML options address this?",
+    "options": [
+     "Increase the ensemble size to improve the model's robustness.",
+     "Use distillation or a smaller ensemble to cut size and latency.",
+     "Disable architecture search and add more input columns.",
+     "Train on a random 1% sample of the data to shrink the model."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Tabular Workflow for End-to-End AutoML lets you reduce model size and improve latency with distillation or by changing the ensemble size.",
+    "distractor_rationales": [
+     "A larger ensemble is slower and bigger.",
+     "",
+     "More columns do not reduce latency.",
+     "Tiny samples reduce quality unpredictably."
+    ],
+    "distractor_summary": "Distillation or a smaller ensemble reduces size and latency.",
+    "docLinks": [
+     {
+      "title": "Tabular Workflow for End-to-End AutoML | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tabular-data/tabular-workflows/e2e-automl"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-217",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "production-tuning",
+     "quantization",
+     "obj-4-2e"
+    ],
+    "question": "What does quantization do when optimizing a model for inference?",
+    "options": [
+     "It splits the model across more devices so it can be trained.",
+     "It adds more layers to the model to improve its accuracy.",
+     "It stores weights, activations, and KV cache at lower precision.",
+     "It encrypts the model weights while they are stored at rest."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Quantization reduces a model's memory footprint by converting weights, activations, and the key-value cache from high-precision floating point to lower-precision formats, which can improve inference efficiency.",
+    "distractor_rationales": [
+     "That describes model parallelism.",
+     "Adding layers increases size.",
+     "",
+     "Encryption is unrelated."
+    ],
+    "distractor_summary": "Quantization lowers precision to cut memory and cost.",
+    "docLinks": [
+     {
+      "title": "Overview of inference best practices on GKE | GKE AI/ML",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/best-practices/machine-learning/inference"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-218",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Platform",
+     "BigQuery"
+    ],
+    "tags": [
+     "production-tuning",
+     "precomputation",
+     "obj-4-2e"
+    ],
+    "question": "A product page calls a recommendation endpoint on every view, but recommendations for most products change only daily. Endpoint costs are high. What production design reduces load without hurting freshness?",
+    "options": [
+     "Call the endpoint twice per page view and average the results.",
+     "Precompute daily results in batch for lookup; call online only when needed.",
+     "Raise the endpoint's minimum replicas so each call returns faster.",
+     "Remove the recommendations from the product pages altogether."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When outputs change slowly, batch-precomputing them and serving them from storage avoids paying for an online call on every page view. Online inference remains for cases that need fresh results.",
+    "distractor_rationales": [
+     "Doubling calls doubles cost.",
+     "",
+     "More replicas raise cost.",
+     "Removing the feature loses its value."
+    ],
+    "distractor_summary": "Precompute slow-changing predictions in batch.",
+    "docLinks": [
+     {
+      "title": "Get batch inferences from a custom trained model | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions"
+     }
+    ],
+    "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pmle-219",
+    "exam": "Google Cloud Professional Machine Learning Engineer",
+    "exam_code": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "domain_number": 4,
+    "subdomain": "4.2 Scaling online model serving",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform"
+    ],
+    "tags": [
+     "production-tuning",
+     "sizing",
+     "obj-4-2e"
+    ],
+    "question": "Before launch, a team must choose a machine type and minimum replica count for an online model expected to handle a known peak request rate. What is the sound approach?",
+    "options": [
+     "Pick the largest machine available and set minimum replicas to the maximum.",
+     "Pick the cheapest machine and rely on retries during peaks.",
+     "Copy the settings from an unrelated model in another team.",
+     "Load test to measure throughput per replica, then size machines and replicas from that."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Measuring each replica's throughput and latency under load gives the data to choose machine types and replica counts that meet the peak, with autoscaling covering variation.",
+    "distractor_rationales": [
+     "Maximum everything wastes money.",
+     "Retries add latency and failures at peak.",
+     "Unrelated models have different performance profiles.",
+     ""
+    ],
+    "distractor_summary": "Size serving from measured throughput per replica.",
+    "docLinks": [
+     {
+      "title": "Scale inference nodes by using autoscaling | Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
      }
     ],
     "examGuideVersion": "Professional Machine Learning Engineer exam guide as of June 1, 2026 (official PDF, read 2026-11-29)",
