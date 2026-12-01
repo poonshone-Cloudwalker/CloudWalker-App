@@ -4,7 +4,9 @@ p=json.load(open(pack))
 L=[f'# {title}','','All drafts (`origin: generated-practice`, `reviewStatus: draft`). Bold = correct answer.','']
 for q in p['content']['questions']:
     if not (lo<=q['id']<=hi): continue
-    obj=[t for t in q['tags'] if t.startswith('obj-')][0][4:]; obj=obj[0]+'.'+obj[2:].replace('-','')
+    sk=[t for t in q['tags'] if t.startswith('skill-')]
+    if sk: obj='Skill '+sk[0][6:].replace('-','.')
+    else: obj=[t for t in q['tags'] if t.startswith('obj-')][0][4:]; obj=obj[0]+'.'+obj[2:].replace('-','')
     L.append(f"## {q['id']} · {obj} · {q['question_type']} · {q['difficulty']}"); L.append(q['question']); L.append('')
     for i,o in enumerate(q['options']):
         c=i==q['correct_index']
