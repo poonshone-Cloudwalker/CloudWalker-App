@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "6e43f37314c62b4812c463d4d6bad8edf6735b0a3cef6a813cbb4cc3fa095ce8"
+  "value": "6bda17c4d88a88951b6e7eb3f937a06e79668e05a248466311966e6b7b2164d3"
  },
  "content": {
   "exams": [],
@@ -1457,6 +1457,1331 @@
      "Cabling doesn't affect credentials."
     ],
     "distractor_summary": "Change default passwords before deployment.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-235",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "shared-responsibility",
+     "paas",
+     "obj-3-1"
+    ],
+    "question": "A company moves a database to a platform-as-a-service (PaaS) offering. Who is typically responsible for patching the database engine and its operating system?",
+    "options": [
+     "The customer, exactly as it was on premises.",
+     "The provider, while the customer still secures its data, accounts, and access settings.",
+     "Neither, because PaaS databases never need patching.",
+     "The customer's internet service provider, through its network contract."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "In PaaS, the provider manages the underlying platform, including the operating system and database engine. The customer remains responsible for its data, identities, and how the service is configured.",
+    "distractor_rationales": [
+     "On premises the customer patches everything, but PaaS shifts that layer to the provider.",
+     "",
+     "All software needs patching; PaaS changes who does it.",
+     "An ISP has no role in patching the platform."
+    ],
+    "distractor_summary": "In PaaS the provider patches the platform; the customer secures data and access.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-236",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "iac",
+     "secrets",
+     "obj-3-1"
+    ],
+    "question": "A code review finds a cloud database password written in plain text inside the infrastructure-as-code templates in the team's Git repository. What is the main risk, and the right fix?",
+    "options": [
+     "Anyone with repository access can read it; reference the secret from a secrets manager instead.",
+     "The templates will deploy more slowly; split them into smaller files.",
+     "The password may be too long for the template engine; shorten it to eight characters.",
+     "Git will reject the commit; store the templates on a shared drive instead."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Secrets in IaC templates are exposed to everyone with repository access and stay in version history. Templates should reference secrets held in a secrets manager or vault.",
+    "distractor_rationales": [
+     "",
+     "Speed isn't the problem.",
+     "Shortening the password weakens it.",
+     "Git accepts the commit, and a shared drive doesn't fix the exposure."
+    ],
+    "distractor_summary": "Keep secrets out of IaC templates.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-237",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "ics",
+     "scada",
+     "obj-3-1"
+    ],
+    "question": "Why do industrial control systems and SCADA environments usually prioritize availability and safety over confidentiality?",
+    "options": [
+     "Because ICS data is always public, so confidentiality has little value there.",
+     "Because ICS devices can never be connected to any kind of network at all.",
+     "Because downtime can halt physical processes and endanger people's safety.",
+     "Because regulators forbid encrypting any traffic on industrial networks."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "ICS and SCADA systems control physical processes such as power, water, and manufacturing. Outages or unsafe behavior have physical and safety consequences, so availability and safety come first, which also makes patching and scanning harder.",
+    "distractor_rationales": [
+     "ICS data can still be sensitive.",
+     "Many are networked; that's why they need protection.",
+     "",
+     "There's no such blanket rule."
+    ],
+    "distractor_summary": "ICS puts availability and safety first.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-238",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "centralized",
+     "decentralized",
+     "obj-3-1"
+    ],
+    "question": "What is a key security trade-off of a centralized architecture compared with a decentralized one?",
+    "options": [
+     "Centralized designs remove every single point of failure from the system.",
+     "Centralized designs ease consistent control but create a single point of failure.",
+     "Decentralized designs make policies much easier to apply in a consistent way.",
+     "Decentralized designs need no logging or monitoring of any kind at all."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Centralization simplifies consistent management, monitoring, and policy, but concentrates risk in one place. Decentralization spreads risk but makes consistent control harder.",
+    "distractor_rationales": [
+     "Centralization tends to create a single point of failure.",
+     "",
+     "Consistency is harder when control is spread out.",
+     "Every architecture needs monitoring."
+    ],
+    "distractor_summary": "Centralization helps consistency but concentrates risk.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-239",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Firewall"
+    ],
+    "tags": [
+     "screened-subnet",
+     "zones",
+     "obj-3-2"
+    ],
+    "question": "A company hosts a public website that must be reachable from the internet, plus an internal HR database that must never be. Where should the web server be placed?",
+    "options": [
+     "On the internal network, next to the HR database.",
+     "On the same VLAN as employee workstations.",
+     "Directly on the internet, with no firewall in front of it.",
+     "In a screened subnet between the internet and the internal network."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A screened subnet (DMZ) holds internet-facing services. Firewalls control traffic from the internet to the DMZ and from the DMZ to the internal network, limiting what a compromised web server can reach.",
+    "distractor_rationales": [
+     "A compromised web server there could reach the database.",
+     "Workstations shouldn't share a segment with public services.",
+     "An unprotected server is easily attacked.",
+     ""
+    ],
+    "distractor_summary": "Put public-facing servers in a screened subnet.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-240",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "proxy",
+     "reverse-proxy",
+     "obj-3-2"
+    ],
+    "question": "What does a reverse proxy do in an enterprise network?",
+    "options": [
+     "It accepts inbound client requests and forwards them to internal servers, hiding those servers.",
+     "It sends employees' outbound web requests to the internet and filters the sites they visit.",
+     "It assigns IP addresses to devices when they join the network.",
+     "It translates domain names into IP addresses for internal clients."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A reverse proxy sits in front of servers, accepting inbound requests and passing them on, which hides the servers and can add TLS termination, caching, and filtering. A forward proxy handles clients' outbound requests.",
+    "distractor_rationales": [
+     "",
+     "That describes a forward proxy.",
+     "That describes DHCP.",
+     "That describes DNS."
+    ],
+    "distractor_summary": "A reverse proxy fronts inbound requests to servers.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-241",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Firewall"
+    ],
+    "tags": [
+     "layer-4",
+     "layer-7",
+     "obj-3-2"
+    ],
+    "question": "A rule must block uploads to a specific file-sharing site while allowing other HTTPS sites. Why can't a Layer 4 firewall alone enforce this?",
+    "options": [
+     "Layer 4 firewalls can't filter traffic by TCP or UDP port number at all.",
+     "Layer 4 firewalls can only block traffic that starts inside the network.",
+     "They see addresses and ports, not the application or content in the session.",
+     "Layer 4 firewalls work only with UDP traffic and ignore every TCP session."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A Layer 4 firewall decides on IP addresses, protocols, and ports. Telling one HTTPS site or action from another needs Layer 7 inspection of the application, as an NGFW or proxy provides.",
+    "distractor_rationales": [
+     "Port filtering is exactly what Layer 4 does.",
+     "Layer 4 rules apply in either direction.",
+     "",
+     "Layer 4 firewalls handle TCP and UDP."
+    ],
+    "distractor_summary": "Application-aware rules need Layer 7 inspection.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-242",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "UTM"
+    ],
+    "tags": [
+     "utm",
+     "obj-3-2"
+    ],
+    "question": "A small business wants firewalling, intrusion prevention, antivirus, and web filtering in one device that a single administrator can manage. What fits?",
+    "options": [
+     "A load balancer for the web servers",
+     "A jump server for administrators",
+     "A network tap on the core switch",
+     "A unified threat management appliance"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A UTM appliance combines several security functions, such as firewall, IPS, antivirus, and content filtering, in one device, which suits small organizations, though it can become a bottleneck or single point of failure.",
+    "distractor_rationales": [
+     "A load balancer spreads traffic across servers.",
+     "A jump server is a hardened host for administration.",
+     "A tap copies traffic for monitoring.",
+     ""
+    ],
+    "distractor_summary": "A UTM combines several security functions.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-243",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "security-zones",
+     "attack-surface",
+     "obj-3-2"
+    ],
+    "question": "A company is deciding where to place a database that stores customer records. Where should it go?",
+    "options": [
+     "The most restricted internal zone, reachable only from systems that need it.",
+     "The screened subnet, so that customers can reach the database directly.",
+     "The guest Wi-Fi network, so that it is isolated from all employee devices.",
+     "Any zone at all, since strong database passwords give enough protection."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Sensitive data should sit in a highly restricted zone, with access limited to the application tier that needs it. That reduces the attack surface and follows least privilege.",
+    "distractor_rationales": [
+     "",
+     "The DMZ is for internet-facing services, not sensitive data stores.",
+     "Guest networks are untrusted.",
+     "Passwords alone aren't enough; network placement adds defense in depth."
+    ],
+    "distractor_summary": "Put sensitive data in the most restricted zone.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-244",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "DLP"
+    ],
+    "tags": [
+     "data-types",
+     "obj-3-3"
+    ],
+    "question": "Why is non-human-readable data, such as a barcode or a binary file, still a data protection concern?",
+    "options": [
+     "Because it can only ever be stored without encryption.",
+     "Because it can still hold sensitive data that tools decode.",
+     "Because it is always classified as public information.",
+     "Because it can't be backed up like other kinds of data."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Non-human-readable formats, such as barcodes, QR codes, or binary data, can still contain sensitive information. They need the same protection, and some tools, such as DLP, may need to decode them to inspect them.",
+    "distractor_rationales": [
+     "It can be encrypted.",
+     "",
+     "Its classification depends on content, not format.",
+     "It can be backed up."
+    ],
+    "distractor_summary": "Machine-readable formats can still hold sensitive data.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-245",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "data-at-rest",
+     "encryption",
+     "obj-3-3"
+    ],
+    "question": "A laptop with full-disk encryption is stolen while powered off. Which data state does the encryption protect in this case?",
+    "options": [
+     "Data in transit",
+     "Data in use",
+     "Data at rest",
+     "Data in motion"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Full-disk encryption protects data at rest, the data stored on the drive while it isn't being used.",
+    "distractor_rationales": [
+     "Data in transit is moving across a network.",
+     "Data in use is being processed in memory.",
+     "",
+     "Data in motion is another name for data in transit."
+    ],
+    "distractor_summary": "Full-disk encryption protects data at rest.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-246",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "data-states",
+     "fde-limits",
+     "obj-3-3"
+    ],
+    "question": "An employee's laptop has full-disk encryption. While the employee is logged in, malware copies customer files and uploads them over HTTPS. Why didn't full-disk encryption stop this?",
+    "options": [
+     "Because full-disk encryption works only on servers and never on laptops.",
+     "Because HTTPS uploads automatically switch off full-disk encryption.",
+     "Because the malware first had to break the disk's encryption key.",
+     "Because the disk is unlocked while the user is logged in."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Full-disk encryption protects data at rest when the device is off or locked. Once the user is logged in, the disk is unlocked, so processes, including malware, read files normally. Other controls, such as EDR and DLP, are needed.",
+    "distractor_rationales": [
+     "It works on laptops.",
+     "HTTPS doesn't affect disk encryption.",
+     "No key was broken; the disk was already unlocked.",
+     ""
+    ],
+    "distractor_summary": "FDE doesn't protect data while the system is unlocked.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-247",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "permission-restrictions",
+     "obj-3-3"
+    ],
+    "question": "A shared drive holds salary spreadsheets that only HR should open, but every employee currently has read access. Which data protection method fixes this most directly?",
+    "options": [
+     "Restricting permissions on the folder to the HR group.",
+     "Compressing the spreadsheets to make them smaller.",
+     "Hashing the spreadsheets so they can't be changed.",
+     "Moving the spreadsheets to a different file format."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Permission restrictions, such as file and folder access control lists, limit who can read data. Limiting the folder to the HR group fixes the overexposure.",
+    "distractor_rationales": [
+     "",
+     "Compression doesn't restrict access.",
+     "Hashing detects changes; it doesn't prevent reading.",
+     "File format doesn't control access."
+    ],
+    "distractor_summary": "Restrict permissions to the people who need the data.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-248",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "sites",
+     "cold-site",
+     "obj-3-4"
+    ],
+    "question": "Which recovery site is the cheapest to maintain but takes the longest to bring into operation?",
+    "options": [
+     "A hot site",
+     "A warm site",
+     "A mirrored site",
+     "A cold site"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A cold site provides space and basic utilities but little or no equipment or data. It's the cheapest option but takes the longest to make operational.",
+    "distractor_rationales": [
+     "A hot site is ready almost immediately but costs the most.",
+     "A warm site is partly equipped and sits between the two.",
+     "A mirrored site is effectively a hot site.",
+     ""
+    ],
+    "distractor_summary": "Cold sites are cheap but slow to activate.",
+    "docLinks": [
+     {
+      "title": "SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems | CSRC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+     },
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-249",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "platform-diversity",
+     "obj-3-4"
+    ],
+    "question": "A critical vulnerability in one firewall vendor's operating system could take down every firewall in the company at once. Which resilience strategy reduces this risk?",
+    "options": [
+     "Platform diversity, using more than one vendor for critical layers.",
+     "Buying more firewalls from the same vendor to add extra capacity.",
+     "Moving all of the firewalls into the same data center for control.",
+     "Turning off automatic updates on every firewall to avoid changes."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Platform diversity uses different vendors, technologies, or operating systems so one flaw or failure doesn't affect every component at once.",
+    "distractor_rationales": [
+     "",
+     "More of the same platform shares the same flaw.",
+     "Concentrating equipment adds risk.",
+     "Disabling updates leaves flaws unpatched."
+    ],
+    "distractor_summary": "Platform diversity limits the impact of one flaw.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-250",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "backups",
+     "journaling",
+     "obj-3-4"
+    ],
+    "question": "A database must be recoverable to the exact transaction before a failure, but full backups run only nightly. Which backup technique allows this?",
+    "options": [
+     "Taking a single snapshot of the database each night",
+     "Replicating the data to a second site once a week",
+     "Journaling every change so it can be replayed after a restore",
+     "Copying the backup files to removable media every month"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Journaling records each change as it happens. After restoring the last full backup, the journal can be replayed up to the moment before the failure.",
+    "distractor_rationales": [
+     "A nightly snapshot loses the day's changes.",
+     "Weekly replication loses even more.",
+     "",
+     "Monthly media copies don't capture recent transactions."
+    ],
+    "distractor_summary": "Journaling enables recovery up to the last change.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-251",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "testing",
+     "parallel-processing",
+     "obj-3-4"
+    ],
+    "question": "A bank wants to test its recovery site by running real workloads there at the same time as production and comparing the results, without interrupting production. Which test is this?",
+    "options": [
+     "A tabletop exercise",
+     "Parallel processing",
+     "A full failover test",
+     "A walkthrough review"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Parallel processing runs workloads on the recovery systems alongside production and compares the outputs. It verifies the recovery site without disrupting live operations.",
+    "distractor_rationales": [
+     "A tabletop exercise is a discussion, with nothing actually run.",
+     "",
+     "A failover test moves production to the recovery site, which carries disruption risk.",
+     "A walkthrough reviews plans without running systems."
+    ],
+    "distractor_summary": "Parallel processing tests recovery without disrupting production.",
+    "docLinks": [
+     {
+      "title": "SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems | CSRC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+     },
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-252",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "domain_number": 3,
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "multi-cloud",
+     "obj-3-4"
+    ],
+    "question": "A company's entire customer platform ran in one cloud provider's region, and a regional outage took it offline for a day. Leadership wants to avoid depending on any single provider. What should it consider?",
+    "options": [
+     "Moving everything to a single on-premises server.",
+     "Buying a larger instance size in the same region.",
+     "Disabling monitoring to reduce dependence on the provider's tools.",
+     "A multi-cloud design that can run critical services on more than one provider."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A multi-cloud design avoids depending on one provider, so a provider-wide or regional outage doesn't take all critical services down. It adds cost and complexity that must be weighed.",
+    "distractor_rationales": [
+     "One server is a bigger single point of failure.",
+     "Bigger instances don't help when the region is down.",
+     "Monitoring doesn't cause outages.",
+     ""
+    ],
+    "distractor_summary": "Multi-cloud reduces dependence on one provider.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-253",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "secure-baselines",
+     "obj-4-1"
+    ],
+    "question": "A company built a secure baseline for its web servers two years ago. Since then, new OS versions and threats have appeared, but the baseline has never changed. Which baseline activity is missing?",
+    "options": [
+     "Establishing the baseline for the very first time",
+     "Maintaining the baseline by reviewing and updating it",
+     "Deploying the baseline to the existing web servers",
+     "Deleting the baseline once the servers have been built"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Secure baselines must be established, deployed, and maintained. Maintenance means reviewing and updating them as software, threats, and benchmarks change.",
+    "distractor_rationales": [
+     "It was established two years ago.",
+     "",
+     "Deployment happened; the baseline is just outdated.",
+     "Baselines are needed for checking drift and building new servers."
+    ],
+    "distractor_summary": "Baselines must be maintained, not just created.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-254",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "wireless",
+     "wpa3",
+     "sae",
+     "obj-4-1"
+    ],
+    "question": "What does WPA3-Personal's Simultaneous Authentication of Equals (SAE) improve over WPA2-Personal's pre-shared key handshake?",
+    "options": [
+     "It removes the need for any password on the network.",
+     "It lets every user sign in with their own directory credentials.",
+     "It resists offline dictionary attacks on a captured handshake.",
+     "It encrypts traffic only between access points, not clients."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SAE replaces the WPA2-PSK four-way handshake exchange that attackers could capture and attack offline. With SAE, each guess requires interacting with the network, which resists offline dictionary attacks.",
+    "distractor_rationales": [
+     "WPA3-Personal still uses a passphrase.",
+     "Per-user directory credentials come from WPA3-Enterprise with 802.1X.",
+     "",
+     "It protects client traffic."
+    ],
+    "distractor_summary": "SAE resists offline guessing of the Wi-Fi passphrase.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-255",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "application-security",
+     "code-signing",
+     "obj-4-1"
+    ],
+    "question": "Why does a software vendor sign its installer with a code signing certificate?",
+    "options": [
+     "To let users verify the publisher and that the code is unaltered.",
+     "To make the installer run noticeably faster on users' computers.",
+     "To stop anyone from copying the installer to another computer.",
+     "To encrypt the installer's source code so it can't be read."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Code signing lets users and operating systems verify the publisher and confirm the code hasn't been modified since it was signed.",
+    "distractor_rationales": [
+     "",
+     "Signing doesn't affect speed.",
+     "Signing doesn't prevent copying.",
+     "Signing doesn't encrypt anything."
+    ],
+    "distractor_summary": "Code signing proves origin and integrity.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-256",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "application-security",
+     "input-validation",
+     "obj-4-1"
+    ],
+    "question": "Which application security practice is the most direct defense against injection attacks, such as SQL injection, at the point where data enters the application?",
+    "options": [
+     "Running the application on a faster, larger server",
+     "Logging every request sent to the database server",
+     "Disabling HTTPS for internal application requests",
+     "Server-side input validation and parameterized queries"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Server-side input validation rejects malformed input, and parameterized queries keep data separate from SQL commands. Together they stop most injection attacks.",
+    "distractor_rationales": [
+     "Speed doesn't stop injection.",
+     "Logging records attacks but doesn't prevent them.",
+     "Removing HTTPS weakens security.",
+     ""
+    ],
+    "distractor_summary": "Validate input on the server and parameterize queries.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-257",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.2 Explain the security implications of hardware, software, and data asset management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "disposal",
+     "degaussing",
+     "obj-4-2"
+    ],
+    "question": "A company plans to degauss a batch of retired solid-state drives before recycling them. Why is this a problem?",
+    "options": [
+     "Degaussing solid-state drives is illegal in most countries.",
+     "Degaussing makes the solid-state drives too heavy to recycle.",
+     "Degaussing uses magnetism, so it doesn't reliably erase flash.",
+     "Degaussing encrypts the stored data instead of removing it."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Degaussing disrupts magnetic media. SSDs store data in flash memory, so degaussing doesn't reliably sanitize them; they need methods such as cryptographic erase or physical destruction.",
+    "distractor_rationales": [
+     "It isn't illegal; it's ineffective.",
+     "Weight isn't affected.",
+     "",
+     "Degaussing doesn't encrypt anything."
+    ],
+    "distractor_summary": "Degaussing doesn't sanitize flash-based SSDs.",
+    "docLinks": [
+     {
+      "title": "SP 800-88 Rev. 2, Guidelines for Media Sanitization | CSRC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+     },
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-258",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.2 Explain the security implications of hardware, software, and data asset management",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "ownership",
+     "classification",
+     "obj-4-2"
+    ],
+    "question": "Why should every hardware and software asset have an assigned owner and a classification?",
+    "options": [
+     "So the asset can be depreciated faster for tax purposes each year.",
+     "So someone is accountable, and protections match its sensitivity.",
+     "So the asset no longer needs any patching or monitoring afterward.",
+     "So the asset can move between departments without any approval."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An owner is accountable for the asset, and classification shows how sensitive or critical it is, which determines the protection, monitoring, and handling it needs.",
+    "distractor_rationales": [
+     "Tax treatment isn't the security purpose.",
+     "",
+     "Owned assets still need patching.",
+     "Ownership adds accountability for such moves."
+    ],
+    "distractor_summary": "Owners and classifications drive asset protection.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-259",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.2 Explain the security implications of hardware, software, and data asset management",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "inventory",
+     "software",
+     "obj-4-2"
+    ],
+    "question": "A critical vulnerability is announced in a remote-access tool. The security team can't say which of 3,000 endpoints have it installed, which delays the response by days. What would have prevented the delay?",
+    "options": [
+     "A larger help desk team to visit each endpoint in person",
+     "An accurate, regularly updated software inventory",
+     "A longer and more complex password policy for all users",
+     "A new next-generation firewall at the network perimeter"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An up-to-date software inventory, kept through enumeration and tracking tools, shows exactly where a vulnerable product is installed, so the response can start immediately.",
+    "distractor_rationales": [
+     "Visiting endpoints is slow and doesn't scale.",
+     "",
+     "Passwords don't show installed software.",
+     "A firewall doesn't show installed software."
+    ],
+    "distractor_summary": "Software inventory speeds vulnerability response.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-260",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.3 Explain activities associated with vulnerability management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "cve",
+     "cvss",
+     "obj-4-3"
+    ],
+    "question": "What is the difference between a CVE entry and a CVSS score?",
+    "options": [
+     "A CVE is a patch; CVSS is a scanning tool.",
+     "A CVE scores severity; CVSS identifies the vulnerability.",
+     "A CVE lists threat actors; CVSS lists affected vendors.",
+     "A CVE identifies a specific vulnerability; CVSS rates its severity."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A CVE gives a publicly known vulnerability a unique identifier. CVSS is a scoring system that rates its severity, typically on a scale from 0 to 10.",
+    "distractor_rationales": [
+     "Neither is a patch or a tool.",
+     "That reverses the two.",
+     "Neither is a list of actors or vendors.",
+     ""
+    ],
+    "distractor_summary": "CVE identifies; CVSS scores.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-261",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.3 Explain activities associated with vulnerability management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "false-negative",
+     "obj-4-3"
+    ],
+    "question": "A vulnerability scan reports a server as clean, but a penetration tester later exploits a known flaw on it. What did the scan produce?",
+    "options": [
+     "A false negative",
+     "A false positive",
+     "A true positive",
+     "A true negative"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A false negative means the scanner failed to report a vulnerability that exists. It is more dangerous than a false positive, because it gives false confidence.",
+    "distractor_rationales": [
+     "",
+     "A false positive reports a flaw that doesn't exist.",
+     "A true positive would have reported the flaw.",
+     "A true negative would mean the server really was clean."
+    ],
+    "distractor_summary": "Missing a real vulnerability is a false negative.",
+    "docLinks": [
+     {
+      "title": "SP 800-115, Technical Guide to Information Security Testing and Assessment | CSRC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+     },
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-262",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.3 Explain activities associated with vulnerability management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "threat-feeds",
+     "osint",
+     "obj-4-3"
+    ],
+    "question": "A security team wants early warning when attackers begin actively exploiting a vulnerability in software it uses, so it can raise that item's priority. Which source helps most?",
+    "options": [
+     "The company's internal organization chart",
+     "Last year's external audit report",
+     "Threat intelligence feeds, including OSINT",
+     "The software vendor's marketing brochure"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Threat feeds and open-source intelligence report which vulnerabilities are being actively exploited, which helps prioritize remediation beyond the base severity score.",
+    "distractor_rationales": [
+     "An org chart says nothing about exploitation.",
+     "An old audit is out of date.",
+     "",
+     "Marketing material doesn't track exploitation."
+    ],
+    "distractor_summary": "Threat feeds show active exploitation for prioritization.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-263",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.4 Explain security alerting and monitoring concepts and tools",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "SNMP"
+    ],
+    "tags": [
+     "snmp-traps",
+     "obj-4-4"
+    ],
+    "question": "How does an SNMP trap differ from regular SNMP polling?",
+    "options": [
+     "A trap is sent only once a year, while polling is continuous.",
+     "A trap is a message the device sends on its own when an event occurs.",
+     "A trap encrypts the device's configuration, while polling doesn't.",
+     "A trap blocks traffic, while polling only observes it."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With polling, the management station asks devices for data on a schedule. A trap is an unsolicited message a device sends to the manager when a specific event or threshold occurs.",
+    "distractor_rationales": [
+     "Traps are sent whenever events occur.",
+     "",
+     "Traps are notifications, not encryption.",
+     "Neither blocks traffic."
+    ],
+    "distractor_summary": "Devices send traps on their own when events occur.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-264",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.4 Explain security alerting and monitoring concepts and tools",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "SIEM"
+    ],
+    "tags": [
+     "archiving",
+     "log-retention",
+     "obj-4-4"
+    ],
+    "question": "Why do organizations archive security logs beyond what the SIEM keeps searchable day to day?",
+    "options": [
+     "Because archived logs replace the need for real-time alerting.",
+     "Because archiving makes the SIEM's correlation rules run faster.",
+     "Because archived logs are automatically deleted after a week.",
+     "Because later investigations and compliance may need older logs."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Breaches are often discovered long after they began, and regulations may require keeping logs for set periods. Archiving keeps older logs available for investigations and compliance at lower cost.",
+    "distractor_rationales": [
+     "Real-time alerting is still needed.",
+     "Archiving isn't about correlation speed.",
+     "Archives exist to keep logs longer.",
+     ""
+    ],
+    "distractor_summary": "Archive logs for later investigations and compliance.",
+    "docLinks": [
+     {
+      "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+     }
+    ],
+    "examGuideVersion": "CompTIA Security+ V7 (SY0-701) exam objectives summary, comptia.org (read 2026-11-30)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "comptia-secplus-265",
+    "exam": "CompTIA Security+ (SY0-701)",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "domain_number": 4,
+    "subdomain": "4.4 Explain security alerting and monitoring concepts and tools",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "EDR"
+    ],
+    "tags": [
+     "alert-response",
+     "quarantine",
+     "obj-4-4"
+    ],
+    "question": "An endpoint agent alerts that a downloaded file matches a known ransomware signature. Which automated alert response best limits harm while preserving the file for analysis?",
+    "options": [
+     "Quarantining the file in an isolated location",
+     "Deleting the alert and taking no action on the file",
+     "Emailing the file to all staff as a warning",
+     "Rebooting every server in the data center"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Quarantine moves the suspicious file to an isolated location where it can't run, while keeping it available for analysis.",
+    "distractor_rationales": [
+     "",
+     "Ignoring the alert leaves the threat active.",
+     "Sending malware to everyone spreads it.",
+     "Mass reboots are disruptive and don't address the file."
+    ],
+    "distractor_summary": "Quarantine contains a threat and keeps it for analysis.",
     "docLinks": [
      {
       "title": "Security+ Certification V7 (Retiring Version) | CompTIA",
