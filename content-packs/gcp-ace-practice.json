@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "8075c9649917ec3d4ecc9b571553bad28e53465be9c2507f9fc19029f7ad97c5"
+  "value": "f42173b1c17e81f6452865a6d382d09d0a72416ecf6f4c72afdce34b2de4003c"
  },
  "content": {
   "exams": [],
@@ -1109,6 +1109,1145 @@
      {
       "title": "Application Design Center overview | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/application-design-center/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-226",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "view-instances",
+     "obj-4-1b"
+    ],
+    "question": "An engineer wants a quick list of only the VMs that are currently running in the project, across all zones. Which command fits?",
+    "options": [
+     "gcloud compute instances list --filter=\"status=RUNNING\"",
+     "gcloud compute zones list --filter=\"status=RUNNING\"",
+     "gcloud compute images list --filter=\"status=RUNNING\"",
+     "gcloud compute disks list --filter=\"status=RUNNING\""
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud compute instances list` lists VMs across zones, and a filter on status narrows it to running instances.",
+    "distractor_rationales": [
+     "",
+     "That lists zones, not VMs.",
+     "That lists images.",
+     "That lists disks."
+    ],
+    "distractor_summary": "Filter instances list by status to see running VMs.",
+    "docLinks": [
+     {
+      "title": "Compute Engine instances | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-227",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "machine-images",
+     "snapshots",
+     "obj-4-1c"
+    ],
+    "question": "A team must back up a VM with three attached disks, including its configuration, metadata, and permissions, in one resource. What is the right choice compared with disk snapshots?",
+    "options": [
+     "Three standard snapshots, since snapshots also capture VM metadata",
+     "A custom image, since images capture multiple disks",
+     "An instance template, since templates store disk data",
+     "A machine image, which stores the configuration and data from multiple disks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A machine image stores all the configuration, metadata, permissions, and data from multiple disks of an instance. Standard snapshots back up a single disk's data.",
+    "distractor_rationales": [
+     "Snapshots capture one disk's data, not VM configuration.",
+     "Custom images capture a single disk.",
+     "Instance templates don't store disk data.",
+     ""
+    ],
+    "distractor_summary": "Machine images capture a whole multi-disk VM.",
+    "docLinks": [
+     {
+      "title": "Machine images | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/machine-images"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-228",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "snapshots",
+     "instant-snapshots",
+     "obj-4-1c"
+    ],
+    "question": "Why shouldn't an instant snapshot be relied on as the only backup of a disk?",
+    "options": [
+     "Because instant snapshots can't be restored to a disk at all",
+     "Because instant snapshots are stored only on offline tape",
+     "Because they last only until the source disk is deleted",
+     "Because instant snapshots cost more than any other backup"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Instant snapshots are deleted when the source disk is deleted. Standard and archive snapshots are kept independently of the source disk.",
+    "distractor_rationales": [
+     "They can be restored quickly.",
+     "They aren't stored on tape.",
+     "",
+     "Cost isn't the main issue."
+    ],
+    "distractor_summary": "Instant snapshots don't outlive the source disk.",
+    "docLinks": [
+     {
+      "title": "About archive and standard disk snapshots | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/disks/snapshots"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-229",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "snapshots",
+     "archive",
+     "obj-4-1c"
+    ],
+    "question": "A compliance rule requires keeping disk backups for seven years, and they'll almost never be restored. Which snapshot type fits best?",
+    "options": [
+     "Archive snapshots",
+     "Instant snapshots",
+     "A running copy of the VM",
+     "A larger boot disk"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Archive snapshots cost less and suit long-term retention for compliance and audit when access is rare.",
+    "distractor_rationales": [
+     "",
+     "Instant snapshots don't outlive the source disk.",
+     "A running VM is costly and isn't a backup.",
+     "Disk size isn't a backup."
+    ],
+    "distractor_summary": "Archive snapshots suit long-term, rarely used backups.",
+    "docLinks": [
+     {
+      "title": "About archive and standard disk snapshots | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/disks/snapshots"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-230",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "gpus",
+     "obj-4-1m"
+    ],
+    "question": "An engineer wants to change the number of GPUs attached to an existing VM. What must happen first?",
+    "options": [
+     "The VM's boot disk must be deleted",
+     "The VM must be stopped before its GPU configuration is edited",
+     "The VM's project must be moved to a new folder",
+     "Nothing; GPUs can be changed while the VM keeps running"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "To change the number of GPUs on an instance, you stop it and then edit its configuration.",
+    "distractor_rationales": [
+     "The boot disk is kept.",
+     "",
+     "Folder moves don't affect GPUs.",
+     "The VM must be stopped first."
+    ],
+    "distractor_summary": "Stop a VM before changing its GPUs.",
+    "docLinks": [
+     {
+      "title": "Add or remove GPUs | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/gpus/add-remove-gpus"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-231",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "remote-access",
+     "windows",
+     "obj-4-1a"
+    ],
+    "question": "An administrator needs to connect to a new Windows Server VM with Remote Desktop but has no credentials yet. What should they do?",
+    "options": [
+     "Use OS Login SSH keys to sign in over RDP",
+     "Reboot the VM into Windows safe mode first",
+     "Generate a Windows password for a user",
+     "Attach a GPU so that RDP is enabled"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "For Windows VMs, you can generate a password for a user account and then connect with Remote Desktop.",
+    "distractor_rationales": [
+     "SSH keys aren't used for RDP sign-in.",
+     "Safe mode doesn't create credentials.",
+     "",
+     "GPUs are unrelated to RDP access."
+    ],
+    "distractor_summary": "Generate a Windows password, then use RDP.",
+    "docLinks": [
+     {
+      "title": "Manage accounts and credentials on Windows VMs | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances/windows/generating-credentials"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-232",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "images",
+     "deprecation",
+     "obj-4-1c"
+    ],
+    "question": "A security team publishes a hardened image each month in an image family. A flaw is found in last month's image, and teams must stop creating VMs from it. What should the team do?",
+    "options": [
+     "Delete every VM that has ever used the image",
+     "Rename the image family each month",
+     "Copy the image into every project",
+     "Set the flawed image's state to deprecated or obsolete"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Image deprecation states let you warn about or block the use of an outdated image, while the image family continues to point users to the newest image.",
+    "distractor_rationales": [
+     "Deleting every VM is disruptive and unnecessary.",
+     "Renaming families breaks automation.",
+     "Copying spreads the flawed image.",
+     ""
+    ],
+    "distractor_summary": "Deprecate outdated images to steer users away.",
+    "docLinks": [
+     {
+      "title": "Image management best practices | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/images/image-management-best-practices"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-233",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine",
+     "IAM"
+    ],
+    "tags": [
+     "images",
+     "sharing",
+     "obj-4-1c"
+    ],
+    "question": "A central team keeps hardened images in project `img-prod`. Application teams in other projects must create VMs from them without being able to change them. What should be granted?",
+    "options": [
+     "Compute Image User on the images",
+     "Compute Storage Admin on img-prod",
+     "Project Owner on the img-prod project",
+     "Editor on every application project"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The Compute Image User role lets users list, read, and use images in their requests without other permissions on them.",
+    "distractor_rationales": [
+     "",
+     "Storage Admin allows creating and deleting images.",
+     "Owner grants far too much.",
+     "Editor on their own projects doesn't grant use of img-prod images."
+    ],
+    "distractor_summary": "Compute Image User shares images read-only.",
+    "docLinks": [
+     {
+      "title": "Manage access to custom images | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/images/managing-access-custom-images"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-234",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "inventory",
+     "kubectl",
+     "obj-4-2d"
+    ],
+    "question": "Which command lists the nodes in the GKE cluster that kubectl is currently configured to use?",
+    "options": [
+     "gcloud compute zones list",
+     "kubectl get nodes",
+     "gcloud services list",
+     "kubectl config view --raw"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`kubectl get nodes` lists the cluster's nodes and their status.",
+    "distractor_rationales": [
+     "That lists zones.",
+     "",
+     "That lists enabled APIs.",
+     "That shows kubeconfig settings, not nodes."
+    ],
+    "distractor_summary": "kubectl get nodes lists cluster nodes.",
+    "docLinks": [
+     {
+      "title": "Install kubectl and configure cluster access | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-235",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "inventory",
+     "services",
+     "obj-4-2d"
+    ],
+    "question": "An engineer exposed a Deployment with a LoadBalancer Service and wants to find its external IP address. Which command shows it?",
+    "options": [
+     "kubectl get pods",
+     "kubectl get nodes",
+     "kubectl get configmaps",
+     "kubectl get services"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`kubectl get services` lists Services, including the external IP of a LoadBalancer Service.",
+    "distractor_rationales": [
+     "Pods don't show the load balancer's IP.",
+     "Node IPs aren't the Service's external IP.",
+     "ConfigMaps hold configuration data.",
+     ""
+    ],
+    "distractor_summary": "kubectl get services shows external IPs.",
+    "docLinks": [
+     {
+      "title": "Install kubectl and configure cluster access | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-236",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "obj-4-2f"
+    ],
+    "question": "A GKE Standard cluster needs a second group of nodes with a different machine type for a new workload. What should the engineer do?",
+    "options": [
+     "Create a new node pool with the required machine type",
+     "Delete the cluster and create a new one",
+     "Change the machine type of the control plane",
+     "Add more Pods to the default node pool"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Node pools are groups of nodes with the same configuration. Adding a node pool lets a cluster run nodes with different machine types.",
+    "distractor_rationales": [
+     "",
+     "Recreating the cluster is unnecessary.",
+     "The control plane is Google-managed.",
+     "More Pods don't change machine types."
+    ],
+    "distractor_summary": "Add a node pool for a different machine type.",
+    "docLinks": [
+     {
+      "title": "Add and manage node pools | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pools"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-237",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "autoscaling",
+     "obj-4-2f"
+    ],
+    "question": "A node pool should grow when Pods can't be scheduled for lack of capacity, and shrink when nodes are underused, staying between 2 and 10 nodes. What should be configured?",
+    "options": [
+     "A HorizontalPodAutoscaler with 2 to 10 replicas",
+     "A fixed node count of 10 on the node pool",
+     "Cluster autoscaler on the pool, min 2 and max 10",
+     "A larger machine type for every node in the pool"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The cluster autoscaler adds and removes nodes in a node pool based on Pod scheduling needs, within the configured minimum and maximum.",
+    "distractor_rationales": [
+     "HPA scales Pods, not nodes.",
+     "A fixed count doesn't scale.",
+     "",
+     "Bigger machines don't add autoscaling."
+    ],
+    "distractor_summary": "Cluster autoscaler scales node pools within limits.",
+    "docLinks": [
+     {
+      "title": "About GKE cluster autoscaling | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-238",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "delete",
+     "obj-4-2f"
+    ],
+    "question": "What happens to running Pods when a node pool is deleted from a GKE cluster?",
+    "options": [
+     "They keep running on the deleted nodes indefinitely",
+     "They are live-migrated with no restart at all",
+     "They are converted into Compute Engine VMs",
+     "Nodes are drained and Pods rescheduled elsewhere"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Deleting a node pool drains and removes its nodes. Pods managed by controllers are rescheduled onto other nodes if there is capacity.",
+    "distractor_rationales": [
+     "The nodes are removed.",
+     "Pods are restarted elsewhere, not live-migrated.",
+     "Pods aren't converted to VMs.",
+     ""
+    ],
+    "distractor_summary": "Deleting a node pool drains its nodes.",
+    "docLinks": [
+     {
+      "title": "Add and manage node pools | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pools"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-239",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "GKE Autopilot"
+    ],
+    "tags": [
+     "autopilot",
+     "resource-requests",
+     "obj-4-2i"
+    ],
+    "question": "In GKE Autopilot, what happens if a Pod specification doesn't set CPU and memory requests?",
+    "options": [
+     "The Pod is rejected and never runs",
+     "Autopilot applies default requests",
+     "The Pod gets a whole node to itself",
+     "The Pod runs with no resources at all"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Autopilot applies default values to Pods that don't specify requests, and enforces minimum and maximum values, so setting requests deliberately keeps workloads efficient.",
+    "distractor_rationales": [
+     "Autopilot applies defaults rather than rejecting.",
+     "",
+     "Pods don't get whole nodes by default.",
+     "Pods always get some resources."
+    ],
+    "distractor_summary": "Autopilot applies default requests when none are set.",
+    "docLinks": [
+     {
+      "title": "Resource requests in Autopilot | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-240",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "hpa",
+     "vpa",
+     "obj-4-2h"
+    ],
+    "question": "A team wants both horizontal and vertical Pod autoscaling on a Deployment. What does GKE advise against?",
+    "options": [
+     "Using HPA on custom metrics while VPA adjusts requests",
+     "Standard HPA and VPA together on CPU or memory",
+     "Using a HorizontalPodAutoscaler on a Deployment",
+     "Running VPA in recommendation-only mode"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Unless you use specific supported combinations, you shouldn't use standard HPA together with standard VPA on CPU or memory, because they conflict. HPA on other metrics, or multidimensional autoscaling, can be combined.",
+    "distractor_rationales": [
+     "That combination is allowed.",
+     "",
+     "HPA works on Deployments.",
+     "Recommendation mode doesn't change Pods."
+    ],
+    "distractor_summary": "Don't combine standard HPA and VPA on CPU or memory.",
+    "docLinks": [
+     {
+      "title": "Horizontal Pod autoscaling | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-241",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "gateway",
+     "obj-4-2k"
+    ],
+    "question": "On GKE, a team wants to send 90% of HTTP traffic to version 1 of a service and 10% to version 2, managed declaratively. What should it use?",
+    "options": [
+     "Two clusters behind different DNS names",
+     "A NodePort Service opened on each node",
+     "A Gateway HTTPRoute with weighted backends",
+     "A larger node pool reserved for version 2"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "With the Gateway API, an HTTPRoute can split traffic across backend Services by weight, such as 90/10.",
+    "distractor_rationales": [
+     "Separate clusters don't split traffic by percentage.",
+     "NodePort doesn't split traffic by weight.",
+     "",
+     "Node pool size doesn't route traffic."
+    ],
+    "distractor_summary": "Gateway HTTPRoute weights split traffic.",
+    "docLinks": [
+     {
+      "title": "Deploying Gateways | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/deploying-gateways"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-242",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "troubleshooting",
+     "image-pull",
+     "obj-4-2e"
+    ],
+    "question": "A new Pod is stuck in ImagePullBackOff. What is the best first step to find the cause?",
+    "options": [
+     "Delete the cluster and recreate it from scratch",
+     "Increase the size of the node pool right away",
+     "Restart Cloud Shell and try the deployment again",
+     "Run kubectl describe pod and read the events"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`kubectl describe pod` shows events with the exact image pull error, such as a wrong image path or missing permissions on the registry.",
+    "distractor_rationales": [
+     "Recreating the cluster won't fix the cause.",
+     "More nodes don't fix pull errors.",
+     "Cloud Shell isn't involved.",
+     ""
+    ],
+    "distractor_summary": "Describe the Pod to see the pull error.",
+    "docLinks": [
+     {
+      "title": "Troubleshoot image pulls | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/image-pulls"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-243",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "revisions",
+     "obj-4-3a"
+    ],
+    "question": "What happens when you change the configuration of a Cloud Run service, such as an environment variable?",
+    "options": [
+     "The running revision is edited in place",
+     "The service is deleted and recreated",
+     "A new, immutable revision is created",
+     "Nothing changes until the project is restarted"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Deploying to a Cloud Run service or changing its configuration creates a new, immutable revision.",
+    "distractor_rationales": [
+     "Revisions are immutable.",
+     "The service is kept.",
+     "",
+     "Projects aren't restarted."
+    ],
+    "distractor_summary": "Config changes create new immutable revisions.",
+    "docLinks": [
+     {
+      "title": "Manage revisions | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/managing/revisions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-244",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "revisions",
+     "obj-4-3a"
+    ],
+    "question": "Before rolling back, an on-call engineer needs every revision of the Cloud Run service `checkout`. Which command lists them?",
+    "options": [
+     "gcloud run revisions list --service=checkout",
+     "gcloud compute instances list --filter=checkout",
+     "gcloud services list --enabled",
+     "kubectl get pods"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud run revisions list` lists a service's revisions.",
+    "distractor_rationales": [
+     "",
+     "That lists VMs.",
+     "That lists APIs.",
+     "kubectl is for GKE."
+    ],
+    "distractor_summary": "List revisions with gcloud run revisions list.",
+    "docLinks": [
+     {
+      "title": "Manage revisions | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/managing/revisions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-245",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run functions"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "functions",
+     "obj-4-3b"
+    ],
+    "question": "A team deploys a Cloud Run function and wants to test a new version on a tag URL without sending it live traffic. How?",
+    "options": [
+     "Functions can't use revisions, so create a second project",
+     "Deploy with --no-traffic and a tag, the same as for a service",
+     "Edit the live function's code in place",
+     "Use a Compute Engine instance group"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Run functions deploy as Cloud Run services with revisions, so you can deploy with `--no-traffic` and `--tag` and test the tagged URL.",
+    "distractor_rationales": [
+     "Functions do use revisions.",
+     "",
+     "Code can't be edited in place.",
+     "Instance groups aren't involved."
+    ],
+    "distractor_summary": "Functions support no-traffic tagged deploys.",
+    "docLinks": [
+     {
+      "title": "Rollbacks, gradual rollouts, and traffic migration | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-246",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "autoscaling",
+     "min-instances",
+     "obj-4-3c"
+    ],
+    "question": "What tradeoff does setting minimum instances above zero on a Cloud Run service involve?",
+    "options": [
+     "It removes all request limits but blocks scaling up",
+     "It disables revisions and traffic splitting",
+     "It reduces cold starts, but idle instances are kept and billed",
+     "It makes the service private to the project"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Minimum instances keep instances ready to serve, which reduces cold-start latency, but those instances incur cost even when idle.",
+    "distractor_rationales": [
+     "Services still scale up.",
+     "Revisions still work.",
+     "",
+     "Access settings are separate."
+    ],
+    "distractor_summary": "Min instances trade cost for fewer cold starts.",
+    "docLinks": [
+     {
+      "title": "Set minimum instances for services | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/configuring/min-instances"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-247",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "obj-4-3b"
+    ],
+    "question": "After a new revision fails, which command sends all traffic back to the previous revision `pay-00041`?",
+    "options": [
+     "gcloud run services delete pay --region=REGION --quiet",
+     "gcloud run deploy pay --no-traffic --image=IMAGE_URL",
+     "gcloud run revisions delete pay-00041 --region=REGION",
+     "gcloud run services update-traffic pay --to-revisions=pay-00041=100"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`gcloud run services update-traffic` with `--to-revisions=REVISION=100` routes all traffic to that revision.",
+    "distractor_rationales": [
+     "Deleting the service causes an outage.",
+     "--no-traffic deploys a new revision.",
+     "Deleting the good revision is wrong.",
+     ""
+    ],
+    "distractor_summary": "update-traffic rolls back to a known revision.",
+    "docLinks": [
+     {
+      "title": "Rollbacks, gradual rollouts, and traffic migration | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-248",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Runtime"
+    ],
+    "tags": [
+     "agent-runtime",
+     "deploy",
+     "obj-4-7a"
+    ],
+    "question": "A developer has an agent's container image in Artifact Registry and wants it running remotely to handle requests. Where can it be deployed directly?",
+    "options": [
+     "Agent Runtime on Agent Platform",
+     "A Cloud Storage static website",
+     "Cloud DNS as a TXT record",
+     "A Cloud Billing export dataset"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Agent Runtime deploys agents to handle requests remotely, from sources including local files, a Dockerfile, or a container image in Artifact Registry.",
+    "distractor_rationales": [
+     "",
+     "Static websites can't run agents.",
+     "DNS records don't run code.",
+     "Billing datasets hold cost data."
+    ],
+    "distractor_summary": "Agent Runtime can deploy agents from container images.",
+    "docLinks": [
+     {
+      "title": "Deploy an agent | Gemini Enterprise Agent Platform | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-249",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery",
+     "Colab Enterprise"
+    ],
+    "tags": [
+     "notebooks",
+     "obj-4-7b"
+    ],
+    "question": "What do Colab Enterprise notebooks in BigQuery let analysts do?",
+    "options": [
+     "Only run single SQL queries with no other code at all",
+     "Combine SQL, Python, text, and charts in one notebook",
+     "Create and manage VPC firewall rules for the project",
+     "Create billing accounts and link projects to them"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Colab Enterprise notebooks in BigQuery combine SQL queries with Python code, rich text, and visualizations for end-to-end data science workflows.",
+    "distractor_rationales": [
+     "Notebooks go beyond single SQL queries.",
+     "",
+     "Firewall rules aren't managed in notebooks.",
+     "Billing accounts aren't created in notebooks."
+    ],
+    "distractor_summary": "BigQuery notebooks combine SQL, Python, and visuals.",
+    "docLinks": [
+     {
+      "title": "Notebooks and programmatic analysis tools | BigQuery | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/bigquery/docs/notebooks-introduction"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-250",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Workstations"
+    ],
+    "tags": [
+     "developer-environments",
+     "obj-4-7c"
+    ],
+    "question": "A platform team wants every developer to get the same secure, preconfigured development environment without installing tools locally. What should it set up?",
+    "options": [
+     "A shared laptop that developers take turns using",
+     "A wiki page listing tools to install by hand",
+     "Cloud Workstations with a workstation configuration",
+     "One large VM that every developer uses as root"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Workstations provides managed development environments. A workstation configuration defines the environment reproducibly for every developer.",
+    "distractor_rationales": [
+     "Shared laptops don't scale or stay secure.",
+     "Manual installs drift and vary.",
+     "",
+     "Shared root access is insecure."
+    ],
+    "distractor_summary": "Workstation configurations standardize dev environments.",
+    "docLinks": [
+     {
+      "title": "Cloud Workstations overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/workstations/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-251",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Workstations"
+    ],
+    "tags": [
+     "developer-environments",
+     "updates",
+     "obj-4-7c"
+    ],
+    "question": "The platform team updates a Cloud Workstations configuration with a new tool version. When do developers' workstations pick up the change?",
+    "options": [
+     "Only after each developer reinstalls their laptop",
+     "Never; existing workstations keep the old setup",
+     "Only when the project moves to a new folder",
+     "The next time that each workstation starts"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Updates to a workstation configuration automatically apply to workstations the next time they start.",
+    "distractor_rationales": [
+     "Laptops aren't involved.",
+     "Changes do apply.",
+     "Folder moves are unrelated.",
+     ""
+    ],
+    "distractor_summary": "Config updates apply at the next workstation start.",
+    "docLinks": [
+     {
+      "title": "Cloud Workstations overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/workstations/docs/overview"
      }
     ],
     "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
