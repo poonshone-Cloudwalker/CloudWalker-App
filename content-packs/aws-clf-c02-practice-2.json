@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "df6b0a659d6001d7d16fb3b72620496a54fc043f43c40149c662cd4922a4c608"
+  "value": "1fcd1eb524372a425da260547913c7f18e5be8d3d17372f31fd3aa8a238cc91c"
  },
  "content": {
   "exams": [
@@ -1560,6 +1560,1319 @@
      {
       "title": "Integrating AWS Health with other systems using the AWS Health API",
       "url": "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-237",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "shared-responsibility",
+     "abstracted-services",
+     "skill-2-1-3"
+    ],
+    "question": "For abstracted services such as Amazon S3 and Amazon DynamoDB, which layers does AWS operate on the customer's behalf?",
+    "options": [
+     "The infrastructure, operating system and platform",
+     "The customer's data classification and encryption choices",
+     "The IAM permissions on the customer's buckets and tables",
+     "The customer's decisions about who may read each object"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "For abstracted services such as S3 and DynamoDB, AWS operates the infrastructure layer, the operating system and platforms. Customers manage their data, including encryption options, classify their assets and use IAM to apply permissions.",
+    "distractor_rationales": [
+     "",
+     "Data classification and encryption choices stay with the customer.",
+     "Customers apply permissions with IAM.",
+     "Access decisions about the customer's data are the customer's."
+    ],
+    "distractor_summary": "For abstracted services, AWS runs everything below the data.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-238",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "shared-responsibility",
+     "ec2",
+     "skill-2-1-2"
+    ],
+    "question": "A company runs its application on Amazon EC2. Which tasks are the company's responsibility?",
+    "options": [
+     "Replacing failed disks in the host servers",
+     "Patching the guest OS and configuring security groups",
+     "Maintaining the hypervisor that runs the instances",
+     "Securing the network cables between data centres"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "EC2 is infrastructure as a service. The customer manages the guest operating system, including updates and security patches, the software it installs, and the security groups on each instance.",
+    "distractor_rationales": [
+     "Host hardware is AWS's responsibility.",
+     "",
+     "The virtualisation layer is AWS's responsibility.",
+     "Physical networking is AWS's responsibility."
+    ],
+    "distractor_summary": "On EC2, the guest OS and security groups are yours.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-239",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "shared-controls",
+     "patch-management",
+     "skill-2-1-4"
+    ],
+    "question": "Patch management is a shared control. What does that mean?",
+    "options": [
+     "AWS patches everything, including customer applications",
+     "Customers patch everything, including AWS hardware",
+     "AWS patches its infrastructure; customers patch guest OS and apps",
+     "Neither party patches, because cloud resources never need it"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Shared controls apply to both layers. For patch management, AWS fixes flaws in the infrastructure, and customers patch their guest operating systems and applications.",
+    "distractor_rationales": [
+     "AWS doesn't patch customers' own applications.",
+     "Customers have no access to AWS hardware.",
+     "",
+     "All software needs patching."
+    ],
+    "distractor_summary": "Shared controls are split by layer.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-240",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon RDS"
+    ],
+    "tags": [
+     "shared-responsibility",
+     "service-choice",
+     "skill-2-1-5"
+    ],
+    "question": "A team is comparing where to run parts of a web app: Amazon EC2, AWS Lambda, AWS Fargate and Amazon S3. With which option does the team remain responsible for patching the operating system?",
+    "options": [
+     "AWS Lambda functions",
+     "AWS Fargate tasks",
+     "Amazon S3 static hosting",
+     "Amazon EC2 instances"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "EC2 is infrastructure as a service, so the customer manages the guest operating system, including security patches. With Lambda and Fargate, AWS manages the underlying servers and operating system.",
+    "distractor_rationales": [
+     "AWS manages the operating system for Lambda.",
+     "Fargate runs containers without customers managing servers or their OS.",
+     "S3 is an abstracted service, and it can't run the API's server code.",
+     ""
+    ],
+    "distractor_summary": "Responsibility shifts with the service: on EC2 you patch the OS.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     },
+     {
+      "title": "Security in AWS Lambda - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-241",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "shared-responsibility",
+     "serverless",
+     "skill-2-1-5"
+    ],
+    "question": "Compared with running code on Amazon EC2, what does the customer no longer manage when using AWS Lambda?",
+    "options": [
+     "The operating system and servers that run the code",
+     "The function code and its dependencies",
+     "The IAM permissions granted to the function",
+     "The data the function reads and writes"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With Lambda, AWS manages the infrastructure, operating system and runtime environment. The customer remains responsible for the function code, its permissions and its data.",
+    "distractor_rationales": [
+     "",
+     "Customers still own and secure their code.",
+     "Customers still define the function's permissions.",
+     "Customers still protect their data."
+    ],
+    "distractor_summary": "With Lambda, AWS runs the OS and servers.",
+    "docLinks": [
+     {
+      "title": "Security in AWS Lambda - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-242",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.1 Understand the AWS shared responsibility model.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "inherited-controls",
+     "skill-2-1-1"
+    ],
+    "question": "Which type of control does a customer fully inherit from AWS?",
+    "options": [
+     "Configuring encryption for its own data",
+     "Physical and environmental controls",
+     "Training its own employees on security",
+     "Managing passwords for its own users"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Inherited controls are those a customer fully inherits from AWS, such as physical and environmental controls in AWS facilities.",
+    "distractor_rationales": [
+     "Encryption choices for customer data are the customer's.",
+     "",
+     "Training is shared: each party trains its own staff.",
+     "User passwords are managed by the customer."
+    ],
+    "distractor_summary": "Physical and environmental controls are inherited.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-243",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Artifact"
+    ],
+    "tags": [
+     "artifact",
+     "agreements",
+     "skill-2-2-1"
+    ],
+    "question": "A healthcare company needs to review and accept an agreement with AWS that covers all the accounts in its organization. Where can it do this?",
+    "options": [
+     "AWS Trusted Advisor",
+     "AWS Config",
+     "AWS Artifact",
+     "Amazon Inspector"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Besides compliance reports, AWS Artifact lets customers review, accept and track agreements with AWS, for one account or for multiple accounts in an organization.",
+    "distractor_rationales": [
+     "Trusted Advisor gives best-practice recommendations.",
+     "Config records resource configurations.",
+     "",
+     "Inspector scans for vulnerabilities."
+    ],
+    "distractor_summary": "Agreements with AWS are managed in Artifact.",
+    "docLinks": [
+     {
+      "title": "What is AWS Artifact? - AWS Artifact",
+      "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-244",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "compliance-scope",
+     "skill-2-2-6"
+    ],
+    "question": "Before using a service to process regulated data, a team wants to know whether that service is included in a specific compliance programme's assessment. Where should it look?",
+    "options": [
+     "AWS Services in Scope by Compliance Program",
+     "The AWS Pricing Calculator estimate page",
+     "The AWS Health Dashboard event list",
+     "The Amazon EC2 instance types reference"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Compliance scope varies by service. The AWS Services in Scope by Compliance Program page lists which services are included in each programme's assessment.",
+    "distractor_rationales": [
+     "",
+     "Pricing Calculator estimates costs.",
+     "The Health Dashboard reports service events.",
+     "Instance types don't show compliance scope."
+    ],
+    "distractor_summary": "Check per-service compliance scope before use.",
+    "docLinks": [
+     {
+      "title": "AWS Services in Scope by Compliance Program",
+      "url": "https://aws.amazon.com/compliance/services-in-scope/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-245",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "data-residency",
+     "skill-2-2-2"
+    ],
+    "question": "A German bank must keep customer data stored in Germany. How does AWS help it meet this requirement?",
+    "options": [
+     "AWS copies all data to every Region automatically",
+     "The customer chooses the Region where data is stored",
+     "AWS stores all data in the United States by default",
+     "Data residency can't be controlled in the cloud"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Customers choose the AWS Region where their content is stored, so they can keep data in a Region in a particular country to meet residency requirements.",
+    "distractor_rationales": [
+     "AWS doesn't replicate customer data across Regions unless the customer sets it up.",
+     "",
+     "Data stays in the Region the customer chooses.",
+     "Region choice gives control over where data is stored."
+    ],
+    "distractor_summary": "Choose the Region to control where data lives.",
+    "docLinks": [
+     {
+      "title": "Global infrastructure - Overview of Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-246",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon GuardDuty"
+    ],
+    "tags": [
+     "guardduty",
+     "threat-detection",
+     "skill-2-2-3"
+    ],
+    "question": "Which service continuously analyses AWS logs and data sources, using threat intelligence and machine learning, to detect suspicious activity such as compromised credentials?",
+    "options": [
+     "AWS Artifact",
+     "AWS Budgets",
+     "Amazon GuardDuty",
+     "AWS Pricing Calculator"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon GuardDuty is a threat detection service that continuously monitors AWS data sources and logs, using threat intelligence feeds and ML models to identify suspicious and potentially malicious activity.",
+    "distractor_rationales": [
+     "Artifact provides compliance documents.",
+     "Budgets tracks spending.",
+     "",
+     "Pricing Calculator estimates costs."
+    ],
+    "distractor_summary": "Threat detection from logs is GuardDuty.",
+    "docLinks": [
+     {
+      "title": "What is Amazon GuardDuty? - Amazon GuardDuty",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-247",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Inspector"
+    ],
+    "tags": [
+     "inspector",
+     "vulnerability-scanning",
+     "skill-2-2-3"
+    ],
+    "question": "A company wants automated, continual scanning of its EC2 instances and container images for software vulnerabilities and unintended network exposure. Which service fits?",
+    "options": [
+     "AWS Artifact",
+     "AWS Budgets",
+     "Amazon CloudFront",
+     "Amazon Inspector"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Amazon Inspector automatically discovers workloads such as EC2 instances and container images and continually scans them for software vulnerabilities and unintended network exposure.",
+    "distractor_rationales": [
+     "Artifact provides compliance documents.",
+     "Budgets tracks spending.",
+     "CloudFront delivers content.",
+     ""
+    ],
+    "distractor_summary": "Vulnerability scanning of workloads is Amazon Inspector.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Inspector? - Amazon Inspector",
+      "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-248",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Certificate Manager"
+    ],
+    "tags": [
+     "encryption-in-transit",
+     "tls",
+     "skill-2-2-4"
+    ],
+    "question": "Which option protects data in transit between users' browsers and a website on AWS?",
+    "options": [
+     "TLS with a certificate from AWS Certificate Manager",
+     "Encrypting the website's EBS volumes with KMS",
+     "Turning on S3 versioning for the site's static files",
+     "Moving the website to a larger compute instance"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Encryption in transit uses protocols such as TLS. AWS Certificate Manager provisions and manages the TLS certificates that websites use for HTTPS.",
+    "distractor_rationales": [
+     "",
+     "EBS encryption protects data at rest, not in transit.",
+     "Versioning keeps object versions; it doesn't encrypt traffic.",
+     "Instance size doesn't encrypt anything."
+    ],
+    "distractor_summary": "In transit means TLS.",
+    "docLinks": [
+     {
+      "title": "What is AWS Certificate Manager? - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-249",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS KMS"
+    ],
+    "tags": [
+     "encryption-at-rest",
+     "kms",
+     "skill-2-2-4"
+    ],
+    "question": "A company must encrypt data at rest with keys it controls, rotate those keys, and keep an audit record of every time a key is used. Which approach fits?",
+    "options": [
+     "Encrypt data with TLS certificates only",
+     "Use AWS KMS keys, with key use logged in AWS CloudTrail",
+     "Store the keys in a text file on each server",
+     "Rely on security groups to protect the stored data"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS KMS lets customers create and control encryption keys used by AWS services. KMS supports key rotation, and use of keys is recorded in AWS CloudTrail for auditing.",
+    "distractor_rationales": [
+     "TLS protects data in transit, not at rest.",
+     "",
+     "Keys in text files are insecure and unaudited.",
+     "Security groups filter traffic; they don't encrypt data."
+    ],
+    "distractor_summary": "Controlled, audited keys at rest: KMS with CloudTrail.",
+    "docLinks": [
+     {
+      "title": "AWS Key Management Service - AWS Key Management Service",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+     },
+     {
+      "title": "What Is AWS CloudTrail? - AWS CloudTrail",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-250",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "access-reports",
+     "last-accessed",
+     "skill-2-2-5"
+    ],
+    "question": "Which IAM feature shows when identities last used each service, so administrators can remove permissions nobody uses?",
+    "options": [
+     "AWS Pricing Calculator estimates",
+     "Amazon CloudWatch dashboards",
+     "IAM last accessed information",
+     "AWS Artifact reports"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "IAM provides last accessed information for identities and policies. It helps identify unused permissions so they can be removed, supporting least privilege.",
+    "distractor_rationales": [
+     "Pricing Calculator estimates costs.",
+     "CloudWatch dashboards show metrics, not unused permissions.",
+     "",
+     "Artifact provides AWS compliance documents."
+    ],
+    "distractor_summary": "Find unused permissions with last accessed information.",
+    "docLinks": [
+     {
+      "title": "Refine permissions in AWS using last accessed information - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-251",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand AWS Cloud security, governance, and compliance concepts.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Config"
+    ],
+    "tags": [
+     "config",
+     "governance",
+     "skill-2-2-5"
+    ],
+    "question": "An auditor asks what a security group's inbound rules looked like last Tuesday and when they changed. Which service answers this most directly?",
+    "options": [
+     "Amazon CloudWatch metrics",
+     "AWS Pricing Calculator",
+     "AWS Trusted Advisor checks",
+     "AWS Config resource history"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "AWS Config records configuration changes to resources over time, so you can see a resource's configuration at a past point and its change history. CloudTrail shows the API call that made a change; CloudWatch shows metrics.",
+    "distractor_rationales": [
+     "CloudWatch metrics measure performance, not configuration history.",
+     "Pricing Calculator estimates costs.",
+     "Trusted Advisor checks current best practices, not history.",
+     ""
+    ],
+    "distractor_summary": "Past configurations and changes: AWS Config.",
+    "docLinks": [
+     {
+      "title": "What Is AWS Config? - AWS Config",
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-252",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "root-user",
+     "skill-2-3-4"
+    ],
+    "question": "Which task can be performed only by signing in as the AWS account root user?",
+    "options": [
+     "Closing the AWS account",
+     "Launching an EC2 instance",
+     "Creating an S3 bucket",
+     "Viewing CloudWatch metrics"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Some tasks require root user credentials, including closing the AWS account, restoring IAM user permissions and activating IAM access to the Billing and Cost Management console.",
+    "distractor_rationales": [
+     "",
+     "IAM identities with permission can launch instances.",
+     "IAM identities with permission can create buckets.",
+     "IAM identities with permission can view metrics."
+    ],
+    "distractor_summary": "Closing the account needs the root user.",
+    "docLinks": [
+     {
+      "title": "Tasks that require root user credentials - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-tasks.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-253",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "root-protection",
+     "mfa",
+     "skill-2-3-5"
+    ],
+    "question": "A new company has just created its AWS account. Which practice best protects the root user?",
+    "options": [
+     "Share the root password with each administrator",
+     "Turn on MFA and use other identities for daily work",
+     "Create root access keys for scripts to use",
+     "Sign in as root each day to check activity"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Best practice is to protect the root user with MFA, avoid creating root access keys, and use IAM Identity Center or IAM identities for everyday tasks.",
+    "distractor_rationales": [
+     "Sharing the root password increases risk.",
+     "",
+     "Root access keys give unrestricted programmatic access and should be avoided.",
+     "Daily root use increases exposure."
+    ],
+    "distractor_summary": "MFA on root, and use other identities day to day.",
+    "docLinks": [
+     {
+      "title": "Root user best practices for your AWS account - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-254",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Secrets Manager"
+    ],
+    "tags": [
+     "secrets-manager",
+     "credential-storage",
+     "skill-2-3-1"
+    ],
+    "question": "Which service stores database credentials securely and can rotate them automatically?",
+    "options": [
+     "Amazon S3 Glacier",
+     "AWS Artifact",
+     "AWS Secrets Manager",
+     "Amazon CloudFront"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS Secrets Manager stores secrets such as database credentials and API keys, and it can rotate them automatically, so applications retrieve them at run time instead of hard-coding them.",
+    "distractor_rationales": [
+     "Glacier is archive storage, not a secrets store.",
+     "Artifact provides compliance documents.",
+     "",
+     "CloudFront delivers content."
+    ],
+    "distractor_summary": "Store and rotate credentials with Secrets Manager.",
+    "docLinks": [
+     {
+      "title": "What is AWS Secrets Manager? - AWS Secrets Manager",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-255",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "password-policy",
+     "skill-2-3-1"
+    ],
+    "question": "How can an administrator require all IAM users to have passwords of at least 14 characters with mixed character types?",
+    "options": [
+     "Add an inbound security group rule",
+     "Create an AWS Budgets threshold alert",
+     "Enable AWS Shield Advanced protection",
+     "Set an IAM account password policy"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An IAM account password policy sets requirements, such as minimum length and character types, for IAM users' passwords.",
+    "distractor_rationales": [
+     "Security groups filter network traffic.",
+     "Budgets tracks spending.",
+     "Shield Advanced protects against DDoS.",
+     ""
+    ],
+    "distractor_summary": "Password rules come from the IAM password policy.",
+    "docLinks": [
+     {
+      "title": "Set an account password policy for IAM users - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-256",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "cross-account-roles",
+     "skill-2-3-2"
+    ],
+    "question": "Auditors who work in account B need read-only access to resources in account A. The company doesn't want to create IAM users for them in account A. Which approach fits?",
+    "options": [
+     "An IAM role in account A that account B's auditors can assume",
+     "Sharing account A's root password with the auditors",
+     "Copying account A's data into account B every night",
+     "Creating root access keys in account A for the auditors"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A cross-account IAM role in account A, trusted by account B, lets authorised identities in B assume it and receive temporary credentials with only the permissions the role grants.",
+    "distractor_rationales": [
+     "",
+     "Sharing root credentials breaks every best practice.",
+     "Copying data creates new risks and doesn't give controlled access.",
+     "Root access keys grant full, permanent access."
+    ],
+    "distractor_summary": "Cross-account access uses assumable IAM roles.",
+    "docLinks": [
+     {
+      "title": "IAM tutorial: Delegate access across AWS accounts using IAM roles",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-257",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS IAM Identity Center"
+    ],
+    "tags": [
+     "federation",
+     "identity-provider",
+     "skill-2-3-6"
+    ],
+    "question": "Employees already sign in to company systems with a corporate identity provider. The company wants them to reach AWS with those same identities, without separate AWS passwords. What is this called?",
+    "options": [
+     "Root user delegation",
+     "Federated identity",
+     "Network address translation",
+     "Inherited controls"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Identity federation lets users from an external identity provider access AWS without separate IAM users. IAM Identity Center can connect to an existing identity provider for this.",
+    "distractor_rationales": [
+     "The root user isn't delegated to employees.",
+     "",
+     "NAT is a networking feature.",
+     "Inherited controls describe the shared responsibility model."
+    ],
+    "distractor_summary": "Using existing corporate identities is federation.",
+    "docLinks": [
+     {
+      "title": "Identity providers and federation into AWS - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+     },
+     {
+      "title": "What is IAM Identity Center? - AWS IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-258",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "least-privilege",
+     "groups",
+     "skill-2-3-3"
+    ],
+    "question": "Forty analysts need the same read-only access to one S3 bucket. Which approach follows least privilege and is easiest to manage?",
+    "options": [
+     "Attach AdministratorAccess to each analyst",
+     "Give every analyst the root user credentials",
+     "Put them in a group with a bucket-specific read-only policy",
+     "Create one shared IAM user for all forty analysts"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Grant only the permissions needed, and attach them to a user group so that every member gets the same access. Changes to the group's policy then apply to everyone at once.",
+    "distractor_rationales": [
+     "Administrator access far exceeds what's needed.",
+     "Root credentials give unrestricted access.",
+     "",
+     "A shared user removes individual accountability."
+    ],
+    "distractor_summary": "Least privilege, managed through a group.",
+    "docLinks": [
+     {
+      "title": "IAM user groups - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+     },
+     {
+      "title": "Security best practices in IAM - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-259",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify AWS access management capabilities.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "mfa",
+     "skill-2-3-2"
+    ],
+    "question": "What does multi-factor authentication (MFA) add to an AWS sign-in?",
+    "options": [
+     "A longer, more complex password for the user",
+     "A second AWS Region for storing backups",
+     "A larger instance type for the sign-in page",
+     "A second proof of identity, such as a code or key"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "MFA requires a second factor in addition to the password, such as a code from an authenticator app or a security key, making stolen passwords much less useful.",
+    "distractor_rationales": [
+     "A longer password is still a single factor.",
+     "Backup Regions are unrelated to sign-in.",
+     "Instance size is unrelated to authentication.",
+     ""
+    ],
+    "distractor_summary": "MFA adds a second factor.",
+    "docLinks": [
+     {
+      "title": "AWS Multi-factor authentication in IAM - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-260",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS WAF"
+    ],
+    "tags": [
+     "waf",
+     "skill-2-4-1"
+    ],
+    "question": "Which service filters web requests to block attacks such as SQL injection and cross-site scripting?",
+    "options": [
+     "AWS WAF",
+     "AWS Backup",
+     "Amazon Inspector",
+     "AWS Artifact"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS WAF is a web application firewall that inspects HTTP(S) requests and blocks common web exploits, such as SQL injection and cross-site scripting.",
+    "distractor_rationales": [
+     "",
+     "Backup protects data copies, not web traffic.",
+     "Inspector scans workloads for vulnerabilities.",
+     "Artifact provides compliance documents."
+    ],
+    "distractor_summary": "Web-layer filtering is AWS WAF.",
+    "docLinks": [
+     {
+      "title": "AWS WAF - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-261",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Firewall Manager"
+    ],
+    "tags": [
+     "firewall-manager",
+     "skill-2-4-1"
+    ],
+    "question": "A company with 60 accounts wants the same AWS WAF rules applied everywhere, including to new accounts as they are created. Which service fits?",
+    "options": [
+     "AWS Shield Standard",
+     "AWS Firewall Manager",
+     "Amazon GuardDuty",
+     "AWS Secrets Manager"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS Firewall Manager sets up protections such as AWS WAF rules once and applies them automatically across accounts and resources, even as new ones are added.",
+    "distractor_rationales": [
+     "Shield Standard gives automatic DDoS protection; it doesn't manage WAF rules.",
+     "",
+     "GuardDuty detects threats; it doesn't deploy firewall rules.",
+     "Secrets Manager stores credentials."
+    ],
+    "distractor_summary": "Central firewall rules across accounts: Firewall Manager.",
+    "docLinks": [
+     {
+      "title": "AWS Firewall Manager - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-262",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Shield"
+    ],
+    "tags": [
+     "shield",
+     "ddos",
+     "skill-2-4-1"
+    ],
+    "question": "What DDoS protection do customers get automatically when they build on AWS?",
+    "options": [
+     "Shield Advanced features, with no setup or extra charge",
+     "None, unless they buy a third-party product",
+     "Protection from common volumetric attacks, at no cost",
+     "Protection only for applications in one Region"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Customers automatically receive protection from AWS against common volumetric DDoS attacks at no additional cost. AWS Shield Advanced adds more detection, mitigation and response capabilities as a paid service.",
+    "distractor_rationales": [
+     "Shield Advanced is an additional paid service.",
+     "Baseline protection is included automatically.",
+     "",
+     "The automatic protection isn't limited to one Region."
+    ],
+    "distractor_summary": "Baseline DDoS protection is automatic and free.",
+    "docLinks": [
+     {
+      "title": "AWS Shield - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-263",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Marketplace"
+    ],
+    "tags": [
+     "marketplace",
+     "third-party-security",
+     "skill-2-4-2"
+    ],
+    "question": "A security team wants to use the same third-party firewall product on AWS that it uses on premises, bought and billed through AWS. Where should it look?",
+    "options": [
+     "AWS Artifact",
+     "The AWS Health Dashboard",
+     "AWS Pricing Calculator",
+     "AWS Marketplace"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "AWS Marketplace is a curated catalogue of third-party software, including security products, that customers can find, buy and deploy on AWS.",
+    "distractor_rationales": [
+     "Artifact provides compliance documents.",
+     "The Health Dashboard reports service events.",
+     "Pricing Calculator estimates AWS costs.",
+     ""
+    ],
+    "distractor_summary": "Third-party security products: AWS Marketplace.",
+    "docLinks": [
+     {
+      "title": "What is AWS Marketplace? - AWS Marketplace",
+      "url": "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-264",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security-resources",
+     "skill-2-4-3"
+    ],
+    "question": "Where can a team find AWS's official articles about new security features and best practices?",
+    "options": [
+     "The AWS Security Blog",
+     "The AWS Pricing Calculator",
+     "The Amazon EC2 console",
+     "The AWS Budgets dashboard"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The AWS Security Blog, alongside AWS's security pages and the Knowledge Center, publishes official guidance on security features and best practices.",
+    "distractor_rationales": [
+     "",
+     "Pricing Calculator estimates costs.",
+     "The EC2 console manages instances.",
+     "Budgets tracks spending."
+    ],
+    "distractor_summary": "Official security guidance: the AWS Security Blog.",
+    "docLinks": [
+     {
+      "title": "AWS Security Blog",
+      "url": "https://aws.amazon.com/blogs/security/"
+     },
+     {
+      "title": "AWS Cloud Security",
+      "url": "https://aws.amazon.com/security/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-265",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Trusted Advisor"
+    ],
+    "tags": [
+     "trusted-advisor",
+     "security-checks",
+     "skill-2-4-4"
+    ],
+    "question": "A small company wants quick, automated checks that flag issues such as security groups open to the whole internet. Which service offers security checks like these?",
+    "options": [
+     "AWS Artifact",
+     "AWS Trusted Advisor",
+     "Amazon Polly",
+     "AWS Pricing Calculator"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS Trusted Advisor inspects your environment and makes recommendations, including a security category with checks such as overly permissive security groups.",
+    "distractor_rationales": [
+     "Artifact provides compliance documents.",
+     "",
+     "Polly converts text to speech.",
+     "Pricing Calculator estimates costs."
+    ],
+    "distractor_summary": "Trusted Advisor runs security best-practice checks.",
+    "docLinks": [
+     {
+      "title": "Security checks - AWS Trusted Advisor",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-clf-c02-266",
+    "exam": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "exam_code": "CLF-C02",
+    "domain": "2. Security and Compliance",
+    "domain_number": 2,
+    "subdomain": "2.4 Identify components and resources for security.",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "security-services",
+     "skill-2-4-1"
+    ],
+    "question": "Which pairing of security service and purpose is correct?",
+    "options": [
+     "Amazon GuardDuty: blocking SQL injection in web requests",
+     "AWS Shield: scanning container images for vulnerabilities",
+     "AWS WAF: detecting compromised IAM credentials from logs",
+     "Amazon Inspector: scanning workloads for software vulnerabilities"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Amazon Inspector scans workloads, such as EC2 instances and container images, for software vulnerabilities. GuardDuty detects threats, Shield protects against DDoS, and WAF filters web requests.",
+    "distractor_rationales": [
+     "GuardDuty detects threats; WAF blocks SQL injection.",
+     "Shield protects against DDoS; Inspector scans images.",
+     "WAF filters web requests; GuardDuty detects compromised credentials.",
+     ""
+    ],
+    "distractor_summary": "Inspector finds vulnerabilities; GuardDuty detects threats.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Inspector? - Amazon Inspector",
+      "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+     },
+     {
+      "title": "What is Amazon GuardDuty? - Amazon GuardDuty",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
      }
     ],
     "examGuideVersion": "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, docs.aws.amazon.com (read 2026-12-02)",
