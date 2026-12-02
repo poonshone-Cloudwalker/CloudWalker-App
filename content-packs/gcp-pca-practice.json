@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "3f87f26e7aeec4f2c0226339b2ba98ec858a55dd41a4ea1b86f04ed20ac6eef8"
+  "value": "720746a71c39209b677092031f8d72803c1255b49a2aa589ee2a7da0a9442fb3"
  },
  "content": {
   "exams": [],
@@ -3228,6 +3228,1074 @@
      {
       "title": "Architecture decision records overview | Cloud Architecture Center | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/architecture/architecture-decision-records"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-276",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Deploy"
+    ],
+    "tags": [
+     "deployment",
+     "promotion",
+     "obj-5-1a"
+    ],
+    "question": "A team deploys containers to dev, staging, and production and wants each release promoted through those targets in order, with a managed delivery pipeline. What should the architect advise?",
+    "options": [
+     "Run kubectl by hand against each cluster",
+     "Copy images between projects with scripts",
+     "A Cloud Deploy pipeline with a promotion sequence",
+     "Email the release notes to each team"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Deploy delivers applications to a series of target environments in a defined promotion sequence, managed by a delivery pipeline.",
+    "distractor_rationales": [
+     "Manual deploys are error-prone.",
+     "Scripts lack managed promotion.",
+     "",
+     "Email doesn't deploy anything."
+    ],
+    "distractor_summary": "Cloud Deploy promotes releases through targets.",
+    "docLinks": [
+     {
+      "title": "Overview of Cloud Deploy | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/deploy/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-277",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Apigee"
+    ],
+    "tags": [
+     "api-management",
+     "proxy",
+     "obj-5-1b"
+    ],
+    "question": "Why does Apigee place an API proxy layer between backend services and API consumers?",
+    "options": [
+     "To store the backend's database tables for faster reads",
+     "To replace the backend services entirely with proxies",
+     "To compile the backend's source code on each request",
+     "For consistent control of security, quotas, and analytics"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Apigee's proxy layer provides a consistent interface to backends and granular control over security, rate limiting, quotas, and analytics.",
+    "distractor_rationales": [
+     "Proxies don't store data.",
+     "Backends still do the work.",
+     "Proxies don't compile code.",
+     ""
+    ],
+    "distractor_summary": "Apigee proxies centralize API control.",
+    "docLinks": [
+     {
+      "title": "What is Apigee? | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-278",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Apigee"
+    ],
+    "tags": [
+     "api-management",
+     "quotas",
+     "obj-5-1b"
+    ],
+    "question": "Partners call a public API through Apigee, and one partner's heavy use is degrading service for others. What should the team configure?",
+    "options": [
+     "Per-app quotas and rate limits in the API proxy",
+     "A larger database for the backend service",
+     "A separate billing account for each partner",
+     "A new VPC network for the API backend"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Apigee policies such as quotas and rate limiting control how much each consumer can call an API, protecting service for everyone.",
+    "distractor_rationales": [
+     "",
+     "Bigger databases don't stop overuse.",
+     "Billing accounts don't limit calls.",
+     "A new network doesn't limit usage."
+    ],
+    "distractor_summary": "Use Apigee quotas to protect shared APIs.",
+    "docLinks": [
+     {
+      "title": "What is Apigee? | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/apigee/docs/api-platform/get-started/what-apigee"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-279",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "testing-frameworks",
+     "obj-5-1c"
+    ],
+    "question": "Which description matches unit, integration, and load tests?",
+    "options": [
+     "All three test only the user interface",
+     "Unit: one component; integration: components together; load: behavior under heavy demand",
+     "Unit: full production traffic; integration: one function; load: code style",
+     "They are three names for the same test"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Unit tests check individual components, integration tests check components working together, and load tests check behavior under expected or peak demand.",
+    "distractor_rationales": [
+     "They test far more than the UI.",
+     "",
+     "This mixes up the definitions.",
+     "They test different things."
+    ],
+    "distractor_summary": "Unit, integration, and load tests serve different goals.",
+    "docLinks": [
+     {
+      "title": "Perform testing for recovery from failures | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/reliability/perform-testing-for-recovery-from-failures"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-280",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Database Migration Service",
+     "Storage Transfer Service"
+    ],
+    "tags": [
+     "migration-tooling",
+     "obj-5-1d"
+    ],
+    "question": "A team must move a MySQL database and 50 TB of files from on premises. Which pairing of tools should the architect advise?",
+    "options": [
+     "Cloud CDN for both the database and the files",
+     "Pub/Sub for both, one message per row and file",
+     "DMS for the MySQL data; Storage Transfer for files",
+     "Cloud Deploy for both the database and the files"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Database Migration Service migrates databases such as MySQL, and Storage Transfer Service moves file and object data into Cloud Storage.",
+    "distractor_rationales": [
+     "CDN caches content.",
+     "Pub/Sub isn't a migration tool for bulk data.",
+     "",
+     "Cloud Deploy delivers applications."
+    ],
+    "distractor_summary": "Match migration tools to data types.",
+    "docLinks": [
+     {
+      "title": "Database Migration Service overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/database-migration/docs/overview"
+     },
+     {
+      "title": "Storage Transfer Service | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage-transfer/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-281",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Gemini Cloud Assist"
+    ],
+    "tags": [
+     "gemini-cloud-assist",
+     "troubleshooting",
+     "obj-5-1e"
+    ],
+    "question": "After a deployment, a service starts failing and the team wants AI help that understands its Google Cloud environment to troubleshoot. What can it use?",
+    "options": [
+     "Gemini Cloud Assist",
+     "Cloud Storage Nearline",
+     "Cloud NAT",
+     "Compliance Reports Manager"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Gemini Cloud Assist provides agentic guidance for designing, deploying, troubleshooting, and optimizing workloads, using context about the environment.",
+    "distractor_rationales": [
+     "",
+     "Nearline is a storage class.",
+     "Cloud NAT handles outbound traffic.",
+     "Compliance reports aren't troubleshooting tools."
+    ],
+    "distractor_summary": "Gemini Cloud Assist helps troubleshoot deployments.",
+    "docLinks": [
+     {
+      "title": "Gemini Cloud Assist overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cloud-assist/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-282",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.1 Advising development and operation teams to ensure the successful deployment of the solution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Terraform"
+    ],
+    "tags": [
+     "infrastructure-deployment",
+     "obj-5-1a"
+    ],
+    "question": "Application code ships through an automated pipeline, but infrastructure is still changed by hand in the console, causing drift. What should the architect advise?",
+    "options": [
+     "Keep manual changes but log them in a spreadsheet",
+     "Freeze all infrastructure changes permanently",
+     "Let each engineer change infrastructure when needed",
+     "Manage infrastructure as code through the same kind of pipeline"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Infrastructure as code, such as Terraform run through a pipeline, makes infrastructure changes reviewable, repeatable, and consistent with application deployments.",
+    "distractor_rationales": [
+     "Spreadsheets don't prevent drift.",
+     "Freezing blocks needed changes.",
+     "Ad hoc changes cause the drift.",
+     ""
+    ],
+    "distractor_summary": "Deploy infrastructure as code too.",
+    "docLinks": [
+     {
+      "title": "Overview of Terraform on Google Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/terraform/terraform-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-283",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Shell"
+    ],
+    "tags": [
+     "cloud-shell-editor",
+     "obj-5-2a"
+    ],
+    "question": "What does Cloud Shell Editor offer developers?",
+    "options": [
+     "A browser IDE with source control and a terminal",
+     "A physical workstation shipped to each developer",
+     "A billing dashboard for each of the projects",
+     "A database for storing all application code"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud Shell Editor lets you develop, build, and debug Google Cloud applications in the browser, with integrated source control and the Cloud Shell terminal.",
+    "distractor_rationales": [
+     "",
+     "It runs in the browser.",
+     "It isn't a billing tool.",
+     "It isn't a database."
+    ],
+    "distractor_summary": "Cloud Shell Editor is a browser IDE.",
+    "docLinks": [
+     {
+      "title": "Cloud Shell Editor interface overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/shell/docs/editor-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-284",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Code"
+    ],
+    "tags": [
+     "cloud-code",
+     "obj-5-2a"
+    ],
+    "question": "Developers want IDE support in their usual editor for building and running Kubernetes and Cloud Run apps, from templates to deployment. What should they install?",
+    "options": [
+     "Cloud NAT",
+     "Cloud Code extensions",
+     "Cloud Armor policies",
+     "Cloud DNS zones"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Code provides IDE support for the full development cycle of Kubernetes and Cloud Run applications.",
+    "distractor_rationales": [
+     "Cloud NAT handles egress.",
+     "",
+     "Cloud Armor protects web apps.",
+     "DNS zones resolve names."
+    ],
+    "distractor_summary": "Cloud Code adds IDE support for GKE and Cloud Run.",
+    "docLinks": [
+     {
+      "title": "Cloud Code extensions | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/code/docs"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-285",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery"
+    ],
+    "tags": [
+     "sdk-tools",
+     "bq",
+     "obj-5-2b"
+    ],
+    "question": "An engineer wants to run a BigQuery query from a script on the command line. Which SDK tool is meant for this?",
+    "options": [
+     "bq command-line tool",
+     "kubectl for clusters",
+     "terraform for infra",
+     "docker for images"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The bq command-line tool, part of the Google Cloud SDK, works with BigQuery, including running queries.",
+    "distractor_rationales": [
+     "",
+     "kubectl manages Kubernetes.",
+     "Terraform provisions infrastructure.",
+     "Docker builds containers."
+    ],
+    "distractor_summary": "Use bq for BigQuery from the CLI.",
+    "docLinks": [
+     {
+      "title": "gcloud CLI overview | Google Cloud SDK | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/sdk/gcloud"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-286",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Spanner"
+    ],
+    "tags": [
+     "emulators",
+     "spanner",
+     "obj-5-2c"
+    ],
+    "question": "Developers want to test Spanner code locally without cost, and accept that data isn't kept between runs. What should they use?",
+    "options": [
+     "A small production Spanner instance per developer",
+     "A spreadsheet that mimics Spanner tables",
+     "The local Spanner emulator from the Google Cloud CLI",
+     "A Cloud Storage bucket used as a database"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Spanner emulator is a local, in-memory emulator offering the same APIs as Spanner, for development and testing. It loses state on restart.",
+    "distractor_rationales": [
+     "Production instances cost money.",
+     "Spreadsheets don't implement the API.",
+     "",
+     "Buckets aren't databases."
+    ],
+    "distractor_summary": "Use the Spanner emulator for local tests.",
+    "docLinks": [
+     {
+      "title": "Emulate Spanner locally | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/spanner/docs/emulator"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-287",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Bigtable"
+    ],
+    "tags": [
+     "emulators",
+     "bigtable",
+     "obj-5-2c"
+    ],
+    "question": "A CI job needs to run Bigtable client-library tests without connecting to a real instance. What fits?",
+    "options": [
+     "The Bigtable emulator",
+     "A production Bigtable cluster",
+     "BigQuery on-demand pricing",
+     "Cloud SQL read replicas"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The Bigtable emulator is a local, in-memory emulator for testing with Bigtable client libraries; it doesn't persist data.",
+    "distractor_rationales": [
+     "",
+     "Production clusters cost money and risk data.",
+     "BigQuery isn't Bigtable.",
+     "Cloud SQL isn't Bigtable."
+    ],
+    "distractor_summary": "Use the Bigtable emulator in CI tests.",
+    "docLinks": [
+     {
+      "title": "Test using the emulator | Bigtable | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/bigtable/docs/emulator"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-288",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Terraform"
+    ],
+    "tags": [
+     "iac",
+     "obj-5-2d"
+    ],
+    "question": "Why do teams use Terraform with the Google Cloud provider instead of clicking through the console?",
+    "options": [
+     "Because the console can't create any resources",
+     "To keep infrastructure as versioned, repeatable code",
+     "Because Terraform removes the need for IAM roles",
+     "To make every resource cheaper automatically"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Terraform is an infrastructure-as-code tool; with the Google Cloud provider, infrastructure is defined in code that can be versioned, reviewed, and reapplied.",
+    "distractor_rationales": [
+     "The console can create resources.",
+     "",
+     "IAM still applies.",
+     "IaC doesn't lower prices by itself."
+    ],
+    "distractor_summary": "Terraform makes infrastructure repeatable.",
+    "docLinks": [
+     {
+      "title": "Overview of Terraform on Google Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/terraform/terraform-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-289",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "client-libraries",
+     "obj-5-2f"
+    ],
+    "question": "A developer plans to call Google Cloud APIs with hand-written HTTP requests and custom authentication code. What should the architect recommend instead?",
+    "options": [
+     "Using screenshots of the console as documentation",
+     "Writing a custom HTTP client for each API",
+     "Calling the APIs only from a web browser",
+     "Using client libraries that handle authentication"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Client libraries are the recommended way to call Cloud APIs from code, handling low-level details such as authentication.",
+    "distractor_rationales": [
+     "Screenshots aren't an API.",
+     "Custom clients repeat solved work.",
+     "Browsers aren't the right runtime.",
+     ""
+    ],
+    "distractor_summary": "Prefer client libraries over raw HTTP.",
+    "docLinks": [
+     {
+      "title": "Client libraries and Cloud APIs explained | Google Cloud SDK | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/apis/docs/client-libraries-explained"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-290",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "5. Managing Implementation",
+    "domain_number": 5,
+    "subdomain": "5.2 Interacting with Google Cloud programmatically",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "api-best-practices",
+     "obj-5-2e"
+    ],
+    "question": "A service creates a new client-library client object for every request to a Google Cloud API, and latency is high. What should change?",
+    "options": [
+     "Reuse the same client object across many requests",
+     "Create two client objects for every request",
+     "Switch to raw HTTP calls with no authentication",
+     "Add a sleep before each request"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Best practice is to reuse client objects, so requests share credentials and setup, instead of creating a new client each time.",
+    "distractor_rationales": [
+     "",
+     "That doubles the overhead.",
+     "Unauthenticated calls fail.",
+     "Sleeping adds latency."
+    ],
+    "distractor_summary": "Reuse client objects.",
+    "docLinks": [
+     {
+      "title": "Client libraries best practices | Google Cloud SDK | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/apis/docs/client-libraries-best-practices"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-291",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.1 Understanding the principles and recommendations of the operational excellence pillar of the Google Cloud Well-Architected Framework",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "operational-excellence",
+     "obj-6-1a"
+    ],
+    "question": "Which principle of the operational excellence pillar covers defining SLOs and doing monitoring, performance testing, and capacity planning?",
+    "options": [
+     "Manage and optimize cloud resources",
+     "Manage incidents and problems",
+     "Ensure operational readiness (CloudOps)",
+     "Automate and manage change"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The pillar's operational readiness principle covers defining SLOs and comprehensive monitoring, performance testing, and capacity planning.",
+    "distractor_rationales": [
+     "That principle covers right-sizing and cost monitoring.",
+     "That principle covers incident response and retrospectives.",
+     "",
+     "That principle covers automating processes and change."
+    ],
+    "distractor_summary": "Operational readiness covers SLOs and capacity planning.",
+    "docLinks": [
+     {
+      "title": "Well-Architected Framework: Operational excellence pillar | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/operational-excellence"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-292",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.1 Understanding the principles and recommendations of the operational excellence pillar of the Google Cloud Well-Architected Framework",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "operational-excellence",
+     "obj-6-1a"
+    ],
+    "question": "Under the operational excellence pillar, which practice belongs to the principle of managing incidents and problems?",
+    "options": [
+     "Rightsizing VMs to reduce monthly cost",
+     "Retrospectives and preventive measures",
+     "Choosing a region for data residency",
+     "Buying committed use discounts"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Managing incidents and problems includes observability, clear incident response, thorough retrospectives, and preventive measures.",
+    "distractor_rationales": [
+     "Rightsizing belongs to resource optimization.",
+     "",
+     "Region choice isn't this principle.",
+     "Discounts are cost management."
+    ],
+    "distractor_summary": "Retrospectives belong to incident management.",
+    "docLinks": [
+     {
+      "title": "Well-Architected Framework: Operational excellence pillar | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/operational-excellence"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-293",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.1 Understanding the principles and recommendations of the operational excellence pillar of the Google Cloud Well-Architected Framework",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "operational-excellence",
+     "automation",
+     "obj-6-1a"
+    ],
+    "question": "Operations teams spend days applying the same manual change steps to each environment, and errors are common. Which operational excellence principle applies most directly?",
+    "options": [
+     "Automate and manage change",
+     "Reduce the number of monitoring dashboards",
+     "Avoid documenting any procedures",
+     "Delay all changes until year end"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Automating processes and streamlining change management reduces manual effort and errors.",
+    "distractor_rationales": [
+     "",
+     "Fewer dashboards doesn't fix manual change.",
+     "Documentation supports operations.",
+     "Delaying change doesn't reduce errors."
+    ],
+    "distractor_summary": "Automate change to cut manual errors.",
+    "docLinks": [
+     {
+      "title": "Well-Architected Framework: Operational excellence pillar | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/operational-excellence"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-294",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.2 Familiarity with Google Cloud Observability solutions",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Profiler"
+    ],
+    "tags": [
+     "benchmarking",
+     "obj-6-2b"
+    ],
+    "question": "Before optimizing a service, why should the team capture a performance baseline?",
+    "options": [
+     "Because baselines are required to create any alert",
+     "Because capturing baselines makes the service faster",
+     "To measure each change against a known start point",
+     "So that the team can skip all testing later on"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Benchmarking against a baseline shows whether a change actually improved performance, rather than relying on impressions.",
+    "distractor_rationales": [
+     "Alerts don't require a baseline.",
+     "Measuring doesn't speed anything.",
+     "",
+     "Testing is still needed."
+    ],
+    "distractor_summary": "Baselines make improvements measurable.",
+    "docLinks": [
+     {
+      "title": "Cloud Profiler overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/profiler/docs/about-profiler"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-295",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.2 Familiarity with Google Cloud Observability solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Monitoring"
+    ],
+    "tags": [
+     "alerting",
+     "obj-6-2c"
+    ],
+    "question": "An alerting policy should notify the on-call team by email and post to its chat channel. What should be configured on the policy?",
+    "options": [
+     "A larger log bucket",
+     "A new VPC subnet",
+     "A billing budget",
+     "Notification channels"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Notification channels define how you're notified; an alerting policy can include one or more channels, such as email and chat.",
+    "distractor_rationales": [
+     "Log buckets store logs.",
+     "Subnets don't send alerts.",
+     "Budgets track spending.",
+     ""
+    ],
+    "distractor_summary": "Notification channels route alerts.",
+    "docLinks": [
+     {
+      "title": "Alerting overview | Cloud Monitoring | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/monitoring/alerts"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-296",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.3 Deployment and release management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "release-management",
+     "feature-flags",
+     "obj-6-3a"
+    ],
+    "question": "A team wants to deploy new code to production but turn a feature on for users later, and off again instantly if problems appear. Which release practice fits?",
+    "options": [
+     "Bundle the feature with all other changes quarterly",
+     "Use feature flags to separate deployment from release",
+     "Deploy only on weekends",
+     "Disable monitoring during the release"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Feature flags let code be deployed but released separately, and turned off quickly without a redeploy if issues appear.",
+    "distractor_rationales": [
+     "Big bundles raise risk.",
+     "",
+     "Timing alone doesn't control exposure.",
+     "Disabling monitoring hides problems."
+    ],
+    "distractor_summary": "Feature flags decouple deploy from release.",
+    "docLinks": [
+     {
+      "title": "Overview of Cloud Deploy | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/deploy/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-297",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.5 Evaluating quality control measures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "quality-control",
+     "dora",
+     "obj-6-5a"
+    ],
+    "question": "Leadership wants to improve software quality and delivery speed together. What does DORA research recommend focusing on?",
+    "options": [
+     "Adding more manual approval steps before releases",
+     "Measuring lines of code written per engineer",
+     "Releasing less often to reduce the rate of change",
+     "Validated capabilities such as test automation"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "DORA has identified and validated capabilities, such as test automation, that drive higher software delivery and organizational performance.",
+    "distractor_rationales": [
+     "Extra approvals slow delivery without improving quality.",
+     "Lines of code aren't a quality measure.",
+     "Infrequent releases make each one riskier.",
+     ""
+    ],
+    "distractor_summary": "Invest in DORA's validated capabilities.",
+    "docLinks": [
+     {
+      "title": "DevOps capabilities | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/devops/devops-measurement-monitoring-and-observability"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-298",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.6 Ensuring the reliability of solutions in production",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "chaos-engineering",
+     "obj-6-6a"
+    ],
+    "question": "A team is new to chaos engineering on a critical platform. How should it begin?",
+    "options": [
+     "Start with a region-wide outage in production on day one",
+     "Skip planning and inject random failures",
+     "Plan small failure scenarios and gradually escalate them",
+     "Run experiments only after a real outage"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Recovery testing should be planned, starting with defined failure scenarios and gradually escalating them while observing system behavior.",
+    "distractor_rationales": [
+     "Starting that large risks real harm.",
+     "Unplanned failures teach little and risk outages.",
+     "",
+     "Waiting for outages is reactive."
+    ],
+    "distractor_summary": "Start chaos testing small and escalate.",
+    "docLinks": [
+     {
+      "title": "Perform testing for recovery from failures | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/reliability/perform-testing-for-recovery-from-failures"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-299",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.6 Ensuring the reliability of solutions in production",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "penetration-testing",
+     "obj-6-6b"
+    ],
+    "question": "What is the purpose of penetration testing a production solution?",
+    "options": [
+     "To measure how fast each page loads",
+     "To find weaknesses by simulating attacks",
+     "To test whether backups restore correctly",
+     "To check that invoices are accurate"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Penetration testing simulates attacks to find exploitable security weaknesses before attackers do.",
+    "distractor_rationales": [
+     "That's performance testing.",
+     "",
+     "That's backup testing.",
+     "That's a billing check."
+    ],
+    "distractor_summary": "Pen tests find exploitable weaknesses.",
+    "docLinks": [
+     {
+      "title": "Google security overview | Security | Google Cloud Documentation",
+      "url": "https://cloud.google.com/security/overview/whitepaper"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pca-300",
+    "exam": "Google Cloud Professional Cloud Architect",
+    "exam_code": "PCA",
+    "domain": "6. Ensuring Solution and Operations Reliability",
+    "domain_number": 6,
+    "subdomain": "6.6 Ensuring the reliability of solutions in production",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "load-testing",
+     "obj-6-6c"
+    ],
+    "question": "A ticketing platform expects 10x normal traffic at launch. Load tests at exactly 10x pass. What further testing makes the reliability case stronger?",
+    "options": [
+     "None, since the expected peak already passed",
+     "Testing only at normal everyday traffic levels",
+     "Testing only the login page under heavy load",
+     "Testing past the peak to find the breaking point"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Testing past the expected peak reveals the breaking point and failure behavior, so teams know their headroom and can plan mitigations.",
+    "distractor_rationales": [
+     "Real peaks can exceed forecasts.",
+     "Normal traffic doesn't test the launch.",
+     "One page doesn't represent the system.",
+     ""
+    ],
+    "distractor_summary": "Test past the peak to find limits.",
+    "docLinks": [
+     {
+      "title": "Well-Architected Framework: Reliability pillar | Cloud Architecture Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/architecture/framework/reliability"
      }
     ],
     "examGuideVersion": "Professional Cloud Architect certification exam guide (official PDF, read 2026-12-02)",
