@@ -1,0 +1,1549 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "aws-dea-c01-practice-2",
+ "packVersion": "2026.12.02",
+ "title": "AWS Data Engineer - Associate (DEA-C01) practice pack 2",
+ "publishedAt": "2026-12-02",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "ca18add2a6d4278f04758b6fa28b458363853bb0d454788edda0776dde94be68"
+ },
+ "content": {
+  "exams": [
+   {
+    "code": "DEA-C01",
+    "name": "AWS Certified Data Engineer - Associate",
+    "vendor": "AWS",
+    "tier": "associate",
+    "id_prefix": "aws-dea-c01",
+    "domain_weights": {
+     "1": 34,
+     "2": 26,
+     "3": 22,
+     "4": 18
+    }
+   }
+  ],
+  "questions": [
+   {
+    "id": "aws-dea-c01-201",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "stateless",
+     "transactions",
+     "skill-1-1-12"
+    ],
+    "question": "In a data ingestion pipeline, what makes a processing step stateless?",
+    "options": [
+     "It handles each record on its own, with no memory of earlier records",
+     "It keeps running totals across records in a time window",
+     "It joins each record with records that arrived earlier",
+     "It removes duplicates by remembering which IDs it has seen"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A stateless step handles each record independently and keeps no information between records. Windowed totals, joins with earlier data and de-duplication all need state that persists across records.",
+    "distractor_rationales": [
+     "",
+     "Running totals need state kept across records.",
+     "Joining with earlier records needs stored state.",
+     "Remembering seen IDs is state."
+    ],
+    "distractor_summary": "Stateless: each record handled on its own.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     },
+     {
+      "title": "What is Amazon Managed Service for Apache Flink? - Managed Service for Apache Flink",
+      "url": "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-202",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Managed Service for Apache Flink"
+    ],
+    "tags": [
+     "stateful",
+     "windowing",
+     "skill-1-1-12"
+    ],
+    "question": "A stream of sensor readings must produce a count of readings per device for every five-minute window, with state kept safely if a worker fails. Which service fits best?",
+    "options": [
+     "An Amazon S3 Event Notification for each reading",
+     "Amazon Managed Service for Apache Flink",
+     "An Amazon SNS topic with email subscribers",
+     "AWS Glue crawlers run every five minutes"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Windowed counts are stateful processing. Amazon Managed Service for Apache Flink runs Apache Flink applications, which keep and checkpoint state for windows and aggregations over streams.",
+    "distractor_rationales": [
+     "S3 events fire per object and keep no state across readings.",
+     "",
+     "SNS delivers messages; it doesn't aggregate them.",
+     "Crawlers infer schemas for the Data Catalog; they don't process streams."
+    ],
+    "distractor_summary": "Windowed aggregations over streams need stateful processing such as Flink.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Managed Service for Apache Flink? - Managed Service for Apache Flink",
+      "url": "https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-203",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "replayability",
+     "raw-zone",
+     "skill-1-1-11"
+    ],
+    "question": "Why do many data lakes keep an unchanged copy of the raw ingested data in Amazon S3?",
+    "options": [
+     "It removes the need for any data catalog",
+     "It makes every query run faster than on curated data",
+     "So data can be replayed through fixed or new pipeline logic",
+     "It stops producers from ever sending duplicate records"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Keeping immutable raw data makes an ingestion pipeline replayable: after a bug fix or a logic change, the same input can be processed again to rebuild downstream datasets.",
+    "distractor_rationales": [
+     "A catalog is still needed to describe the data.",
+     "Raw data is usually slower to query than curated, columnar data.",
+     "",
+     "Keeping raw data doesn't control what producers send."
+    ],
+    "distractor_summary": "Raw, unchanged data makes pipelines replayable.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     },
+     {
+      "title": "Change the data retention period - Amazon Kinesis Data Streams",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-204",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC",
+     "AWS Lambda"
+    ],
+    "tags": [
+     "ip-allowlist",
+     "nat-gateway",
+     "skill-1-1-8"
+    ],
+    "question": "A partner's API accepts calls only from IP addresses on its allowlist. A Lambda function in private VPC subnets must call that API. What should the data engineer give the partner?",
+    "options": [
+     "The private IP address of each Lambda execution environment",
+     "The CIDR range of the VPC's private subnets",
+     "The ID of the security group attached to the function",
+     "The Elastic IP address of the NAT gateway the subnets route through"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Traffic from private subnets reaches the internet through a public NAT gateway, which uses its Elastic IP address as the source IP. That stable address is what the partner adds to its allowlist.",
+    "distractor_rationales": [
+     "Private IPs aren't visible to the partner and change between environments.",
+     "Private CIDR ranges aren't routable on the internet.",
+     "Security group IDs mean nothing outside the AWS account.",
+     ""
+    ],
+    "distractor_summary": "Outbound from private subnets: allowlist the NAT gateway's Elastic IP.",
+    "docLinks": [
+     {
+      "title": "NAT gateways - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-205",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "throttling",
+     "backoff",
+     "skill-1-1-9"
+    ],
+    "question": "A producer receives throttling errors when writing to a DynamoDB table or a Kinesis stream. What should its code do first?",
+    "options": [
+     "Retry with exponential backoff and jitter",
+     "Retry immediately in a tight loop until it succeeds",
+     "Drop the records and log a warning",
+     "Switch to writing the records to a different Region"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Throttling errors are transient. Retrying with exponential backoff and jitter spreads retries over time so the target can recover. The AWS SDKs implement this retry behaviour.",
+    "distractor_rationales": [
+     "",
+     "Tight retry loops add load and make throttling worse.",
+     "Dropping records loses data.",
+     "Changing Regions doesn't address the throttling."
+    ],
+    "distractor_summary": "Throttled? Retry with exponential backoff and jitter.",
+    "docLinks": [
+     {
+      "title": "Retry behavior - AWS SDKs and Tools",
+      "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+     },
+     {
+      "title": "Troubleshooting throttling in Amazon DynamoDB - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-206",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Kinesis Data Streams"
+    ],
+    "tags": [
+     "shard-limits",
+     "resharding",
+     "skill-1-1-9"
+    ],
+    "question": "Producers writing to a provisioned Kinesis data stream get ProvisionedThroughputExceeded errors at peak. Records are well spread across partition keys. What should the engineer do?",
+    "options": [
+     "Increase the stream's data retention period",
+     "Add shards to raise the stream's write capacity",
+     "Register an enhanced fan-out consumer",
+     "Lower the Lambda consumer's batch size"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Each shard accepts up to 1 MB per second or 1,000 records per second of writes. When keys are already well spread, adding shards (resharding) raises the stream's total write capacity.",
+    "distractor_rationales": [
+     "Retention controls how long records are kept, not write throughput.",
+     "",
+     "Enhanced fan-out adds read throughput for consumers, not write capacity.",
+     "Consumer batch size doesn't change producer write limits."
+    ],
+    "distractor_summary": "Write throttling with even keys: add shards.",
+    "docLinks": [
+     {
+      "title": "Quotas and limits - Amazon Kinesis Data Streams",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+     },
+     {
+      "title": "Reshard a stream - Amazon Kinesis Data Streams",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-207",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon SNS",
+     "Amazon SQS"
+    ],
+    "tags": [
+     "fan-out",
+     "skill-1-1-10"
+    ],
+    "question": "Each order event must be delivered to three independent services, and each service must be able to process at its own pace and retry on its own. Which pattern fits?",
+    "options": [
+     "Send events to one SQS queue that all three services poll",
+     "Write events to one S3 object that each service reads",
+     "Publish to an SNS topic with an SQS queue for each service",
+     "Have each service query the order database every minute"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SNS-to-SQS fan-out delivers a copy of each message to every subscribed queue. Each service gets its own queue, so it can consume and retry at its own pace.",
+    "distractor_rationales": [
+     "With one queue, each message goes to only one consumer.",
+     "One shared object gives no per-event delivery or retries.",
+     "",
+     "Polling a database is not event delivery and adds load."
+    ],
+    "distractor_summary": "One event, many independent consumers: SNS to SQS fan-out.",
+    "docLinks": [
+     {
+      "title": "Fanout Amazon SNS notifications to Amazon SQS queues - Amazon Simple Notification Service",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-208",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Lambda",
+     "Amazon Kinesis Data Streams"
+    ],
+    "tags": [
+     "parallelization-factor",
+     "iterator-age",
+     "skill-1-1-7"
+    ],
+    "question": "A Lambda function reading a 10-shard Kinesis stream falls behind, and its iterator age keeps rising. Records for each customer key must stay in order. What should the engineer change first?",
+    "options": [
+     "Merge shards so fewer batches run",
+     "Switch the event source to start at LATEST",
+     "Set the function's reserved concurrency to 1",
+     "Raise the event source mapping's parallelization factor"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The parallelization factor (1 to 10) sets how many batches Lambda processes from each shard at once. Lambda still keeps records in order for each partition key, so throughput rises without breaking per-key ordering.",
+    "distractor_rationales": [
+     "Fewer shards means less parallelism and slower processing.",
+     "Starting at LATEST skips unread records and loses data.",
+     "Concurrency of 1 slows processing further.",
+     ""
+    ],
+    "distractor_summary": "Kinesis consumer lagging: raise the parallelization factor.",
+    "docLinks": [
+     {
+      "title": "Using AWS Lambda with Amazon Kinesis - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-209",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.1 Perform data ingestion",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Data Firehose"
+    ],
+    "tags": [
+     "fan-in",
+     "skill-1-1-10"
+    ],
+    "question": "What does fan-in mean in streaming data distribution?",
+    "options": [
+     "Many producers send data into one shared stream or destination",
+     "One producer sends each record to many separate consumers",
+     "A consumer splits one record into many smaller records",
+     "A stream copies itself into several AWS Regions"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Fan-in combines data from many sources into one stream or destination, such as many devices writing to one Firehose stream that delivers to S3. Fan-out is the reverse: one source delivering to many consumers.",
+    "distractor_rationales": [
+     "",
+     "That describes fan-out.",
+     "Splitting records is a transformation, not fan-in.",
+     "Cross-Region copying is replication."
+    ],
+    "distractor_summary": "Fan-in: many sources into one stream.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     },
+     {
+      "title": "What is Amazon Data Firehose? - Amazon Data Firehose",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-210",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "llm",
+     "batch-inference",
+     "skill-1-2-10"
+    ],
+    "question": "A company wants a foundation model to summarise five million archived support tickets stored in Amazon S3. Results are needed by next week, not in real time, and cost matters. Which approach fits?",
+    "options": [
+     "Call the model once per ticket from a laptop script",
+     "Run an Amazon Bedrock batch inference job over the files in S3",
+     "Load the tickets into Amazon ElastiCache first",
+     "Use an AWS Glue crawler to write the summaries"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon Bedrock batch inference takes prompts from files in S3, runs them asynchronously and writes the responses back to S3. It suits large volumes of requests that don't need real-time answers.",
+    "distractor_rationales": [
+     "Millions of one-off calls from a laptop are slow and fragile.",
+     "",
+     "A cache doesn't run models.",
+     "Crawlers infer schemas; they don't call models."
+    ],
+    "distractor_summary": "Large, non-urgent LLM workloads: Bedrock batch inference.",
+    "docLinks": [
+     {
+      "title": "Process multiple prompts with batch inference - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-211",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "llm",
+     "foundation-models",
+     "skill-1-2-10"
+    ],
+    "question": "Which AWS service gives a pipeline API access to foundation models for tasks such as extracting fields from free text?",
+    "options": [
+     "Amazon Athena",
+     "AWS Glue DataBrew",
+     "Amazon Bedrock",
+     "Amazon Kinesis Data Streams"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon Bedrock is a fully managed service that provides foundation models through an API, so pipelines can use LLMs for tasks such as extraction, classification and summarisation.",
+    "distractor_rationales": [
+     "Athena runs SQL queries.",
+     "DataBrew applies visual data preparation recipes.",
+     "",
+     "Kinesis ingests streaming data."
+    ],
+    "distractor_summary": "LLMs through an API: Amazon Bedrock.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Bedrock? - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-212",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon ECS",
+     "AWS Fargate"
+    ],
+    "tags": [
+     "containers",
+     "skill-1-2-1"
+    ],
+    "question": "A team wants to run containerised transformation jobs on AWS without learning Kubernetes or managing servers. Which option fits?",
+    "options": [
+     "Amazon EKS on self-managed EC2 nodes",
+     "Kubernetes installed on EC2 instances",
+     "Amazon EC2 with Docker installed by hand",
+     "Amazon ECS with AWS Fargate"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Amazon ECS is AWS's own container orchestration service, and Fargate runs its tasks without servers to manage. Amazon EKS is the managed Kubernetes option, which suits teams that use Kubernetes.",
+    "distractor_rationales": [
+     "EKS uses Kubernetes, and self-managed nodes add server work.",
+     "Self-installed Kubernetes is the most work of all.",
+     "Hand-built Docker hosts mean managing servers.",
+     ""
+    ],
+    "distractor_summary": "No Kubernetes, no servers: ECS on Fargate.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Elastic Container Service? - Amazon ECS",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+     },
+     {
+      "title": "AWS Fargate for Amazon ECS - Amazon ECS",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+     },
+     {
+      "title": "What is Amazon EKS? - Amazon EKS",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-213",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Glue"
+    ],
+    "tags": [
+     "jdbc",
+     "connections",
+     "skill-1-2-2"
+    ],
+    "question": "An AWS Glue job must read tables from an Amazon RDS for MySQL database. Which type of AWS Glue connection is used?",
+    "options": [
+     "A JDBC connection",
+     "An Amazon S3 Event Notification",
+     "An SNS subscription",
+     "A Kinesis enhanced fan-out consumer"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS Glue reaches relational databases such as Amazon RDS for MySQL through JDBC connections, which hold the URL, credentials and network settings.",
+    "distractor_rationales": [
+     "",
+     "S3 events signal object changes, not database reads.",
+     "SNS delivers messages.",
+     "Enhanced fan-out reads Kinesis streams."
+    ],
+    "distractor_summary": "Relational sources in Glue: JDBC connections.",
+    "docLinks": [
+     {
+      "title": "AWS Glue connection properties - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/connection-properties.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-214",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon API Gateway",
+     "AWS Lambda"
+    ],
+    "tags": [
+     "data-api",
+     "skill-1-2-8"
+    ],
+    "question": "Partner applications need to fetch a customer's latest loyalty balance over HTTPS from curated data, with authorisation and request throttling. Which design fits?",
+    "options": [
+     "Give partners read access to the S3 bucket",
+     "Expose a REST API in Amazon API Gateway backed by Lambda",
+     "Email nightly CSV extracts to each partner",
+     "Share the database password with each partner"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon API Gateway creates, publishes and secures APIs, with features such as authorisation and throttling. A Lambda integration can read the curated data and return it, making a data API for other systems.",
+    "distractor_rationales": [
+     "Direct bucket access exposes raw files and offers no throttling.",
+     "",
+     "Nightly files don't give a latest balance on request.",
+     "Sharing database credentials is insecure and has no throttling."
+    ],
+    "distractor_summary": "Serve data to other systems over HTTPS: API Gateway data API.",
+    "docLinks": [
+     {
+      "title": "What is Amazon API Gateway? - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-215",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Redshift"
+    ],
+    "tags": [
+     "redshift-data-api",
+     "skill-1-2-8"
+    ],
+    "question": "A Lambda function must run SQL statements against Amazon Redshift without bundling database drivers or managing persistent connections. What should it use?",
+    "options": [
+     "A JDBC connection pool kept in /tmp",
+     "Amazon Redshift Spectrum",
+     "The Amazon Redshift Data API",
+     "The Redshift UNLOAD command"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Amazon Redshift Data API provides a secure HTTP endpoint and SDK integration for running SQL statements without managing connections or drivers.",
+    "distractor_rationales": [
+     "Managing pooled JDBC connections is what the team wants to avoid.",
+     "Spectrum queries S3 data from Redshift; it isn't a client API.",
+     "",
+     "UNLOAD exports query results to S3."
+    ],
+    "distractor_summary": "SQL from Lambda without drivers: Redshift Data API.",
+    "docLinks": [
+     {
+      "title": "Using the Amazon Redshift Data API - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-216",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "variety",
+     "semi-structured",
+     "skill-1-2-9"
+    ],
+    "question": "A pipeline ingests relational tables, JSON event logs and scanned PDF invoices. How is JSON data usually classified?",
+    "options": [
+     "Unstructured",
+     "Strictly relational",
+     "Binary media",
+     "Semi-structured"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "JSON carries its own field names and nesting but doesn't follow a fixed table schema, so it's semi-structured. Relational tables are structured, and scanned PDFs are unstructured.",
+    "distractor_rationales": [
+     "Unstructured data, such as scanned PDFs, has no inherent fields.",
+     "JSON doesn't follow a fixed relational schema.",
+     "JSON is text with fields, not binary media.",
+     ""
+    ],
+    "distractor_summary": "JSON is semi-structured data.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-217",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "velocity",
+     "skill-1-2-9"
+    ],
+    "question": "In the volume, velocity and variety model, what does velocity describe?",
+    "options": [
+     "How quickly data is generated and must be processed",
+     "How many different formats the data comes in",
+     "How much storage the data takes up in total",
+     "How accurate and trustworthy the data is"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Velocity is the speed at which data arrives and must be handled, from daily batches to continuous streams. Volume is how much data there is, and variety is how many types and formats it has.",
+    "distractor_rationales": [
+     "",
+     "That's variety.",
+     "That's volume.",
+     "Accuracy is about data quality, not velocity."
+    ],
+    "distractor_summary": "Velocity: how fast data arrives.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-218",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.2 Transform and process data",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Glue"
+    ],
+    "tags": [
+     "jdbc-parallel-read",
+     "troubleshooting",
+     "skill-1-2-7"
+    ],
+    "question": "An AWS Glue job copying a 900-million-row table from a JDBC database runs for hours. Metrics show one executor doing almost all the work while the others sit idle. What should the engineer do?",
+    "options": [
+     "Add more workers to the job without changing how it reads",
+     "Set hashfield or hashexpression and hashpartitions to read in parallel",
+     "Convert the job's output format from Parquet to CSV files",
+     "Run an AWS Glue crawler on the source table before every job run"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "By default a JDBC table may be read through one query. Setting hashfield or hashexpression with hashpartitions makes AWS Glue run parallel queries against logical partitions, spreading the read across executors.",
+    "distractor_rationales": [
+     "More workers stay idle if the read is still one query.",
+     "",
+     "Output format doesn't fix a single-threaded read.",
+     "Crawlers update the catalog; they don't change how data is read."
+    ],
+    "distractor_summary": "One executor reading a JDBC table: enable parallel reads.",
+    "docLinks": [
+     {
+      "title": "Reading from JDBC tables in parallel - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/run-jdbc-parallel-read-job.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-219",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Glue"
+    ],
+    "tags": [
+     "glue-workflows",
+     "skill-1-3-1"
+    ],
+    "question": "Which AWS Glue feature runs and monitors a group of crawlers, jobs and triggers as one ETL activity?",
+    "options": [
+     "AWS Glue DataBrew",
+     "AWS Glue Data Catalog",
+     "AWS Glue workflows",
+     "AWS Glue Schema Registry"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS Glue workflows create and visualise ETL activities that involve multiple crawlers, jobs and triggers, and they manage the running and monitoring of each component.",
+    "distractor_rationales": [
+     "DataBrew is for visual data preparation.",
+     "The Data Catalog stores metadata.",
+     "",
+     "The Schema Registry manages stream schemas."
+    ],
+    "distractor_summary": "Crawlers, jobs and triggers as one unit: Glue workflows.",
+    "docLinks": [
+     {
+      "title": "Overview of workflows in AWS Glue - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-220",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Step Functions"
+    ],
+    "tags": [
+     "serverless-orchestration",
+     "skill-1-3-1"
+    ],
+    "question": "A pipeline must run a Lambda function, then an AWS Glue job, then an Amazon EMR step, with branching on results. The team wants a serverless visual workflow and has no Airflow experience. Which service fits?",
+    "options": [
+     "Amazon SQS standard queues",
+     "AWS Glue crawlers",
+     "Amazon Kinesis Data Streams",
+     "AWS Step Functions"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "AWS Step Functions is a serverless orchestration service with visual workflows and direct integrations with services such as Lambda, AWS Glue and Amazon EMR, including branching and error handling.",
+    "distractor_rationales": [
+     "Queues buffer messages but don't define multi-step workflows.",
+     "Crawlers populate the Data Catalog.",
+     "Kinesis carries streaming data.",
+     ""
+    ],
+    "distractor_summary": "Serverless, visual multi-service workflows: Step Functions.",
+    "docLinks": [
+     {
+      "title": "What is Step Functions? - AWS Step Functions",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-221",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Step Functions"
+    ],
+    "tags": [
+     "retry",
+     "fault-tolerance",
+     "skill-1-3-2"
+    ],
+    "question": "A step in a Step Functions workflow sometimes fails because of brief network errors. How can the workflow handle this without custom code?",
+    "options": [
+     "Add a Retry field with backoff, and a Catch for errors that persist",
+     "Wrap the whole workflow in a nightly cron job",
+     "Switch the state machine to send failures to Amazon S3",
+     "Increase the memory of every Lambda function in it"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Step Functions states can declare Retry rules, with intervals and a backoff rate, for transient errors, and Catch rules that route persistent errors to a fallback path.",
+    "distractor_rationales": [
+     "",
+     "Rerunning nightly doesn't retry the failed step.",
+     "Writing to S3 doesn't retry anything.",
+     "More memory doesn't fix network errors."
+    ],
+    "distractor_summary": "Transient failures: Retry with backoff; persistent ones: Catch.",
+    "docLinks": [
+     {
+      "title": "Handling errors in Step Functions workflows - AWS Step Functions",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-222",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Step Functions"
+    ],
+    "tags": [
+     "express-vs-standard",
+     "skill-1-3-3"
+    ],
+    "question": "A workflow coordinates a multi-day data migration with human approval steps and must not run any step twice. Which Step Functions workflow type fits?",
+    "options": [
+     "Express, because it suits high-volume event processing",
+     "Standard, because it runs up to a year with exactly-once execution",
+     "Express, because executions can run for up to a year",
+     "Standard, because it runs at-least-once for up to five minutes"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Standard workflows can run for up to one year and use an exactly-once execution model, which suits long-running, auditable processes. Express workflows run for up to five minutes with at-least-once execution.",
+    "distractor_rationales": [
+     "Express suits high-volume, short workloads and can run steps more than once.",
+     "",
+     "Express workflows run for at most five minutes.",
+     "This mixes up the two types' properties."
+    ],
+    "distractor_summary": "Long-running, exactly-once: Standard workflows.",
+    "docLinks": [
+     {
+      "title": "Choosing workflow type in Step Functions - AWS Step Functions",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-223",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "decoupling",
+     "buffering",
+     "skill-1-3-2"
+    ],
+    "question": "Why might a data engineer put an Amazon SQS queue between an ingestion service and a processing service?",
+    "options": [
+     "To encrypt data stored in Amazon S3",
+     "To catalog the schema of each message",
+     "To buffer messages so each side can scale and fail independently",
+     "To guarantee every message is processed in under one second"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon SQS decouples producers and consumers. Messages wait in the queue, so a slow or failing consumer doesn't block the producer, which makes the pipeline more resilient.",
+    "distractor_rationales": [
+     "S3 encryption is configured on the bucket or with KMS.",
+     "Schema catalogs are a Glue Data Catalog feature.",
+     "",
+     "Queues don't guarantee processing speed."
+    ],
+    "distractor_summary": "Queues decouple and buffer pipeline stages.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Simple Queue Service? - Amazon SQS",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-224",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.3 Orchestrate data pipelines",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon EventBridge",
+     "Amazon SNS"
+    ],
+    "tags": [
+     "alerts",
+     "glue-events",
+     "skill-1-3-4"
+    ],
+    "question": "The on-call team must get an email whenever any AWS Glue job in the account fails. Which setup fits with the least custom code?",
+    "options": [
+     "An EventBridge rule on Glue Job State Change FAILED that targets an SNS topic",
+     "A Lambda function that polls every Glue job's status each minute",
+     "A Glue crawler that scans the job logs each hour",
+     "An S3 Lifecycle rule on the job output bucket"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS Glue emits job state change events to Amazon EventBridge. A rule matching the FAILED state can send the event to an SNS topic with email subscriptions.",
+    "distractor_rationales": [
+     "",
+     "Polling works but is more custom code and slower to alert.",
+     "Crawlers catalog data; they don't read job logs for alerts.",
+     "Lifecycle rules manage object storage classes."
+    ],
+    "distractor_summary": "Glue failure alerts: EventBridge rule to SNS.",
+    "docLinks": [
+     {
+      "title": "Automating AWS Glue with EventBridge - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html"
+     },
+     {
+      "title": "What is Amazon SNS? - Amazon Simple Notification Service",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-225",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "ci-cd",
+     "continuous-integration",
+     "skill-1-4-9"
+    ],
+    "question": "What does continuous integration mean for a data pipeline's code?",
+    "options": [
+     "Deploying to production once a quarter after manual review",
+     "Running every pipeline step on a single server",
+     "Keeping all code changes on one engineer's laptop",
+     "Merging changes often and automatically building and testing them"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Continuous integration means developers merge code changes into a shared repository often, and each change is automatically built and tested. Continuous delivery extends this by automatically preparing changes for release.",
+    "distractor_rationales": [
+     "Infrequent manual releases are the opposite of CI/CD.",
+     "Where steps run is unrelated to CI.",
+     "Unshared code can't be integrated.",
+     ""
+    ],
+    "distractor_summary": "CI: frequent merges with automated build and test.",
+    "docLinks": [
+     {
+      "title": "Practicing Continuous Integration and Continuous Delivery on AWS",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-226",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS CodePipeline",
+     "AWS CodeBuild"
+    ],
+    "tags": [
+     "ci-cd",
+     "deployment",
+     "skill-1-4-9"
+    ],
+    "question": "A team stores AWS Glue job scripts in a Git repository. Each merge to main should run unit tests and, if they pass, deploy the scripts to production automatically. What should they use?",
+    "options": [
+     "AWS Glue crawlers scheduled to run after every merge to main",
+     "AWS CodePipeline with a CodeBuild test stage and a deploy stage",
+     "Amazon S3 versioning turned on for the script bucket",
+     "Manual uploads of each script through the AWS Glue console"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS CodePipeline automates release pipelines from a source repository through build, test and deploy stages. AWS CodeBuild can run the unit tests as one stage.",
+    "distractor_rationales": [
+     "Crawlers catalog data; they don't deploy code.",
+     "",
+     "Versioning keeps old copies but doesn't test or deploy.",
+     "Manual uploads aren't automated."
+    ],
+    "distractor_summary": "Automated test-and-deploy: CodePipeline with CodeBuild.",
+    "docLinks": [
+     {
+      "title": "What is AWS CodePipeline? - AWS CodePipeline",
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+     },
+     {
+      "title": "What is AWS CodeBuild? - AWS CodeBuild",
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-227",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS SAM"
+    ],
+    "tags": [
+     "sam",
+     "serverless",
+     "skill-1-4-6"
+    ],
+    "question": "Which tool uses a shorthand template syntax to package and deploy serverless resources such as Lambda functions, Step Functions state machines and DynamoDB tables?",
+    "options": [
+     "AWS Glue Studio and its visual job editor",
+     "Amazon Athena with federated query connectors",
+     "The AWS Serverless Application Model (AWS SAM)",
+     "AWS DataSync scheduled transfer tasks"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS SAM is an open-source infrastructure as code framework for serverless applications. Its shorthand syntax and CLI let developers declare, test and deploy serverless resources.",
+    "distractor_rationales": [
+     "Glue Studio builds Glue ETL jobs visually.",
+     "Athena runs SQL queries.",
+     "",
+     "DataSync moves files between storage systems."
+    ],
+    "distractor_summary": "Serverless IaC shorthand: AWS SAM.",
+    "docLinks": [
+     {
+      "title": "What is the AWS Serverless Application Model (AWS SAM)? - AWS SAM",
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-228",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS CDK"
+    ],
+    "tags": [
+     "iac",
+     "cdk",
+     "skill-1-4-8"
+    ],
+    "question": "A data team wants to define its pipeline infrastructure in Python, with reusable components, and deploy it repeatedly. Which tool fits?",
+    "options": [
+     "Manual steps in the AWS Management Console",
+     "AWS Artifact compliance reports",
+     "Amazon QuickSight dashboards and analyses",
+     "The AWS Cloud Development Kit (AWS CDK)"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The AWS CDK lets teams define cloud infrastructure in languages such as Python or TypeScript, using reusable constructs, and deploys it through AWS CloudFormation.",
+    "distractor_rationales": [
+     "The console isn't code and isn't easily repeatable.",
+     "Artifact provides compliance reports.",
+     "QuickSight builds dashboards.",
+     ""
+    ],
+    "distractor_summary": "Infrastructure in Python with reusable constructs: AWS CDK.",
+    "docLinks": [
+     {
+      "title": "What is the AWS CDK? - AWS Cloud Development Kit (AWS CDK) v2",
+      "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-229",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda",
+     "Amazon EFS"
+    ],
+    "tags": [
+     "lambda-storage",
+     "efs",
+     "skill-1-4-7"
+    ],
+    "question": "Several Lambda functions must read the same 3 GB reference dataset and share files they write, across invocations. What should the engineer configure?",
+    "options": [
+     "Mount an Amazon EFS file system in each function",
+     "Package the dataset inside each deployment .zip file",
+     "Store the files in each function's environment variables",
+     "Copy the files into /tmp at the start of every invocation"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Lambda functions can mount an Amazon EFS file system to a local path. The data is shared across functions and invocations, and files the functions write persist.",
+    "distractor_rationales": [
+     "",
+     "Deployment packages have size limits and can't share written files.",
+     "Environment variables hold small settings, not files.",
+     "/tmp is per environment, so it doesn't share data and copying it every time is slow."
+    ],
+    "distractor_summary": "Shared, persistent files for Lambda: mount EFS.",
+    "docLinks": [
+     {
+      "title": "Configuring file system access for Lambda functions - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-230",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "lambda-memory",
+     "performance",
+     "skill-1-4-2"
+    ],
+    "question": "A CPU-heavy Lambda function that decompresses and parses files runs slowly at 512 MB memory, although it uses only 200 MB. What change is most likely to speed it up?",
+    "options": [
+     "Lower the memory to 256 MB to save cost",
+     "Increase the memory setting to get more CPU",
+     "Add more environment variables",
+     "Set the function's reserved concurrency to zero"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Lambda allocates CPU power in proportion to configured memory. A CPU-bound function can run faster with a higher memory setting, even if it doesn't need the extra memory.",
+    "distractor_rationales": [
+     "Less memory also means less CPU, so it would be slower.",
+     "",
+     "Environment variables don't affect compute power.",
+     "Zero reserved concurrency stops the function from running."
+    ],
+    "distractor_summary": "CPU-bound Lambda: raise memory to get more CPU.",
+    "docLinks": [
+     {
+      "title": "Configure Lambda function memory - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-231",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EMR"
+    ],
+    "tags": [
+     "distributed-computing",
+     "skill-1-4-10"
+    ],
+    "question": "What is distributed computing in the context of big data processing?",
+    "options": [
+     "Running a job on the largest single server available",
+     "Storing each dataset in several AWS Regions",
+     "Splitting work across many nodes that process parts in parallel",
+     "Sending results to many users by email"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Distributed computing splits data and work across a cluster of nodes that process parts in parallel. Frameworks such as Apache Spark on Amazon EMR work this way.",
+    "distractor_rationales": [
+     "A single large server is scaling up, not distributing work.",
+     "Multi-Region storage is replication.",
+     "",
+     "Emailing results is distribution of output, not computing."
+    ],
+    "distractor_summary": "Distributed computing: many nodes in parallel.",
+    "docLinks": [
+     {
+      "title": "What is Amazon EMR? - Amazon EMR",
+      "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-232",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Neptune"
+    ],
+    "tags": [
+     "graph",
+     "data-structures",
+     "skill-1-4-11"
+    ],
+    "question": "A fraud team needs to find rings of accounts linked through shared devices, addresses and payments, several hops apart. Which data structure fits these relationships best?",
+    "options": [
+     "A queue",
+     "A flat array",
+     "A hash table",
+     "A graph"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A graph models entities as nodes and relationships as edges, so multi-hop connections can be traversed efficiently. Amazon Neptune is a managed graph database built for this kind of query.",
+    "distractor_rationales": [
+     "A queue only orders items for processing.",
+     "Arrays don't represent relationships between items.",
+     "Hash tables give fast key lookups but not multi-hop traversal.",
+     ""
+    ],
+    "distractor_summary": "Multi-hop relationships: graph data structures.",
+    "docLinks": [
+     {
+      "title": "What Is Amazon Neptune? - Amazon Neptune",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-233",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "tree",
+     "data-structures",
+     "skill-1-4-11"
+    ],
+    "question": "An organisation chart where each employee has exactly one manager, and the chief executive has none, is an example of which data structure?",
+    "options": [
+     "A tree",
+     "A graph with cycles",
+     "A stack",
+     "A circular buffer"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A tree is a hierarchy in which each node has one parent, except the root, which has none. Organisation charts and folder structures are common examples.",
+    "distractor_rationales": [
+     "",
+     "A strict reporting hierarchy has no cycles.",
+     "A stack is last-in, first-out storage.",
+     "A circular buffer is fixed-size, wrap-around storage."
+    ],
+    "distractor_summary": "One parent per node, one root: a tree.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Data Ingestion and Transformation - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-234",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "1. Data Ingestion and Transformation",
+    "domain_number": 1,
+    "subdomain": "1.4 Apply programming concepts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Glue"
+    ],
+    "tags": [
+     "pushdown-predicate",
+     "optimization",
+     "skill-1-4-1"
+    ],
+    "question": "An AWS Glue job reads a catalog table partitioned by date, but each run needs only yesterday's partition. The job lists and loads every partition, then filters. How can the engineer cut runtime most?",
+    "options": [
+     "Add a filter step after all data is loaded",
+     "Convert the table from Parquet to CSV",
+     "Increase the number of workers and keep the code",
+     "Use a pushdown predicate on the date partition column"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A pushdown predicate filters on partition columns before data is read, so AWS Glue lists and loads only matching partitions. Filtering after loading still reads everything.",
+    "distractor_rationales": [
+     "Filtering after loading still reads every partition.",
+     "CSV is less efficient to read than Parquet.",
+     "More workers cost more and still read data that isn't needed.",
+     ""
+    ],
+    "distractor_summary": "Read only needed partitions: pushdown predicates.",
+    "docLinks": [
+     {
+      "title": "Managing partitions for ETL output in AWS Glue - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   }
+  ]
+ }
+}
