@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "3f52279a40ce972e99ddb84968f927f73ae786fb406856f175997a243efe46e4"
+  "value": "3aab955dc14d654e916aeea46eca85c8daa9f3c7de1f2fafbde428b7939afebf"
  },
  "content": {
   "exams": [],
@@ -2269,6 +2269,872 @@
      {
       "title": "Choose a load balancer | Cloud Load Balancing | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/load-balancing/docs/choosing-load-balancer"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-253",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.2 Cloud Armor",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Armor"
+    ],
+    "tags": [
+     "preview-mode",
+     "obj-3-2a"
+    ],
+    "question": "A team wrote a new Cloud Armor rule but worries it might block legitimate users. How can it see the rule's effect without enforcing it?",
+    "options": [
+     "Preview the rule and review results in Monitoring",
+     "Apply the rule in production and wait for complaints",
+     "Delete every other rule in the policy first",
+     "Attach the rule to a Cloud DNS managed zone"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Preview mode records what a rule would do without enforcing it, with actions noted in Cloud Monitoring.",
+    "distractor_rationales": [
+     "",
+     "That risks blocking real users.",
+     "Deleting rules weakens protection.",
+     "Cloud Armor rules don't attach to DNS zones."
+    ],
+    "distractor_summary": "Test Cloud Armor rules in preview mode.",
+    "docLinks": [
+     {
+      "title": "Security policy overview | Google Cloud Armor | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/armor/docs/security-policy-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-254",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.2 Cloud Armor",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Armor"
+    ],
+    "tags": [
+     "edge-backend-policies",
+     "obj-3-2a"
+    ],
+    "question": "How many Cloud Armor security policies of each kind can a single backend service have at the same time?",
+    "options": [
+     "Any number of backend security policies",
+     "Only one policy of any kind in total",
+     "One edge security policy and one backend security policy",
+     "Two edge security policies and no backend policy"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A backend service can have one backend security policy and one edge security policy at the same time, but not two of the same kind.",
+    "distractor_rationales": [
+     "It can't have two backend policies.",
+     "It can have one of each kind.",
+     "",
+     "It can't have two edge policies."
+    ],
+    "distractor_summary": "One edge and one backend policy per backend service.",
+    "docLinks": [
+     {
+      "title": "Security policy overview | Google Cloud Armor | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/armor/docs/security-policy-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-255",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud CDN"
+    ],
+    "tags": [
+     "origins",
+     "obj-3-3a"
+    ],
+    "question": "In Cloud CDN, what are origin servers?",
+    "options": [
+     "The DNS servers that resolve the site's name",
+     "The edge caches that are closest to users",
+     "The backends the cached content comes from",
+     "The clients that request the content"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud CDN caches content sourced from backends, which are also called origin servers.",
+    "distractor_rationales": [
+     "DNS servers resolve names.",
+     "Edge caches store copies, not originals.",
+     "",
+     "Clients request content."
+    ],
+    "distractor_summary": "Origins are the backends behind Cloud CDN.",
+    "docLinks": [
+     {
+      "title": "Cloud CDN overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-256",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud CDN"
+    ],
+    "tags": [
+     "internet-neg",
+     "external-origin",
+     "obj-3-3b"
+    ],
+    "question": "Content lives on servers outside Google Cloud, and the team wants Cloud CDN to cache it behind an external Application Load Balancer. Which backend type is used?",
+    "options": [
+     "A zonal managed instance group",
+     "A serverless NEG for Cloud Run",
+     "An internet NEG for the endpoint",
+     "A Cloud Storage backend bucket"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An external backend, sometimes called a custom origin, outside Google Cloud is configured with an internet NEG.",
+    "distractor_rationales": [
+     "Instance groups are inside Google Cloud.",
+     "Serverless NEGs point to serverless services.",
+     "",
+     "Backend buckets are Cloud Storage."
+    ],
+    "distractor_summary": "Use internet NEGs for external origins.",
+    "docLinks": [
+     {
+      "title": "Set up an external backend with an internet NEG | Cloud CDN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/setting-up-cdn-with-external-origin"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-257",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud CDN"
+    ],
+    "tags": [
+     "invalidation",
+     "obj-3-3c"
+    ],
+    "question": "A wrong product image under `/images/promo/` was cached by Cloud CDN. The team needs edge caches to stop serving it. What should it do?",
+    "options": [
+     "Delete the load balancer",
+     "Invalidate the cached content matching that path",
+     "Change the domain name",
+     "Wait for every client to clear its browser cache"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud CDN cache invalidation removes cached responses that match matchers such as a URL path.",
+    "distractor_rationales": [
+     "Deleting the load balancer causes an outage.",
+     "",
+     "Renaming the domain is unnecessary.",
+     "Browser caches don't affect edge caches."
+    ],
+    "distractor_summary": "Invalidate cached content by path.",
+    "docLinks": [
+     {
+      "title": "Invalidate cached content | Cloud CDN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/invalidating-cached-content"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-258",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud CDN"
+    ],
+    "tags": [
+     "cache-modes",
+     "obj-3-3a"
+    ],
+    "question": "A backend serves personalized account pages and API responses. An engineer wants to set FORCE_CACHE_ALL to raise the hit rate. Why is this risky?",
+    "options": [
+     "Because FORCE_CACHE_ALL turns off HTTPS on the frontend",
+     "Because FORCE_CACHE_ALL caches only image files",
+     "Because it ignores directives and may cache per-user data",
+     "Because FORCE_CACHE_ALL needs a separate CDN product"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "FORCE_CACHE_ALL caches successful responses unconditionally, overriding origin directives, so it may not suit private, per-user content.",
+    "distractor_rationales": [
+     "It doesn't affect HTTPS.",
+     "It caches all successful responses.",
+     "",
+     "It's a Cloud CDN setting."
+    ],
+    "distractor_summary": "FORCE_CACHE_ALL can cache private content.",
+    "docLinks": [
+     {
+      "title": "Caching overview | Cloud CDN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/caching"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-259",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud CDN"
+    ],
+    "tags": [
+     "cache-modes",
+     "obj-3-3a"
+    ],
+    "question": "With the USE_ORIGIN_HEADERS cache mode, which responses does Cloud CDN cache?",
+    "options": [
+     "Every response, including error responses",
+     "Only responses larger than 10 MB in size",
+     "Responses whose origin sets valid directives",
+     "No responses at all, in any situation"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "USE_ORIGIN_HEADERS requires successful origin responses to set valid cache directives and caching headers; others are forwarded from the origin.",
+    "distractor_rationales": [
+     "It doesn't cache everything.",
+     "Size isn't the criterion.",
+     "",
+     "It caches when directives allow."
+    ],
+    "distractor_summary": "USE_ORIGIN_HEADERS follows origin directives.",
+    "docLinks": [
+     {
+      "title": "Caching overview | Cloud CDN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/caching"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-260",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.3 Cloud CDN",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud CDN",
+     "Cloud Storage"
+    ],
+    "tags": [
+     "private-bucket",
+     "obj-3-3a"
+    ],
+    "question": "A team enables private bucket access for a Cloud Storage origin and wants Cloud CDN to cache its private content. Which cache mode is required?",
+    "options": [
+     "USE_ORIGIN_HEADERS",
+     "CACHE_ALL_STATIC",
+     "Caching must be disabled",
+     "FORCE_CACHE_ALL"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "When private bucket access is enabled, you must set the FORCE_CACHE_ALL cache mode to cache private content from that bucket.",
+    "distractor_rationales": [
+     "That relies on origin headers.",
+     "That isn't the required mode here.",
+     "Caching is supported with the right mode.",
+     ""
+    ],
+    "distractor_summary": "Private buckets need FORCE_CACHE_ALL.",
+    "docLinks": [
+     {
+      "title": "Caching overview | Cloud CDN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cdn/docs/caching"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-261",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "routing-policy",
+     "geolocation",
+     "obj-3-4c"
+    ],
+    "question": "A public API runs in Europe and North America, and users should resolve the endpoint nearest to them. Which Cloud DNS routing policy fits?",
+    "options": [
+     "A geolocation routing policy",
+     "A single A record with a long TTL",
+     "A DNS peering zone",
+     "A response policy"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Geolocation routing policies return different answers based on where queries come from, steering users to nearby endpoints.",
+    "distractor_rationales": [
+     "",
+     "One record can't steer by location.",
+     "Peering zones share private resolution.",
+     "Response policies override answers inside VPCs."
+    ],
+    "distractor_summary": "Geolocation policies route by user location.",
+    "docLinks": [
+     {
+      "title": "DNS routing policies and health checks | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/routing-policies-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-262",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "routing-policy",
+     "wrr",
+     "obj-3-4c"
+    ],
+    "question": "During a migration, a team wants about 10% of DNS answers to point to a new endpoint and 90% to the old one. Which routing policy fits?",
+    "options": [
+     "Geolocation routing",
+     "Weighted round robin",
+     "A forwarding zone",
+     "DNSSEC zone signing"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A WRR routing policy assigns weights to record sets so answers are distributed according to those weights.",
+    "distractor_rationales": [
+     "Geolocation routes by location.",
+     "",
+     "Forwarding sends queries elsewhere.",
+     "DNSSEC signs records."
+    ],
+    "distractor_summary": "WRR splits DNS answers by weight.",
+    "docLinks": [
+     {
+      "title": "DNS routing policies and health checks | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/routing-policies-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-263",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "routing-policy",
+     "limits",
+     "obj-3-4c"
+    ],
+    "question": "A team wants to weight traffic within each region using WRR and also route by geolocation in the same policy. What should it know?",
+    "options": [
+     "Combining WRR and geolocation routing policies isn't supported",
+     "WRR and geolocation are always combined by default",
+     "Geolocation policies can only be used with DNSSEC",
+     "WRR works only for private zones"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud DNS doesn't support combining WRR and geolocation routing policies.",
+    "distractor_rationales": [
+     "",
+     "They aren't combined.",
+     "DNSSEC isn't required.",
+     "WRR isn't limited to private zones."
+    ],
+    "distractor_summary": "WRR and geolocation can't be combined.",
+    "docLinks": [
+     {
+      "title": "DNS routing policies and health checks | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/routing-policies-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-264",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dnssec",
+     "obj-3-4d"
+    ],
+    "question": "What does enabling DNSSEC on a public zone protect against?",
+    "options": [
+     "Slow page loads for users",
+     "High egress costs from DNS",
+     "Spoofed or tampered responses",
+     "Firewall rule misconfigurations"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DNSSEC signs DNS records so resolvers can verify responses, protecting against spoofing and tampering.",
+    "distractor_rationales": [
+     "It doesn't improve speed.",
+     "It doesn't reduce costs.",
+     "",
+     "It doesn't check firewalls."
+    ],
+    "distractor_summary": "DNSSEC authenticates DNS responses.",
+    "docLinks": [
+     {
+      "title": "DNS Security Extensions (DNSSEC) overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/dnssec"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-265",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS",
+     "Shared VPC"
+    ],
+    "tags": [
+     "cross-project-binding",
+     "obj-3-4g"
+    ],
+    "question": "In a Shared VPC, each service project team wants to own and manage its private DNS zone while the zone is still bound to the host project's network. What should be used?",
+    "options": [
+     "A public zone in each service project",
+     "A single zone owned only by the host project",
+     "Hosts files maintained on every VM",
+     "A zone with cross-project binding"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cross-project binding lets a zone created in one project be bound to a VPC network in another project, such as a Shared VPC host network.",
+    "distractor_rationales": [
+     "Public zones expose records publicly.",
+     "That removes service-team ownership.",
+     "Hosts files don't scale.",
+     ""
+    ],
+    "distractor_summary": "Cross-project binding lets service projects own zones.",
+    "docLinks": [
+     {
+      "title": "Create a zone with cross-project binding | Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/cross-project-binding"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-266",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "migration",
+     "obj-3-4b"
+    ],
+    "question": "After updating the domain's name servers at the registrar to Cloud DNS, some users still reach the old DNS provider. What explains this?",
+    "options": [
+     "Cloud DNS has rejected the new zone",
+     "The registrar's old NS TTL hasn't expired",
+     "DNSSEC was turned on by default",
+     "The zone needs to be made private"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The TTL set by the registrar tells you how long to wait before the new name servers are used; until then, resolvers may use cached old records.",
+    "distractor_rationales": [
+     "The zone isn't rejected.",
+     "",
+     "DNSSEC isn't the cause.",
+     "Public domains use public zones."
+    ],
+    "distractor_summary": "Wait out the registrar's TTL after NS changes.",
+    "docLinks": [
+     {
+      "title": "Migrate to Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/migrating"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-267",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "forwarding-zone",
+     "obj-3-4e"
+    ],
+    "question": "What does a Cloud DNS forwarding zone do?",
+    "options": [
+     "Stores DNS records for public websites",
+     "Signs every record with DNSSEC keys",
+     "Sends its queries to target name servers",
+     "Caches web content at Google's edge"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A forwarding zone is a special private zone with forwarding targets instead of records, used for outbound DNS forwarding.",
+    "distractor_rationales": [
+     "That's a public zone.",
+     "DNSSEC is separate.",
+     "",
+     "That's Cloud CDN."
+    ],
+    "distractor_summary": "Forwarding zones send queries to target servers.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-268",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "private-zone",
+     "obj-3-4f"
+    ],
+    "question": "Who can resolve records in a Cloud DNS private zone?",
+    "options": [
+     "Anyone on the internet who queries it",
+     "Only users holding the Owner role",
+     "Only clients in the same compute zone",
+     "Only clients in authorized VPC networks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Private zones are visible only to the VPC networks you authorize.",
+    "distractor_rationales": [
+     "That's a public zone.",
+     "Resolution doesn't depend on IAM roles.",
+     "Compute zones aren't the scope.",
+     ""
+    ],
+    "distractor_summary": "Private zones serve only authorized VPCs.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-269",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "records",
+     "obj-3-4a"
+    ],
+    "question": "An engineer needs to add an A record for `api.example.com` in a Cloud DNS managed zone named `example-zone`. Which command fits?",
+    "options": [
+     "gcloud dns record-sets create api.example.com. --zone=example-zone --type=A --rrdatas=IP",
+     "gcloud compute addresses create api --region=us-central1 --addresses=203.0.113.10",
+     "gcloud dns managed-zones delete example-zone --quiet --project=dns-prod",
+     "gcloud compute routes create api --destination-range=203.0.113.10/32 --network=default"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud dns record-sets create` adds a record set, such as an A record, to a managed zone.",
+    "distractor_rationales": [
+     "",
+     "That reserves an IP address.",
+     "That deletes the zone.",
+     "That creates a route."
+    ],
+    "distractor_summary": "Add records with gcloud dns record-sets create.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-270",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.5 Internet egress",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "port-allocation",
+     "obj-3-5b"
+    ],
+    "question": "What can be changed about a Cloud NAT gateway's port allocation method after creation?",
+    "options": [
+     "Nothing; the method is fixed forever",
+     "Switch between static and dynamic",
+     "Only by deleting the whole VPC",
+     "It changes automatically each hour"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "You choose static or dynamic port allocation when creating a Cloud NAT gateway, and you can change the method afterward.",
+    "distractor_rationales": [
+     "It can be changed.",
+     "",
+     "The VPC isn't deleted.",
+     "It doesn't change on its own."
+    ],
+    "distractor_summary": "NAT port allocation can switch between static and dynamic.",
+    "docLinks": [
+     {
+      "title": "IP addresses and ports | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/ports-and-addresses"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-271",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.5 Internet egress",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "nat-ips",
+     "obj-3-5a"
+    ],
+    "question": "A team doesn't need fixed egress IPs and wants Cloud NAT to add or remove external IPs as the number of VMs and ports changes. Which option fits?",
+    "options": [
+     "Manual NAT IP address assignment",
+     "A static route to the internet gateway",
+     "An external IP address on every VM",
+     "Automatic NAT IP address allocation"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With automatic allocation, Public NAT adds regional external IPs based on the tier, the number of VMs, and ports per VM, and removes them when no longer needed.",
+    "distractor_rationales": [
+     "Manual assignment uses fixed, reserved IPs.",
+     "A route alone doesn't translate addresses.",
+     "That bypasses NAT.",
+     ""
+    ],
+    "distractor_summary": "Automatic allocation scales NAT IPs as needed.",
+    "docLinks": [
+     {
+      "title": "IP addresses and ports | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/ports-and-addresses"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-272",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.6 Packet inspection",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Packet Mirroring"
+    ],
+    "tags": [
+     "filters",
+     "obj-3-6e"
+    ],
+    "question": "Packet Mirroring sends too much traffic to an IDS collector. The team cares only about TCP traffic to a database subnet. What should it configure?",
+    "options": [
+     "Mirroring filters by protocol and range",
+     "A larger collector VM, and nothing else",
+     "Cloud CDN in front of the collector",
+     "A DNS forwarding zone for the subnet"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Packet Mirroring filters can narrow mirrored traffic, such as by protocol and IP range, reducing bandwidth used by mirrored instances.",
+    "distractor_rationales": [
+     "",
+     "Bigger collectors don't reduce mirrored volume.",
+     "CDN isn't involved.",
+     "DNS doesn't affect mirroring."
+    ],
+    "distractor_summary": "Use mirroring filters to cut volume.",
+    "docLinks": [
+     {
+      "title": "Packet Mirroring | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/packet-mirroring"
      }
     ],
     "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
