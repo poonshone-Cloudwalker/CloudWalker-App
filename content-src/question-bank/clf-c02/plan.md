@@ -52,12 +52,12 @@ Guide skills that the existing 200 don't mention at all:
 | 3.6 Storage | S3 storage classes, instance store vs EBS, EFS vs FSx, Storage Gateway, AWS Backup | 5 |
 | 3.7 AI/ML and analytics | SageMaker AI, Lex, Athena, Kinesis, Glue, Amazon Quick | 4 |
 | 3.8 Other services | EventBridge / SNS / SQS, Connect and SES, X-Ray, WorkSpaces / AppStream / Secure Browser, Amplify, IoT Core | 5 |
-| 4.1 Pricing models | Capacity Reservations, Dedicated Hosts vs Instances, RI flexibility and sharing in Organizations, data transfer costs | 6 |
-| 4.2 Billing and cost management | Budgets vs Cost Explorer, Pricing Calculator, cost allocation tags and the Cost and Usage Report | 3 |
-| 4.3 Technical resources and Support | current Support plans, Health API, Trust and Safety, Trust and Safety | 3 |
+| 4.1 Pricing models | Spot, Capacity Reservations, Dedicated Hosts, regional vs zonal RIs and sharing in Organizations, data transfer costs | 6 |
+| 4.2 Billing and cost management | Budgets, Pricing Calculator, cost allocation tags and the Cost and Usage Report | 3 |
+| 4.3 Technical resources and Support | current Support plans (designated TAM), Health API, Trust and Safety | 3 |
 | **Total** | | **100** |
 
-**Exception to "at least 3 per task":** none. Every task gets 3 or more.
+**Exception to "at least 3 per task":** none. Every task gets 3 or more. Batch 1 shifted Domain 4 from 4/4/4 to 6/3/3 to cover the new pricing skills (RI scope and sharing, data transfer); Partners, Marketplace and Professional Services are already covered in the bank.
 
 ## Mix (forced to target, as for AIF-C01 and the other foundational exams)
 
