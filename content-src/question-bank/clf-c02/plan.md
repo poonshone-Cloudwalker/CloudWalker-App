@@ -52,9 +52,9 @@ Guide skills that the existing 200 don't mention at all:
 | 3.6 Storage | S3 storage classes, instance store vs EBS, EFS vs FSx, Storage Gateway, AWS Backup | 5 |
 | 3.7 AI/ML and analytics | SageMaker AI, Lex, Athena, Kinesis, Glue, Amazon Quick | 4 |
 | 3.8 Other services | EventBridge / SNS / SQS, Connect and SES, X-Ray, WorkSpaces / AppStream / Secure Browser, Amplify, IoT Core | 5 |
-| 4.1 Pricing models | Capacity Reservations, Dedicated Hosts vs Instances, RI flexibility and sharing in Organizations, data transfer costs | 4 |
-| 4.2 Billing and cost management | Budgets vs Cost Explorer, Pricing Calculator, consolidated billing, cost allocation tags and the Cost and Usage Report | 4 |
-| 4.3 Technical resources and Support | current Support plans, Health API, Trust and Safety, Partners and Marketplace, Professional Services | 4 |
+| 4.1 Pricing models | Capacity Reservations, Dedicated Hosts vs Instances, RI flexibility and sharing in Organizations, data transfer costs | 6 |
+| 4.2 Billing and cost management | Budgets vs Cost Explorer, Pricing Calculator, cost allocation tags and the Cost and Usage Report | 3 |
+| 4.3 Technical resources and Support | current Support plans, Health API, Trust and Safety, Trust and Safety | 3 |
 | **Total** | | **100** |
 
 **Exception to "at least 3 per task":** none. Every task gets 3 or more.
