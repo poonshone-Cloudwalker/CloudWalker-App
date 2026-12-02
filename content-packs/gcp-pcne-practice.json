@@ -1,0 +1,1147 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-pcne-practice",
+ "packVersion": "2026.12.02",
+ "title": "Google Cloud Professional Cloud Network Engineer (PCNE) practice pack",
+ "publishedAt": "2026-12-02",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "02d2e0060acd0cf17c00585558645b3bb1d9ea38196068f5afc719da20d92278"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "gcp-pcne-201",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Network Service Tiers"
+    ],
+    "tags": [
+     "network-tiers",
+     "obj-1-1a"
+    ],
+    "question": "How do Premium Tier and Standard Tier networking differ?",
+    "options": [
+     "Premium is for internal traffic only; Standard is for internet traffic",
+     "Premium works in a single region only; Standard works globally",
+     "They differ only in the console icons used for each tier",
+     "Premium uses Google's backbone; Standard uses ISP networks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Premium Tier delivers traffic on Google's premium backbone and optimizes for performance. Standard Tier uses regular ISP networks and optimizes for cost.",
+    "distractor_rationales": [
+     "Both tiers carry internet traffic.",
+     "This reverses their reach.",
+     "They differ in routing and cost.",
+     ""
+    ],
+    "distractor_summary": "Premium optimizes performance; Standard optimizes cost.",
+    "docLinks": [
+     {
+      "title": "Network Service Tiers overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-tiers/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-202",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "managed-services",
+     "psa",
+     "obj-1-1g"
+    ],
+    "question": "How does private services access connect a VPC to services such as Cloud SQL?",
+    "options": [
+     "Through public IP addresses on each database",
+     "Through VPC Network Peering to the producer",
+     "Through a Cloud VPN tunnel to each instance",
+     "Through Cloud CDN edge locations worldwide"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Private services access creates a private connection to the service producer's VPC network using VPC Network Peering, so instances reach the service by internal IP.",
+    "distractor_rationales": [
+     "Public IPs aren't used for this.",
+     "",
+     "No VPN is involved.",
+     "CDN caches content."
+    ],
+    "distractor_summary": "Private services access uses VPC Network Peering.",
+    "docLinks": [
+     {
+      "title": "Private services access | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/private-services-access"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-203",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "quotas",
+     "obj-1-1h"
+    ],
+    "question": "Why must a network engineer plan quotas across peered networks, not only per VPC?",
+    "options": [
+     "Because peered networks share one billing account",
+     "Because peering doubles every quota automatically",
+     "Because some limits apply across a peering group",
+     "Because quotas don't apply to peered networks"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Some VPC quotas and limits apply per peering group, so resources in peered networks count together toward those limits.",
+    "distractor_rationales": [
+     "Billing isn't the reason.",
+     "Quotas aren't doubled.",
+     "",
+     "Quotas still apply."
+    ],
+    "distractor_summary": "Some limits apply per peering group.",
+    "docLinks": [
+     {
+      "title": "Quotas and limits | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/quota"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-204",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "mtu",
+     "obj-1-2e"
+    ],
+    "question": "What MTU values can a VPC network use?",
+    "options": [
+     "Only 1,500 bytes, fixed for every network",
+     "Any value from 64 bytes up to 1,024 bytes",
+     "A fixed 9,000-byte default for every VPC",
+     "1,460 by default; 1,300–8,896 allowed"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "VPC networks default to an MTU of 1,460 bytes and can be set to any value from 1,300 to 8,896 bytes.",
+    "distractor_rationales": [
+     "The MTU can be changed.",
+     "That range is far too small.",
+     "The default is 1,460 bytes.",
+     ""
+    ],
+    "distractor_summary": "VPC MTU: 1,460 default; 1,300–8,896 allowed.",
+    "docLinks": [
+     {
+      "title": "Maximum transmission unit | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/mtu"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-205",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "mtu",
+     "jumbo-frames",
+     "obj-1-2e"
+    ],
+    "question": "A high-performance computing workload moves large data blocks between VMs in one VPC and would benefit from fewer, larger packets. What should the engineer consider?",
+    "options": [
+     "Lowering the VPC MTU to 1,300 bytes",
+     "Moving the VMs into auto mode subnets",
+     "Raising the VPC MTU and matching NICs",
+     "Adding more firewall rules to the VPC"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A larger VPC MTU, up to 8,896 bytes, allows bigger packets. The NIC MTU on each instance should match the VPC MTU.",
+    "distractor_rationales": [
+     "A lower MTU means smaller packets.",
+     "Subnet mode doesn't set MTU.",
+     "",
+     "Firewall rules don't change packet size."
+    ],
+    "distractor_summary": "Use larger MTUs for bulk transfer, matched on NICs.",
+    "docLinks": [
+     {
+      "title": "Maximum transmission unit | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/mtu"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-206",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "global-regional",
+     "obj-1-2d"
+    ],
+    "question": "Which statement about the scope of Google Cloud VPC resources is correct?",
+    "options": [
+     "VPC networks and subnets are both zonal",
+     "VPC networks are global; subnets are regional",
+     "VPC networks are regional; subnets are global",
+     "VPC networks must be recreated in each region"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "VPC networks, with their routes and firewall rules, are global resources. Subnets are regional resources.",
+    "distractor_rationales": [
+     "Neither is zonal.",
+     "",
+     "This reverses them.",
+     "A single VPC spans regions."
+    ],
+    "distractor_summary": "Networks are global; subnets are regional.",
+    "docLinks": [
+     {
+      "title": "VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-207",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "encryption",
+     "macsec",
+     "obj-1-3k"
+    ],
+    "question": "What does MACsec for Cloud Interconnect protect?",
+    "options": [
+     "The on-premises router to Google edge link",
+     "Data stored in Cloud Storage buckets",
+     "Traffic between VMs inside one subnet",
+     "Log entries written to Cloud Logging"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "MACsec for Cloud Interconnect secures traffic on Interconnect connections between your on-premises router and Google's edge routers, using IEEE 802.1AE.",
+    "distractor_rationales": [
+     "",
+     "Storage encryption is separate.",
+     "It doesn't cover intra-subnet traffic.",
+     "It doesn't encrypt logs."
+    ],
+    "distractor_summary": "MACsec secures the on-premises-to-Google edge link.",
+    "docLinks": [
+     {
+      "title": "MACsec for Cloud Interconnect overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-208",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud VPN",
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "mtu",
+     "ha-vpn-over-interconnect",
+     "obj-1-3j"
+    ],
+    "question": "A team plans HA VPN over Cloud Interconnect and wants jumbo frames end to end for bulk transfers. Why won't this work as planned?",
+    "options": [
+     "Because Interconnect never supports an MTU above 1,300",
+     "Because jumbo frames require Standard Tier networking",
+     "Because VPN encapsulation only applies to IPv6 traffic",
+     "Because encrypted HA VPN attachments lack jumbo frames"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "VPN packets are encrypted and encapsulated, which reduces the usable payload. HA VPN over Cloud Interconnect doesn't support jumbo frames for encrypted VLAN attachments.",
+    "distractor_rationales": [
+     "Interconnect supports larger MTUs without VPN.",
+     "Network tiers don't control MTU.",
+     "Encapsulation applies to all tunneled traffic.",
+     ""
+    ],
+    "distractor_summary": "Encrypted HA VPN over Interconnect has no jumbo frames.",
+    "docLinks": [
+     {
+      "title": "MTU considerations | Cloud VPN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/mtu-considerations"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-209",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Private Google Access"
+    ],
+    "tags": [
+     "private-api-access",
+     "obj-1-3f"
+    ],
+    "question": "On-premises servers connected over Cloud Interconnect must call Google APIs without using the public internet. What should the design include?",
+    "options": [
+     "Public IP addresses on every on-premises server",
+     "A Cloud CDN cache in front of the API responses",
+     "Private Google Access for on-premises hosts",
+     "A separate billing account for API calls"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Private Google Access for on-premises hosts lets connected on-premises systems reach Google APIs privately, using the appropriate routes and DNS.",
+    "distractor_rationales": [
+     "Public IPs use the internet.",
+     "CDN doesn't route API calls privately.",
+     "",
+     "Billing doesn't change network paths."
+    ],
+    "distractor_summary": "Reach Google APIs privately from on-premises.",
+    "docLinks": [
+     {
+      "title": "Private Google Access | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/private-google-access"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-210",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "gke-load-balancing",
+     "neg",
+     "obj-1-4f"
+    ],
+    "question": "What advantage does container-native load balancing with NEGs give GKE workloads?",
+    "options": [
+     "Traffic goes straight to Pods, not via nodes",
+     "Kubernetes Services are no longer needed",
+     "It works only for UDP traffic to Pods",
+     "Every Pod gets its own public IP address"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Container-native load balancing uses network endpoint groups so the load balancer targets Pods directly, improving efficiency and visibility.",
+    "distractor_rationales": [
+     "",
+     "Services are still used.",
+     "It supports HTTP(S) traffic.",
+     "Pods don't get public IPs."
+    ],
+    "distractor_summary": "NEGs let load balancers target Pods directly.",
+    "docLinks": [
+     {
+      "title": "GKE Ingress for Application Load Balancers | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/container-native-load-balancing"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-211",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "max-pods",
+     "obj-1-4g"
+    ],
+    "question": "A GKE Standard cluster's Pod range is filling up, but one node pool runs only a few Pods per node. How can the engineer use addresses more efficiently?",
+    "options": [
+     "Increase the maximum Pods per node on every node pool",
+     "Set a lower maximum Pods per node on that node pool",
+     "Disable VPC-native networking",
+     "Move the cluster to auto mode VPC"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "GKE reserves Pod addresses per node based on the maximum Pods per node. Lowering it for pools that run few Pods reduces the range each node consumes.",
+    "distractor_rationales": [
+     "Raising it consumes more addresses.",
+     "",
+     "VPC-native networking is needed for alias IPs.",
+     "VPC mode doesn't help."
+    ],
+    "distractor_summary": "Lower max Pods per node to save Pod addresses.",
+    "docLinks": [
+     {
+      "title": "Configure maximum Pods per node | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/flexible-pod-cidr"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-212",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Build"
+    ],
+    "tags": [
+     "private-pools",
+     "obj-2-1a"
+    ],
+    "question": "A Cloud Build pipeline must reach a private artifact server in the company's VPC, which the default worker pool can't access. What should the engineer configure?",
+    "options": [
+     "A private pool with access to the network",
+     "A public IP on the artifact server",
+     "A larger default-pool machine type",
+     "A Cloud DNS public zone for the server"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Private pools are dedicated, fully managed Cloud Build worker pools that can access resources in a private network, unlike the default pool.",
+    "distractor_rationales": [
+     "",
+     "Exposing the server publicly adds risk.",
+     "Machine size doesn't add network access.",
+     "Public zones don't create private paths."
+    ],
+    "distractor_summary": "Use Cloud Build private pools for private networks.",
+    "docLinks": [
+     {
+      "title": "Private pools overview | Cloud Build | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/build/docs/private-pools/private-pools-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-213",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "create-network",
+     "obj-2-1a"
+    ],
+    "question": "An engineer needs a new VPC network `core-net` where they will create subnets manually. Which command fits?",
+    "options": [
+     "gcloud compute networks create core-net --subnet-mode=auto",
+     "gcloud compute networks create core-net --subnet-mode=custom",
+     "gcloud compute routers create core-net",
+     "gcloud dns managed-zones create core-net"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Creating a network with `--subnet-mode=custom` creates a custom mode VPC, with no subnets until you add them.",
+    "distractor_rationales": [
+     "Auto mode creates subnets automatically.",
+     "",
+     "That creates a Cloud Router.",
+     "That creates a DNS zone."
+    ],
+    "distractor_summary": "Use --subnet-mode=custom for manual subnets.",
+    "docLinks": [
+     {
+      "title": "Quickstart: Create and manage VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-214",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC Network Peering"
+    ],
+    "tags": [
+     "peering",
+     "transitivity",
+     "obj-2-1b"
+    ],
+    "question": "`net-a` is peered with `net-b`, and `net-a` is also peered with `net-c`. Can VMs in `net-b` reach `net-c` through `net-a`?",
+    "options": [
+     "Yes, peering is always transitive",
+     "Yes, but only for UDP traffic",
+     "No, VPC Network Peering doesn't provide transitive routing",
+     "No, because peering supports only two networks in total"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "VPC Network Peering is non-transitive: net-b and net-c aren't connected just because each peers with net-a.",
+    "distractor_rationales": [
+     "Peering isn't transitive.",
+     "Protocol doesn't change transitivity.",
+     "",
+     "A network can have several peerings."
+    ],
+    "distractor_summary": "Peering isn't transitive.",
+    "docLinks": [
+     {
+      "title": "VPC Network Peering | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc-peering"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-215",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "private-google-access",
+     "obj-2-1e"
+    ],
+    "question": "At what level is Private Google Access enabled?",
+    "options": [
+     "Per organization",
+     "Per project",
+     "Per VM instance",
+     "Per subnet"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Private Google Access is enabled subnet by subnet; it's a setting on subnets in a VPC network.",
+    "distractor_rationales": [
+     "It isn't an organization setting.",
+     "It isn't a project setting.",
+     "It isn't set per VM.",
+     ""
+    ],
+    "distractor_summary": "Private Google Access is a subnet setting.",
+    "docLinks": [
+     {
+      "title": "Private Google Access | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/private-google-access"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-216",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Shared VPC"
+    ],
+    "tags": [
+     "shared-vpc",
+     "subnet-permissions",
+     "obj-2-1d"
+    ],
+    "question": "In a Shared VPC, a service project team should be able to use only two specific subnets in the host project. What should the Shared VPC Admin grant?",
+    "options": [
+     "compute.networkUser on those two subnets only",
+     "compute.networkUser on the whole host project",
+     "Owner on the host project",
+     "compute.networkAdmin on the service project"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Granting compute.networkUser on selected subnets restricts a Service Project Admin to using only those subnets.",
+    "distractor_rationales": [
+     "",
+     "Project-level grants allow all subnets.",
+     "Owner is far too broad.",
+     "That role is on the wrong project and too broad."
+    ],
+    "distractor_summary": "Grant networkUser at subnet level to limit use.",
+    "docLinks": [
+     {
+      "title": "Shared VPC | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/shared-vpc"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-217",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "psa",
+     "obj-2-1e"
+    ],
+    "question": "Why don't VMs need external IP addresses to reach a Cloud SQL instance over private services access?",
+    "options": [
+     "Because Cloud SQL copies itself into each VM",
+     "Because peering to the producer stays internal",
+     "Because private services access uses Cloud CDN",
+     "Because external IPs are blocked in all projects"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Private services access connects your VPC to the producer's VPC through peering, so instances reach the service using internal addresses.",
+    "distractor_rationales": [
+     "Databases aren't copied into VMs.",
+     "",
+     "CDN isn't involved.",
+     "External IPs aren't blocked by default."
+    ],
+    "distractor_summary": "Private services access works on internal addresses.",
+    "docLinks": [
+     {
+      "title": "Private services access | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/private-services-access"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-218",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC Service Controls"
+    ],
+    "tags": [
+     "vpc-sc",
+     "obj-2-1g"
+    ],
+    "question": "A security team wants to stop users inside a project from copying BigQuery data into storage in an unauthorized project, even with valid IAM permissions. What should the engineer configure?",
+    "options": [
+     "A larger BigQuery reservation for the project",
+     "A Cloud NAT gateway for the project's VMs",
+     "A Network Service Tier change to Standard",
+     "A VPC Service Controls perimeter on services"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "VPC Service Controls perimeters protect specified services so data can't be copied to unauthorized resources outside the perimeter.",
+    "distractor_rationales": [
+     "Reservations affect capacity, not data movement.",
+     "Cloud NAT handles egress addressing.",
+     "Tiers don't control data copying.",
+     ""
+    ],
+    "distractor_summary": "VPC-SC perimeters block data exfiltration.",
+    "docLinks": [
+     {
+      "title": "Overview of VPC Service Controls | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc-service-controls/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-219",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.1 Configure VPCs",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "ipv6",
+     "dual-stack",
+     "obj-2-1a"
+    ],
+    "question": "A team needs a subnet where VMs get both IPv4 and IPv6 addresses. Which subnet type should it create?",
+    "options": [
+     "An IPv4-only subnet",
+     "A dual-stack subnet",
+     "An auto mode subnet",
+     "A proxy-only subnet"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Dual-stack subnets define both an IPv4 range and an IPv6 range.",
+    "distractor_rationales": [
+     "IPv4-only subnets have no IPv6.",
+     "",
+     "Auto mode subnets don't provide IPv6 by default.",
+     "Proxy-only subnets are for Envoy-based load balancers."
+    ],
+    "distractor_summary": "Dual-stack subnets provide IPv4 and IPv6.",
+    "docLinks": [
+     {
+      "title": "VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-220",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "route-priority",
+     "obj-2-2c"
+    ],
+    "question": "Two static routes cover the same destination with different priorities. Which one does Google Cloud prefer?",
+    "options": [
+     "The route with the higher priority number",
+     "The route created most recently",
+     "The route with the lower priority number",
+     "A random route each time"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "For routes, a lower priority number means higher precedence, so the route with the lower value is preferred.",
+    "distractor_rationales": [
+     "A higher number means lower precedence.",
+     "Creation time doesn't decide.",
+     "",
+     "Selection isn't random."
+    ],
+    "distractor_summary": "Lower priority numbers win.",
+    "docLinks": [
+     {
+      "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-221",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "network-tags",
+     "routes",
+     "obj-2-2c"
+    ],
+    "question": "Only VMs tagged `legacy` should send traffic for `10.50.0.0/16` through an appliance VM. How should the static route be configured?",
+    "options": [
+     "Apply the route to all VMs in the network",
+     "Use a firewall rule instead of a route",
+     "Create the route in a different VPC",
+     "Add the `legacy` network tag to the route"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Static routes can apply to selected instances by network tag, so only tagged VMs use them.",
+    "distractor_rationales": [
+     "That affects every VM.",
+     "Firewall rules don't route traffic.",
+     "Routes apply within their own VPC.",
+     ""
+    ],
+    "distractor_summary": "Network tags scope routes to specific VMs.",
+    "docLinks": [
+     {
+      "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-222",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [
+     "cloud-router",
+     "obj-2-2a"
+    ],
+    "question": "What role does Cloud Router play in dynamic routing?",
+    "options": [
+     "It forwards every packet through a physical appliance",
+     "It manages BGP and creates routes; it doesn't forward",
+     "It replaces firewall rules for the whole network",
+     "It assigns internal IP addresses to every VM"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Router manages BGP sessions with Cloud VPN, Cloud Interconnect, and router appliances to create dynamic routes. It doesn't route or forward packets itself.",
+    "distractor_rationales": [
+     "Cloud Router doesn't forward packets.",
+     "",
+     "Firewalls are separate.",
+     "IP assignment is separate."
+    ],
+    "distractor_summary": "Cloud Router handles BGP, not packet forwarding.",
+    "docLinks": [
+     {
+      "title": "Cloud Router overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-223",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC Network Peering"
+    ],
+    "tags": [
+     "custom-route-exchange",
+     "obj-2-2f"
+    ],
+    "question": "`vpc-a` has static routes to on-premises, and peered `vpc-b` needs to use them. What must be configured?",
+    "options": [
+     "Custom route export on vpc-a, import on vpc-b",
+     "Only subnet route exchange, which is always on",
+     "A Cloud NAT gateway configured in each VPC",
+     "A larger MTU configured on both networks"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "To share custom routes across peering, the exporting network enables custom route export and the peered network enables custom route import.",
+    "distractor_rationales": [
+     "",
+     "Subnet routes don't include custom routes.",
+     "NAT doesn't share routes.",
+     "MTU doesn't share routes."
+    ],
+    "distractor_summary": "Exchange custom routes with export and import.",
+    "docLinks": [
+     {
+      "title": "VPC Network Peering | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc-peering"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-224",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "policy-based-routes",
+     "obj-2-2g"
+    ],
+    "question": "Where do policy-based routes fall in Google Cloud's route evaluation order?",
+    "options": [
+     "After all dynamic routes are evaluated",
+     "Only when no other route exists at all",
+     "They permanently replace subnet routes",
+     "Before subnet, static, and dynamic routes"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Policy-based routes are evaluated before subnet, static, and dynamic routes, but after special routing paths.",
+    "distractor_rationales": [
+     "They come before dynamic routes.",
+     "They're evaluated first, not as a fallback.",
+     "They don't replace subnet routes.",
+     ""
+    ],
+    "distractor_summary": "Policy-based routes are evaluated early.",
+    "docLinks": [
+     {
+      "title": "Policy-based routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/policy-based-routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-225",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router",
+     "Cloud VPN"
+    ],
+    "tags": [
+     "dynamic-routing",
+     "obj-2-2a"
+    ],
+    "question": "An engineer wants on-premises prefixes learned automatically over HA VPN, without maintaining static routes. What is required?",
+    "options": [
+     "A Cloud Router with BGP sessions on the tunnels",
+     "A static route for every on-premises prefix",
+     "A Cloud DNS forwarding zone",
+     "A larger VPN gateway machine type"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Dynamic routing over HA VPN uses Cloud Router BGP sessions to learn and advertise routes automatically.",
+    "distractor_rationales": [
+     "",
+     "Static routes are what the team wants to avoid.",
+     "DNS doesn't exchange routes.",
+     "VPN gateways aren't sized this way."
+    ],
+    "distractor_summary": "Cloud Router BGP enables dynamic routing.",
+    "docLinks": [
+     {
+      "title": "Cloud Router overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-226",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.2 Configure VPC routing",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "routes",
+     "obj-2-2c"
+    ],
+    "question": "An engineer reading a VPC route table asks what each route entry consists of. What is the answer?",
+    "options": [
+     "A username and a password",
+     "A source VM and a firewall rule",
+     "A destination prefix and a next hop",
+     "A region and a billing account"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A route consists of a single destination prefix in CIDR format and a single next hop.",
+    "distractor_rationales": [
+     "Routes aren't credentials.",
+     "Routes don't consist of firewall rules.",
+     "",
+     "Routes don't include billing data."
+    ],
+    "distractor_summary": "Routes are a destination plus a next hop.",
+    "docLinks": [
+     {
+      "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   }
+  ]
+ }
+}
