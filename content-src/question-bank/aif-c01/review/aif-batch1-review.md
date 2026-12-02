@@ -133,9 +133,9 @@ A lender scores loan applications from 30 tabular fields. A regulator requires t
 - D. A multi-agent system that negotiates each decision between agents  
   _Why not:_ Negotiating agents add variability and make each decision harder to explain.
 
-**Why:** Traditional ML models trained on structured data give repeatable outputs and can be paired with feature-attribution tools, such as SageMaker Clarify, to explain each prediction. That suits regulatory and explainability requirements better than a generative model.
+**Why:** Traditional ML models trained on structured data give repeatable outputs, and feature-attribution methods can show which inputs drove each prediction. That suits regulatory and explainability requirements better than a generative model.
 
-Docs: [Model Explainability - Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/model-explainability.html)
+Docs: [Content Domain 1: Fundamentals of AI and ML - AWS Certified AI Practitioner (AIF-C01)](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
 
 ## aws-aif-c01-210 · Skill 1.2.3 · scenario · easy
 A help desk wants to route each incoming email to one of five departments, such as billing or technical support, based on past emails that staff have already routed. Which ML technique fits?

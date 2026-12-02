@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "ab2cb834ef99898f3ecf5ee97d8ff49a9ed9c6a0e401082e8d18eee9e7536a44"
+  "value": "eb332769ad58c4f2f64300ccffdc6cae360a746961a18b4457816f8b4bcbf9a6"
  },
  "content": {
   "exams": [
@@ -389,7 +389,7 @@
      "A multi-agent system that negotiates each decision between agents"
     ],
     "correct_index": 0,
-    "correct_rationale": "Traditional ML models trained on structured data give repeatable outputs and can be paired with feature-attribution tools, such as SageMaker Clarify, to explain each prediction. That suits regulatory and explainability requirements better than a generative model.",
+    "correct_rationale": "Traditional ML models trained on structured data give repeatable outputs, and feature-attribution methods can show which inputs drove each prediction. That suits regulatory and explainability requirements better than a generative model.",
     "distractor_rationales": [
      "",
      "LLM outputs can vary between runs and are harder to explain factor by factor.",
@@ -399,8 +399,8 @@
     "distractor_summary": "Regulated, explainable tabular decisions favour traditional ML.",
     "docLinks": [
      {
-      "title": "Model Explainability - Amazon SageMaker AI",
-      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-explainability.html"
+      "title": "Content Domain 1: Fundamentals of AI and ML - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
      }
     ],
     "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
@@ -3116,6 +3116,1205 @@
      {
       "title": "Content Domain 3: Applications of Foundation Models - AWS Certified AI Practitioner (AIF-C01)",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-273",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "veracity",
+     "robustness",
+     "skill-4-1-1"
+    ],
+    "question": "Which responsible AI dimension is about producing correct outputs even when inputs are unexpected or adversarial?",
+    "options": [
+     "Veracity and robustness",
+     "Explainability",
+     "Controllability",
+     "Privacy and security"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS describes veracity and robustness as achieving correct system outputs, even with unexpected or adversarial inputs.",
+    "distractor_rationales": [
+     "",
+     "Explainability is about understanding and evaluating system outputs.",
+     "Controllability is about mechanisms to monitor and steer system behaviour.",
+     "Privacy and security cover obtaining, using and protecting data and models."
+    ],
+    "distractor_summary": "Correct outputs under unexpected inputs: veracity and robustness.",
+    "docLinks": [
+     {
+      "title": "Responsible AI - Building AI Responsibly - AWS",
+      "url": "https://aws.amazon.com/ai/responsible-ai/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-274",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "guardrails",
+     "denied-topics",
+     "skill-4-1-2"
+    ],
+    "question": "A bank's support assistant must never give personalised investment advice, however a customer phrases the request. Which Amazon Bedrock feature enforces this?",
+    "options": [
+     "A higher temperature setting for the model",
+     "A denied topic in Amazon Bedrock Guardrails",
+     "Provisioned Throughput for the support model",
+     "A larger knowledge base of investment articles"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Bedrock Guardrails lets you define denied topics in natural language. The guardrail detects and blocks user inputs and model responses that fall within those topics.",
+    "distractor_rationales": [
+     "Temperature controls randomness, not which topics are allowed.",
+     "",
+     "Provisioned Throughput reserves capacity; it doesn't restrict content.",
+     "More investment content would make such advice more likely, not less."
+    ],
+    "distractor_summary": "Block a whole subject with a Guardrails denied topic.",
+    "docLinks": [
+     {
+      "title": "Block denied topics to help remove harmful content - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-275",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "sustainability",
+     "model-selection",
+     "skill-4-1-3"
+    ],
+    "question": "Two models meet a team's accuracy requirement. One is much smaller and needs far less compute per request. With sustainability as a goal, which should the team choose?",
+    "options": [
+     "The larger model, because larger models are always fairer",
+     "Both models at once, so each answer can be compared",
+     "The smaller model, because it uses less energy per request",
+     "Whichever model has the longest context window"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Responsible model selection includes environmental impact. When both models meet the requirement, the smaller one uses fewer resources for the same outcome, in line with the Well-Architected sustainability pillar.",
+    "distractor_rationales": [
+     "Size doesn't guarantee fairness, and it uses more energy.",
+     "Running both doubles the resources used.",
+     "",
+     "Context window size isn't the requirement here."
+    ],
+    "distractor_summary": "Meet the need with the least resource use.",
+    "docLinks": [
+     {
+      "title": "Sustainability Pillar - AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-276",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "legal-risk",
+     "intellectual-property",
+     "skill-4-1-4"
+    ],
+    "question": "A marketing team publishes AI-generated images that closely resemble a famous cartoon character owned by another company. What is the main legal risk?",
+    "options": [
+     "A data residency breach",
+     "A model drift incident",
+     "A service quota violation",
+     "An IP infringement claim"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Generated content that reproduces protected works can lead to intellectual property infringement claims. Legal and brand review of generated content reduces that risk.",
+    "distractor_rationales": [
+     "Residency concerns where data is stored or processed.",
+     "Drift concerns changing data over time.",
+     "Quotas are service limits, not legal risks.",
+     ""
+    ],
+    "distractor_summary": "Copying a protected character risks IP claims.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-277",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "inclusive-data",
+     "balanced-datasets",
+     "skill-4-1-5"
+    ],
+    "question": "Which dataset characteristic most reduces the risk that a model performs poorly for underrepresented groups?",
+    "options": [
+     "Inclusive data that covers all the groups the model serves",
+     "A dataset drawn from one source to keep it consistent",
+     "The largest dataset available, whatever its make-up",
+     "Data collected only from the company's top customers"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Datasets should be inclusive, diverse, curated and balanced so that every group the model serves is represented in the data it learns from.",
+    "distractor_rationales": [
+     "",
+     "A single source can miss whole groups of users.",
+     "Size alone doesn't fix missing or skewed groups.",
+     "Top customers may not represent everyone served."
+    ],
+    "distractor_summary": "Represent every group the model will serve.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-278",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "bias",
+     "demographic-groups",
+     "skill-4-1-6"
+    ],
+    "question": "A face-matching model was trained mostly on photos of younger, lighter-skinned adults. In testing, its error rate is several times higher for older and darker-skinned people. What best explains this?",
+    "options": [
+     "The model's temperature is set too high",
+     "Unrepresentative training data biases results by group",
+     "The test set is larger than the training set",
+     "The endpoint uses too few instances"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When some groups are underrepresented in training data, the model learns less about them and makes more errors for those groups. Bias in data shows up as unequal accuracy across demographic groups.",
+    "distractor_rationales": [
+     "Temperature is a generative-model setting and doesn't explain group-specific errors.",
+     "",
+     "Test-set size doesn't cause higher error for particular groups.",
+     "Instance count affects capacity, not accuracy for a group."
+    ],
+    "distractor_summary": "Unbalanced training data causes unequal error rates across groups.",
+    "docLinks": [
+     {
+      "title": "What is Overfitting? - Overfitting in Machine Learning Explained - AWS",
+      "url": "https://aws.amazon.com/what-is/overfitting/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-279",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "subgroup-analysis",
+     "bias",
+     "skill-4-1-7"
+    ],
+    "question": "A credit model's overall accuracy looks good, but older applicants complain about unfair rejections. What should the team do first to check for bias?",
+    "options": [
+     "Retrain on twice as much data",
+     "Raise the approval threshold for everyone",
+     "Compare model metrics for each age group",
+     "Replace the model with a larger one"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Subgroup analysis compares performance metrics, such as error and rejection rates, across groups. An overall average can hide poor results for one group.",
+    "distractor_rationales": [
+     "More of the same data can preserve the same bias.",
+     "A blanket change doesn't show whether one group is treated differently.",
+     "",
+     "A larger model doesn't by itself diagnose or fix bias."
+    ],
+    "distractor_summary": "Check metrics group by group.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-280",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.1 Explain the development of AI systems that are responsible.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "label-quality",
+     "human-audit",
+     "skill-4-1-7"
+    ],
+    "question": "A team suspects that labels for its toxicity-classification training data are inconsistent because many annotators worked quickly. Which practice best detects the problem?",
+    "options": [
+     "Raise the model's temperature during training",
+     "Double the training epochs to average out errors",
+     "Deploy the model and wait for user complaints",
+     "Have experts audit a sample and measure label agreement"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Analysing label quality, for example by having experts audit a sample and measuring agreement between annotators, reveals inconsistent labels before they bias the model.",
+    "distractor_rationales": [
+     "Temperature is an inference setting and doesn't check labels.",
+     "More training on bad labels reinforces the errors.",
+     "Waiting for complaints exposes users to a biased model.",
+     ""
+    ],
+    "distractor_summary": "Audit label quality before training.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-281",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "transparent-models",
+     "interpretability",
+     "skill-4-2-1"
+    ],
+    "question": "Which model is generally the most transparent about how it reaches a decision?",
+    "options": [
+     "A small decision tree whose rules can be read",
+     "A deep neural network with millions of weights",
+     "A large language model with billions of parameters",
+     "An ensemble of hundreds of boosted models"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Transparent models, such as small decision trees or linear models, have logic that people can inspect directly. Large neural networks and big ensembles are harder to interpret.",
+    "distractor_rationales": [
+     "",
+     "Millions of weights can't be read as decision rules.",
+     "LLM reasoning isn't directly inspectable.",
+     "Hundreds of combined models are hard to trace."
+    ],
+    "distractor_summary": "Simple models with readable rules are most transparent.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-282",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SageMaker AI"
+    ],
+    "tags": [
+     "model-cards",
+     "documentation",
+     "skill-4-2-2"
+    ],
+    "question": "What is the main purpose of Amazon SageMaker Model Cards?",
+    "options": [
+     "Speeding up inference for deployed models",
+     "Encrypting model artifacts stored in Amazon S3",
+     "Documenting a model's use, risks and performance",
+     "Generating synthetic data for model training"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Model cards document key details about a model in one place, such as intended use, risk rating, training details, metrics and evaluation results. That supports governance, audits and responsible AI practices.",
+    "distractor_rationales": [
+     "Model cards are documentation; they don't change performance.",
+     "Encryption is handled by services such as AWS KMS.",
+     "",
+     "Model cards don't generate data."
+    ],
+    "distractor_summary": "Model cards document intended use, risk and results.",
+    "docLinks": [
+     {
+      "title": "Amazon SageMaker Model Cards - Amazon SageMaker AI",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-283",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "open-models",
+     "licensing",
+     "skill-4-2-2"
+    ],
+    "question": "A research institute must be able to inspect a model's weights, review documentation about its training data, and confirm that its licence allows commercial use. Which option best supports this?",
+    "options": [
+     "A closed model reached only through a chat website",
+     "An open-weight model with published data notes and licence",
+     "Any model with the highest public benchmark score",
+     "A model chosen by the lowest price per token"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Open models with published weights, documentation of their training data and clear licence terms give more transparency than closed models whose internals and data aren't disclosed.",
+    "distractor_rationales": [
+     "A closed chat service doesn't expose weights or data details.",
+     "",
+     "Benchmark scores say nothing about transparency or licensing.",
+     "Price doesn't indicate transparency or licence terms."
+    ],
+    "distractor_summary": "Transparency needs open weights, data notes and a clear licence.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-284",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "interpretability-tradeoff",
+     "skill-4-2-3"
+    ],
+    "question": "For a medical triage tool, a complex ensemble is 2% more accurate than a simpler model, but clinicians can't follow its reasoning, and regulators require explanations. What is the best way to frame the decision?",
+    "options": [
+     "Always choose the most accurate model, whatever the context",
+     "Always choose the simplest model, whatever the accuracy",
+     "Choose by training time, since that drives total cost",
+     "Weigh interpretability against performance for this use"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Choosing a model involves a tradeoff between interpretability and performance. In regulated, high-stakes settings, a slightly less accurate model that people can understand and explain is often the responsible choice.",
+    "distractor_rationales": [
+     "Ignoring explainability can breach regulatory requirements.",
+     "Ignoring accuracy can harm patients through avoidable errors.",
+     "Training time isn't the deciding factor here.",
+     ""
+    ],
+    "distractor_summary": "Balance interpretability with performance for the context.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-285",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "human-centered-design",
+     "skill-4-2-4"
+    ],
+    "question": "Which feature best reflects human-centred design for an explainable AI product recommender?",
+    "options": [
+     "Show why each item was suggested and let users rate it",
+     "Hide the AI's involvement so the experience feels seamless",
+     "Remove all user settings so recommendations stay consistent",
+     "Display the model's raw probability scores and nothing else"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Human-centred explainable AI makes decisions transparent to users and gives them feedback mechanisms, so people understand recommendations and can correct them.",
+    "distractor_rationales": [
+     "",
+     "Hiding AI involvement removes transparency.",
+     "Removing control prevents users from correcting results.",
+     "Raw scores without context don't explain anything to most users."
+    ],
+    "distractor_summary": "Explain decisions and invite user feedback.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-286",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "4. Guidelines for Responsible AI",
+    "domain_number": 4,
+    "subdomain": "4.2 Recognize the importance of transparent and explainable models.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "safety-transparency-tradeoff",
+     "skill-4-2-3"
+    ],
+    "question": "A public chatbot's team considers publishing its full system prompt and every guardrail rule to be transparent. What tradeoff should it consider?",
+    "options": [
+     "Publishing the rules would make the model run more slowly",
+     "Publishing the rules would void the model provider's licence",
+     "Full detail could help attackers bypass the safety controls",
+     "Publishing the rules would raise the cost per token"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Transparency and safety can pull in different directions. Disclosing a system's purpose, limits and data use builds trust, but publishing exact prompts and filter rules can help attackers craft bypasses.",
+    "distractor_rationales": [
+     "Publishing text doesn't change inference speed.",
+     "Disclosure doesn't affect licence terms in this way.",
+     "",
+     "Token pricing doesn't depend on what is published."
+    ],
+    "distractor_summary": "Disclose purpose and limits, not attack-ready detail.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Guidelines for Responsible AI - AWS Certified AI Practitioner (AIF-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-287",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Bedrock",
+     "AWS PrivateLink"
+    ],
+    "tags": [
+     "privatelink",
+     "network-security",
+     "skill-5-1-1"
+    ],
+    "question": "Applications in a private VPC must call Amazon Bedrock without traffic going over the public internet and without public IP addresses. Which feature fits?",
+    "options": [
+     "An interface VPC endpoint powered by AWS PrivateLink",
+     "A NAT gateway in a public subnet",
+     "An Amazon CloudFront distribution",
+     "An internet gateway with strict security groups"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "An interface VPC endpoint powered by AWS PrivateLink creates a private connection between a VPC and Amazon Bedrock without an internet gateway, NAT device, VPN or public IP addresses.",
+    "distractor_rationales": [
+     "",
+     "A NAT gateway sends traffic out to public endpoints.",
+     "CloudFront delivers content to viewers; it doesn't connect a VPC privately to Bedrock.",
+     "An internet gateway routes traffic over the internet."
+    ],
+    "distractor_summary": "Private VPC access to Bedrock uses PrivateLink.",
+    "docLinks": [
+     {
+      "title": "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-288",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Macie"
+    ],
+    "tags": [
+     "macie",
+     "pii-discovery",
+     "skill-5-1-1"
+    ],
+    "question": "Before fine-tuning, a company must find any personal data, such as names and card numbers, hidden in thousands of files in its Amazon S3 training buckets. Which service helps?",
+    "options": [
+     "Amazon Inspector",
+     "Amazon Macie",
+     "AWS Trusted Advisor",
+     "Amazon Polly"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon Macie uses machine learning and pattern matching to discover sensitive data, such as personally identifiable information, in Amazon S3.",
+    "distractor_rationales": [
+     "Inspector scans workloads for software vulnerabilities.",
+     "",
+     "Trusted Advisor checks accounts against best practices.",
+     "Polly converts text to speech."
+    ],
+    "distractor_summary": "Find sensitive data in S3 with Macie.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Macie? - Amazon Macie",
+      "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-289",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock AgentCore"
+    ],
+    "tags": [
+     "agentcore-identity",
+     "skill-5-1-1"
+    ],
+    "question": "An agent must read each user's calendar in a third-party service on that user's behalf. The team wants credentials managed securely, with an audit trail, using its existing identity provider. Which capability fits?",
+    "options": [
+     "Amazon Bedrock Prompt Management",
+     "Amazon Bedrock Knowledge Bases",
+     "Amazon Bedrock AgentCore Identity",
+     "Amazon SageMaker Model Cards"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AgentCore Identity manages identity and credentials for agents. It lets agents access AWS resources and third-party services on behalf of users while keeping security controls and audit trails, and it works with existing identity providers.",
+    "distractor_rationales": [
+     "Prompt Management stores prompts, not credentials.",
+     "Knowledge Bases provide retrieval, not delegated access.",
+     "",
+     "Model cards document models."
+    ],
+    "distractor_summary": "Agents acting for users need AgentCore Identity.",
+    "docLinks": [
+     {
+      "title": "Provide identity and credential management for agent applications with Amazon Bedrock AgentCore Identity",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-290",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock AgentCore"
+    ],
+    "tags": [
+     "policy-in-agentcore",
+     "authorization",
+     "skill-5-1-1"
+    ],
+    "question": "A refunds agent may issue refunds only up to $500 per order, whatever the model decides. The company wants this rule enforced deterministically outside the model. Which approach fits?",
+    "options": [
+     "Add the rule to the system prompt and lower the temperature",
+     "Fine-tune the model on examples of refunds under $500",
+     "Review a weekly sample of refunds after they are paid",
+     "Use Policy in AgentCore to check each tool call at the gateway"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Policy in AgentCore evaluates each agent request through an AgentCore Gateway against deterministic policies, written in Cedar, before allowing tool access. That enforces limits even if the model misreads the rule.",
+    "distractor_rationales": [
+     "Prompt instructions can be ignored or bypassed.",
+     "Fine-tuning shapes behaviour but doesn't guarantee a limit.",
+     "After-the-fact review doesn't prevent overpayment.",
+     ""
+    ],
+    "distractor_summary": "Enforce hard limits on agent actions with Policy in AgentCore.",
+    "docLinks": [
+     {
+      "title": "Policy in Amazon Bedrock AgentCore: Control Agent Interactions",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-291",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon SageMaker AI"
+    ],
+    "tags": [
+     "data-lineage",
+     "skill-5-1-2"
+    ],
+    "question": "What does data lineage record for an ML model?",
+    "options": [
+     "Where the data came from and how it was transformed",
+     "The encryption keys that protect each dataset",
+     "The cost of each training job by AWS Region",
+     "The users who are allowed to call the endpoint"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Data lineage tracks the origins of data and the steps that produced a model, such as datasets, processing jobs and training runs. SageMaker ML Lineage Tracking records these relationships for audit and reproducibility.",
+    "distractor_rationales": [
+     "",
+     "Keys are managed by AWS KMS; lineage records data history.",
+     "Cost reporting is a billing function.",
+     "Endpoint access is controlled by IAM policies."
+    ],
+    "distractor_summary": "Lineage traces data origins and transformations.",
+    "docLinks": [
+     {
+      "title": "Amazon SageMaker ML Lineage Tracking - Amazon SageMaker AI",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-292",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "audit-logging",
+     "invocation-logging",
+     "skill-5-1-4"
+    ],
+    "question": "Compliance requires a record of every prompt and response sent to Amazon Bedrock models in the account. What should the team enable?",
+    "options": [
+     "Prompt caching on every request",
+     "Bedrock model invocation logging",
+     "A larger context window for the models",
+     "Cross-Region inference profiles"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Model invocation logging collects request data, response data and metadata for model invocations and delivers them to Amazon CloudWatch Logs or Amazon S3. It is disabled by default.",
+    "distractor_rationales": [
+     "Caching reuses prompt prefixes; it creates no audit record.",
+     "",
+     "Context window size has nothing to do with logging.",
+     "Cross-Region inference spreads load; it doesn't log content."
+    ],
+    "distractor_summary": "Record prompts and responses with invocation logging.",
+    "docLinks": [
+     {
+      "title": "Monitor model invocation using CloudWatch Logs and Amazon S3 - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-293",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "grounding",
+     "hallucination-detection",
+     "skill-5-1-5"
+    ],
+    "question": "A RAG assistant sometimes adds details that aren't in the retrieved source documents. The team wants such responses detected and filtered automatically. Which feature fits?",
+    "options": [
+     "A denied topic listing every product name",
+     "A higher maximum output length",
+     "A Guardrails contextual grounding check",
+     "A word filter for profanity"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Contextual grounding checks in Bedrock Guardrails check whether a response is grounded in the reference source and relevant to the query. Responses that add unsupported information can be filtered.",
+    "distractor_rationales": [
+     "Denied topics block subjects; they don't verify facts against sources.",
+     "Longer output could add more unsupported detail.",
+     "",
+     "Profanity filters don't check factual grounding."
+    ],
+    "distractor_summary": "Filter ungrounded answers with contextual grounding checks.",
+    "docLinks": [
+     {
+      "title": "Use contextual grounding check to filter hallucinations in responses - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-294",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.1 Explain methods to secure AI systems.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "privacy-enhancing",
+     "data-masking",
+     "skill-5-1-3"
+    ],
+    "question": "Which is a privacy-enhancing technique to apply before using customer records to fine-tune a model?",
+    "options": [
+     "Duplicating records so rare customers are weighted equally",
+     "Storing the raw records in a public S3 bucket for reviewers",
+     "Adding customer names to each prompt for personalisation",
+     "Masking or removing personal identifiers from the records"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Privacy-enhancing practices include masking, anonymising or removing personal data before it is used for training, so the model can't learn or reveal it.",
+    "distractor_rationales": [
+     "Duplicating records doesn't protect privacy.",
+     "Public buckets expose the data.",
+     "Adding names increases exposure of personal data.",
+     ""
+    ],
+    "distractor_summary": "Remove or mask personal data before training.",
+    "docLinks": [
+     {
+      "title": "Remove PII from conversations by using sensitive information filters - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-295",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Artifact"
+    ],
+    "tags": [
+     "compliance-reports",
+     "skill-5-2-1"
+    ],
+    "question": "Which AWS service gives on-demand access to AWS security and compliance reports, such as SOC reports, for auditors?",
+    "options": [
+     "AWS Artifact",
+     "AWS Config",
+     "Amazon Inspector",
+     "AWS CloudTrail"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS Artifact provides on-demand access to AWS security and compliance reports and selected online agreements.",
+    "distractor_rationales": [
+     "",
+     "Config records and evaluates your resource configurations.",
+     "Inspector scans workloads for vulnerabilities.",
+     "CloudTrail records API activity in your account."
+    ],
+    "distractor_summary": "AWS compliance reports come from AWS Artifact.",
+    "docLinks": [
+     {
+      "title": "What is AWS Artifact? - AWS Artifact",
+      "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-296",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS CloudTrail"
+    ],
+    "tags": [
+     "cloudtrail",
+     "audit",
+     "skill-5-2-1"
+    ],
+    "question": "Someone changed the configuration of a production guardrail last night. Security needs to know which identity made the API call and when. Which service records this?",
+    "options": [
+     "Amazon Macie",
+     "AWS CloudTrail",
+     "AWS Artifact",
+     "Amazon Comprehend"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS CloudTrail records API activity in an AWS account, including who made a call, when, and from where, which supports auditing and investigation.",
+    "distractor_rationales": [
+     "Macie discovers sensitive data in S3.",
+     "",
+     "Artifact provides AWS compliance reports.",
+     "Comprehend analyses text."
+    ],
+    "distractor_summary": "Who changed what and when: CloudTrail.",
+    "docLinks": [
+     {
+      "title": "What Is AWS CloudTrail? - AWS CloudTrail",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-297",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Config"
+    ],
+    "tags": [
+     "config-rules",
+     "continuous-compliance",
+     "skill-5-2-1"
+    ],
+    "question": "A company must continuously check that every S3 bucket holding training data stays encrypted, and be alerted when one drifts out of compliance. Which service fits?",
+    "options": [
+     "Amazon Polly",
+     "AWS Artifact",
+     "AWS Config",
+     "Amazon Lex"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS Config records resource configurations and evaluates them against rules, flagging resources that become non-compliant.",
+    "distractor_rationales": [
+     "Polly converts text to speech.",
+     "Artifact provides compliance reports about AWS itself.",
+     "",
+     "Lex builds chatbots."
+    ],
+    "distractor_summary": "Continuous configuration compliance is AWS Config.",
+    "docLinks": [
+     {
+      "title": "What Is AWS Config? - AWS Config",
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-298",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Inspector"
+    ],
+    "tags": [
+     "vulnerability-management",
+     "skill-5-2-1"
+    ],
+    "question": "An AI application runs on Amazon EC2 instances and container images. Security wants automated, continuous scanning for software vulnerabilities and unintended network exposure. Which service fits?",
+    "options": [
+     "AWS Artifact reports",
+     "Amazon Macie",
+     "AWS Config rules",
+     "Amazon Inspector"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Amazon Inspector automatically discovers workloads such as EC2 instances and container images and continually scans them for software vulnerabilities and unintended network exposure.",
+    "distractor_rationales": [
+     "Artifact provides compliance documents.",
+     "Macie finds sensitive data in S3, not software flaws.",
+     "Config tracks configurations but doesn't scan software for vulnerabilities.",
+     ""
+    ],
+    "distractor_summary": "Vulnerability scanning of workloads is Amazon Inspector.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Inspector? - Amazon Inspector",
+      "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-299",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "scoping-matrix",
+     "skill-5-2-3"
+    ],
+    "question": "Under the AWS AI Security Scoping Matrix, which scope covers a third-party enterprise application, such as a SaaS tool with embedded generative AI features, used under a business agreement?",
+    "options": [
+     "Scope 1: Consumer app",
+     "Scope 4: Fine-tuned models",
+     "Scope 5: Self-trained models",
+     "Scope 2: Enterprise app"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The matrix runs from Scope 1 (least ownership) to Scope 5 (most). Scope 2 covers third-party enterprise applications with embedded generative AI features, used under a business relationship with the vendor.",
+    "distractor_rationales": [
+     "Scope 1 is a public consumer service with no business relationship.",
+     "Scope 4 means fine-tuning a model with your own data.",
+     "Scope 5 means training your own model from scratch.",
+     ""
+    ],
+    "distractor_summary": "Third-party enterprise SaaS with GenAI is Scope 2.",
+    "docLinks": [
+     {
+      "title": "AI Security Scoping Matrix - AWS",
+      "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-aif-c01-300",
+    "exam": "AWS Certified AI Practitioner (AIF-C01)",
+    "exam_code": "AIF-C01",
+    "domain": "5. Security, Compliance, and Governance for AI Solutions",
+    "domain_number": 5,
+    "subdomain": "5.2 Recognize governance and compliance regulations for AI systems.",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "data-retention",
+     "lifecycle",
+     "skill-5-2-2"
+    ],
+    "question": "A governance policy requires prompt and response logs stored in Amazon S3 to be kept for exactly one year and then deleted automatically. Which approach fits?",
+    "options": [
+     "Manual deletion by an administrator each quarter",
+     "An S3 Lifecycle rule that expires objects after 365 days",
+     "Turning off invocation logging after one year",
+     "Moving the logs to a larger bucket every month"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "S3 Lifecycle configurations can expire objects after a set period, enforcing a retention policy automatically and consistently.",
+    "distractor_rationales": [
+     "Manual quarterly deletion keeps some logs too long and risks mistakes.",
+     "",
+     "Turning off logging stops new records but doesn't delete old ones.",
+     "Moving logs doesn't enforce retention."
+    ],
+    "distractor_summary": "Automate retention with S3 Lifecycle expiration.",
+    "docLinks": [
+     {
+      "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
      }
     ],
     "examGuideVersion": "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)",

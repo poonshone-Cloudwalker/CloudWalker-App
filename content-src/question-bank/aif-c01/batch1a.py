@@ -214,15 +214,15 @@ Q = [{'sub': '1.1',
            'A diffusion model that generates synthetic approval decisions',
            'A multi-agent system that negotiates each decision between agents'],
   'ci': 0,
-  'rat': 'Traditional ML models trained on structured data give repeatable outputs and can be paired with '
-         'feature-attribution tools, such as SageMaker Clarify, to explain each prediction. That suits '
-         'regulatory and explainability requirements better than a generative model.',
+  'rat': 'Traditional ML models trained on structured data give repeatable outputs, and feature-attribution '
+         'methods can show which inputs drove each prediction. That suits regulatory and explainability '
+         'requirements better than a generative model.',
   'drs': ['',
           'LLM outputs can vary between runs and are harder to explain factor by factor.',
           'Diffusion models generate content such as images, not credit decisions.',
           'Negotiating agents add variability and make each decision harder to explain.'],
   'summ': 'Regulated, explainable tabular decisions favour traditional ML.',
-  'links': ['explain']},
+  'links': ['guide1']},
  {'sub': '1.2',
   'obj': '1.2.3',
   'type': 'scenario',
