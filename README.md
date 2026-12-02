@@ -88,6 +88,8 @@ Points worth copying:
 
 ## Bootcamp (V10.1)
 
+The Coach page (`#/coach`, in the Certify group; code in `src/js/features/520-quiz-coach.js`) runs a session one question at a time with instant feedback: a locked answer, a banner, why the answer is right, and why the picked option is wrong. Keys A–D answer and Enter goes on. A finished session opens a diagnostic summary (score against a 70% study benchmark, a domain table with Passing / Borderline / Priority Review badges, the most-missed concepts with a rule of thumb) and three one-click drills (weakest domain 10, targeted trap drill 15, boss battle mix 10) that choose new questions first and weak concepts before the rest. Saved data is `S.ws.coach` (recent sessions, per-concept miss counts, the session in progress). Questions may carry `concept_tag`, `why_correct` and `distractor_explanations { A, B, C, D }`; without them the coach uses the first service, `correct_rationale` and `distractor_rationales` (or the short `distractor_summary`).
+
 The Bootcamp pages (`#/bootcamp`, in the Build group) track the hands-on labs of the Cloud Architect Operator Bootcamp: dashboard, library with filters, a page per lab, tracker, portfolio readiness, recommendations from weak quiz domains, and the operating guide. Code is in `src/js/features/410-` to `490-bootcamp-*.js`, registered only through `registerFeature`.
 
 - **Content.** Edit `content-src/bootcamp/`, then run `node tools/bootcamp-extract.js` and rebuild. Don't edit the generated JSON by hand. The extractor copies text word for word and stops if the document's shape changes. Fields the curriculum does not give stay null or empty. Where a brief relies on the common operating contract, the lab page shows the contract text and labels it as such.
