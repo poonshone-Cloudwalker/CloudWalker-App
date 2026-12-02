@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "f42173b1c17e81f6452865a6d382d09d0a72416ecf6f4c72afdce34b2de4003c"
+  "value": "041b66f7f9ee4a36fa364411e25c66228ed07c83bfe5bf07a0f8c4d898e4c192"
  },
  "content": {
   "exams": [],
@@ -2248,6 +2248,1051 @@
      {
       "title": "Cloud Workstations overview | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/workstations/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-252",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "ubla",
+     "acls",
+     "obj-4-4a"
+    ],
+    "question": "What changes when uniform bucket-level access is enabled on a Cloud Storage bucket?",
+    "options": [
+     "Objects become public to anyone on the internet",
+     "Each object gets its own separate IAM policy",
+     "ACLs are disabled, so only bucket-level IAM grants access",
+     "The bucket's storage class changes to Archive"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "With uniform bucket-level access, ACLs are disabled and only bucket-level IAM permissions grant access to the bucket and its objects.",
+    "distractor_rationales": [
+     "It doesn't make objects public.",
+     "IAM is set at the bucket level, not per object.",
+     "",
+     "Storage class is unaffected."
+    ],
+    "distractor_summary": "UBLA disables ACLs in favor of bucket IAM.",
+    "docLinks": [
+     {
+      "title": "Uniform bucket-level access | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-253",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "public-access-prevention",
+     "obj-4-4a"
+    ],
+    "question": "A bucket holds sensitive exports, and the team wants a guarantee that no one can ever make its data public, even by mistake. What should it enable?",
+    "options": [
+     "Public access prevention on the bucket",
+     "Object Versioning on the bucket",
+     "The Nearline storage class",
+     "A lifecycle rule that deletes old objects"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Public access prevention stops data in a bucket from being made publicly accessible.",
+    "distractor_rationales": [
+     "",
+     "Versioning keeps object versions; it doesn't block public access.",
+     "Storage class doesn't control access.",
+     "Lifecycle rules manage age, not access."
+    ],
+    "distractor_summary": "Public access prevention blocks public exposure.",
+    "docLinks": [
+     {
+      "title": "Public access prevention | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/public-access-prevention"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-254",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Spanner"
+    ],
+    "tags": [
+     "queries",
+     "spanner",
+     "obj-4-4c"
+    ],
+    "question": "An engineer needs to run a quick SQL query against a Spanner database from the command line. Which command fits?",
+    "options": [
+     "bq query --use_legacy_sql=false 'SELECT ...' --project_id=P",
+     "gcloud spanner databases execute-sql DB --instance=I --sql='...'",
+     "gcloud sql connect INSTANCE --user=root --database=DB",
+     "cbt -project=P -instance=I read TABLE count=10"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud spanner databases execute-sql` runs a SQL statement against a Spanner database.",
+    "distractor_rationales": [
+     "bq queries BigQuery.",
+     "",
+     "gcloud sql connect is for Cloud SQL.",
+     "cbt reads Bigtable tables."
+    ],
+    "distractor_summary": "Use gcloud spanner databases execute-sql for Spanner.",
+    "docLinks": [
+     {
+      "title": "Query syntax in GoogleSQL | Spanner | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-255",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery"
+    ],
+    "tags": [
+     "cost-estimation",
+     "long-term-storage",
+     "obj-4-4d"
+    ],
+    "question": "When estimating BigQuery storage costs, how is a table that hasn't been modified for 90 consecutive days priced?",
+    "options": [
+     "At about double the active storage price",
+     "It is deleted automatically to save money",
+     "At the same price as active storage",
+     "As long-term storage, at about 50% lower price"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "BigQuery charges active storage for tables or partitions modified in the last 90 days. Data unmodified for 90 consecutive days moves to long-term storage, priced about 50% lower, with no change in performance.",
+    "distractor_rationales": [
+     "Long-term storage costs less, not more.",
+     "Tables aren't deleted.",
+     "The price drops for long-term storage.",
+     ""
+    ],
+    "distractor_summary": "Unmodified BigQuery data becomes cheaper long-term storage.",
+    "docLinks": [
+     {
+      "title": "BigQuery pricing | Google Cloud",
+      "url": "https://cloud.google.com/bigquery/pricing"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-256",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery"
+    ],
+    "tags": [
+     "job-status",
+     "obj-4-4f"
+    ],
+    "question": "A nightly BigQuery load failed, and the on-call engineer has its job ID. How can they see the job's status and error messages in the CLI?",
+    "options": [
+     "bq show --job=true JOB_ID",
+     "gcloud compute instances describe JOB_ID",
+     "gcloud services list --enabled",
+     "kubectl describe job JOB_ID"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`bq show` with `--job=true` and a job ID shows a BigQuery job's details, including its status and errors.",
+    "distractor_rationales": [
+     "",
+     "That describes a VM.",
+     "That lists APIs.",
+     "kubectl is for Kubernetes jobs."
+    ],
+    "distractor_summary": "bq show --job shows BigQuery job status.",
+    "docLinks": [
+     {
+      "title": "Manage jobs | BigQuery | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-257",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Database Center"
+    ],
+    "tags": [
+     "database-center",
+     "obj-4-4g"
+    ],
+    "question": "What does Database Center provide?",
+    "options": [
+     "A tool for designing database schemas by hand",
+     "A full replacement for all database backups",
+     "A single AI-assisted view of fleet health",
+     "A way to move databases between organizations"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Database Center is an AI-assisted dashboard giving one centralized view across a database fleet, with health issues and recommendations.",
+    "distractor_rationales": [
+     "It isn't a schema design tool.",
+     "Backups are still needed.",
+     "",
+     "It doesn't move databases."
+    ],
+    "distractor_summary": "Database Center gives a fleet-wide view.",
+    "docLinks": [
+     {
+      "title": "Database Center overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/database-center/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-258",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud SQL",
+     "Cloud KMS"
+    ],
+    "tags": [
+     "cmek",
+     "obj-4-4h"
+    ],
+    "question": "A team creates a Cloud SQL instance with a customer-managed key, but creation fails with a permission error on the key. What is most likely missing?",
+    "options": [
+     "A public IP address on the Cloud SQL instance",
+     "An Archive storage class on the backup bucket",
+     "A larger machine type for the instance",
+     "The Cloud SQL service agent's permission on the key"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With CMEK, the service's service agent must be allowed to use the Cloud KMS key to encrypt and decrypt, typically through the CryptoKey Encrypter/Decrypter role.",
+    "distractor_rationales": [
+     "IP settings don't affect key access.",
+     "Storage class doesn't affect key access.",
+     "Machine size doesn't affect key access.",
+     ""
+    ],
+    "distractor_summary": "The service agent needs permission to use the CMEK key.",
+    "docLinks": [
+     {
+      "title": "About customer-managed encryption keys (CMEK) | Cloud SQL for MySQL | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/sql/docs/mysql/cmek"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-259",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Spanner"
+    ],
+    "tags": [
+     "backup-restore",
+     "obj-4-4e"
+    ],
+    "question": "A Spanner table was corrupted by a bad batch job. The team has a backup from last night and wants to recover. How does a Spanner backup restore work?",
+    "options": [
+     "The backup overwrites the live database in place",
+     "The backup is restored to a new database",
+     "Backups can only be read, never restored",
+     "The instance must be deleted first"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Restoring a Spanner backup creates a new database from the backup, rather than overwriting the existing database.",
+    "distractor_rationales": [
+     "It doesn't overwrite the live database.",
+     "",
+     "Backups can be restored.",
+     "The instance is kept."
+    ],
+    "distractor_summary": "Spanner restores backups into a new database.",
+    "docLinks": [
+     {
+      "title": "Backups overview | Spanner | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/spanner/docs/backup"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-260",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "subnets",
+     "expand",
+     "obj-4-5a"
+    ],
+    "question": "A subnet is running out of IP addresses for new VMs. What can the engineer do without recreating the subnet?",
+    "options": [
+     "Expand the subnet's primary IPv4 range",
+     "Shrink the range of a neighboring subnet",
+     "Change the VPC to auto mode",
+     "Delete the VPC's firewall rules"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A subnet's primary IPv4 range can be expanded in place, as long as it doesn't overlap other ranges.",
+    "distractor_rationales": [
+     "",
+     "Primary ranges can't be shrunk.",
+     "Changing modes doesn't add addresses.",
+     "Firewall rules don't affect IP capacity."
+    ],
+    "distractor_summary": "Expand a subnet's range to add addresses.",
+    "docLinks": [
+     {
+      "title": "Quickstart: Create and manage VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-261",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "subnets",
+     "shrink",
+     "obj-4-5a"
+    ],
+    "question": "Why should an engineer expand a subnet's primary IPv4 range conservatively?",
+    "options": [
+     "Because expansion deletes all VMs in the subnet",
+     "Because it can't be undone and can't be shrunk",
+     "Because expanded subnets can't use firewall rules",
+     "Because expansion moves the subnet to a new region"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Expanding a subnet's primary IPv4 range can't be undone, and the range can't be shrunk, so it may conflict with future connected networks.",
+    "distractor_rationales": [
+     "VMs aren't deleted.",
+     "",
+     "Firewall rules still apply.",
+     "The subnet stays in its region."
+    ],
+    "distractor_summary": "Subnet expansion is irreversible.",
+    "docLinks": [
+     {
+      "title": "Quickstart: Create and manage VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-262",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "routes",
+     "obj-4-5c"
+    ],
+    "question": "All traffic to an on-premises range must pass through a network appliance VM that inspects it. What should the engineer add?",
+    "options": [
+     "A firewall rule that allows the range",
+     "A Cloud DNS private zone for the range",
+     "A static route with the appliance as next hop",
+     "A larger machine type for the appliance VM"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A route has a destination range and a next hop. A custom static route can send traffic for the on-premises range to the appliance VM as its next hop.",
+    "distractor_rationales": [
+     "Firewall rules allow or deny traffic; they don't route it.",
+     "DNS zones resolve names, not route packets.",
+     "",
+     "Machine size doesn't change routing."
+    ],
+    "distractor_summary": "Static routes send traffic through a next hop.",
+    "docLinks": [
+     {
+      "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-263",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dns",
+     "private-zone",
+     "obj-4-5d"
+    ],
+    "question": "Internal services must resolve names such as `db.internal.example.com` only from within the company's VPC networks. What should the engineer create?",
+    "options": [
+     "A public Cloud DNS managed zone",
+     "A Cloud NAT gateway on the router",
+     "An external Application Load Balancer",
+     "A private zone for those VPC networks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Private DNS zones are visible only to the VPC networks you authorize, so internal names resolve only inside them.",
+    "distractor_rationales": [
+     "Public zones are visible on the internet.",
+     "Cloud NAT handles outbound traffic.",
+     "Load balancers distribute traffic.",
+     ""
+    ],
+    "distractor_summary": "Private zones resolve names only inside chosen VPCs.",
+    "docLinks": [
+     {
+      "title": "Create, modify, and delete zones | Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-264",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall-policies",
+     "evaluation-order",
+     "obj-4-5e"
+    ],
+    "question": "A folder has a hierarchical firewall policy, and a project in it has VPC firewall rules. Which rules does Google Cloud evaluate first for traffic to a VM?",
+    "options": [
+     "The hierarchical firewall policy rules",
+     "The VPC firewall rules in the project",
+     "Whichever rule was created most recently",
+     "Only the rule with the lowest port number"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Hierarchical firewall policy rules are evaluated before other policies and VPC firewall rules, so organization or folder controls apply first.",
+    "distractor_rationales": [
+     "",
+     "Project rules are evaluated after hierarchical policies.",
+     "Creation time doesn't set the order.",
+     "Port numbers don't set the order."
+    ],
+    "distractor_summary": "Hierarchical firewall policies are evaluated first.",
+    "docLinks": [
+     {
+      "title": "Firewall policies and rules | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-policies-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-265",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Monitoring"
+    ],
+    "tags": [
+     "alerting",
+     "obj-4-6a"
+    ],
+    "question": "The team wants an alert only when a VM's CPU utilization stays above 90% for 10 minutes, not for brief spikes. What should it configure?",
+    "options": [
+     "An uptime check on the VM's IP address",
+     "A threshold alert with a 10-minute window",
+     "A log sink that routes to BigQuery",
+     "A billing budget alert at 90 percent"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Metric-based alerting policies can require a condition to hold for a set duration before firing, which filters out brief spikes.",
+    "distractor_rationales": [
+     "Uptime checks test reachability, not CPU.",
+     "",
+     "Sinks route logs; they don't alert on CPU.",
+     "Budgets track spend."
+    ],
+    "distractor_summary": "Use a threshold alert with a duration window.",
+    "docLinks": [
+     {
+      "title": "Behavior of metric-based alerting policies | Cloud Monitoring | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/monitoring/alerts/concepts-indepth"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-266",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC Flow Logs"
+    ],
+    "tags": [
+     "flow-logs",
+     "obj-4-6c"
+    ],
+    "question": "A security team wants records of the network flows sent and received by VMs in a subnet, for traffic analysis. What should be enabled?",
+    "options": [
+     "VPC Flow Logs on the subnet",
+     "Data Access audit logs on the project",
+     "Object Versioning on a bucket",
+     "Cloud Profiler on the VMs"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "VPC Flow Logs record samples of network flows sent and received by VM instances, enabled per subnet or by other supported scopes.",
+    "distractor_rationales": [
+     "",
+     "Data Access logs record API data access.",
+     "Versioning is for objects.",
+     "Profiler analyzes code performance."
+    ],
+    "distractor_summary": "VPC Flow Logs record network flows.",
+    "docLinks": [
+     {
+      "title": "VPC Flow Logs | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/flow-logs"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-267",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall-logging",
+     "obj-4-6c"
+    ],
+    "question": "What does enabling logging on a firewall rule provide?",
+    "options": [
+     "A copy of every file transferred",
+     "Automatic blocking of all traffic",
+     "Faster network throughput for VMs",
+     "Records of allowed or denied connections"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Firewall rules logging records connections matched by a rule, showing whether they were allowed or denied, to help audit and troubleshoot.",
+    "distractor_rationales": [
+     "It doesn't copy file contents.",
+     "Logging doesn't change enforcement.",
+     "Logging doesn't speed traffic.",
+     ""
+    ],
+    "distractor_summary": "Firewall logging records matched connections.",
+    "docLinks": [
+     {
+      "title": "Firewall policy rules logging overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-rules-logging"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-268",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Audit Logs"
+    ],
+    "tags": [
+     "data-access-logs",
+     "obj-4-6c"
+    ],
+    "question": "An auditor asks who read data in a Cloud Storage bucket last week, but no records exist. What is the most likely reason?",
+    "options": [
+     "Admin Activity logs were deleted by Google last week",
+     "Data Access logs are off by default and weren't enabled",
+     "Cloud Storage never writes any audit logs at all",
+     "The bucket used the Standard storage class"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Data Access audit logs, which record reads of user data, are disabled by default for most services and must be explicitly enabled.",
+    "distractor_rationales": [
+     "Admin Activity logs don't record reads.",
+     "",
+     "Cloud Storage supports audit logs.",
+     "Storage class doesn't affect logging."
+    ],
+    "distractor_summary": "Enable Data Access logs to record data reads.",
+    "docLinks": [
+     {
+      "title": "Enable Data Access audit logs | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-269",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Logging",
+     "Pub/Sub"
+    ],
+    "tags": [
+     "log-export",
+     "siem",
+     "obj-4-6d"
+    ],
+    "question": "A company must stream selected Google Cloud logs to an on-premises SIEM in near real time. What should the engineer configure?",
+    "options": [
+     "A log bucket with 30-day retention",
+     "A daily CSV download from the console",
+     "A sink routing the logs to Pub/Sub for the SIEM",
+     "A Cloud Monitoring dashboard for the logs"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Log sinks can route matching logs to Pub/Sub, from which external systems, such as an on-premises SIEM, can consume them.",
+    "distractor_rationales": [
+     "Log buckets store logs in Cloud Logging.",
+     "Manual downloads aren't real time.",
+     "",
+     "Dashboards display metrics."
+    ],
+    "distractor_summary": "Route logs to Pub/Sub for external systems.",
+    "docLinks": [
+     {
+      "title": "Route logs to supported destinations | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/export/configure_export_v2"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-270",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Logging"
+    ],
+    "tags": [
+     "log-analytics",
+     "obj-4-6e"
+    ],
+    "question": "An analyst wants to query application logs with SQL, without first copying them into BigQuery. What should be used?",
+    "options": [
+     "Observability Analytics on the log bucket",
+     "A Cloud Storage lifecycle rule on logs",
+     "A firewall rule with logging turned on",
+     "A Compute Engine snapshot schedule"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Upgrading a log bucket lets Observability Analytics query its logs with SQL. A linked BigQuery dataset is needed only to use BigQuery tools.",
+    "distractor_rationales": [
+     "",
+     "Lifecycle rules manage objects.",
+     "Firewall logging doesn't query logs.",
+     "Snapshots back up disks."
+    ],
+    "distractor_summary": "Observability Analytics queries logs with SQL.",
+    "docLinks": [
+     {
+      "title": "Query and analyze logs with Observability Analytics | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/analyze/query-and-view"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-271",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Logging"
+    ],
+    "tags": [
+     "log-filtering",
+     "obj-4-6f"
+    ],
+    "question": "In Logs Explorer, an engineer wants only entries with severity ERROR or higher. Which query fits?",
+    "options": [
+     "resource.type=\"gce_instance\"",
+     "logName:\"activity\"",
+     "textPayload:\"hello\"",
+     "severity>=ERROR"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "In the Logging query language, `severity>=ERROR` matches entries with ERROR severity or higher.",
+    "distractor_rationales": [
+     "That filters by resource type.",
+     "That filters by log name.",
+     "That matches text.",
+     ""
+    ],
+    "distractor_summary": "Filter by severity>=ERROR.",
+    "docLinks": [
+     {
+      "title": "Logging query language | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/view/logging-query-language"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-272",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud SQL"
+    ],
+    "tags": [
+     "diagnostics",
+     "query-insights",
+     "obj-4-6h"
+    ],
+    "question": "A Cloud SQL for MySQL database is slow during business hours, and the team wants to find which queries consume the most load. What should it use?",
+    "options": [
+     "Query insights for Cloud SQL",
+     "VPC Flow Logs for the subnet",
+     "Cloud Billing cost reports",
+     "Cloud Storage Object Versioning"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Query insights helps detect, diagnose, and prevent query performance problems in Cloud SQL by showing which queries drive load.",
+    "distractor_rationales": [
+     "",
+     "Flow Logs show network flows, not queries.",
+     "Billing reports show costs.",
+     "Versioning is for Cloud Storage."
+    ],
+    "distractor_summary": "Query insights finds costly database queries.",
+    "docLinks": [
+     {
+      "title": "Use query insights to improve query performance | Cloud SQL for MySQL | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/sql/docs/mysql/using-query-insights"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-273",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Personalized Service Health"
+    ],
+    "tags": [
+     "service-health",
+     "obj-4-6i"
+    ],
+    "question": "What does Personalized Service Health show an operations team?",
+    "options": [
+     "Its employees' personal health records",
+     "Google Cloud incidents that affect its projects",
+     "Only last year's billing totals by service",
+     "A list of all public websites on the internet"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Personalized Service Health identifies Google Cloud service health events that are relevant to an organization's projects.",
+    "distractor_rationales": [
+     "It doesn't show personal health data.",
+     "",
+     "It isn't a billing tool.",
+     "It doesn't list websites."
+    ],
+    "distractor_summary": "PSH shows incidents relevant to your projects.",
+    "docLinks": [
+     {
+      "title": "Personalized Service Health overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/service-health/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-274",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Active Assist",
+     "Compute Engine"
+    ],
+    "tags": [
+     "active-assist",
+     "idle-vms",
+     "obj-4-6m"
+    ],
+    "question": "Finance suspects that some VMs are running but doing nothing. How can the engineer find and act on them?",
+    "options": [
+     "Delete VMs at random to see who complains",
+     "Increase every VM's machine type to be safe",
+     "Use idle VM recommendations and stop idle VMs",
+     "Enable Data Access audit logs on the project"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Idle VM recommendations, part of Active Assist, identify idle instances so they can be stopped to reduce waste and cost.",
+    "distractor_rationales": [
+     "Random deletion is risky.",
+     "Bigger VMs raise costs.",
+     "",
+     "Audit logs don't find idle VMs."
+    ],
+    "distractor_summary": "Idle VM recommendations cut waste.",
+    "docLinks": [
+     {
+      "title": "View and apply idle VM recommendations | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances/viewing-and-applying-idle-vm-recommendations"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-275",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Hub"
+    ],
+    "tags": [
+     "cloud-hub",
+     "obj-4-6n"
+    ],
+    "question": "What is Cloud Hub designed to give operations teams?",
+    "options": [
+     "A replacement for the company's VPC networks",
+     "A service for storing container images",
+     "A billing account for each application",
+     "A central view of operations data and insights"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cloud Hub provides a centralized view of operations data and insights for Google Cloud applications and resources, bringing information together in one place.",
+    "distractor_rationales": [
+     "It doesn't replace networking.",
+     "Images go in Artifact Registry.",
+     "It isn't a billing account.",
+     ""
+    ],
+    "distractor_summary": "Cloud Hub centralizes operations insights.",
+    "docLinks": [
+     {
+      "title": "Cloud Hub overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/hub/docs/overview"
      }
     ],
     "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
