@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "3aab955dc14d654e916aeea46eca85c8daa9f3c7de1f2fafbde428b7939afebf"
+  "value": "5562eff525876333b815ca26985723ff671eaed8bcf07746d0ad8412f00a9ad6"
  },
  "content": {
   "exams": [],
@@ -3135,6 +3135,1227 @@
      {
       "title": "Packet Mirroring | Virtual Private Cloud | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/vpc/docs/packet-mirroring"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-273",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "dedicated",
+     "circuits",
+     "obj-4-1a"
+    ],
+    "question": "Which circuit speeds can a Dedicated Interconnect connection use?",
+    "options": [
+     "1 Gbps and 5 Gbps only",
+     "10 Gbps, 100 Gbps, and 400 Gbps",
+     "Any speed from 50 Mbps upward",
+     "Only 40 Gbps"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Dedicated Interconnect supports 10-Gbps, 100-Gbps, and 400-Gbps circuits on single-mode fiber.",
+    "distractor_rationales": [
+     "Those aren't Dedicated circuit speeds.",
+     "",
+     "Fine-grained capacities are a Partner Interconnect pattern, not Dedicated circuits.",
+     "40 Gbps isn't a listed circuit speed."
+    ],
+    "distractor_summary": "Dedicated circuits are 10, 100, or 400 Gbps.",
+    "docLinks": [
+     {
+      "title": "Dedicated Interconnect overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/dedicated-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-274",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "dedicated",
+     "fiber-distance",
+     "obj-4-1a"
+    ],
+    "question": "A company's router is 25 km from the Google demarcation point in a colocation facility. How can it complete a Dedicated Interconnect connection?",
+    "options": [
+     "Run single-mode fiber the full 25 km using LR optics",
+     "Use a Cloud DNS forwarding zone to extend the link",
+     "Use Cloud NAT to extend the fiber's reach",
+     "Use a lit wavelength, DWDM, or a managed circuit"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The maximum supported fiber length for the listed optics is 10 km. Beyond that, you need a lit wavelength, DWDM, or another managed circuit.",
+    "distractor_rationales": [
+     "Standard optics support at most 10 km.",
+     "DNS doesn't extend physical connections.",
+     "NAT doesn't extend fiber.",
+     ""
+    ],
+    "distractor_summary": "Beyond 10 km, use a managed circuit to reach Google.",
+    "docLinks": [
+     {
+      "title": "Dedicated Interconnect overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/dedicated-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-275",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "sla",
+     "99.99",
+     "obj-4-1e"
+    ],
+    "question": "A mission-critical trading system needs the highest Dedicated Interconnect availability Google recommends for production. What should the engineer follow?",
+    "options": [
+     "One connection with a single VLAN attachment",
+     "Google's 99.99% availability configuration",
+     "A Classic VPN tunnel as the only network path",
+     "Two VLAN attachments on one connection, one metro"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Google recommends the 99.99% availability configuration for production-level, mission-critical applications with low tolerance for downtime.",
+    "distractor_rationales": [
+     "A single connection has no redundancy.",
+     "",
+     "Classic VPN offers a 99.9% SLA.",
+     "One connection in one metro is a single point of failure."
+    ],
+    "distractor_summary": "Use the 99.99% topology for mission-critical links.",
+    "docLinks": [
+     {
+      "title": "Establish 99.99% availability for Dedicated Interconnect | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/tutorials/dedicated-creating-9999-availability"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-276",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cross-Cloud Interconnect"
+    ],
+    "tags": [
+     "cross-cloud",
+     "obj-4-1c"
+    ],
+    "question": "A team is planning a private link to another cloud provider and asks what Cross-Cloud Interconnect actually provisions. What is the answer?",
+    "options": [
+     "A VPN tunnel running over the public internet path",
+     "A migration of all the other cloud's workloads",
+     "A DNS peering zone set up between the two clouds",
+     "A dedicated physical link Google builds to it"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cross-Cloud Interconnect requires Google to create a dedicated physical connection between the Google network and another service provider's network.",
+    "distractor_rationales": [
+     "It's a dedicated physical link, not an internet VPN.",
+     "It connects clouds; it doesn't migrate workloads.",
+     "DNS peering doesn't provide connectivity.",
+     ""
+    ],
+    "distractor_summary": "Cross-Cloud Interconnect is a dedicated physical link.",
+    "docLinks": [
+     {
+      "title": "Cross-Cloud Interconnect overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-277",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.2 Site-to-site IPsec VPN",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud VPN"
+    ],
+    "tags": [
+     "sla",
+     "ha-vpn",
+     "obj-4-2a"
+    ],
+    "question": "How does the SLA of HA VPN compare with Classic VPN?",
+    "options": [
+     "Both offer 99.99% in every possible topology",
+     "Classic VPN: 99.99%; HA VPN: 99.9%",
+     "HA VPN: 99.99% (most); Classic VPN: 99.9%",
+     "Neither type of VPN has any SLA"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "HA VPN provides a 99.99% SLA for most topologies, while Classic VPN provides a 99.9% SLA.",
+    "distractor_rationales": [
+     "Classic VPN doesn't reach 99.99%.",
+     "This reverses them.",
+     "",
+     "Both have SLAs."
+    ],
+    "distractor_summary": "HA VPN: 99.99%; Classic VPN: 99.9%.",
+    "docLinks": [
+     {
+      "title": "Cloud VPN overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-278",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.2 Site-to-site IPsec VPN",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud VPN"
+    ],
+    "tags": [
+     "ha-vpn",
+     "interfaces",
+     "obj-4-2a"
+    ],
+    "question": "When an HA VPN gateway is created, how are its external IP addresses assigned?",
+    "options": [
+     "The engineer must reserve one IP and share it across both interfaces",
+     "No external IPs are used",
+     "Google chooses two, one per interface, each from a unique address pool",
+     "Each tunnel gets a new random IP every hour"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Google Cloud automatically chooses two external IP addresses, one for each HA VPN interface, from unique pools to support high availability.",
+    "distractor_rationales": [
+     "IPs are assigned automatically, one per interface.",
+     "The gateway uses external IPs.",
+     "",
+     "IPs don't rotate hourly."
+    ],
+    "distractor_summary": "HA VPN gets two auto-assigned interface IPs.",
+    "docLinks": [
+     {
+      "title": "Cloud VPN overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-279",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.2 Site-to-site IPsec VPN",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud VPN",
+     "Cloud Router"
+    ],
+    "tags": [
+     "ha-vpn",
+     "routing",
+     "obj-4-2a"
+    ],
+    "question": "A team wants to configure HA VPN with only static routes and no BGP. What should the engineer tell them?",
+    "options": [
+     "HA VPN supports only static routes, never BGP",
+     "HA VPN needs no routing configuration at all",
+     "HA VPN uses Cloud DNS records for its routing",
+     "HA VPN is BGP-only, so it needs a Cloud Router"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "HA VPN supports only dynamic routing (BGP), which requires Cloud Router.",
+    "distractor_rationales": [
+     "That isn't supported for HA VPN.",
+     "Routing must be configured.",
+     "DNS isn't routing.",
+     ""
+    ],
+    "distractor_summary": "HA VPN requires BGP through Cloud Router.",
+    "docLinks": [
+     {
+      "title": "Cloud VPN overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-280",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Router",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [
+     "advertisement-mode",
+     "obj-4-3c"
+    ],
+    "question": "By default a Cloud Router advertises the VPC's subnet ranges. The team also needs to advertise an extra custom prefix to on-premises. What should it change?",
+    "options": [
+     "Nothing; custom prefixes are always advertised",
+     "Delete the subnets so only the prefix is sent",
+     "Switch to custom advertisement mode and add the prefix",
+     "Create a new VPC for the prefix"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Advertisement modes control whether a Cloud Router advertises subnet routes, custom prefixes, or both. Custom mode lets you add custom prefixes.",
+    "distractor_rationales": [
+     "Default mode doesn't add arbitrary prefixes.",
+     "Deleting subnets breaks workloads.",
+     "",
+     "A new VPC doesn't change advertisements."
+    ],
+    "distractor_summary": "Use custom advertisement mode for extra prefixes.",
+    "docLinks": [
+     {
+      "title": "Advertised routes | Cloud Router | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-281",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Router",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [
+     "bfd",
+     "obj-4-3b"
+    ],
+    "question": "Failover between two hybrid links takes too long because BGP waits for its timers to expire after a link goes down. What helps detect forwarding path outages faster?",
+    "options": [
+     "Lowering the VPC MTU",
+     "Adding more firewall rules",
+     "Enabling BFD on the BGP sessions",
+     "Increasing Cloud DNS TTLs"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "BFD detects forwarding path outages, such as link-down events, within a BGP session, making failover faster.",
+    "distractor_rationales": [
+     "MTU doesn't detect outages.",
+     "Firewall rules don't detect outages.",
+     "",
+     "DNS TTLs don't affect BGP."
+    ],
+    "distractor_summary": "BFD speeds outage detection.",
+    "docLinks": [
+     {
+      "title": "Bidirectional Forwarding Detection (BFD) overview | Cloud Router | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/bfd"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-282",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Router",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [
+     "custom-advertisement",
+     "scope",
+     "obj-4-3c"
+    ],
+    "question": "A Cloud Router's advertisement mode is set at the router level, but one BGP peer needs a different set of prefixes than the others. Where can the engineer configure this?",
+    "options": [
+     "Only by creating a second, separate VPC",
+     "In the VPC's network firewall policy",
+     "In a Cloud DNS response policy",
+     "Per BGP session, overriding the router's mode"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Advertisement mode is configurable at both the Cloud Router level and the BGP session level, so one session can advertise a different set.",
+    "distractor_rationales": [
+     "A new VPC isn't required.",
+     "Firewall policies don't control advertisements.",
+     "DNS policies don't control BGP.",
+     ""
+    ],
+    "distractor_summary": "Set advertisements per BGP session when needed.",
+    "docLinks": [
+     {
+      "title": "Advertised routes | Cloud Router | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-283",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.4 NCC hybrid networking",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "router-appliance",
+     "obj-4-4c"
+    ],
+    "question": "A company wants a third-party SD-WAN virtual appliance in Google Cloud to exchange routes dynamically with the VPC. Which NCC feature fits?",
+    "options": [
+     "Router appliance, peering via BGP",
+     "A Cloud DNS forwarding zone",
+     "A Cloud CDN backend bucket",
+     "An organization policy constraint"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Router appliance lets a third-party network virtual appliance exchange routes with Cloud Router using BGP.",
+    "distractor_rationales": [
+     "",
+     "DNS doesn't exchange routes.",
+     "CDN isn't routing.",
+     "Org policies don't exchange routes."
+    ],
+    "distractor_summary": "Router appliances exchange routes over BGP.",
+    "docLinks": [
+     {
+      "title": "Router appliance overview | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/ra-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-284",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.4 NCC hybrid networking",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "site-to-site",
+     "obj-4-4b"
+    ],
+    "question": "What does NCC site-to-site data transfer let a company do?",
+    "options": [
+     "Copy files between Cloud Storage buckets",
+     "Use Google's network as its WAN between sites",
+     "Transfer domains between DNS registrars",
+     "Move VMs between Google Cloud regions"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Site-to-site data transfer lets you use Google's network as part of a wide area network connecting external sites, such as offices.",
+    "distractor_rationales": [
+     "That's Storage Transfer, not NCC.",
+     "",
+     "That's a DNS registrar task.",
+     "That's a compute migration task."
+    ],
+    "distractor_summary": "Use Google's network as your WAN.",
+    "docLinks": [
+     {
+      "title": "Site-to-site data transfer overview | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/data-transfer"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-285",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.1 Logging and monitoring",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "nat-logging",
+     "obj-5-1a"
+    ],
+    "question": "Which events can Cloud NAT logging record?",
+    "options": [
+     "Every DNS query made by the VMs",
+     "Firewall rule changes in the project",
+     "BGP session state changes on routers",
+     "New NAT connections and no-port drops"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cloud NAT logging can record when a NAT connection is created and when a packet is dropped because no NAT port was available.",
+    "distractor_rationales": [
+     "DNS logging is separate.",
+     "Rule changes are in audit logs.",
+     "BGP changes are Cloud Router events.",
+     ""
+    ],
+    "distractor_summary": "NAT logs record connections and port-exhaustion drops.",
+    "docLinks": [
+     {
+      "title": "Logs and metrics | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/monitoring"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-286",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.1 Logging and monitoring",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "VPC Flow Logs"
+    ],
+    "tags": [
+     "flow-logs",
+     "obj-5-1a"
+    ],
+    "question": "How does VPC Flow Logs collect traffic information?",
+    "options": [
+     "It captures full packet contents for each packet",
+     "It records only the DNS queries made by VMs",
+     "It logs only traffic that firewall rules deny",
+     "It samples packets into 5-tuple flow records"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "VPC Flow Logs samples packets and aggregates flow logs by IP connection, the 5-tuple.",
+    "distractor_rationales": [
+     "Full packets are Packet Mirroring.",
+     "DNS logging is separate.",
+     "Flow Logs cover allowed traffic too.",
+     ""
+    ],
+    "distractor_summary": "Flow Logs sample packets into 5-tuple records.",
+    "docLinks": [
+     {
+      "title": "VPC Flow Logs | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/flow-logs"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-287",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.1 Logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Intelligence Center",
+     "Cloud Interconnect"
+    ],
+    "tags": [
+     "interconnect-metrics",
+     "obj-5-1b"
+    ],
+    "question": "An engineer wants a visual view of traffic over the company's Interconnect connections, with metric values shown on each connection. Where can they see this?",
+    "options": [
+     "Network Topology",
+     "The billing invoice",
+     "Cloud DNS zone list",
+     "The IAM policy page"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Network Topology displays hybrid connections, such as Interconnect, with metric values for each connection.",
+    "distractor_rationales": [
+     "",
+     "Invoices don't show traffic flows.",
+     "DNS zones don't show traffic.",
+     "IAM doesn't show traffic."
+    ],
+    "distractor_summary": "Network Topology shows hybrid traffic metrics.",
+    "docLinks": [
+     {
+      "title": "Monitor connections | Cloud Interconnect | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/monitoring"
+     },
+     {
+      "title": "Network Topology overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/network-topology/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-288",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.1 Logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router",
+     "Cloud Monitoring"
+    ],
+    "tags": [
+     "bgp-monitoring",
+     "obj-5-1b"
+    ],
+    "question": "An operations team wants to be paged as soon as a Cloud Router BGP session with on-premises goes down. What should it set up?",
+    "options": [
+     "A weekly manual review of BGP logs",
+     "An alert on BGP session status",
+     "A Cloud CDN cache invalidation",
+     "A new VPC firewall rule"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Router exposes BGP session status as monitoring data, so an alerting policy can notify the team when a session goes down.",
+    "distractor_rationales": [
+     "Weekly reviews are too slow.",
+     "",
+     "CDN isn't related.",
+     "Firewall rules don't alert."
+    ],
+    "distractor_summary": "Alert on BGP session status.",
+    "docLinks": [
+     {
+      "title": "Troubleshoot BGP sessions | Cloud Router | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/router/support/troubleshooting"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-289",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.1 Logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "nat-troubleshooting",
+     "obj-5-1a"
+    ],
+    "question": "Some VMs behind Cloud NAT intermittently fail to open outbound connections during peaks. Which log entries would confirm port exhaustion?",
+    "options": [
+     "Cloud DNS query logs",
+     "Load balancer request logs",
+     "Cloud Armor rule logs",
+     "NAT logs for no-port drops"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cloud NAT logging records packets dropped because no NAT port was available, which confirms port exhaustion.",
+    "distractor_rationales": [
+     "DNS logs don't show NAT ports.",
+     "LB logs cover inbound requests.",
+     "Armor logs cover policy matches.",
+     ""
+    ],
+    "distractor_summary": "NAT drop logs confirm port exhaustion.",
+    "docLinks": [
+     {
+      "title": "Logs and metrics | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/monitoring"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-290",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.2 Maintain and troubleshoot connectivity",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "connection-draining",
+     "obj-5-2a"
+    ],
+    "question": "What range of values can a backend service's connection draining timeout take?",
+    "options": [
+     "Only exactly 30 seconds",
+     "From 1 to 10 minutes only",
+     "From 0 to 3,600 seconds",
+     "Up to 24 hours"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The connection draining timeout must be from 0 to 3,600 seconds, inclusive.",
+    "distractor_rationales": [
+     "It isn't fixed.",
+     "The range is in seconds, 0 to 3,600.",
+     "",
+     "The maximum is 3,600 seconds."
+    ],
+    "distractor_summary": "Draining timeouts range from 0 to 3,600 seconds.",
+    "docLinks": [
+     {
+      "title": "Connection draining | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/enabling-connection-draining"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-291",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.2 Maintain and troubleshoot connectivity",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud VPN"
+    ],
+    "tags": [
+     "vpn-troubleshooting",
+     "obj-5-2b"
+    ],
+    "question": "A VPN tunnel isn't working. What is a quick first step to see why?",
+    "options": [
+     "Delete and recreate the VPC network",
+     "Check the tunnel's status on the VPN page",
+     "Increase the Cloud NAT port allocation",
+     "Disable Cloud Logging for the project"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud VPN troubleshooting starts with checking error and status messages on the VPN page, then logs and metrics as needed.",
+    "distractor_rationales": [
+     "Recreating the VPC is drastic.",
+     "",
+     "NAT ports don't affect VPN tunnels.",
+     "Disabling logging removes information."
+    ],
+    "distractor_summary": "Start VPN troubleshooting with status messages.",
+    "docLinks": [
+     {
+      "title": "Troubleshooting | Cloud VPN | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/support/troubleshooting"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-292",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.2 Maintain and troubleshoot connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall-logs",
+     "obj-5-2e"
+    ],
+    "question": "An engineer suspects a firewall rule is blocking traffic to a backend. How can they confirm which rule is denying the connections?",
+    "options": [
+     "Enable rule logging and review matches",
+     "Increase the backend's machine type",
+     "Restart the Cloud Router for the VPC",
+     "Change the DNS TTL for the backend"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Firewall rules logging records connections matched by rules, including whether they were allowed or denied.",
+    "distractor_rationales": [
+     "",
+     "Machine size doesn't change firewall decisions.",
+     "Cloud Router isn't a firewall.",
+     "DNS isn't involved."
+    ],
+    "distractor_summary": "Firewall logging shows which rule matched.",
+    "docLinks": [
+     {
+      "title": "Firewall policy rules logging overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-rules-logging"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-293",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.2 Maintain and troubleshoot connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC Flow Logs"
+    ],
+    "tags": [
+     "flow-logs",
+     "troubleshooting",
+     "obj-5-2e"
+    ],
+    "question": "A client says its requests never reach a VM. Which data source shows whether flows to the VM are being seen at all?",
+    "options": [
+     "VPC Flow Logs",
+     "Billing reports",
+     "DNS zone records",
+     "IAM audit settings"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "VPC Flow Logs records sampled flows sent from and received by VMs, showing whether traffic is arriving.",
+    "distractor_rationales": [
+     "",
+     "Billing doesn't show flows.",
+     "DNS records don't show traffic.",
+     "IAM settings don't show traffic."
+    ],
+    "distractor_summary": "Flow Logs show whether traffic reaches a VM.",
+    "docLinks": [
+     {
+      "title": "VPC Flow Logs | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/flow-logs"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-294",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.2 Maintain and troubleshoot connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Packet Mirroring"
+    ],
+    "tags": [
+     "packet-mirroring",
+     "troubleshooting",
+     "obj-5-2e"
+    ],
+    "question": "A protocol bug only shows up in packet payloads, and flow records don't reveal enough detail. Which tool lets engineers capture the actual packets?",
+    "options": [
+     "VPC Flow Logs",
+     "Packet Mirroring",
+     "Firewall Insights",
+     "Cloud NAT logs"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Packet Mirroring copies traffic, including payloads, to a collector for deep analysis. Flow Logs record sampled flow metadata only.",
+    "distractor_rationales": [
+     "Flow Logs capture metadata, not payloads.",
+     "",
+     "Firewall Insights analyzes rules.",
+     "NAT logs record NAT events."
+    ],
+    "distractor_summary": "Packet Mirroring captures full packets.",
+    "docLinks": [
+     {
+      "title": "Packet Mirroring | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/packet-mirroring"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-295",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "network-topology",
+     "obj-5-3a"
+    ],
+    "question": "A new engineer wants a visual map of the company's VPC networks, hybrid connections, and Google-managed services, with traffic metrics. Which tool fits?",
+    "options": [
+     "Network Topology",
+     "Cloud Shell Editor",
+     "Cloud Billing reports",
+     "Cloud Scheduler"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Network Topology visualizes VPC networks, hybrid connectivity, connections to Google-managed services, and associated metrics.",
+    "distractor_rationales": [
+     "",
+     "Cloud Shell Editor is an IDE.",
+     "Billing reports show cost.",
+     "Scheduler runs jobs."
+    ],
+    "distractor_summary": "Network Topology maps networks and traffic.",
+    "docLinks": [
+     {
+      "title": "Network Topology overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/network-topology/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-296",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "connectivity-tests",
+     "obj-5-3b"
+    ],
+    "question": "How does Connectivity Tests determine whether two endpoints can communicate?",
+    "options": [
+     "It only pings the destination across the public internet",
+     "It reads billing data recorded for both endpoints",
+     "It simulates the forwarding path, sometimes probing live",
+     "It checks only the DNS records of the two endpoints"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Connectivity Tests analyzes network configuration by simulating the expected forwarding path and, in some cases, performs live data plane analysis.",
+    "distractor_rationales": [
+     "It does more than a ping.",
+     "Billing data isn't used.",
+     "",
+     "DNS alone isn't analyzed."
+    ],
+    "distractor_summary": "Connectivity Tests simulates paths and can probe live.",
+    "docLinks": [
+     {
+      "title": "Connectivity Tests overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-297",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "performance-dashboard",
+     "obj-5-3c"
+    ],
+    "question": "An app reports packet loss between two zones. The team must decide whether the problem is in its own application or in the underlying Google Cloud network. Which tool helps most?",
+    "options": [
+     "Cloud CDN cache statistics",
+     "Firewall Insights",
+     "Performance Dashboard",
+     "Cloud DNS logging"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Performance Dashboard shows performance of the whole Google Cloud network and your project's resources, helping distinguish an application problem from an underlying network problem.",
+    "distractor_rationales": [
+     "CDN stats concern cache hits.",
+     "Firewall Insights analyzes rules.",
+     "",
+     "DNS logs show queries."
+    ],
+    "distractor_summary": "Performance Dashboard separates app from network issues.",
+    "docLinks": [
+     {
+      "title": "Performance Dashboard overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-298",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "firewall-insights",
+     "obj-5-3d"
+    ],
+    "question": "A security team wants to find firewall rules that never match any traffic so it can clean them up. Which tool helps?",
+    "options": [
+     "Firewall Insights",
+     "Flow Analyzer",
+     "Network Topology",
+     "Cloud NAT logs"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Firewall Insights identifies rules with no hits, shadowed rules, and unused attributes such as IP ranges and ports.",
+    "distractor_rationales": [
+     "",
+     "Flow Analyzer studies traffic flows, not rule hits.",
+     "Topology maps networks.",
+     "NAT logs record NAT events."
+    ],
+    "distractor_summary": "Firewall Insights finds rules with no hits.",
+    "docLinks": [
+     {
+      "title": "Firewall Insights overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-299",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "flow-analyzer",
+     "obj-5-3f"
+    ],
+    "question": "A network team wants to understand top traffic flows from VPC Flow Logs without writing complex SQL. Which tool fits?",
+    "options": [
+     "Flow Analyzer",
+     "Cloud Shell",
+     "Firewall Insights",
+     "Cloud Router"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Flow Analyzer lets you understand VPC traffic flows without writing complex SQL queries over VPC Flow Logs.",
+    "distractor_rationales": [
+     "",
+     "Cloud Shell would need manual queries.",
+     "Firewall Insights analyzes rules.",
+     "Cloud Router manages BGP."
+    ],
+    "distractor_summary": "Flow Analyzer explores flows without SQL.",
+    "docLinks": [
+     {
+      "title": "Flow Analyzer overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/flow-analyzer/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-300",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "connectivity-tests",
+     "change-validation",
+     "obj-5-3b"
+    ],
+    "question": "Before changing routes and firewall rules, an engineer wants to confirm that a critical path from an app VM to its database will still be allowed. What should they do?",
+    "options": [
+     "Make the change, then wait for user reports",
+     "Delete the database's firewall rules first",
+     "Turn off VPC Flow Logs during the change",
+     "Run a Connectivity Test before and after"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Connectivity Tests analyzes configuration along a path, so running it before and after a change confirms the path is still reachable.",
+    "distractor_rationales": [
+     "Waiting for users risks an outage.",
+     "That breaks the path.",
+     "That removes visibility.",
+     ""
+    ],
+    "distractor_summary": "Validate paths with Connectivity Tests.",
+    "docLinks": [
+     {
+      "title": "Connectivity Tests overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
      }
     ],
     "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
