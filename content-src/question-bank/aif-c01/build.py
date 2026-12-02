@@ -9,7 +9,7 @@ EXAM = "AWS Certified AI Practitioner (AIF-C01)"
 GUIDE = "AWS Certified AI Practitioner (AIF-C01) exam guide v1.2, docs.aws.amazon.com (read 2026-12-02)"
 PREFIX, START = "aws-aif-c01", 201
 TARGET = {1: 60, 2: 72, 3: 84, 4: 42, 5: 42}
-PACK_ID = "aws-aif-c01-practice"
+PACK_ID = "aws-aif-c01-practice-2"
 
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import gap
@@ -81,10 +81,11 @@ pos_all = collections.Counter(q["correct_index"] for q in allq)
 types = collections.Counter(q["question_type"] for q in qs); diffs = collections.Counter(q["difficulty"] for q in qs)
 objs = collections.Counter(next(t for t in q["tags"] if t.startswith("skill-")) for q in qs)
 
-content = {"exams": [], "questions": qs}
+base_exams = json.load(open(f"{REPO}/content-packs/aws-aif-c01-practice.json"))["content"]["exams"]
+content = {"exams": base_exams, "questions": qs}
 canon = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 pack = {"format": "cloudwalker-content-pack", "packId": PACK_ID, "packVersion": "2026.12.02",
-        "title": "AWS Certified AI Practitioner (AIF-C01) practice pack",
+        "title": "AWS AI Practitioner (AIF-C01) practice pack 2",
         "publishedAt": "2026-12-02", "minAppSchema": 1,
         "checksum": {"alg": "SHA-256", "value": hashlib.sha256(canon.encode("utf-8")).hexdigest()},
         "content": content}

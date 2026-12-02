@@ -74,7 +74,7 @@ Confirmed official AWS pages only (docs.aws.amazon.com, aws.amazon.com), each fe
 
 ## Pack and batches
 
-- **New pack:** `content-packs/aws-aif-c01-practice.json`, packId `aws-aif-c01-practice`.
+- **New pack:** `content-packs/aws-aif-c01-practice-2.json`, packId `aws-aif-c01-practice-2`. The existing 200 questions and the AIF-C01 exam profile live in the published pack `aws-aif-c01-practice.json`, which stays unchanged.
 - **New ids:** `aws-aif-c01-201` to `aws-aif-c01-300`.
 - **Every new item:** `origin: "generated-practice"`, `reviewStatus: "draft"`.
 - **Tags:** each item gets a `skill-<task>-<n>` tag, where n is the objective's position in the guide's list for that task.
