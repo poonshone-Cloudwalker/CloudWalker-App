@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "02d2e0060acd0cf17c00585558645b3bb1d9ea38196068f5afc719da20d92278"
+  "value": "3f52279a40ce972e99ddb84968f927f73ae786fb406856f175997a243efe46e4"
  },
  "content": {
   "exams": [],
@@ -1135,6 +1135,1140 @@
      {
       "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-227",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "spoke-types",
+     "obj-2-3a"
+    ],
+    "question": "Which of these is a spoke type that Network Connectivity Center supports?",
+    "options": [
+     "Cloud Storage bucket spokes",
+     "Producer VPC spokes",
+     "BigQuery dataset spokes",
+     "IAM role spokes"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "NCC supports VPC spokes, Producer VPC spokes, NCC Gateway spokes, and hybrid spokes.",
+    "distractor_rationales": [
+     "Buckets aren't spokes.",
+     "",
+     "Datasets aren't spokes.",
+     "Roles aren't spokes."
+    ],
+    "distractor_summary": "NCC spokes include VPC, Producer VPC, Gateway, and hybrid.",
+    "docLinks": [
+     {
+      "title": "NCC overview | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-228",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "topology",
+     "mesh",
+     "obj-2-3b"
+    ],
+    "question": "When you create an NCC hub without choosing a topology, which preset topology does it use?",
+    "options": [
+     "Star topology",
+     "Hybrid inspection topology",
+     "Mesh topology",
+     "Ring topology"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "NCC hubs offer preset topologies: mesh, star, and hybrid inspection. Mesh is the default.",
+    "distractor_rationales": [
+     "Star must be chosen explicitly.",
+     "Hybrid inspection must be chosen explicitly.",
+     "",
+     "Ring isn't an NCC preset."
+    ],
+    "distractor_summary": "Mesh is NCC's default topology.",
+    "docLinks": [
+     {
+      "title": "Preset connectivity topologies | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-229",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "topology",
+     "planning",
+     "obj-2-3b"
+    ],
+    "question": "Why should a network engineer decide between mesh and star topology before creating an NCC hub?",
+    "options": [
+     "Because a hub's topology can't change after creation",
+     "Because star hubs can only hold two spokes in total",
+     "Because mesh hubs can't connect any VPC networks",
+     "Because changing topology deletes all of the subnets"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "After you create a hub with a preset topology, you can't change the topology, so it must be planned up front.",
+    "distractor_rationales": [
+     "",
+     "Star hubs hold many spokes.",
+     "Mesh hubs connect VPC networks.",
+     "The limit is on the hub, not subnets."
+    ],
+    "distractor_summary": "NCC hub topology is fixed at creation.",
+    "docLinks": [
+     {
+      "title": "Preset connectivity topologies | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-230",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "spoke-groups",
+     "obj-2-3b"
+    ],
+    "question": "In a star topology hub, a team needs shared-services VPCs reachable by all spokes while edge spokes can't reach each other. What makes this possible?",
+    "options": [
+     "Each spoke uses a different Cloud DNS zone",
+     "Spoke groups are routing domains with own tables",
+     "Each spoke gets its own separate billing account",
+     "All of the spokes share a single firewall rule"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Each spoke group is a routing domain with its own route table, which lets a star topology separate center and edge groups.",
+    "distractor_rationales": [
+     "DNS zones don't control routing between spokes.",
+     "",
+     "Billing doesn't affect routing.",
+     "Firewall rules don't create routing domains."
+    ],
+    "distractor_summary": "Spoke groups are separate routing domains.",
+    "docLinks": [
+     {
+      "title": "Preset connectivity topologies | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-231",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "hybrid-spokes",
+     "obj-2-3a"
+    ],
+    "question": "A company wants its HA VPN tunnels and Interconnect VLAN attachments to an office to participate in an NCC hub. Which spoke type represents them?",
+    "options": [
+     "Hybrid spokes",
+     "VPC spokes",
+     "Producer VPC spokes",
+     "GKE spokes"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Hybrid spokes connect external networks, through VPN tunnels, VLAN attachments, or router appliances, to the hub.",
+    "distractor_rationales": [
+     "",
+     "VPC spokes represent VPC networks.",
+     "Producer VPC spokes represent service producer networks.",
+     "GKE spokes aren't an NCC spoke type."
+    ],
+    "distractor_summary": "VPN and VLAN attachments are hybrid spokes.",
+    "docLinks": [
+     {
+      "title": "NCC overview | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-232",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.3 Network Connectivity Center",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [
+     "monitoring",
+     "obj-2-3e"
+    ],
+    "question": "An engineer suspects a spoke isn't receiving a route through the NCC hub. Where should they look first?",
+    "options": [
+     "The Cloud Billing report for the project",
+     "The project's IAM allow policy",
+     "The Cloud Storage bucket list",
+     "The hub route table for the spoke group"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Each spoke group has its own route table, so checking the hub's route tables shows whether the expected routes were exchanged.",
+    "distractor_rationales": [
+     "Billing doesn't show routes.",
+     "IAM doesn't show routes.",
+     "Buckets don't show routes.",
+     ""
+    ],
+    "distractor_summary": "Check the hub route table to troubleshoot NCC.",
+    "docLinks": [
+     {
+      "title": "Preset connectivity topologies | Network Connectivity Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-233",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "control-plane",
+     "dns-endpoint",
+     "obj-2-4e"
+    ],
+    "question": "A team wants a stable, policy-controlled way to reach a GKE control plane from CI systems without managing IP allowlists. What does Google recommend?",
+    "options": [
+     "Public IP endpoints with no restrictions",
+     "SSH into a node and run kubectl there",
+     "The DNS-based control plane endpoint",
+     "A VPN tunnel to each node"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "GKE recommends using only the DNS-based endpoint, which provides a unique, stable DNS name for the control plane with a flexible, policy-based security layer.",
+    "distractor_rationales": [
+     "Unrestricted public access is risky.",
+     "Nodes aren't the control plane access path.",
+     "",
+     "VPNs to nodes don't reach the control plane this way."
+    ],
+    "distractor_summary": "Prefer the DNS-based control plane endpoint.",
+    "docLinks": [
+     {
+      "title": "About network isolation in GKE | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/network-isolation"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-234",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "dns",
+     "nodelocal-dnscache",
+     "obj-2-4k"
+    ],
+    "question": "Applications in a busy GKE cluster see slow DNS lookups. Which add-on reduces DNS latency by caching on each node?",
+    "options": [
+     "Dataplane V2",
+     "Cloud NAT gateway",
+     "NodeLocal DNSCache",
+     "Cloud CDN cache"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "NodeLocal DNSCache runs a DNS cache on each node, reducing lookup latency.",
+    "distractor_rationales": [
+     "Dataplane V2 handles packet processing.",
+     "Cloud NAT handles egress.",
+     "",
+     "Cloud CDN caches web content."
+    ],
+    "distractor_summary": "NodeLocal DNSCache speeds DNS lookups.",
+    "docLinks": [
+     {
+      "title": "Set up NodeLocal DNSCache | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-235",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "GKE",
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dns",
+     "cloud-dns-gke",
+     "obj-2-4k"
+    ],
+    "question": "What changes when Cloud DNS is used as the DNS provider for a GKE cluster?",
+    "options": [
+     "Services can no longer be resolved at all",
+     "Cloud DNS manages the Service DNS records",
+     "Every Pod gets a public DNS name by default",
+     "kube-dns must still run on every node"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With Cloud DNS for GKE, Cloud DNS manages records for Kubernetes Services; by default they're accessible only within the cluster.",
+    "distractor_rationales": [
+     "Services still resolve.",
+     "",
+     "Records are cluster-scoped by default.",
+     "Cloud DNS replaces the in-cluster provider."
+    ],
+    "distractor_summary": "Cloud DNS for GKE manages Service records.",
+    "docLinks": [
+     {
+      "title": "Use Cloud DNS for GKE | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cloud-dns"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-236",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "vpc-native",
+     "alias-ip",
+     "obj-2-4a"
+    ],
+    "question": "In an IPv4 VPC-native GKE cluster, how do Pods get IP addresses that are routable in the VPC?",
+    "options": [
+     "From alias IP address ranges on the subnet",
+     "From custom static routes per node",
+     "From public IPs assigned by Cloud NAT",
+     "From the on-premises DHCP server"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "VPC-native clusters use alias IP address ranges for Pods. Clusters that use custom static routes are called routes-based clusters.",
+    "distractor_rationales": [
+     "",
+     "That describes routes-based clusters.",
+     "Cloud NAT doesn't assign Pod IPs.",
+     "On-premises DHCP isn't involved."
+    ],
+    "distractor_summary": "VPC-native clusters use alias IP ranges.",
+    "docLinks": [
+     {
+      "title": "VPC-native clusters | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-237",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "dataplane-v2",
+     "obj-2-4f"
+    ],
+    "question": "How does GKE Dataplane V2 process packets?",
+    "options": [
+     "With iptables rules on each node",
+     "With eBPF programs in the kernel",
+     "With a separate VM appliance per cluster",
+     "With Cloud Router BGP sessions"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "GKE Dataplane V2 is implemented with eBPF, so packets are processed in the kernel using Kubernetes-aware programs rather than iptables.",
+    "distractor_rationales": [
+     "Dataplane V2 replaces iptables processing.",
+     "",
+     "No appliance VM is used.",
+     "BGP isn't packet processing."
+    ],
+    "distractor_summary": "Dataplane V2 uses eBPF.",
+    "docLinks": [
+     {
+      "title": "GKE Dataplane V2 | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-238",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "vpc-native",
+     "obj-2-4a"
+    ],
+    "question": "A team wants Pod IPs reachable directly from peered VPCs and on-premises, without per-node static routes. Which cluster type should it create?",
+    "options": [
+     "A routes-based cluster",
+     "A cluster in an auto mode VPC only",
+     "A VPC-native cluster",
+     "A cluster with no Pod range"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "VPC-native clusters use alias IPs, so Pod ranges are native to the VPC and can be reached across connected networks without custom static routes per node.",
+    "distractor_rationales": [
+     "Routes-based clusters rely on custom static routes.",
+     "VPC mode doesn't make clusters VPC-native.",
+     "",
+     "Pods always need addresses."
+    ],
+    "distractor_summary": "Use VPC-native clusters for routable Pod IPs.",
+    "docLinks": [
+     {
+      "title": "VPC-native clusters | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-239",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "essentials",
+     "obj-2-5j"
+    ],
+    "question": "What does the Cloud NGFW Essentials tier provide?",
+    "options": [
+     "URL filtering and intrusion prevention",
+     "FQDN objects and threat intelligence",
+     "Advanced malware sandboxing for files",
+     "IP, port, and protocol rules, at no cost"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Essentials is the foundational tier, with rules based on standard attributes such as IP ranges, ports, and protocols, offered at no cost.",
+    "distractor_rationales": [
+     "Those are Enterprise features.",
+     "Those are Standard features.",
+     "That's an Enterprise feature.",
+     ""
+    ],
+    "distractor_summary": "Essentials covers basic rules at no cost.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-240",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "standard",
+     "obj-2-5j"
+    ],
+    "question": "A team needs firewall rules that allow egress only to specific domain names and block known-malicious IPs from threat intelligence, without Layer 7 inspection. Which tier fits?",
+    "options": [
+     "Cloud NGFW Standard",
+     "Cloud NGFW Essentials",
+     "Cloud NGFW Enterprise",
+     "No firewall tier supports this"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud NGFW Standard extends Essentials with FQDN objects and threat intelligence. Enterprise adds Layer 7 capabilities.",
+    "distractor_rationales": [
+     "",
+     "Essentials lacks FQDN objects and threat intelligence.",
+     "Enterprise works but adds Layer 7 features that aren't needed.",
+     "Standard supports this."
+    ],
+    "distractor_summary": "Standard adds FQDN objects and threat intelligence.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-241",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "enterprise",
+     "obj-2-5e"
+    ],
+    "question": "Security requires URL filtering and intrusion detection and prevention for traffic between VMs. Which Cloud NGFW tier is needed?",
+    "options": [
+     "Essentials",
+     "Standard",
+     "Enterprise",
+     "None, because VPC firewall rules do this"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud NGFW Enterprise provides Layer 7 capabilities, including URL filtering, advanced malware sandboxing, and intrusion detection and prevention.",
+    "distractor_rationales": [
+     "Essentials has basic rules only.",
+     "Standard lacks Layer 7 inspection.",
+     "",
+     "VPC firewall rules don't inspect Layer 7."
+    ],
+    "distractor_summary": "Enterprise provides Layer 7 inspection.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-242",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "cost",
+     "obj-2-5j"
+    ],
+    "question": "Why does Cloud NGFW offer separate Essentials, Standard, and Enterprise tiers?",
+    "options": [
+     "To limit each project to only one firewall rule",
+     "To force every customer to pay for Layer 7 inspection",
+     "To make firewall rules apply only on weekends",
+     "To control which capabilities, and costs, are used"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The tier system gives granular control over security spending, so teams pay only for the capabilities they need.",
+    "distractor_rationales": [
+     "Tiers don't limit rule counts this way.",
+     "Essentials is offered at no cost.",
+     "Tiers aren't time-based.",
+     ""
+    ],
+    "distractor_summary": "Tiers let teams match capability to spending.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-243",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "cross-region-internal",
+     "obj-3-1a"
+    ],
+    "question": "Internal HTTP services run in several regions, and internal clients should reach the closest healthy backend through one internal load balancer. Which mode fits?",
+    "options": [
+     "A regional external Application Load Balancer",
+     "A cross-region internal Application Load Balancer",
+     "An external passthrough Network Load Balancer",
+     "A classic proxy Network Load Balancer"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The cross-region internal Application Load Balancer is a multi-region, Envoy-based load balancer that directs traffic to the closest backend across globally distributed backend services.",
+    "distractor_rationales": [
+     "External load balancers serve internet clients.",
+     "",
+     "Passthrough NLBs don't do HTTP routing across regions.",
+     "Proxy NLBs are for TCP, not HTTP routing."
+    ],
+    "distractor_summary": "Cross-region internal ALB serves multi-region internal HTTP.",
+    "docLinks": [
+     {
+      "title": "Internal Application Load Balancer overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/l7-internal"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-244",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "proxy-nlb",
+     "tls-offload",
+     "obj-3-1a"
+    ],
+    "question": "A non-HTTP TCP service needs global external load balancing with TLS offloaded at the load balancer. Which load balancer fits?",
+    "options": [
+     "A global external Application Load Balancer",
+     "An internal passthrough Network Load Balancer",
+     "A regional internal Application Load Balancer",
+     "A global external proxy Network Load Balancer"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Proxy Network Load Balancers handle TCP traffic, with or without SSL, and the global external proxy NLB can offload TLS at the load balancing layer.",
+    "distractor_rationales": [
+     "Application Load Balancers are for HTTP(S).",
+     "Internal passthrough NLBs are internal and don't offload TLS.",
+     "Internal ALBs are internal and for HTTP.",
+     ""
+    ],
+    "distractor_summary": "Use the proxy NLB for TLS-offloaded TCP.",
+    "docLinks": [
+     {
+      "title": "Proxy Network Load Balancer overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/proxy-network-load-balancer"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-245",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run",
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "serverless-neg",
+     "obj-3-1b"
+    ],
+    "question": "A Cloud Run service needs a dedicated frontend IP, Cloud Armor, and Cloud CDN through an Application Load Balancer. What backend should the engineer use?",
+    "options": [
+     "A serverless NEG for the Cloud Run service",
+     "A zonal managed instance group of VMs",
+     "A hybrid connectivity NEG to on-premises",
+     "An internet NEG pointing to the run.app URL"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A serverless NEG connects serverless workloads, such as Cloud Run, to Application Load Balancers, enabling features such as a dedicated IP, Cloud CDN, and Cloud Armor.",
+    "distractor_rationales": [
+     "",
+     "Instance groups hold VMs, not Cloud Run.",
+     "Hybrid NEGs point to on-premises endpoints.",
+     "Serverless NEGs are the supported way for Cloud Run."
+    ],
+    "distractor_summary": "Serverless NEGs connect Cloud Run to ALBs.",
+    "docLinks": [
+     {
+      "title": "Serverless network endpoint groups overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/negs/serverless-neg-concepts"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-246",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "balancing-mode",
+     "obj-3-1c"
+    ],
+    "question": "A backend service has two instance groups of different sizes, and traffic should be spread by requests per second each can handle. What should be configured per backend?",
+    "options": [
+     "A Cloud DNS weighted record for each group",
+     "A longer health check interval on the group",
+     "A separate subnet for each instance group",
+     "A balancing mode with target capacity (RATE)"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Each backend in a backend service has a balancing mode, such as rate-based, that determines how the load balancer distributes traffic.",
+    "distractor_rationales": [
+     "DNS doesn't set backend capacity.",
+     "Health check timing doesn't distribute load.",
+     "Subnets don't set capacity.",
+     ""
+    ],
+    "distractor_summary": "Balancing mode sets how traffic is spread.",
+    "docLinks": [
+     {
+      "title": "Backend services overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-247",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "session-affinity",
+     "obj-3-1c"
+    ],
+    "question": "A legacy web app keeps session state in memory, so each user's requests must keep going to the same backend. What should be set on the backend service?",
+    "options": [
+     "Session affinity",
+     "A larger MTU",
+     "Cloud NAT",
+     "A shorter TTL on DNS"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Session affinity on the backend service sends a client's requests to the same backend when possible.",
+    "distractor_rationales": [
+     "",
+     "MTU doesn't control routing.",
+     "NAT handles egress.",
+     "DNS TTL doesn't pin backends."
+    ],
+    "distractor_summary": "Session affinity keeps users on one backend.",
+    "docLinks": [
+     {
+      "title": "Backend services overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-248",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine",
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "autoscaling",
+     "serving-capacity",
+     "obj-3-1b"
+    ],
+    "question": "A MIG behind an external Application Load Balancer should add VMs when backends approach their configured serving capacity. Which autoscaling signal fits?",
+    "options": [
+     "Disk size on each VM",
+     "LB serving capacity",
+     "Number of firewall rules",
+     "Cloud Billing spend"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A MIG can autoscale based on the serving capacity of an external or internal Application Load Balancer, adding VMs as it nears capacity.",
+    "distractor_rationales": [
+     "Disk size isn't a scaling signal here.",
+     "",
+     "Firewall rules aren't a signal.",
+     "Spend isn't an autoscaling signal."
+    ],
+    "distractor_summary": "Autoscale MIGs on LB serving capacity.",
+    "docLinks": [
+     {
+      "title": "Scaling based on load balancing serving capacity | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/autoscaler/scaling-load-balancing"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-249",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "url-rewrite",
+     "obj-3-1e"
+    ],
+    "question": "Clients call `/v2/orders`, but the backend still expects `/orders`. The team wants the load balancer to change the path before forwarding. What should it configure?",
+    "options": [
+     "A Cloud DNS CNAME record",
+     "A new subnet for the backend",
+     "A URL rewrite in the route action",
+     "A firewall rule on port 80"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Application Load Balancer route actions include URL rewrites, which change the path or host before the request reaches the backend.",
+    "distractor_rationales": [
+     "DNS can't rewrite paths.",
+     "Subnets don't change paths.",
+     "",
+     "Firewall rules don't rewrite requests."
+    ],
+    "distractor_summary": "Use URL rewrites to change paths at the LB.",
+    "docLinks": [
+     {
+      "title": "Traffic management overview for internal Application Load Balancers | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/l7-internal/traffic-management"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-250",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "health-checks",
+     "obj-3-1c"
+    ],
+    "question": "What do health checks do for load balancer backends?",
+    "options": [
+     "Encrypt traffic between clients and backends",
+     "Decide which backends can receive traffic",
+     "Assign internal IP addresses to backend VMs",
+     "Cache static content at Google's edge"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Health checks probe backends so the load balancer sends traffic only to healthy ones.",
+    "distractor_rationales": [
+     "Encryption is separate.",
+     "",
+     "IP assignment is separate.",
+     "Caching is Cloud CDN."
+    ],
+    "distractor_summary": "Health checks steer traffic to healthy backends.",
+    "docLinks": [
+     {
+      "title": "Health checks overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/health-check-concepts"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-251",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "choose-lb",
+     "obj-3-1a"
+    ],
+    "question": "A team plans to put a proxy Network Load Balancer in front of a public HTTPS website. What does Google recommend instead?",
+    "options": [
+     "A Cloud NAT gateway for the website",
+     "An internal passthrough Network Load Balancer",
+     "A VPC Network Peering connection to clients",
+     "An Application Load Balancer, built for HTTP(S)"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Proxy Network Load Balancers are intended for TCP traffic. For HTTP(S) traffic, Google recommends an Application Load Balancer.",
+    "distractor_rationales": [
+     "NAT isn't a load balancer.",
+     "That's internal and Layer 4.",
+     "Peering isn't load balancing.",
+     ""
+    ],
+    "distractor_summary": "Use Application Load Balancers for HTTP(S).",
+    "docLinks": [
+     {
+      "title": "Proxy Network Load Balancer overview | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/proxy-network-load-balancer"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-252",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.1 Load balancing",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Load Balancing"
+    ],
+    "tags": [
+     "choose-lb",
+     "internal-passthrough",
+     "obj-3-1a"
+    ],
+    "question": "Internal clients send UDP traffic to a pool of VMs in one region, and the VMs must see the original client IP addresses. Which load balancer fits?",
+    "options": [
+     "A cross-region internal Application Load Balancer",
+     "A global external proxy Network Load Balancer",
+     "An internal passthrough Network Load Balancer",
+     "A global external Application Load Balancer"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An internal passthrough Network Load Balancer handles internal TCP and UDP traffic and passes packets through, so backends see the original client IP.",
+    "distractor_rationales": [
+     "Application Load Balancers handle HTTP, not UDP.",
+     "External proxy NLBs serve internet clients over TCP.",
+     "",
+     "External ALBs serve HTTP from the internet."
+    ],
+    "distractor_summary": "Internal passthrough NLB keeps client IPs for UDP.",
+    "docLinks": [
+     {
+      "title": "Choose a load balancer | Cloud Load Balancing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/load-balancing/docs/choosing-load-balancer"
      }
     ],
     "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
