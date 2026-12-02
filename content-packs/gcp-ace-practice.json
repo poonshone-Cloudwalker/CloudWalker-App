@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "041b66f7f9ee4a36fa364411e25c66228ed07c83bfe5bf07a0f8c4d898e4c192"
+  "value": "f79bdda5c7069c9e2e57dfc35021c5cf56ce8497de365e67de59c9456cbc0141"
  },
  "content": {
   "exams": [],
@@ -3293,6 +3293,1108 @@
      {
       "title": "Cloud Hub overview | Google Cloud Documentation",
       "url": "https://docs.cloud.google.com/hub/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-276",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "role-types",
+     "obj-5-1c"
+    ],
+    "question": "Which type of IAM role does Google recommend over basic roles such as Editor, for granting least privilege?",
+    "options": [
+     "Owner roles on every project",
+     "Predefined roles for specific services",
+     "Basic Viewer roles at the organization",
+     "Personal Gmail accounts"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Predefined roles give granular access to specific services. Basic roles such as Owner, Editor, and Viewer are broad and generally avoided in production.",
+    "distractor_rationales": [
+     "Owner is the broadest basic role.",
+     "",
+     "Basic roles are broad.",
+     "Accounts aren't role types."
+    ],
+    "distractor_summary": "Prefer predefined roles over basic roles.",
+    "docLinks": [
+     {
+      "title": "Roles overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-277",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "support-levels",
+     "obj-5-1c"
+    ],
+    "question": "An engineer builds a custom role, but one permission they want is marked NOT_SUPPORTED for custom roles. What does this mean?",
+    "options": [
+     "The permission can't be included in custom roles",
+     "The permission works but is still being tested",
+     "The permission is supported only at the folder level",
+     "The permission is deprecated in all roles"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Each permission has a support level for custom roles: SUPPORTED, TESTING, or NOT_SUPPORTED. NOT_SUPPORTED permissions can't be included in custom roles.",
+    "distractor_rationales": [
+     "",
+     "That describes TESTING.",
+     "Support levels don't depend on hierarchy level.",
+     "It's about custom roles, not deprecation."
+    ],
+    "distractor_summary": "NOT_SUPPORTED permissions can't go in custom roles.",
+    "docLinks": [
+     {
+      "title": "Roles overview: custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/understanding-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-278",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "scope",
+     "obj-5-1c"
+    ],
+    "question": "A security team needs the same custom role in 40 projects. Where should it create the role?",
+    "options": [
+     "Separately inside each of the 40 projects",
+     "As a JSON file in a Cloud Storage bucket",
+     "At the organization, to grant across projects",
+     "Inside the company's Cloud Billing account"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom roles can be created at the organization or project level. An organization-level custom role can be granted on resources across the organization.",
+    "distractor_rationales": [
+     "That creates 40 copies to maintain.",
+     "A file isn't a role.",
+     "",
+     "Billing accounts don't hold IAM roles."
+    ],
+    "distractor_summary": "Create shared custom roles at the organization.",
+    "docLinks": [
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-279",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "inheritance",
+     "obj-5-1b"
+    ],
+    "question": "How is the effective allow policy for a project determined?",
+    "options": [
+     "Only the project's own allow policy counts",
+     "Only the organization's allow policy counts",
+     "The most recent policy replaces all others",
+     "The union of its own and inherited policies"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Resources inherit allow policies from their parents. The effective policy is the union of the resource's own policy and the policies inherited from its ancestors.",
+    "distractor_rationales": [
+     "Ancestor policies also apply.",
+     "The project's own policy also applies.",
+     "Policies combine; they don't replace each other.",
+     ""
+    ],
+    "distractor_summary": "Effective access is the union of inherited policies.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-280",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "inheritance",
+     "limits",
+     "obj-5-1b"
+    ],
+    "question": "A user has Viewer granted at a folder. A project owner wants to remove that access for one project using only the project's allow policy. Why won't this work?",
+    "options": [
+     "Projects can't have allow policies of their own",
+     "Folder-level roles expire after 24 hours automatically",
+     "Allow policies combine, so it can't revoke inherited grants",
+     "Only Google support can remove a Viewer role grant"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Allow policies are additive: a project's allow policy can't revoke a role inherited from a folder. Removing the grant at the folder, or using a deny policy, is needed.",
+    "distractor_rationales": [
+     "Projects do have allow policies.",
+     "Folder roles don't expire automatically.",
+     "",
+     "Administrators can change grants."
+    ],
+    "distractor_summary": "Allow policies can't revoke inherited access.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     },
+     {
+      "title": "Understanding allow policies | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/allow-policies"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-281",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Storage",
+     "IAM"
+    ],
+    "tags": [
+     "view-policy",
+     "obj-5-1a"
+    ],
+    "question": "An engineer needs to see which principals have roles on the bucket `finance-reports` itself. Which command shows the bucket's IAM policy?",
+    "options": [
+     "gcloud projects get-iam-policy finance-reports",
+     "gcloud storage buckets get-iam-policy gs://finance-reports",
+     "gcloud iam roles list --project=finance-reports",
+     "gcloud services list --enabled"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud storage buckets get-iam-policy` shows the IAM policy set on a bucket.",
+    "distractor_rationales": [
+     "That reads a project's policy.",
+     "",
+     "That lists custom roles.",
+     "That lists APIs."
+    ],
+    "distractor_summary": "Read a bucket's IAM policy with gcloud storage.",
+    "docLinks": [
+     {
+      "title": "Set and manage IAM policies on buckets | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-282",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "role-details",
+     "obj-5-1c"
+    ],
+    "question": "Before granting `roles/pubsub.editor`, an engineer wants to see exactly which permissions it includes. Which command shows this?",
+    "options": [
+     "gcloud iam roles describe roles/pubsub.editor",
+     "gcloud pubsub topics list",
+     "gcloud projects get-iam-policy PROJECT",
+     "gcloud auth list"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud iam roles describe` shows a role's details, including its permissions.",
+    "distractor_rationales": [
+     "",
+     "That lists topics.",
+     "That shows who has roles, not what a role contains.",
+     "That lists signed-in accounts."
+    ],
+    "distractor_summary": "Describe a role to see its permissions.",
+    "docLinks": [
+     {
+      "title": "Roles overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-283",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "create",
+     "obj-5-1c"
+    ],
+    "question": "A team keeps its custom role definition in a YAML file in version control. How should it create the role in a project?",
+    "options": [
+     "gcloud iam service-accounts create ROLE_ID --file=role.yaml",
+     "gcloud projects create PROJECT --file=role.yaml --quiet",
+     "gcloud iam roles create ROLE_ID --project=P --file=role.yaml",
+     "gcloud services enable role.yaml --project=PROJECT"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "`gcloud iam roles create` can create a custom role from a YAML definition file.",
+    "distractor_rationales": [
+     "That creates service accounts.",
+     "That creates projects.",
+     "",
+     "That enables APIs."
+    ],
+    "distractor_summary": "Create custom roles from YAML files.",
+    "docLinks": [
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-284",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "folders",
+     "grants",
+     "obj-5-1b"
+    ],
+    "question": "The finance team should have Viewer access to all current and future projects in the Finance folder. Where should the role be granted?",
+    "options": [
+     "On each project, one by one",
+     "On the organization",
+     "On a single project in the folder",
+     "On the Finance folder"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Granting a role on a folder applies it to all projects in that folder, including ones created later, through inheritance.",
+    "distractor_rationales": [
+     "Per-project grants miss future projects.",
+     "The organization grants access too broadly.",
+     "One project doesn't cover the others.",
+     ""
+    ],
+    "distractor_summary": "Grant at the folder to cover its projects.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-285",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "lifecycle",
+     "obj-5-1c"
+    ],
+    "question": "A custom role is being retired. Before deleting it, the team wants to stop it granting access while keeping the definition in case something breaks. What should it do?",
+    "options": [
+     "Rename the role",
+     "Remove all bindings from every project immediately and delete it",
+     "Grant the role to more users",
+     "Set the role's launch stage to DISABLED"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Custom roles have launch stages. The DISABLED stage disables a custom role, so its bindings stop granting access, while the role still exists.",
+    "distractor_rationales": [
+     "Renaming doesn't change access.",
+     "Deleting immediately leaves no fallback.",
+     "That increases access.",
+     ""
+    ],
+    "distractor_summary": "Disable a custom role before deleting it.",
+    "docLinks": [
+     {
+      "title": "Roles overview: custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/understanding-custom-roles"
+     },
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-286",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "create-sa",
+     "obj-5-2a"
+    ],
+    "question": "A new reporting job needs its own identity. Which command creates a service account named `report-runner` in the current project?",
+    "options": [
+     "gcloud iam roles create report-runner --project=P",
+     "gcloud iam service-accounts create report-runner",
+     "gcloud projects create report-runner --folder=F",
+     "gcloud auth login report-runner --no-launch"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud iam service-accounts create` creates a user-managed service account.",
+    "distractor_rationales": [
+     "That creates a custom role.",
+     "",
+     "That creates a project.",
+     "That signs a user in."
+    ],
+    "distractor_summary": "Create service accounts with gcloud iam service-accounts create.",
+    "docLinks": [
+     {
+      "title": "Create service accounts | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-accounts-create"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-287",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-email",
+     "obj-5-2a"
+    ],
+    "question": "What does the email address of a user-managed service account in project `acme-prod` look like?",
+    "options": [
+     "NAME@acme-prod.iam.gserviceaccount.com",
+     "NAME@gmail.com",
+     "NAME@cloud.google.com",
+     "acme-prod@NAME.iam.gserviceaccount.com"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "User-managed service accounts have emails in the form NAME@PROJECT_ID.iam.gserviceaccount.com.",
+    "distractor_rationales": [
+     "",
+     "Service accounts aren't Gmail accounts.",
+     "That isn't the service account domain.",
+     "The parts are reversed."
+    ],
+    "distractor_summary": "SA emails follow NAME@PROJECT_ID.iam.gserviceaccount.com.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-288",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-as-resource",
+     "obj-5-2b"
+    ],
+    "question": "Why might an administrator grant a role on a service account itself, rather than granting the service account a role?",
+    "options": [
+     "To make the service account an organization owner",
+     "To give the service account access to a bucket",
+     "To control who can use or manage the account",
+     "To change the service account's email address"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A service account is also a resource. Roles granted on it, such as Service Account User, control who can use, impersonate, or manage it.",
+    "distractor_rationales": [
+     "That isn't what a grant on the account does.",
+     "That's granting the account a role, the other direction.",
+     "",
+     "Emails can't be changed this way."
+    ],
+    "distractor_summary": "Roles on a service account control who can use it.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-289",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run",
+     "IAM"
+    ],
+    "tags": [
+     "attach-sa",
+     "obj-5-2c"
+    ],
+    "question": "A Cloud Run service should run as a dedicated service account `orders-sa` instead of the default. What should the engineer do?",
+    "options": [
+     "Store orders-sa's key in the container image",
+     "Grant orders-sa the Owner role on the project",
+     "Rename the default service account to orders-sa",
+     "Deploy the service with orders-sa as its service identity"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Each Cloud Run service has a service identity, a service account its code runs as. Setting it to a dedicated account supports least privilege.",
+    "distractor_rationales": [
+     "Embedding keys is insecure and unnecessary.",
+     "Owner grants far too much.",
+     "Default accounts can't be renamed this way.",
+     ""
+    ],
+    "distractor_summary": "Set a dedicated service identity for Cloud Run.",
+    "docLinks": [
+     {
+      "title": "Introduction to service identity | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/securing/service-identity"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-290",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "IAM"
+    ],
+    "tags": [
+     "gke",
+     "node-sa",
+     "obj-5-2g"
+    ],
+    "question": "By default, a team's GKE nodes run as the Compute Engine default service account. Security wants nodes to have only what they need for logging and monitoring. What should be done?",
+    "options": [
+     "Grant the default account Owner on the project",
+     "Use a dedicated SA with the default node SA role",
+     "Remove all service accounts from the nodes",
+     "Share one engineer's credentials on every node"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Node service accounts need at least the Kubernetes Engine Default Node Service Account role. A dedicated, minimally privileged account is better than the broad default.",
+    "distractor_rationales": [
+     "Owner is far too broad.",
+     "",
+     "Nodes need an identity for system tasks.",
+     "Shared user credentials are insecure."
+    ],
+    "distractor_summary": "Use a minimally privileged node service account.",
+    "docLinks": [
+     {
+      "title": "About service accounts in GKE | GKE security | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/service-accounts"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-291",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "impersonation",
+     "gcloud",
+     "obj-5-2f"
+    ],
+    "question": "An engineer has permission to impersonate `deploy-sa` and wants to run one gcloud command as that account with short-lived credentials. Which flag fits?",
+    "options": [
+     "--impersonate-service-account=deploy-sa@P.iam.gserviceaccount.com",
+     "--key-file=/home/user/keys/deploy-sa-private-key.json",
+     "--account=root@P.iam.gserviceaccount.com --quiet",
+     "--project=deploy-sa --configuration=deploy-sa"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The `--impersonate-service-account` flag runs a gcloud command with short-lived credentials for the named service account.",
+    "distractor_rationales": [
+     "",
+     "Key files are long-lived and avoidable.",
+     "That isn't a valid identity.",
+     "That sets the project, not the identity."
+    ],
+    "distractor_summary": "Use --impersonate-service-account for short-lived access.",
+    "docLinks": [
+     {
+      "title": "Use service account impersonation | Authentication | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/authentication/use-service-account-impersonation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-292",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "tokens",
+     "id-token",
+     "obj-5-2f"
+    ],
+    "question": "A service calls a private Cloud Run service that requires authentication. Which kind of token should it present?",
+    "options": [
+     "An API key for the project",
+     "An ID token for the service",
+     "A refresh token for a user",
+     "The billing account ID"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Authenticated calls to Cloud Run services use an ID (OIDC) token whose audience is the service. Access tokens are for calling Google APIs.",
+    "distractor_rationales": [
+     "API keys don't authenticate identities for Cloud Run.",
+     "",
+     "Refresh tokens get other tokens; they aren't presented to services.",
+     "Billing IDs aren't credentials."
+    ],
+    "distractor_summary": "Call authenticated Cloud Run services with ID tokens.",
+    "docLinks": [
+     {
+      "title": "Token types | Authentication | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/authentication/token-types"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-293",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Pub/Sub",
+     "Cloud Run"
+    ],
+    "tags": [
+     "push-auth",
+     "obj-5-2c"
+    ],
+    "question": "A Pub/Sub push subscription must deliver to a Cloud Run service that rejects unauthenticated requests. What should be configured?",
+    "options": [
+     "Make the Cloud Run service public so pushes succeed",
+     "Store a service account key file inside the topic",
+     "Switch to a pull subscription polled every minute",
+     "Set a push auth SA that can invoke the service"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Push subscriptions can attach a token from a chosen service account. That account needs permission to invoke the Cloud Run service.",
+    "distractor_rationales": [
+     "Making it public removes protection.",
+     "Topics don't hold key files.",
+     "Changing to pull adds work and doesn't answer the need.",
+     ""
+    ],
+    "distractor_summary": "Use a push auth service account to call private endpoints.",
+    "docLinks": [
+     {
+      "title": "Authentication for push subscriptions | Pub/Sub | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/pubsub/docs/authenticate-push-subscriptions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-294",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Scheduler",
+     "Cloud Run"
+    ],
+    "tags": [
+     "scheduler",
+     "oidc",
+     "obj-5-2c"
+    ],
+    "question": "A Cloud Scheduler job must call a private Cloud Run endpoint every hour. Which authentication setting fits?",
+    "options": [
+     "An OAuth token, since Cloud Run is a Google API",
+     "No authentication, since Scheduler is internal",
+     "An OIDC token from an SA that can invoke it",
+     "A user's password in the job's HTTP headers"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Scheduler can send an OIDC token from a service account to HTTP targets. OAuth tokens are used only for Google APIs on *.googleapis.com.",
+    "distractor_rationales": [
+     "Cloud Run endpoints expect OIDC tokens, not OAuth.",
+     "Private endpoints require authentication.",
+     "",
+     "Passwords in headers are insecure."
+    ],
+    "distractor_summary": "Scheduler calls Cloud Run with OIDC tokens.",
+    "docLinks": [
+     {
+      "title": "Use authentication with HTTP targets | Cloud Scheduler | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/scheduler/docs/http-target-auth"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-295",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "keys",
+     "list",
+     "obj-5-2d"
+    ],
+    "question": "During an audit, an engineer must list the keys that exist for service account `etl-sa`. Which command fits?",
+    "options": [
+     "gcloud iam roles list --project=PROJECT --show-deleted",
+     "gcloud projects list --filter=etl-sa --format=json",
+     "gcloud iam service-accounts keys list --iam-account=etl-sa@P...",
+     "gcloud auth list --filter-account=etl-sa@P..."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "`gcloud iam service-accounts keys list` lists the keys for a service account.",
+    "distractor_rationales": [
+     "That lists roles.",
+     "That lists projects.",
+     "",
+     "That lists signed-in accounts."
+    ],
+    "distractor_summary": "List a service account's keys with keys list.",
+    "docLinks": [
+     {
+      "title": "List and get service account keys | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/keys-list-get"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-296",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "grant-sa",
+     "obj-5-2b"
+    ],
+    "question": "A service account `loader-sa` must write to BigQuery datasets in project `analytics`. How should the role be granted at the project level?",
+    "options": [
+     "gcloud projects add-iam-policy-binding analytics --member=serviceAccount:loader-sa@... --role=R",
+     "gcloud iam service-accounts create loader-sa --role=roles/bigquery.dataEditor --project=analytics",
+     "gcloud services enable roles/bigquery.dataEditor --project=analytics --member=loader-sa",
+     "gcloud iam roles create bigquery --project=analytics --member=serviceAccount:loader-sa"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Service accounts are granted roles like other principals, with the `serviceAccount:` prefix in a policy binding.",
+    "distractor_rationales": [
+     "",
+     "Creating an account doesn't grant roles.",
+     "That enables APIs.",
+     "That creates a custom role."
+    ],
+    "distractor_summary": "Grant roles to service accounts with serviceAccount: bindings.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-297",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine",
+     "IAM"
+    ],
+    "tags": [
+     "default-sa",
+     "obj-5-2e"
+    ],
+    "question": "A new project's VMs all use the Compute Engine default service account, which in many projects was granted broad access. What is the recommended practice?",
+    "options": [
+     "Grant the default account Owner to avoid errors",
+     "Create dedicated service accounts with only the roles each workload needs",
+     "Delete all service accounts in the project",
+     "Use the default account for every workload in every project"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Dedicated, minimally privileged service accounts per workload follow least privilege better than broad default accounts.",
+    "distractor_rationales": [
+     "Owner is far too broad.",
+     "",
+     "Workloads need identities.",
+     "Sharing one broad account increases risk."
+    ],
+    "distractor_summary": "Use dedicated, least-privilege service accounts.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-298",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "keys",
+     "expiry",
+     "obj-5-2f"
+    ],
+    "question": "A team must keep a few service account keys for a legacy system. Which practice limits the damage if a key leaks unnoticed?",
+    "options": [
+     "Share each key by email so that others can check it",
+     "Store the keys in the application's public repository",
+     "Never rotate keys, so that the legacy system stays stable",
+     "Use expiry times so keys expire, and rotate them"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Best practices for keys include rotating them and using expiry times so keys expire automatically, limiting how long a leaked key is useful.",
+    "distractor_rationales": [
+     "Email spreads keys further.",
+     "Public repositories expose keys.",
+     "Unrotated keys stay useful to attackers.",
+     ""
+    ],
+    "distractor_summary": "Rotate keys and let them expire automatically.",
+    "docLinks": [
+     {
+      "title": "Best practices for managing service account keys | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-299",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "wif",
+     "attribute-condition",
+     "obj-5-2h"
+    ],
+    "question": "A Workload Identity Federation pool trusts an external identity provider shared by many teams. Only workloads from one specific repository should be accepted. What should be configured?",
+    "options": [
+     "A longer key expiry on the service account",
+     "A larger quota on the project",
+     "An attribute condition checking the repository",
+     "A Cloud DNS private zone for the pool"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An attribute condition is a CEL expression that checks credential attributes. Credentials that don't match, such as those from other repositories, are rejected.",
+    "distractor_rationales": [
+     "Keys aren't part of federation.",
+     "Quotas don't control identity.",
+     "",
+     "DNS doesn't control identity."
+    ],
+    "distractor_summary": "Attribute conditions restrict which identities are accepted.",
+    "docLinks": [
+     {
+      "title": "Workload Identity Federation | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-300",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-types",
+     "obj-5-2a"
+    ],
+    "question": "How do service agents differ from user-managed service accounts?",
+    "options": [
+     "Service agents are personal accounts for employees",
+     "Google creates and manages them so services can act",
+     "Users can freely delete and recreate service agents",
+     "Service agents exist only inside billing accounts"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Service agents are Google-managed service accounts that let Google Cloud services access resources on your behalf. User-managed service accounts are created by you for your workloads.",
+    "distractor_rationales": [
+     "They aren't personal accounts.",
+     "",
+     "They're managed by Google.",
+     "They exist in projects and other resources."
+    ],
+    "distractor_summary": "Service agents are Google-managed.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
      }
     ],
     "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
