@@ -34,11 +34,12 @@ errs, warns, qs = [], [], []
 n = START
 for b in BATCHES:
     spec = importlib.util.spec_from_file_location(b, f"{HERE}/{b}.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    dn = int(m.DOMAIN.split(".")[0])
     for i, s in enumerate(m.Q):
+        dom = m.DOMAIN or m.DOMAINS[s["sub"].split(".")[0]]
+        dn = int(dom.split(".")[0])
         qid = f"{PREFIX}-{n:03d}"; n += 1
         tag = f"{b}#{i+1} {qid}"
-        q = {"id": qid, "exam": EXAM, "exam_code": "DEA-C01", "domain": m.DOMAIN, "domain_number": dn,
+        q = {"id": qid, "exam": EXAM, "exam_code": "DEA-C01", "domain": dom, "domain_number": dn,
              "subdomain": m.SUB[s["sub"]], "question_type": s["type"], "difficulty": s["diff"],
              "services": s["services"], "tags": s["tags"] + ["skill-" + s["obj"].replace(".", "-")],
              "question": s["q"], "options": s["opts"], "correct_index": s["ci"],
