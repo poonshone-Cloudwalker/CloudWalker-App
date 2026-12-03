@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "ca18add2a6d4278f04758b6fa28b458363853bb0d454788edda0776dde94be68"
+  "value": "c339b02ce27170d1edeb46dffc57d2b8f427057bdd2bc38156e2184ff89b1201"
  },
  "content": {
   "exams": [
@@ -1537,6 +1537,1201 @@
      {
       "title": "Managing partitions for ETL output in AWS Glue - AWS Glue",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-235",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon OpenSearch Service"
+    ],
+    "tags": [
+     "vector-index",
+     "hnsw",
+     "skill-2-1-8"
+    ],
+    "question": "What is an HNSW (Hierarchical Navigable Small World) index used for?",
+    "options": [
+     "Approximate nearest neighbour search over vectors using a graph",
+     "Exact row lookups by primary key in a relational table",
+     "Compressing columnar files before they are written to S3",
+     "Sorting rows on disk to speed up date-range filters"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "HNSW is a graph-based index for approximate nearest neighbour (ANN) search over vector embeddings. It gives fast, low-latency similarity search at the cost of a slight loss of accuracy and a fairly large memory footprint.",
+    "distractor_rationales": [
+     "",
+     "Primary-key lookups use B-tree or hash indexes, not vector indexes.",
+     "Compression is a file-format feature, not a vector index.",
+     "Sorting rows on disk describes sort keys."
+    ],
+    "distractor_summary": "HNSW: graph-based approximate nearest neighbour search.",
+    "docLinks": [
+     {
+      "title": "Vector search - Amazon OpenSearch Service",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+     },
+     {
+      "title": "Choose the k-NN algorithm for your billion-scale use case with OpenSearch - AWS Big Data Blog",
+      "url": "https://aws.amazon.com/blogs/big-data/choose-the-k-nn-algorithm-for-your-billion-scale-use-case-with-opensearch/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-236",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon OpenSearch Service",
+     "Amazon Aurora"
+    ],
+    "tags": [
+     "vector-index",
+     "ivf",
+     "skill-2-1-8"
+    ],
+    "question": "How does an IVF (inverted file) vector index differ from an HNSW index?",
+    "options": [
+     "IVF builds a graph with edges between every pair of vectors",
+     "IVF groups vectors into clusters found by training, and uses less memory",
+     "IVF always returns exact results, while HNSW is approximate",
+     "IVF needs no build step, while HNSW must be trained first"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "IVF assigns vectors to clusters (lists) whose centroids come from a training step such as k-means. A query searches only the nearest clusters. IVF usually needs less memory than HNSW, which stores graph edges for each vector. Both are approximate methods.",
+    "distractor_rationales": [
+     "Storing edges between vectors is how HNSW works, not IVF.",
+     "",
+     "Both IVF and HNSW are approximate nearest neighbour methods.",
+     "It's IVF that needs a training step to find its centroids."
+    ],
+    "distractor_summary": "IVF: trained clusters and lower memory; HNSW: a graph.",
+    "docLinks": [
+     {
+      "title": "Choose the k-NN algorithm for your billion-scale use case with OpenSearch - AWS Big Data Blog",
+      "url": "https://aws.amazon.com/blogs/big-data/choose-the-k-nn-algorithm-for-your-billion-scale-use-case-with-opensearch/"
+     },
+     {
+      "title": "Optimize generative AI applications with pgvector indexing: A deep dive into IVFFlat and HNSW techniques - AWS Database Blog",
+      "url": "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-237",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Aurora"
+    ],
+    "tags": [
+     "pgvector",
+     "similarity-search",
+     "skill-2-1-3"
+    ],
+    "question": "A product team keeps its catalogue in Amazon Aurora PostgreSQL and wants similarity search over product description embeddings, joined with existing relational data. It wants to avoid running another database. What should it do?",
+    "options": [
+     "Export the catalogue to CSV in S3 and scan it with Athena for every search",
+     "Move the catalogue to Amazon DynamoDB and use a global secondary index",
+     "Store embeddings with the pgvector extension and add an HNSW index",
+     "Copy the embeddings to Amazon ElastiCache and sort them on each request"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Aurora PostgreSQL supports the pgvector extension, which stores embeddings beside relational data and supports HNSW indexing for fast approximate similarity search. Aurora PostgreSQL can also serve as a vector store for Amazon Bedrock knowledge bases.",
+    "distractor_rationales": [
+     "Full scans of CSV files are slow and don't use a vector index.",
+     "DynamoDB indexes don't perform vector similarity search.",
+     "",
+     "Sorting vectors per request isn't an index and adds another store."
+    ],
+    "distractor_summary": "Vectors beside relational data: Aurora PostgreSQL with pgvector.",
+    "docLinks": [
+     {
+      "title": "Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock - Amazon Aurora",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html"
+     },
+     {
+      "title": "Optimize generative AI applications with pgvector indexing: A deep dive into IVFFlat and HNSW techniques - AWS Database Blog",
+      "url": "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-238",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Redshift"
+    ],
+    "tags": [
+     "locks",
+     "concurrency",
+     "skill-2-1-6"
+    ],
+    "question": "What does the LOCK command do in Amazon Redshift?",
+    "options": [
+     "Encrypts the table's blocks with a customer managed KMS key",
+     "Stops the table from being included in automated snapshots",
+     "Makes the table permanently read-only for every database user",
+     "Takes an exclusive table lock, waiting for conflicting locks to clear"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "LOCK restricts access to a table by taking a table-level ACCESS EXCLUSIVE lock inside a transaction, waiting if necessary for conflicting locks to be released. It's used to serialise concurrent operations that could otherwise conflict.",
+    "distractor_rationales": [
+     "Encryption is configured at the cluster or namespace level.",
+     "Snapshots aren't controlled by LOCK.",
+     "The lock lasts only until the transaction ends.",
+     ""
+    ],
+    "distractor_summary": "Redshift LOCK: exclusive table lock for a transaction.",
+    "docLinks": [
+     {
+      "title": "LOCK - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/r_LOCK.html"
+     },
+     {
+      "title": "Serializable isolation - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_serial_isolation.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-239",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Athena"
+    ],
+    "tags": [
+     "iceberg",
+     "snapshot-expiration",
+     "skill-2-1-7"
+    ],
+    "question": "An Apache Iceberg table queried with Athena keeps growing in storage because every write creates a new snapshot. Which Athena statement expires old snapshots and removes files they no longer need?",
+    "options": [
+     "VACUUM",
+     "MSCK REPAIR TABLE",
+     "CREATE TABLE AS SELECT",
+     "UNLOAD"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "For Iceberg tables, Athena's VACUUM statement expires snapshots older than the retention period and removes orphan files. After expiry, time travel to those snapshots is no longer possible.",
+    "distractor_rationales": [
+     "",
+     "MSCK REPAIR TABLE adds Hive-style partitions to the catalog.",
+     "CTAS creates a new table from a query.",
+     "UNLOAD writes query results to S3."
+    ],
+    "distractor_summary": "Iceberg housekeeping in Athena: VACUUM.",
+    "docLinks": [
+     {
+      "title": "VACUUM - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/vacuum-statement.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-240",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Athena"
+    ],
+    "tags": [
+     "iceberg",
+     "open-table-format",
+     "skill-2-1-7"
+    ],
+    "question": "Which capability do open table formats such as Apache Iceberg add to data stored in Amazon S3?",
+    "options": [
+     "Automatic conversion of CSV files into images",
+     "ACID transactions, schema evolution and time travel",
+     "A built-in dashboard for business users",
+     "Replication of the data to every AWS Region"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Apache Iceberg adds table features on top of files in S3, including ACID transactions for inserts, updates and deletes, schema evolution, and time travel to earlier snapshots.",
+    "distractor_rationales": [
+     "Table formats don't convert data into images.",
+     "",
+     "Dashboards come from tools such as QuickSight.",
+     "Replication is an S3 feature, not a table format feature."
+    ],
+    "distractor_summary": "Iceberg: ACID, schema evolution and time travel on S3.",
+    "docLinks": [
+     {
+      "title": "Query Apache Iceberg tables - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-241",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Transfer Family"
+    ],
+    "tags": [
+     "sftp",
+     "migration-tools",
+     "skill-2-1-4"
+    ],
+    "question": "Suppliers send daily files using SFTP clients they can't change. The files must land directly in Amazon S3 for the pipeline, without the team running its own SFTP servers. Which service fits?",
+    "options": [
+     "Amazon Kinesis Data Streams",
+     "AWS Glue DataBrew",
+     "AWS Transfer Family",
+     "Amazon AppFlow"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS Transfer Family is a managed service for transferring files into and out of AWS storage such as Amazon S3 over protocols including SFTP, FTPS and FTP.",
+    "distractor_rationales": [
+     "Kinesis ingests streaming records, not SFTP uploads.",
+     "DataBrew prepares data; it doesn't receive files.",
+     "",
+     "AppFlow connects to SaaS applications, not SFTP clients."
+    ],
+    "distractor_summary": "Managed SFTP into S3: Transfer Family.",
+    "docLinks": [
+     {
+      "title": "What is AWS Transfer Family? - AWS Transfer Family",
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-242",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.1 Choose a data store",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Redshift"
+    ],
+    "tags": [
+     "sort-keys",
+     "access-patterns",
+     "skill-2-1-2"
+    ],
+    "question": "Most queries on a large Amazon Redshift fact table filter on a narrow range of event_date values. Which table design choice helps these queries most?",
+    "options": [
+     "Make event_date the distribution key with ALL style",
+     "Store event_date as a VARCHAR column",
+     "Add a second copy of the table without compression",
+     "Make event_date the sort key"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Redshift stores rows on disk in sort-key order and keeps metadata on each block, so range filters on the sort key can skip blocks that hold no matching rows.",
+    "distractor_rationales": [
+     "ALL distribution copies the whole table to every node and doesn't help range filters.",
+     "Text dates sort and compare poorly.",
+     "An uncompressed copy adds cost and doesn't skip blocks.",
+     ""
+    ],
+    "distractor_summary": "Range filters on a column: make it the sort key.",
+    "docLinks": [
+     {
+      "title": "Sort keys - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-243",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SageMaker Catalog",
+     "AWS Glue"
+    ],
+    "tags": [
+     "business-catalog",
+     "technical-catalog",
+     "skill-2-2-6"
+    ],
+    "question": "How does a business data catalog such as Amazon SageMaker Catalog differ from a technical catalog such as the AWS Glue Data Catalog?",
+    "options": [
+     "It adds business names, descriptions and glossary terms for people",
+     "It stores only partition locations that query engines need",
+     "It removes the need for table schemas in the technical catalog",
+     "It is read only by Spark jobs and never searched by people"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A technical catalog holds metadata that engines use, such as schemas and partitions. A business catalog adds business context, such as business names, descriptions, readme content, glossary terms and metadata forms, so people can discover and understand data.",
+    "distractor_rationales": [
+     "",
+     "Partition locations are technical metadata.",
+     "Schemas are still needed; business metadata is added on top.",
+     "Business catalogs are designed for people to search."
+    ],
+    "distractor_summary": "Business catalogs add business context for people.",
+    "docLinks": [
+     {
+      "title": "Amazon SageMaker Catalog - Amazon SageMaker Unified Studio",
+      "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/working-with-business-catalog.html"
+     },
+     {
+      "title": "AWS Glue Data Catalog - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-244",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon SageMaker Catalog"
+    ],
+    "tags": [
+     "glossary",
+     "business-metadata",
+     "skill-2-2-6"
+    ],
+    "question": "Analysts keep misreading 'active customer', which means different things in different datasets. The company wants one agreed definition linked to every dataset that uses the term. What should the data team do in Amazon SageMaker Catalog?",
+    "options": [
+     "Rename the matching column to active_customer in every table",
+     "Create a business glossary term and attach it to the relevant assets",
+     "Write the definition into an S3 object tag on each data file",
+     "Add a comment describing the term to each AWS Glue crawler"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A business glossary holds agreed business terms and definitions. Attaching glossary terms to assets and columns in the business catalog gives everyone the same meaning when they find and use the data.",
+    "distractor_rationales": [
+     "Renaming columns doesn't record a definition.",
+     "",
+     "Object tags aren't shown where analysts search for data.",
+     "Crawler comments aren't seen by analysts."
+    ],
+    "distractor_summary": "Agreed business definitions: glossary terms on assets.",
+    "docLinks": [
+     {
+      "title": "Amazon SageMaker Catalog - Amazon SageMaker Unified Studio",
+      "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/working-with-business-catalog.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-245",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon EMR",
+     "AWS Glue"
+    ],
+    "tags": [
+     "hive-metastore",
+     "skill-2-2-2"
+    ],
+    "question": "An Amazon EMR cluster is terminated after each job, but Hive and Spark table definitions must persist and be shared with Athena. What should the cluster use as its metastore?",
+    "options": [
+     "A local Hive metastore on the primary node",
+     "Amazon S3 Inventory reports",
+     "The AWS Glue Data Catalog",
+     "An Amazon SQS queue"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon EMR can use the AWS Glue Data Catalog as its Hive metastore. This is recommended when a persistent metastore is needed, or one shared by different clusters, services or accounts, such as Athena.",
+    "distractor_rationales": [
+     "A local metastore is lost when the cluster terminates.",
+     "Inventory reports list objects; they aren't a metastore.",
+     "",
+     "A queue can't store table definitions."
+    ],
+    "distractor_summary": "Persistent, shared metastore for EMR: Glue Data Catalog.",
+    "docLinks": [
+     {
+      "title": "Using the AWS Glue Data Catalog as the metastore for Hive - Amazon EMR",
+      "url": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-hive-metastore-glue.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-246",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Athena"
+    ],
+    "tags": [
+     "partitions",
+     "msck-repair",
+     "skill-2-2-4"
+    ],
+    "question": "New Hive-style partition folders such as dt=2026-12-01 were added to S3 after an Athena table was created. What does MSCK REPAIR TABLE do?",
+    "options": [
+     "Deletes partitions that are older than the table's retention period",
+     "Converts the table from Hive format to an Apache Iceberg table",
+     "Compacts the small files inside each partition into larger files",
+     "Scans S3 and adds the new Hive-compatible partitions to the catalog"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "MSCK REPAIR TABLE scans the table's S3 location for Hive-compatible partitions added after the table was created and adds them to the table's metadata.",
+    "distractor_rationales": [
+     "It doesn't delete partitions.",
+     "It doesn't change the table format.",
+     "It doesn't rewrite data files.",
+     ""
+    ],
+    "distractor_summary": "MSCK REPAIR TABLE syncs Hive-style partitions to the catalog.",
+    "docLinks": [
+     {
+      "title": "MSCK REPAIR TABLE - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/msck-repair-table.html"
+     },
+     {
+      "title": "Partition your data - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/partitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-247",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Glue"
+    ],
+    "tags": [
+     "crawlers",
+     "schema-discovery",
+     "skill-2-2-3"
+    ],
+    "question": "What does an AWS Glue crawler do?",
+    "options": [
+     "Reads a data store, infers its schema and updates catalog tables",
+     "Moves files from on-premises servers into Amazon S3 buckets",
+     "Runs scheduled SQL queries that refresh business dashboards",
+     "Encrypts the table definitions stored in the Data Catalog"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A crawler connects to a data store, uses classifiers to infer the schema and format, and creates or updates table definitions in the AWS Glue Data Catalog.",
+    "distractor_rationales": [
+     "",
+     "File transfers use services such as DataSync or Transfer Family.",
+     "Dashboards use tools such as QuickSight.",
+     "Catalog encryption is a Data Catalog setting."
+    ],
+    "distractor_summary": "Crawlers discover schemas and populate the catalog.",
+    "docLinks": [
+     {
+      "title": "Using crawlers to populate the Data Catalog - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-248",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.2 Understand data cataloging systems",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Athena",
+     "AWS Glue"
+    ],
+    "tags": [
+     "data-catalog",
+     "schema-on-read",
+     "skill-2-2-1"
+    ],
+    "question": "How does Amazon Athena know the columns and location of data it queries in Amazon S3?",
+    "options": [
+     "It loads all of the data into its own storage before querying",
+     "It reads table definitions from the AWS Glue Data Catalog",
+     "It asks the S3 bucket owner for the schema before each query",
+     "It infers the schema again from the files for every query"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Athena uses table metadata, such as columns, formats and S3 locations, from a data catalog like the AWS Glue Data Catalog, and applies that schema when it reads the data (schema-on-read).",
+    "distractor_rationales": [
+     "Athena queries data in place; it doesn't load it.",
+     "",
+     "Metadata comes from the catalog, not from people.",
+     "Schemas are stored in the catalog, not re-inferred per query."
+    ],
+    "distractor_summary": "Athena reads schemas from the Data Catalog.",
+    "docLinks": [
+     {
+      "title": "AWS Glue Data Catalog - AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+     },
+     {
+      "title": "Partition your data - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/partitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-249",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.3 Manage the lifecycle of data",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Redshift"
+    ],
+    "tags": [
+     "copy",
+     "load",
+     "skill-2-3-1"
+    ],
+    "question": "Which Amazon Redshift command loads data from files in Amazon S3 into a table, reading many files in parallel?",
+    "options": [
+     "UNLOAD",
+     "VACUUM",
+     "COPY",
+     "ANALYZE"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "COPY loads data into a Redshift table from sources such as Amazon S3, using the cluster's slices to read multiple files in parallel. UNLOAD does the reverse, writing query results to S3.",
+    "distractor_rationales": [
+     "UNLOAD writes data out to S3.",
+     "VACUUM re-sorts rows and reclaims space.",
+     "",
+     "ANALYZE updates table statistics."
+    ],
+    "distractor_summary": "S3 into Redshift: COPY; Redshift to S3: UNLOAD.",
+    "docLinks": [
+     {
+      "title": "COPY - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-250",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.3 Manage the lifecycle of data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "lifecycle-expiration",
+     "skill-2-3-3"
+    ],
+    "question": "Policy says raw log files must be deleted seven years after they are created. The bucket isn't versioned. What is the simplest way to enforce this?",
+    "options": [
+     "A Lambda function that lists and deletes files each night",
+     "An S3 Object Lock retention period of seven years",
+     "A Glue crawler that removes old partitions",
+     "An S3 Lifecycle rule that expires objects 2,555 days after creation"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An S3 Lifecycle expiration action deletes objects automatically when they reach a set age, with no code to run.",
+    "distractor_rationales": [
+     "A custom function works but adds code to maintain.",
+     "Object Lock prevents deletion; it doesn't delete anything.",
+     "Crawlers update the catalog; they don't delete objects.",
+     ""
+    ],
+    "distractor_summary": "Delete at a set age: S3 Lifecycle expiration.",
+    "docLinks": [
+     {
+      "title": "Expiring objects - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+     },
+     {
+      "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-251",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.3 Manage the lifecycle of data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "versioning",
+     "noncurrent-versions",
+     "skill-2-3-4"
+    ],
+    "question": "A versioned data lake bucket keeps growing in cost because nightly jobs overwrite the same keys. The team must keep old versions for 30 days for recovery, but not longer. What should it configure?",
+    "options": [
+     "Expire noncurrent versions 30 days after they become noncurrent",
+     "Suspend versioning on the bucket once objects are 30 days old",
+     "Apply an Object Lock retention of 30 days to every version",
+     "Expire current objects 30 days after they are created"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With versioning, overwritten objects become noncurrent versions and are still billed. A noncurrent version expiration action removes them after a set number of days while keeping the current data.",
+    "distractor_rationales": [
+     "",
+     "Suspending versioning doesn't remove versions already stored.",
+     "Object Lock prevents deletion; it doesn't remove versions.",
+     "Expiring current objects would remove live data."
+    ],
+    "distractor_summary": "Old versions piling up: noncurrent version expiration.",
+    "docLinks": [
+     {
+      "title": "Retaining multiple versions of objects with S3 Versioning - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+     },
+     {
+      "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-252",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.3 Manage the lifecycle of data",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Athena"
+    ],
+    "tags": [
+     "right-to-erasure",
+     "iceberg",
+     "skill-2-3-5"
+    ],
+    "question": "A customer's erasure request means their rows must be removed from an Apache Iceberg table queried with Athena, including from the underlying files. Athena's DELETE has run. What else must the team do?",
+    "options": [
+     "Nothing more, because DELETE always rewrites every affected data file",
+     "Run OPTIMIZE to rewrite affected files, then VACUUM to expire old snapshots",
+     "Run MSCK REPAIR TABLE so the affected partitions are dropped",
+     "Turn on S3 versioning so the old data files are hidden"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Athena's Iceberg DELETE is merge-on-read: it writes position delete files rather than rewriting data. OPTIMIZE REWRITE DATA rewrites files with their deletes applied, and VACUUM expires old snapshots and removes files they no longer need.",
+    "distractor_rationales": [
+     "Merge-on-read deletes leave the original data files in place.",
+     "",
+     "MSCK REPAIR TABLE adds partitions; it doesn't remove rows.",
+     "Versioning keeps more copies, not fewer."
+    ],
+    "distractor_summary": "Purge Iceberg rows: DELETE, OPTIMIZE, then VACUUM.",
+    "docLinks": [
+     {
+      "title": "DELETE - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-delete.html"
+     },
+     {
+      "title": "OPTIMIZE - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/optimize-statement.html"
+     },
+     {
+      "title": "VACUUM - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/vacuum-statement.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-253",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.3 Manage the lifecycle of data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "global-tables",
+     "resiliency",
+     "skill-2-3-6"
+    ],
+    "question": "A DynamoDB table backs a reference-data API that must keep serving reads and writes even if one AWS Region becomes unavailable. The team doesn't want to build its own replication. What should it use?",
+    "options": [
+     "DynamoDB point-in-time recovery",
+     "A nightly export of the table to Amazon S3",
+     "DynamoDB global tables",
+     "A larger provisioned write capacity"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DynamoDB global tables replicate a table across Regions automatically and are multi-active, so applications can read and write in another Region if one becomes unavailable.",
+    "distractor_rationales": [
+     "Point-in-time recovery restores data; it doesn't keep serving from another Region.",
+     "A nightly export loses recent data and isn't a live table.",
+     "",
+     "More capacity doesn't protect against a Region outage."
+    ],
+    "distractor_summary": "Multi-Region, multi-active DynamoDB: global tables.",
+    "docLinks": [
+     {
+      "title": "Global tables - multi-active, multi-Region replication - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-254",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "embeddings",
+     "vectorization",
+     "skill-2-4-6"
+    ],
+    "question": "What is a vector embedding of a piece of text?",
+    "options": [
+     "A compressed copy of the text that can be decompressed exactly",
+     "An encrypted version of the text for secure storage",
+     "A list of the text's keywords in alphabetical order",
+     "A series of numbers that represents the text's meaning"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An embedding model converts text into a series of numbers (a vector). Texts with similar meaning get vectors that are close together, which makes semantic similarity search possible.",
+    "distractor_rationales": [
+     "Embeddings can't be turned back into the exact text.",
+     "Embeddings aren't encryption.",
+     "Keyword lists don't capture meaning the way vectors do.",
+     ""
+    ],
+    "distractor_summary": "Embeddings: numbers that capture meaning.",
+    "docLinks": [
+     {
+      "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-255",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "knowledge-base",
+     "rag",
+     "skill-2-4-6"
+    ],
+    "question": "A company wants a chatbot to answer questions using thousands of internal PDF manuals in Amazon S3. It wants AWS to handle splitting, embedding and storing the documents for retrieval. What should it use?",
+    "options": [
+     "An AWS Glue crawler that runs on the manuals bucket each night",
+     "An Amazon Bedrock knowledge base with the bucket as a data source",
+     "Amazon Athena queries that run directly over the PDF files",
+     "An S3 Lifecycle rule that tiers the manuals to Glacier"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon Bedrock knowledge bases ingest documents from sources such as S3, split them into chunks, convert the chunks to embeddings and store them in a vector store, so applications can retrieve relevant passages for generation.",
+    "distractor_rationales": [
+     "Crawlers infer table schemas; they don't embed documents.",
+     "",
+     "Athena queries structured data, not PDF content.",
+     "Lifecycle rules manage storage classes."
+    ],
+    "distractor_summary": "Managed chunking, embedding and retrieval: Bedrock knowledge bases.",
+    "docLinks": [
+     {
+      "title": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+     },
+     {
+      "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-256",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "chunking",
+     "embeddings",
+     "skill-2-4-6"
+    ],
+    "question": "Why are long documents split into chunks before embedding them for retrieval?",
+    "options": [
+     "Chunking encrypts each section of the document separately",
+     "Embedding models accept only one sentence at a time",
+     "Smaller pieces give focused vectors and more relevant results",
+     "Chunking removes the need to store vectors in a vector store"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Documents are split into manageable chunks, and each chunk is converted to an embedding. Focused chunks match queries more precisely and return passages small enough to pass to a model, rather than whole documents.",
+    "distractor_rationales": [
+     "Chunking isn't an encryption step.",
+     "Models accept passages longer than a sentence, within a token limit.",
+     "",
+     "The chunk embeddings still need a vector store."
+    ],
+    "distractor_summary": "Chunking gives focused vectors and relevant passages.",
+    "docLinks": [
+     {
+      "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-257",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon SageMaker Unified Studio"
+    ],
+    "tags": [
+     "data-lineage",
+     "skill-2-4-4"
+    ],
+    "question": "A dashboard metric changed overnight, and the team must find which upstream source and job produced the data behind it. Which capability answers this most directly?",
+    "options": [
+     "AWS CloudTrail, which records every API call in the account",
+     "S3 Inventory, which lists every object in the bucket",
+     "A data quality ruleset on the dashboard's table",
+     "Data lineage, which shows an asset's origins and connections"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Data lineage captures where an asset came from and the chain of jobs and datasets connected to it. SageMaker Unified Studio offers OpenLineage-compatible lineage for this. CloudTrail shows API calls, not how data flows between datasets.",
+    "distractor_rationales": [
+     "CloudTrail shows who called which API, not how datasets derive from one another.",
+     "Inventory lists objects but not their origins.",
+     "Quality rules flag bad data but don't trace its source.",
+     ""
+    ],
+    "distractor_summary": "Tracing where data came from: data lineage.",
+    "docLinks": [
+     {
+      "title": "Data lineage in Amazon SageMaker Unified Studio - Amazon SageMaker Unified Studio",
+      "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-258",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS DMS"
+    ],
+    "tags": [
+     "schema-conversion",
+     "skill-2-4-3"
+    ],
+    "question": "A team is migrating an Oracle database to Amazon Aurora PostgreSQL. It wants to convert the schema with a managed feature in the AWS DMS console instead of installing a desktop tool. What should it use?",
+    "options": [
+     "DMS Schema Conversion",
+     "AWS Glue crawlers",
+     "Amazon S3 Batch Operations",
+     "AWS DataSync"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "DMS Schema Conversion is a feature of AWS DMS that converts source database schemas and code objects to the target engine. It's used from the console, CLI or SDKs. It converts schemas only; DMS migrates the data.",
+    "distractor_rationales": [
+     "",
+     "Crawlers infer schemas for the Data Catalog; they don't convert them.",
+     "Batch Operations act on S3 objects.",
+     "DataSync moves files, not database schemas."
+    ],
+    "distractor_summary": "Managed schema conversion in DMS: DMS Schema Conversion.",
+    "docLinks": [
+     {
+      "title": "Converting database schemas using DMS Schema Conversion - AWS Database Migration Service",
+      "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-259",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Athena"
+    ],
+    "tags": [
+     "partitioning",
+     "skill-2-4-5"
+    ],
+    "question": "Which column usually makes the best partition key for a large S3 event table that is mostly queried by day?",
+    "options": [
+     "A unique event ID",
+     "The event date",
+     "A free-text description",
+     "A random hash of each row"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Partitioning on a column that queries filter on, such as date, lets engines like Athena read only the matching partitions. High-cardinality columns such as unique IDs create huge numbers of tiny partitions.",
+    "distractor_rationales": [
+     "Unique IDs create one partition per event.",
+     "",
+     "Free text isn't a useful filter and has too many values.",
+     "Random hashes don't match how the data is queried."
+    ],
+    "distractor_summary": "Partition on the column queries filter by.",
+    "docLinks": [
+     {
+      "title": "Partition your data - Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/partitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dea-c01-260",
+    "exam": "AWS Certified Data Engineer - Associate (DEA-C01)",
+    "exam_code": "DEA-C01",
+    "domain": "2. Data Store Management",
+    "domain_number": 2,
+    "subdomain": "2.4 Design data models and schema evolution",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Redshift"
+    ],
+    "tags": [
+     "star-schema",
+     "data-modeling",
+     "skill-2-4-1"
+    ],
+    "question": "In a star schema for a data warehouse, what does the central fact table hold?",
+    "options": [
+     "Descriptive attributes such as customer names and addresses",
+     "Only the definitions of every column in the warehouse",
+     "Measurable events such as sales, with keys to dimension tables",
+     "Copies of every dimension table merged into one"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "In a star schema, the fact table holds measurable events, such as sales amounts and quantities, plus foreign keys to dimension tables that hold descriptive attributes.",
+    "distractor_rationales": [
+     "Descriptive attributes belong in dimension tables.",
+     "Column definitions are metadata, not fact data.",
+     "",
+     "Merging dimensions into the fact table is denormalisation, not a star schema."
+    ],
+    "distractor_summary": "Star schema: facts in the centre, dimensions around them.",
+    "docLinks": [
+     {
+      "title": "Amazon Redshift best practices for designing queries - Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_designing-queries-best-practices.html"
+     },
+     {
+      "title": "Content Domain 2: Data Store Management - AWS Certified Data Engineer - Associate (DEA-C01)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html"
      }
     ],
     "examGuideVersion": "AWS Certified Data Engineer - Associate (DEA-C01) exam guide v1.1, docs.aws.amazon.com (read 2026-12-02)",
