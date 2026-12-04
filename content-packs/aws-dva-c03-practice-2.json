@@ -1,0 +1,1352 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "aws-dva-c03-practice-2",
+ "packVersion": "2026.12.02",
+ "title": "AWS Developer - Associate (DVA-C03) practice pack 2",
+ "publishedAt": "2026-12-02",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "73044e682acb6ccb0c244baf99b9046bd114e9a69ec22e65fc2b3c71f5b0a143"
+ },
+ "content": {
+  "exams": [
+   {
+    "code": "DVA-C03",
+    "name": "AWS Certified Developer - Associate",
+    "vendor": "AWS",
+    "tier": "associate",
+    "id_prefix": "aws-dva-c03",
+    "domain_weights": {
+     "1": 30,
+     "2": 26,
+     "3": 22,
+     "4": 22
+    }
+   }
+  ],
+  "questions": [
+   {
+    "id": "aws-dva-c03-201",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Kiro"
+    ],
+    "tags": [
+     "ai-assisted-development",
+     "spec-driven",
+     "skill-1-1-9"
+    ],
+    "question": "What does spec-driven code generation with an AI coding tool start from?",
+    "options": [
+     "A written spec of requirements and design that guides the code",
+     "A random sample of existing code copied from other projects",
+     "A finished production deployment that the tool reverse-engineers",
+     "A list of AWS bills used to estimate what code is needed"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In spec-driven development, the developer first agrees a specification, such as requirements and a design, and the AI tool generates and updates code to match it. The exam guide lists it as an AI-assisted development skill; AWS points developers to Kiro for agentic coding.",
+    "distractor_rationales": [
+     "",
+     "Copying unrelated code isn't a specification.",
+     "Spec-driven work starts before deployment, not from it.",
+     "Billing data doesn't describe what code should do."
+    ],
+    "distractor_summary": "Spec-driven: agree the spec first, then generate code.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Development with AWS Services - AWS Certified Developer - Associate (DVA-C03)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html"
+     },
+     {
+      "title": "What is Amazon Q Developer? (end of support notice) - Amazon Q Developer",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-202",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "ai-assisted-development",
+     "code-review",
+     "skill-1-1-9"
+    ],
+    "question": "A developer uses an AI coding assistant to generate a new data-access module. What should happen before it is merged?",
+    "options": [
+     "Merge it at once, because AI-generated code needs no review",
+     "Review it and run tests and security scans, like any other code",
+     "Delete the unit tests so they don't conflict with the generated code",
+     "Disable logging in the module to hide any errors it causes"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AI tools can generate, review and suggest improvements to code, but the output still needs the same review, testing and security scanning as human-written code before release.",
+    "distractor_rationales": [
+     "Generated code can contain defects or insecure patterns.",
+     "",
+     "Tests are how the team confirms the code works.",
+     "Hiding errors makes problems harder to find."
+    ],
+    "distractor_summary": "Treat AI-generated code like any code: review and test it.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Development with AWS Services - AWS Certified Developer - Associate (DVA-C03)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-203",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "converse-api",
+     "ai-services",
+     "skill-1-1-10"
+    ],
+    "question": "A developer wants to call several different foundation models in Amazon Bedrock with the same request format, so models can be swapped with little code change. Which API fits?",
+    "options": [
+     "The Amazon S3 PutObject API",
+     "A separate custom client written for each model provider",
+     "The Amazon Bedrock Converse API",
+     "The AWS Glue StartJobRun API"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Converse API provides a consistent interface that works with all Amazon Bedrock models that support messages, so code can be written once and used with different models.",
+    "distractor_rationales": [
+     "PutObject stores objects; it doesn't call models.",
+     "Custom per-model clients are what the Converse API avoids.",
+     "",
+     "StartJobRun starts Glue jobs."
+    ],
+    "distractor_summary": "One request format across Bedrock models: Converse API.",
+    "docLinks": [
+     {
+      "title": "Carry out a conversation with the Converse API operations - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-204",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "serialization",
+     "skill-1-1-7"
+    ],
+    "question": "An application must send an order object as an Amazon SQS message body. What must it do first?",
+    "options": [
+     "Serialize the object to a string, such as JSON",
+     "Compress the object into a ZIP archive",
+     "Encrypt the object with a hard-coded password",
+     "Split the object into one message per field"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "An SQS message body is text, so the application serializes the object, for example to JSON, before sending. The consumer deserializes the text back into an object.",
+    "distractor_rationales": [
+     "",
+     "Compression isn't required to send a message.",
+     "Hard-coded passwords are insecure and not needed to send.",
+     "One message per field breaks the order apart."
+    ],
+    "distractor_summary": "Objects go into messages as serialized text.",
+    "docLinks": [
+     {
+      "title": "Content Domain 1: Development with AWS Services - AWS Certified Developer - Associate (DVA-C03)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-205",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "serialization",
+     "data-type-descriptors",
+     "skill-1-1-7"
+    ],
+    "question": "When calling the DynamoDB low-level API directly, how is an attribute such as name = \"Fido\" written in the request JSON?",
+    "options": [
+     "As \"name\": \"Fido\", exactly as in the application object",
+     "As \"name\": {\"S\": \"Fido\"}, with a data type descriptor",
+     "As \"name\": [\"Fido\"], inside a list",
+     "As \"name\": \"S:Fido\", with the type as a text prefix"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The DynamoDB low-level API uses data type descriptors, such as S for string and N for number, so each attribute value is wrapped, for example {\"S\": \"Fido\"}. Higher-level SDK clients convert native types to and from this format.",
+    "distractor_rationales": [
+     "Plain values are what higher-level clients accept, not the low-level API.",
+     "",
+     "A list would change the attribute's type.",
+     "The type isn't written as a text prefix."
+    ],
+    "distractor_summary": "Low-level DynamoDB JSON wraps values with type descriptors.",
+    "docLinks": [
+     {
+      "title": "DynamoDB low-level API - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-206",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "graceful-degradation",
+     "skill-1-1-3"
+    ],
+    "question": "A product page calls a recommendations service that sometimes fails. The page must still load when that happens. Which approach fits?",
+    "options": [
+     "Return an error page whenever recommendations fail",
+     "Retry the recommendations call forever until it succeeds",
+     "Show the page with a default list instead of recommendations",
+     "Remove the product details so the page loads faster"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Graceful degradation lets a component keep working, with reduced features, when a dependency fails. Showing a default list keeps the page usable.",
+    "distractor_rationales": [
+     "An error page turns a minor failure into a complete one.",
+     "Endless retries delay the page and add load.",
+     "",
+     "Removing core content doesn't address the failing dependency."
+    ],
+    "distractor_summary": "Dependency down? Degrade gracefully.",
+    "docLinks": [
+     {
+      "title": "REL05-BP01 Implement graceful degradation - Reliability Pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-207",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "circuit-breaker",
+     "resilience",
+     "skill-1-1-3"
+    ],
+    "question": "What does the circuit breaker pattern do when a downstream service keeps timing out?",
+    "options": [
+     "Retries every call immediately and keeps retrying indefinitely",
+     "Caches the failed responses and serves them to later requests",
+     "Sends all queued traffic to the failing service at once",
+     "Stops calling the service for a while, then tests if it has recovered"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A circuit breaker stops a caller from calling a service that has caused repeated timeouts or failures, which prevents cascading failures. It also detects when the service works again.",
+    "distractor_rationales": [
+     "Repeated retries add contention and make the outage worse.",
+     "Caching failures doesn't protect the caller.",
+     "Sending more traffic to a failing service makes things worse.",
+     ""
+    ],
+    "distractor_summary": "Circuit breaker: stop calling a failing service, then retest.",
+    "docLinks": [
+     {
+      "title": "Circuit breaker pattern - AWS Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html"
+     },
+     {
+      "title": "Retry with backoff pattern - AWS Prescriptive Guidance",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-208",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "loose-coupling",
+     "skill-1-1-1"
+    ],
+    "question": "Which design makes two application components loosely coupled?",
+    "options": [
+     "The producer writes messages to a queue that the consumer reads later",
+     "The producer calls the consumer directly and waits for each reply",
+     "Both components share one database table and lock it for each write",
+     "Both components must be deployed together in the same release"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With loose coupling, components interact through intermediaries such as queues, so one can slow down, fail or change without breaking the other.",
+    "distractor_rationales": [
+     "",
+     "Direct synchronous calls tie the producer to the consumer's availability.",
+     "A shared, locked table couples both components tightly.",
+     "Joint releases are a sign of tight coupling."
+    ],
+    "distractor_summary": "Queues between components loosen coupling.",
+    "docLinks": [
+     {
+      "title": "REL04-BP03 Implement loosely coupled dependencies - Reliability Pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_loosely_coupled_system.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-209",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "asynchronous-invocation",
+     "skill-1-1-2"
+    ],
+    "question": "What happens when an application invokes a Lambda function asynchronously (InvocationType Event)?",
+    "options": [
+     "The caller waits for the function to finish and gets its result",
+     "Lambda queues the event, returns a 202 status at once, and runs it later",
+     "Lambda discards the event if the function is busy",
+     "The function runs only after an administrator approves it"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "For asynchronous invocation, Lambda places the event in a queue and immediately returns a success response (status 202). A separate process reads the queue and invokes the function.",
+    "distractor_rationales": [
+     "That describes synchronous invocation.",
+     "",
+     "Lambda queues events rather than discarding them.",
+     "No approval step is involved."
+    ],
+    "distractor_summary": "Async invoke: queued, 202 now, run later.",
+    "docLinks": [
+     {
+      "title": "Invoking a Lambda function asynchronously - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+     },
+     {
+      "title": "Invoke a Lambda function synchronously - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-210",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon API Gateway"
+    ],
+    "tags": [
+     "request-validation",
+     "skill-1-1-4"
+    ],
+    "question": "How can a REST API in API Gateway reject requests that lack required parameters or have an invalid body, before calling the backend?",
+    "options": [
+     "Turn on a request validator with a model for the method",
+     "Add a CloudFront distribution in front of the API",
+     "Increase the API's throttling limits",
+     "Enable CloudWatch detailed metrics"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "API Gateway request validation checks required parameters and validates the body against a model. When validation fails, API Gateway fails the request immediately instead of calling the integration.",
+    "distractor_rationales": [
+     "",
+     "CloudFront caches and distributes content; it doesn't validate bodies.",
+     "Throttling limits request rates, not content.",
+     "Metrics report traffic but don't reject requests."
+    ],
+    "distractor_summary": "Reject bad requests early: request validators and models.",
+    "docLinks": [
+     {
+      "title": "Request validation for REST APIs in API Gateway - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-211",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon API Gateway"
+    ],
+    "tags": [
+     "mapping-templates",
+     "skill-1-1-4"
+    ],
+    "question": "A REST API must reshape a client's request into the different JSON format a backend expects, without changing either side's code. What should the developer use?",
+    "options": [
+     "A usage plan with an API key for each client",
+     "A resource policy attached to the API",
+     "A mapping template on a non-proxy integration",
+     "A Lambda authorizer on the method"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A mapping template modifies the integration request or response, so API Gateway can transform payloads between client and backend formats.",
+    "distractor_rationales": [
+     "Usage plans control quotas and throttling.",
+     "Resource policies control who can call the API.",
+     "",
+     "Authorizers decide access; they don't reshape payloads."
+    ],
+    "distractor_summary": "Reshape payloads in API Gateway: mapping templates.",
+    "docLinks": [
+     {
+      "title": "Mapping template transformations for REST APIs in API Gateway - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-212",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Kinesis Data Streams"
+    ],
+    "tags": [
+     "putrecords",
+     "partial-failure",
+     "skill-1-1-6"
+    ],
+    "question": "A producer sends batches with the Kinesis PutRecords API. The call succeeds, but some records never reach the stream. What is the most likely cause?",
+    "options": [
+     "PutRecords always rejects the whole batch if one record fails",
+     "The stream's retention period is too short",
+     "Consumers deleted the records before reading them",
+     "The response reported failed records that the code didn't retry"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "PutRecords can partially succeed. The response includes FailedRecordCount and a result for each record, so the producer must find the failed records and resend them.",
+    "distractor_rationales": [
+     "PutRecords reports success or failure per record, not for the whole batch.",
+     "Retention affects how long records are kept, not whether they arrive.",
+     "Consumers can't delete records from a Kinesis stream.",
+     ""
+    ],
+    "distractor_summary": "PutRecords can partly fail: check and resend failed records.",
+    "docLinks": [
+     {
+      "title": "PutRecords - Amazon Kinesis Data Streams API Reference",
+      "url": "https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-213",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon EventBridge"
+    ],
+    "tags": [
+     "archive-replay",
+     "skill-1-1-8"
+    ],
+    "question": "A bug in an event consumer caused it to mishandle order events for two hours. After the fix, the team wants to send those events through the consumer again. Which EventBridge feature helps?",
+    "options": [
+     "Input transformers",
+     "Archive and replay",
+     "API destinations",
+     "Schema discovery"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "EventBridge can archive events that pass through a bus and later replay events from a chosen time window to the bus, so fixed consumers can reprocess them.",
+    "distractor_rationales": [
+     "Input transformers reshape events; they don't resend old ones.",
+     "",
+     "API destinations send events to HTTP endpoints.",
+     "Schema discovery generates schemas for events."
+    ],
+    "distractor_summary": "Reprocess past events: EventBridge archive and replay.",
+    "docLinks": [
+     {
+      "title": "Archiving and replaying events in Amazon EventBridge - Amazon EventBridge",
+      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-214",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.1 Develop code for applications that are hosted on AWS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "sdk",
+     "pagination",
+     "skill-1-1-5"
+    ],
+    "question": "A list call through the AWS SDK returns only part of the results and a token for the next page. What is the simplest way to get every result?",
+    "options": [
+     "Call the same request again without the token",
+     "Increase the function's memory setting",
+     "Use the SDK's paginator for that operation",
+     "Switch to the AWS Management Console"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Many AWS list operations return results in pages. SDK paginators handle the continuation tokens and request each page for you.",
+    "distractor_rationales": [
+     "Without the token, the same first page comes back.",
+     "Memory doesn't change how many results are returned.",
+     "",
+     "The console isn't a way for code to fetch results."
+    ],
+    "distractor_summary": "Paged results: use SDK paginators.",
+    "docLinks": [
+     {
+      "title": "Paginators - Boto3 documentation",
+      "url": "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/paginators.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-215",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "layers",
+     "skill-1-2-2"
+    ],
+    "question": "What is a Lambda layer used for?",
+    "options": [
+     "Sharing libraries and other dependencies across functions",
+     "Routing traffic between two versions of a function",
+     "Encrypting a function's environment variables",
+     "Storing a function's logs for later analysis"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A layer packages library dependencies, custom runtimes or configuration files separately from function code, so several functions can share them and deployment packages stay small.",
+    "distractor_rationales": [
+     "",
+     "Traffic routing between versions uses aliases.",
+     "Environment variables are encrypted with AWS KMS.",
+     "Logs go to CloudWatch Logs."
+    ],
+    "distractor_summary": "Layers share dependencies across functions.",
+    "docLinks": [
+     {
+      "title": "Managing Lambda dependencies with layers - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-216",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "extensions",
+     "skill-1-2-2"
+    ],
+    "question": "A team wants a monitoring agent to collect telemetry from its Lambda functions without adding the agent's code to each handler. What fits?",
+    "options": [
+     "A Lambda alias",
+     "A Lambda extension",
+     "A reserved concurrency setting",
+     "A function URL"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Lambda extensions run inside the function's execution environment alongside the function code, and they integrate functions with monitoring, observability, security and governance tools.",
+    "distractor_rationales": [
+     "Aliases point to function versions.",
+     "",
+     "Reserved concurrency limits scaling.",
+     "Function URLs expose an HTTPS endpoint."
+    ],
+    "distractor_summary": "Tools running alongside the function: extensions.",
+    "docLinks": [
+     {
+      "title": "Augment Lambda functions using Lambda extensions - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-217",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "handler",
+     "skill-1-2-2"
+    ],
+    "question": "A Python function's code is in the file app.py, and the entry function is named main. What should the function's handler setting be?",
+    "options": [
+     "main.app",
+     "app/main",
+     "app.main",
+     "lambda_function.lambda_handler"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Python handler setting is the file name (without .py) and the handler function's name, separated by a dot, so app.py with main gives app.main.",
+    "distractor_rationales": [
+     "This reverses the file and function names.",
+     "The handler uses a dot, not a slash.",
+     "",
+     "This is the console's default, which doesn't match this code."
+    ],
+    "distractor_summary": "Python handler: file.function.",
+    "docLinks": [
+     {
+      "title": "Define Lambda function handler in Python - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-218",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Lambda",
+     "Amazon API Gateway"
+    ],
+    "tags": [
+     "timeouts",
+     "skill-1-2-2"
+    ],
+    "question": "A Lambda function behind a REST API in API Gateway takes about 45 seconds for some requests. Its timeout is 60 seconds, but callers get 504 errors on those requests. What explains this?",
+    "options": [
+     "Lambda functions can't run longer than 30 seconds",
+     "The function needs more reserved concurrency",
+     "REST APIs block any request that is larger than 1 MB",
+     "The API's integration timeout defaults to 29 seconds"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "API Gateway REST APIs have an integration timeout of up to 29 seconds by default, even though Lambda functions can run much longer. Long work should be made asynchronous, or the integration timeout raised where the quota allows.",
+    "distractor_rationales": [
+     "Lambda functions can run for up to 30 minutes.",
+     "Concurrency doesn't cause timeouts on single requests.",
+     "Payload size isn't the cause of a timeout.",
+     ""
+    ],
+    "distractor_summary": "REST API integration timeout (29 s by default) comes first.",
+    "docLinks": [
+     {
+      "title": "Amazon API Gateway quotas - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html"
+     },
+     {
+      "title": "Lambda quotas - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-219",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "destinations",
+     "dead-letter-queue",
+     "skill-1-2-3"
+    ],
+    "question": "For asynchronous invocations, how do Lambda destinations differ from a dead-letter queue?",
+    "options": [
+     "Destinations capture successes and failures, with invocation details",
+     "Destinations work only for synchronous invocations of a function",
+     "A dead-letter queue also records every successful invocation",
+     "A dead-letter queue retries each failed event until it succeeds"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Destinations can send records for successful events and for events that fail all attempts, and the record includes request and response details. A dead-letter queue receives only failed events.",
+    "distractor_rationales": [
+     "",
+     "Destinations apply to asynchronous invocations and some event sources.",
+     "Dead-letter queues receive only failed events.",
+     "A DLQ stores failed events; it doesn't retry them."
+    ],
+    "distractor_summary": "Destinations: success and failure records; DLQ: failures only.",
+    "docLinks": [
+     {
+      "title": "Capturing records of Lambda asynchronous invocations - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-220",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "async-retries",
+     "skill-1-2-3"
+    ],
+    "question": "By default, how does Lambda handle an asynchronous invocation whose function returns an error?",
+    "options": [
+     "It doesn't retry, and the event is dropped at once",
+     "It retries two more times, and keeps events for up to 6 hours",
+     "It retries every minute for up to 14 days by default",
+     "It returns the error to the original caller of the function"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "By default Lambda retries a failed asynchronous invocation two more times and keeps unprocessed events in its queue for up to 6 hours. Both settings, maximum retry attempts and maximum event age, can be changed.",
+    "distractor_rationales": [
+     "Lambda retries failed async events by default.",
+     "",
+     "The defaults are two retries and up to 6 hours.",
+     "The async caller already got a 202 and isn't told about the error."
+    ],
+    "distractor_summary": "Async errors: 2 retries, events kept up to 6 hours by default.",
+    "docLinks": [
+     {
+      "title": "Configuring error handling for Lambda asynchronous invocation - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-221",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda",
+     "Amazon VPC",
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "vpc-endpoints",
+     "skill-1-2-1"
+    ],
+    "question": "A Lambda function attached to private subnets with no NAT gateway must read a DynamoDB table. The team doesn't want internet access from the subnets. What should it add?",
+    "options": [
+     "Attach an internet gateway to the private subnets' route tables",
+     "Assign a public IP address to the function's network interface",
+     "A gateway VPC endpoint for DynamoDB in the subnets' route tables",
+     "Increase the function's memory to speed up network calls"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A gateway endpoint for DynamoDB adds a route so traffic from the VPC reaches DynamoDB without an internet gateway or NAT device. Gateway endpoints have no extra charge.",
+    "distractor_rationales": [
+     "An internet gateway gives internet access, which the team wants to avoid.",
+     "Lambda functions in a VPC don't get public IP addresses.",
+     "",
+     "Memory doesn't affect network routes."
+    ],
+    "distractor_summary": "Private access to DynamoDB from a VPC: gateway endpoint.",
+    "docLinks": [
+     {
+      "title": "Gateway endpoints for Amazon DynamoDB - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-222",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.2 Develop code for AWS Lambda",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Lambda"
+    ],
+    "tags": [
+     "event-filtering",
+     "skill-1-2-4"
+    ],
+    "question": "An SQS queue holds many message types, but a function must process only messages whose type is \"refund\". How can the team avoid invoking the function for other messages?",
+    "options": [
+     "Raise the queue's visibility timeout",
+     "Set the function's reserved concurrency to 1",
+     "Add a dead-letter queue to the function",
+     "Add filter criteria to the event source mapping"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Event filtering lets an event source mapping invoke the function only for records that match filter criteria, such as a field value in the message body.",
+    "distractor_rationales": [
+     "Visibility timeout controls retries, not filtering.",
+     "Concurrency limits scale; it doesn't choose messages.",
+     "A dead-letter queue holds failed messages.",
+     ""
+    ],
+    "distractor_summary": "Process only matching records: event source filter criteria.",
+    "docLinks": [
+     {
+      "title": "Control which events Lambda sends to your function - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-223",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "query-vs-scan",
+     "skill-1-3-4"
+    ],
+    "question": "How does a DynamoDB Query differ from a Scan?",
+    "options": [
+     "Query reads one partition key's items; Scan reads the whole table",
+     "Query reads the whole table; Scan reads one partition key's items",
+     "Query works only on indexes, and Scan works only on base tables",
+     "Query is always strongly consistent, and Scan never is"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A Query returns items with a specific partition key value, optionally narrowed by sort key. A Scan reads every item in a table or index, which costs more and is slower for large tables.",
+    "distractor_rationales": [
+     "",
+     "This reverses the two operations.",
+     "Both work on tables and indexes.",
+     "Consistency is a setting for both operations."
+    ],
+    "distractor_summary": "Query: one partition key; Scan: everything.",
+    "docLinks": [
+     {
+      "title": "Querying tables in DynamoDB - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html"
+     },
+     {
+      "title": "Scanning tables in DynamoDB - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-224",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "lsi-vs-gsi",
+     "skill-1-3-4"
+    ],
+    "question": "An access pattern needs a different sort key, the same partition key as the table, and strongly consistent reads. Which index fits?",
+    "options": [
+     "A global secondary index, because it supports strong consistency",
+     "A local secondary index",
+     "A global secondary index with a new partition key",
+     "No index; use a Scan with a filter"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A local secondary index keeps the table's partition key with a different sort key and supports strongly consistent reads. Global secondary indexes support only eventually consistent reads.",
+    "distractor_rationales": [
+     "GSIs support only eventually consistent reads.",
+     "",
+     "A new partition key isn't wanted, and GSIs are eventually consistent.",
+     "A Scan reads the whole table and is inefficient."
+    ],
+    "distractor_summary": "Same partition key + strong consistency: LSI.",
+    "docLinks": [
+     {
+      "title": "Local secondary indexes - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html"
+     },
+     {
+      "title": "Using Global Secondary Indexes in DynamoDB - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-225",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "partition-keys",
+     "skill-1-3-4"
+    ],
+    "question": "Which attribute makes the best partition key for an orders table with millions of customers?",
+    "options": [
+     "order_status, with values such as open or shipped",
+     "country, with a few dozen values",
+     "customer_id, with many distinct values",
+     "created_year, with one value per year"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DynamoDB spreads data and traffic by partition key. A high-cardinality key such as customer_id spreads activity evenly; low-cardinality keys concentrate traffic on a few partitions.",
+    "distractor_rationales": [
+     "A few status values create hot partitions.",
+     "A few dozen countries concentrate traffic.",
+     "",
+     "One value per year sends a year's traffic to one key."
+    ],
+    "distractor_summary": "Partition keys need many distinct values.",
+    "docLinks": [
+     {
+      "title": "Best practices for designing and using partition keys effectively - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-226",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "projection-expressions",
+     "capacity",
+     "skill-1-3-4"
+    ],
+    "question": "A developer adds a projection expression so a GetItem call returns only 2 small attributes of a 40 KB item. Read capacity use doesn't drop. Why?",
+    "options": [
+     "Projection expressions work only on Scan operations",
+     "The table must use on-demand capacity for projections",
+     "Projection expressions require strongly consistent reads",
+     "Capacity is charged on the item's size, not the data returned"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A projection expression reduces the data returned to the application, but DynamoDB calculates consumed read capacity from the item's size, not the amount of data returned.",
+    "distractor_rationales": [
+     "Projections work with GetItem, Query and Scan.",
+     "Capacity mode doesn't change how projections work.",
+     "Consistency isn't related to projections.",
+     ""
+    ],
+    "distractor_summary": "Projections trim the response, not the read cost.",
+    "docLinks": [
+     {
+      "title": "Using projection expressions in DynamoDB - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-227",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon ElastiCache"
+    ],
+    "tags": [
+     "lazy-loading",
+     "write-through",
+     "skill-1-3-3"
+    ],
+    "question": "How does lazy loading differ from write-through caching?",
+    "options": [
+     "Lazy loading fills the cache on a miss; write-through updates it on every write",
+     "Lazy loading writes to the cache before the database on every change",
+     "Write-through only loads data when a cache miss happens",
+     "Both strategies make it impossible for cache data to be stale"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Lazy loading puts data in the cache only when a read misses. Write-through adds or updates the cache whenever data is written to the database. Lazy loading can serve stale data; write-through can cache data that is never read.",
+    "distractor_rationales": [
+     "",
+     "That describes write-through behaviour, not lazy loading.",
+     "That describes lazy loading.",
+     "Lazy loading can return stale data; TTLs help limit it."
+    ],
+    "distractor_summary": "Lazy loading: on miss. Write-through: on write.",
+    "docLinks": [
+     {
+      "title": "Caching strategies - Amazon ElastiCache",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-228",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon ElastiCache"
+    ],
+    "tags": [
+     "ttl",
+     "cache-staleness",
+     "skill-1-3-3"
+    ],
+    "question": "A lazily loaded cache sometimes serves out-of-date product prices. What simple change limits how long stale data can stay in the cache?",
+    "options": [
+     "Turn off the cache entirely for prices",
+     "Add a time to live (TTL) to each cached key",
+     "Store the cache keys in an Amazon S3 bucket",
+     "Use a larger cache node type for the cluster"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Adding a TTL to each key makes it expire after a set time, so the next read misses and loads fresh data from the database. This limits staleness while keeping the cache's benefits.",
+    "distractor_rationales": [
+     "Turning off the cache loses its performance benefits.",
+     "",
+     "S3 doesn't control key expiry in the cache.",
+     "Node size doesn't affect staleness."
+    ],
+    "distractor_summary": "Limit stale cache data with TTLs.",
+    "docLinks": [
+     {
+      "title": "Caching strategies - Amazon ElastiCache",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-229",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon DynamoDB",
+     "Amazon S3"
+    ],
+    "tags": [
+     "large-items",
+     "skill-1-3-2"
+    ],
+    "question": "An app stores user records in DynamoDB, and each record now needs a profile image of up to 5 MB. How should the images be stored?",
+    "options": [
+     "Store each image as a binary attribute in the item",
+     "Split each image across many items in the table",
+     "Compress the images until they fit in one item",
+     "Store images in S3 and keep each object key in the item"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "DynamoDB items are limited to 400 KB. Large objects belong in Amazon S3, with the object identifier stored in the DynamoDB item.",
+    "distractor_rationales": [
+     "A 5 MB image exceeds the 400 KB item size limit.",
+     "Splitting images across items is complex and costly.",
+     "Compression may not reach 400 KB and damages image quality.",
+     ""
+    ],
+    "distractor_summary": "Large objects: S3, with a pointer in DynamoDB.",
+    "docLinks": [
+     {
+      "title": "Best practices for storing large items and attributes - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-230",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "1. Development with AWS Services",
+    "domain_number": 1,
+    "subdomain": "1.3 Use data stores during application development",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "message-retention",
+     "skill-1-3-1"
+    ],
+    "question": "How long does Amazon SQS keep a message that nobody deletes?",
+    "options": [
+     "Forever, until the queue is deleted",
+     "Exactly 24 hours, with no way to change it",
+     "Up to 30 minutes, matching the Lambda timeout",
+     "4 days by default, adjustable from 1 minute to 14 days"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "SQS keeps messages for 4 days by default. The retention period can be set from 60 seconds to 14 days, after which unprocessed messages are deleted.",
+    "distractor_rationales": [
+     "Messages are deleted after the retention period.",
+     "Retention is configurable and defaults to 4 days.",
+     "Retention isn't tied to Lambda settings.",
+     ""
+    ],
+    "distractor_summary": "SQS retention: 4 days by default, 1 minute to 14 days.",
+    "docLinks": [
+     {
+      "title": "Amazon SQS message quotas - Amazon Simple Queue Service",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   }
+  ]
+ }
+}
