@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "73044e682acb6ccb0c244baf99b9046bd114e9a69ec22e65fc2b3c71f5b0a143"
+  "value": "ec6a3c781f58eca9e7ce4e8abbc2fd050a2abfe6cb54413779e79965822be566"
  },
  "content": {
   "exams": [
@@ -1340,6 +1340,1164 @@
      {
       "title": "Amazon SQS message quotas - Amazon Simple Queue Service",
       "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-231",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon CloudFront"
+    ],
+    "tags": [
+     "signed-urls",
+     "skill-2-1-4"
+    ],
+    "question": "A video site serves paid downloads through a CloudFront distribution in front of a private origin. How can it give one buyer time-limited access to one file?",
+    "options": [
+     "Generate a CloudFront signed URL for that file with an expiry time",
+     "Make the origin bucket public and keep the file name secret",
+     "Add the buyer's IP address to the bucket's ACL permanently",
+     "Turn off caching for that file in the distribution"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "CloudFront signed URLs and signed cookies control who can access private content and for how long. A signed URL suits access to an individual file.",
+    "distractor_rationales": [
+     "",
+     "A public bucket exposes the content to anyone who finds the name.",
+     "A permanent IP grant isn't time-limited and bypasses CloudFront.",
+     "Caching settings don't restrict access."
+    ],
+    "distractor_summary": "Time-limited access to one file via CloudFront: signed URL.",
+    "docLinks": [
+     {
+      "title": "Serve private content with signed URLs and signed cookies - Amazon CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+     },
+     {
+      "title": "Decide to use signed URLs or signed cookies - Amazon CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-232",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon CloudFront"
+    ],
+    "tags": [
+     "signed-cookies",
+     "skill-2-1-4"
+    ],
+    "question": "Subscribers stream HLS videos made of hundreds of segment files through CloudFront. Access must be restricted, and the team doesn't want to change the existing URLs. What should it use?",
+    "options": [
+     "One signed URL generated for every segment file",
+     "CloudFront signed cookies",
+     "S3 presigned URLs for each segment",
+     "A public distribution with obscure file names"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Signed cookies suit access to many restricted files, such as all the files of an HLS video, and they don't require changing existing URLs. Signed URLs suit individual files.",
+    "distractor_rationales": [
+     "Signing every segment URL changes every URL and is hard to manage.",
+     "",
+     "S3 presigned URLs bypass CloudFront and change URLs too.",
+     "Obscure names aren't access control."
+    ],
+    "distractor_summary": "Many restricted files, unchanged URLs: signed cookies.",
+    "docLinks": [
+     {
+      "title": "Decide to use signed URLs or signed cookies - Amazon CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-233",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3",
+     "AWS STS"
+    ],
+    "tags": [
+     "presigned-urls",
+     "temporary-credentials",
+     "skill-2-1-4"
+    ],
+    "question": "A Lambda function creates S3 presigned URLs with a 24-hour expiry, but users report the links stop working after a few hours. What is the cause?",
+    "options": [
+     "Presigned URLs can never last longer than 15 minutes",
+     "The bucket has versioning turned on",
+     "The URL expires when the role session that signed it expires",
+     "The objects were moved to S3 Glacier"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A presigned URL uses the credentials of the session that signed it. A URL signed with temporary role credentials stops working when those credentials expire, even if a longer expiry was requested.",
+    "distractor_rationales": [
+     "Presigned URLs can be valid for longer, up to 7 days with suitable credentials.",
+     "Versioning doesn't affect presigned URL validity.",
+     "",
+     "A storage class change would affect every link at once, not after a few hours."
+    ],
+    "distractor_summary": "Presigned URLs can't outlive the signing credentials.",
+    "docLinks": [
+     {
+      "title": "Download and upload objects with presigned URLs - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-234",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "abac",
+     "skill-2-1-2"
+    ],
+    "question": "How does attribute-based access control (ABAC) grant permissions in AWS?",
+    "options": [
+     "By listing each user's name in every resource policy",
+     "By assigning permissions only to the root user",
+     "By creating a separate IAM user for every resource",
+     "By comparing tags on the principal with tags on the resource"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "ABAC defines permissions from attributes, which in AWS are tags. A policy can allow access when a principal's tag matches the resource's tag, so new resources don't need policy changes.",
+    "distractor_rationales": [
+     "Listing names is the approach ABAC replaces.",
+     "The root user shouldn't be used for daily access.",
+     "One user per resource doesn't scale.",
+     ""
+    ],
+    "distractor_summary": "ABAC: matching tags grant access.",
+    "docLinks": [
+     {
+      "title": "Define permissions based on attributes with ABAC authorization - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-235",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "sigv4",
+     "authenticated-requests",
+     "skill-2-1-5"
+    ],
+    "question": "How do the AWS SDKs authenticate API requests to AWS services?",
+    "options": [
+     "They sign each request with Signature Version 4 (SigV4)",
+     "They send the account's root password with each request",
+     "They rely only on the caller's source IP address",
+     "They attach a CAPTCHA response to each API call"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS API requests are signed with Signature Version 4 (SigV4), which uses the caller's access key and secret key to create a signature. The SDKs and CLI do this automatically.",
+    "distractor_rationales": [
+     "",
+     "Passwords aren't sent with API calls, and the root user shouldn't be used.",
+     "IP addresses alone don't authenticate API calls.",
+     "CAPTCHAs aren't part of AWS API authentication."
+    ],
+    "distractor_summary": "AWS API calls are signed with SigV4.",
+    "docLinks": [
+     {
+      "title": "AWS Signature Version 4 for API requests - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-236",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "credential-provider-chain",
+     "skill-2-1-3"
+    ],
+    "question": "An application on Amazon ECS uses the AWS SDK without any credentials in its code. How does the SDK get credentials?",
+    "options": [
+     "It prompts an engineer to type keys in at startup",
+     "It checks a series of sources, including the task role",
+     "It downloads keys from a shared public S3 bucket",
+     "It needs access keys hard-coded in the source"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The SDKs check a standard series of credential sources in order. On ECS or EKS, the container credential provider fetches temporary credentials for the task's or pod's role.",
+    "distractor_rationales": [
+     "SDKs don't prompt for credentials at runtime.",
+     "",
+     "Credentials must never be stored publicly.",
+     "Hard-coded keys are unnecessary and insecure."
+    ],
+    "distractor_summary": "SDKs find credentials through the provider chain.",
+    "docLinks": [
+     {
+      "title": "Understand the credential provider chain - AWS SDKs and Tools",
+      "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-237",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS STS"
+    ],
+    "tags": [
+     "assume-role",
+     "skill-2-1-7"
+    ],
+    "question": "What does a successful call to AWS STS AssumeRole return?",
+    "options": [
+     "A new permanent IAM user with its own long-term access key",
+     "The role's trust policy and permissions policies in JSON",
+     "Temporary credentials: an access key ID, secret key and session token",
+     "A password for signing in to the AWS Management Console"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AssumeRole returns temporary security credentials made of an access key ID, a secret access key and a session token, which expire after the session duration.",
+    "distractor_rationales": [
+     "AssumeRole doesn't create IAM users.",
+     "It doesn't return policy documents.",
+     "",
+     "It returns API credentials, not a console password."
+    ],
+    "distractor_summary": "AssumeRole returns temporary credentials.",
+    "docLinks": [
+     {
+      "title": "AssumeRole - AWS Security Token Service API Reference",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-238",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "resource-based-policies",
+     "skill-2-1-6"
+    ],
+    "question": "How does a resource-based policy, such as an S3 bucket policy, differ from an identity-based policy?",
+    "options": [
+     "It can only deny access to a resource, never allow it",
+     "It is always attached to an IAM user, group or role",
+     "It replaces the need for IAM roles in the account",
+     "It is attached to the resource and names who may access it"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Resource-based policies are attached to a resource and include a Principal element that says who can access it, which also allows cross-account access. Identity-based policies are attached to users, groups or roles.",
+    "distractor_rationales": [
+     "Resource-based policies can allow and deny.",
+     "That describes identity-based policies.",
+     "Roles are still used alongside resource policies.",
+     ""
+    ],
+    "distractor_summary": "Resource-based policies sit on the resource and name principals.",
+    "docLinks": [
+     {
+      "title": "Identity-based policies and resource-based policies - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-239",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS IAM"
+    ],
+    "tags": [
+     "federation",
+     "skill-2-1-1"
+    ],
+    "question": "What does identity federation let an application's users do?",
+    "options": [
+     "Use an external identity provider to get temporary AWS credentials",
+     "Share one IAM user's long-term access keys among all users",
+     "Have an IAM user created for every customer automatically",
+     "Skip authentication when they connect from trusted networks"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With federation, users authenticate with an external identity provider, such as a SAML or OIDC provider, and receive temporary credentials through a role, so no IAM users are needed for them.",
+    "distractor_rationales": [
+     "",
+     "Shared long-term keys are insecure.",
+     "Federation avoids creating IAM users.",
+     "Federation still authenticates users."
+    ],
+    "distractor_summary": "Federation: external sign-in, temporary AWS credentials.",
+    "docLinks": [
+     {
+      "title": "Identity providers and federation into AWS - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-240",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.1 Implement authentication and authorization mechanisms for applications and AWS services",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Cognito"
+    ],
+    "tags": [
+     "tokens",
+     "oauth-scopes",
+     "skill-2-1-2"
+    ],
+    "question": "A Cognito user pool issues ID, access and refresh tokens. Which token is meant to authorize API operations based on OAuth scopes?",
+    "options": [
+     "The ID token",
+     "The access token",
+     "The refresh token",
+     "The session cookie of the hosted UI"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The access token's purpose is to authorize API operations. It carries the user's groups and scopes, including custom scopes defined in the user pool.",
+    "distractor_rationales": [
+     "ID tokens carry identity claims about the user.",
+     "",
+     "Refresh tokens are used to get new ID and access tokens.",
+     "Hosted UI cookies aren't sent to your APIs for authorization."
+    ],
+    "distractor_summary": "Authorize API calls with scopes: the access token.",
+    "docLinks": [
+     {
+      "title": "Understanding the access token - Amazon Cognito",
+      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-241",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS Certificate Manager"
+    ],
+    "tags": [
+     "dns-validation",
+     "renewal",
+     "skill-2-2-2"
+    ],
+    "question": "Why do teams usually choose DNS validation for public certificates in AWS Certificate Manager?",
+    "options": [
+     "It makes the certificate free, while email validation costs extra",
+     "It lets the certificate be exported with its private key",
+     "ACM can renew automatically while the CNAME record stays in DNS",
+     "It removes the need to own the domain name"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "With DNS validation, ACM gives CNAME records to add to DNS. As long as the records remain, ACM can validate and renew the certificate automatically.",
+    "distractor_rationales": [
+     "Validation method doesn't change the price.",
+     "Validation method doesn't control exporting.",
+     "",
+     "Validation proves that you control the domain."
+    ],
+    "distractor_summary": "DNS validation enables automatic ACM renewal.",
+    "docLinks": [
+     {
+      "title": "AWS Certificate Manager DNS validation - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+     },
+     {
+      "title": "Managed certificate renewal in AWS Certificate Manager - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-242",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "key-pairs",
+     "ssh",
+     "skill-2-2-5"
+    ],
+    "question": "When a developer creates an EC2 key pair for SSH access to a Linux instance, which part does AWS keep?",
+    "options": [
+     "The private key, stored in the instance metadata",
+     "Both keys, stored in AWS Secrets Manager",
+     "Neither key, because SSH doesn't use keys",
+     "The public key, placed on the instance"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A key pair is a public key and a private key. Amazon EC2 stores the public key on the instance, and the user keeps the private key and uses it to connect with SSH.",
+    "distractor_rationales": [
+     "The private key stays with the user.",
+     "Key pairs aren't stored in Secrets Manager by default.",
+     "SSH key-based login uses the key pair.",
+     ""
+    ],
+    "distractor_summary": "EC2 keeps the public key; you keep the private key.",
+    "docLinks": [
+     {
+      "title": "Amazon EC2 key pairs and Amazon EC2 instances - Amazon Elastic Compute Cloud",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-243",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "encryption-in-transit",
+     "skill-2-2-1"
+    ],
+    "question": "A bucket holds health records, and policy says every request must use HTTPS. Which control enforces this?",
+    "options": [
+     "A bucket policy that denies requests where aws:SecureTransport is false",
+     "Turn on default SSE-S3 encryption for every object in the bucket",
+     "Enable S3 Versioning with MFA Delete on the records bucket",
+     "Add an S3 Lifecycle rule that expires objects after one year"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A bucket policy can deny any request that doesn't use TLS by checking the aws:SecureTransport condition key, which enforces encryption in transit.",
+    "distractor_rationales": [
+     "",
+     "SSE-S3 encrypts data at rest, not in transit.",
+     "Versioning and MFA Delete protect against deletion.",
+     "Lifecycle rules manage storage, not connections."
+    ],
+    "distractor_summary": "Enforce HTTPS: deny when aws:SecureTransport is false.",
+    "docLinks": [
+     {
+      "title": "Security best practices for Amazon S3 - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-244",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "server-side-encryption",
+     "skill-2-2-3"
+    ],
+    "question": "What is server-side encryption in Amazon S3?",
+    "options": [
+     "The application encrypts data before uploading it",
+     "S3 encrypts objects when it stores them and decrypts them on access",
+     "Data is encrypted only while it travels over the network",
+     "The user encrypts files on their laptop's disk"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With server-side encryption, Amazon S3 encrypts objects as it writes them and decrypts them when authorized users access them. S3 applies SSE-S3 to all new uploads by default.",
+    "distractor_rationales": [
+     "That's client-side encryption.",
+     "",
+     "That's encryption in transit.",
+     "Local disk encryption isn't an S3 feature."
+    ],
+    "distractor_summary": "Server-side: S3 encrypts at rest.",
+    "docLinks": [
+     {
+      "title": "Protecting data with server-side encryption - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html"
+     },
+     {
+      "title": "Protecting data by using client-side encryption - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-245",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS KMS"
+    ],
+    "tags": [
+     "envelope-encryption",
+     "skill-2-2-4"
+    ],
+    "question": "A developer calls the KMS Encrypt API to encrypt a 2 MB file and the call fails. What is the correct approach?",
+    "options": [
+     "Split the file into 4 KB pieces and call Encrypt on each one",
+     "Increase the KMS request quota for the account",
+     "Generate a data key with KMS and encrypt the file locally with it",
+     "Use an asymmetric KMS key, which has no size limit"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Encrypt API accepts up to 4,096 bytes of plaintext. Larger data uses envelope encryption: GenerateDataKey returns a data key that encrypts the data locally, and its encrypted copy is stored with the data.",
+    "distractor_rationales": [
+     "Thousands of Encrypt calls are slow, costly and unnecessary.",
+     "Quotas limit call rates, not plaintext size.",
+     "",
+     "Asymmetric keys also have small plaintext limits."
+    ],
+    "distractor_summary": "Large data: envelope encryption with a data key.",
+    "docLinks": [
+     {
+      "title": "Encrypt - AWS Key Management Service API Reference",
+      "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+     },
+     {
+      "title": "AWS KMS cryptography essentials - AWS Key Management Service",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-246",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "AWS KMS",
+     "Amazon S3"
+    ],
+    "tags": [
+     "sse-kms",
+     "skill-2-2-4"
+    ],
+    "question": "Why might a team choose SSE-KMS with a customer managed key instead of SSE-S3?",
+    "options": [
+     "SSE-KMS is the only option that encrypts objects at rest",
+     "SSE-KMS removes the need for any IAM permissions",
+     "SSE-KMS makes uploads faster for large objects",
+     "It adds key policies on who may use the key, and auditing of key use"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With SSE-KMS and a customer managed key, the team defines key policies that control who can use the key, and key usage can be audited, for example with CloudTrail.",
+    "distractor_rationales": [
+     "SSE-S3 also encrypts at rest.",
+     "Callers still need permissions, including for the key.",
+     "KMS adds calls; it doesn't speed uploads.",
+     ""
+    ],
+    "distractor_summary": "SSE-KMS adds key control and auditing.",
+    "docLinks": [
+     {
+      "title": "Using server-side encryption with AWS KMS keys (SSE-KMS) - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-247",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Macie"
+    ],
+    "tags": [
+     "pii-discovery",
+     "skill-2-2-6"
+    ],
+    "question": "Which AWS service discovers sensitive data, such as personally identifiable information, in Amazon S3 buckets?",
+    "options": [
+     "Amazon Macie",
+     "Amazon Inspector",
+     "AWS X-Ray",
+     "Amazon CloudFront"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Amazon Macie uses machine learning and pattern matching to discover sensitive data, such as PII, in Amazon S3.",
+    "distractor_rationales": [
+     "",
+     "Inspector scans workloads for vulnerabilities.",
+     "X-Ray traces requests.",
+     "CloudFront delivers content."
+    ],
+    "distractor_summary": "Find PII in S3: Macie.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Macie? - Amazon Macie",
+      "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-248",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.2 Implement encryption and manage sensitive data by using AWS services",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Secrets Manager"
+    ],
+    "tags": [
+     "hardcoded-secrets",
+     "skill-2-2-7"
+    ],
+    "question": "A code review finds a database password written directly in an application's source code. What should the team do?",
+    "options": [
+     "Move the password into a comment at the top of the file",
+     "Store it in Secrets Manager and have the code retrieve it at runtime",
+     "Encode the password in Base64 inside the code",
+     "Email the password to each developer who needs it"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Hard-coded secrets can leak through source control. Secrets Manager stores the secret securely, and the application retrieves it at runtime, which also enables rotation.",
+    "distractor_rationales": [
+     "A comment is still in the source code.",
+     "",
+     "Base64 is encoding, not encryption.",
+     "Email spreads the secret further."
+    ],
+    "distractor_summary": "No secrets in code: retrieve them from Secrets Manager.",
+    "docLinks": [
+     {
+      "title": "Move hardcoded secrets to AWS Secrets Manager - AWS Secrets Manager",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-249",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock",
+     "AWS IAM"
+    ],
+    "tags": [
+     "model-access",
+     "iam",
+     "skill-2-3-1"
+    ],
+    "question": "A Lambda function gets AccessDeniedException when invoking a Bedrock model that's available in the account. Its role allows bedrock:InvokeModel, but only on a different model's ARN. What should the developer do?",
+    "options": [
+     "Turn on an AWS CloudTrail trail for the function's Region",
+     "Increase the function's timeout and memory settings",
+     "Add the target model's ARN to the role's InvokeModel permission",
+     "Create a new Bedrock guardrail and attach it to the model"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "IAM controls which models a principal can invoke. Access to many Bedrock models is enabled by default, but the caller still needs bedrock:InvokeModel on the model's ARN.",
+    "distractor_rationales": [
+     "CloudTrail records calls; it doesn't grant access.",
+     "Timeouts don't cause AccessDenied errors.",
+     "",
+     "Guardrails filter content; they don't grant permissions."
+    ],
+    "distractor_summary": "Model access needs IAM permission on the model's ARN.",
+    "docLinks": [
+     {
+      "title": "Identity and access management for Amazon Bedrock - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html"
+     },
+     {
+      "title": "Access Amazon Bedrock foundation models - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-250",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Bedrock"
+    ],
+    "tags": [
+     "data-privacy",
+     "skill-2-3-2"
+    ],
+    "question": "What happens to the prompts and outputs a company sends through Amazon Bedrock?",
+    "options": [
+     "They are used to retrain the providers' base models",
+     "They are shared with the model provider for quality review",
+     "They are published to a public model registry",
+     "They aren't used to improve base models or shared with providers"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "AWS states that content in Amazon Bedrock isn't used to improve the base models and isn't shared with any model providers. Model providers can't access Bedrock logs or customer prompts and completions.",
+    "distractor_rationales": [
+     "Bedrock content isn't used to improve the base models.",
+     "Inputs and outputs aren't shared with model providers.",
+     "Customer content isn't published.",
+     ""
+    ],
+    "distractor_summary": "Bedrock content isn't used for base models or shared.",
+    "docLinks": [
+     {
+      "title": "Amazon Bedrock FAQs",
+      "url": "https://aws.amazon.com/bedrock/faqs/"
+     },
+     {
+      "title": "Data protection - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-251",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock",
+     "Amazon CloudWatch Logs"
+    ],
+    "tags": [
+     "invocation-logs",
+     "masking",
+     "skill-2-3-5"
+    ],
+    "question": "Bedrock model invocation logging sends prompts and responses to a CloudWatch Logs log group. Some prompts contain customer email addresses. What helps protect this data in the logs?",
+    "options": [
+     "A data protection policy on the log group that masks the email addresses",
+     "Turning off encryption on the log group to speed up queries",
+     "Making the log group readable by every developer",
+     "Copying the logs to a public S3 bucket for backup"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Invocation logging can capture model input and output data. A CloudWatch Logs data protection policy detects sensitive data, such as email addresses, and masks it for anyone without permission to unmask.",
+    "distractor_rationales": [
+     "",
+     "Removing encryption weakens protection.",
+     "Broad read access exposes the data.",
+     "A public bucket exposes the data to everyone."
+    ],
+    "distractor_summary": "Sensitive data in AI logs: mask it with data protection policies.",
+    "docLinks": [
+     {
+      "title": "Monitor model invocation using CloudWatch Logs and Amazon S3 - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+     },
+     {
+      "title": "Help protect sensitive log data with masking - Amazon CloudWatch Logs",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-252",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock Guardrails"
+    ],
+    "tags": [
+     "sensitive-information-filters",
+     "skill-2-3-3"
+    ],
+    "question": "A guardrail's sensitive information filter detects a phone number in a model response. Which actions can the filter take?",
+    "options": [
+     "Only log the detection without changing anything",
+     "Block the response, or mask the PII in it",
+     "Encrypt the phone number with a KMS key",
+     "Forward the response to a human reviewer automatically"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Sensitive information filters can block requests or responses that contain sensitive information, or mask the detected PII. They work with predefined PII types and custom regular expressions.",
+    "distractor_rationales": [
+     "Filters can act on the content, not only log it.",
+     "",
+     "Filters don't encrypt values.",
+     "Filters don't route content to human reviewers."
+    ],
+    "distractor_summary": "Guardrail PII filters: block or mask.",
+    "docLinks": [
+     {
+      "title": "Remove PII from conversations by using sensitive information filters - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-253",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock Guardrails"
+    ],
+    "tags": [
+     "prompt-injection",
+     "skill-2-3-3"
+    ],
+    "question": "What is a prompt injection attack against an AI application?",
+    "options": [
+     "A network flood that overloads the model's inference endpoint",
+     "A database query that returns far more rows than expected",
+     "Input written to override the app's instructions or safety rules",
+     "A model update that changes the format of its outputs"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Prompt attacks, such as jailbreaks and prompt injection, are user inputs intended to bypass safety and moderation or to override the developer's instructions. Bedrock Guardrails can detect them.",
+    "distractor_rationales": [
+     "A flood is a denial-of-service attack.",
+     "Large query results aren't a prompt attack.",
+     "",
+     "A model update isn't an attack."
+    ],
+    "distractor_summary": "Prompt injection: inputs that override instructions.",
+    "docLinks": [
+     {
+      "title": "Detect prompt attacks with Amazon Bedrock Guardrails - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-254",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock Guardrails"
+    ],
+    "tags": [
+     "applyguardrail",
+     "skill-2-3-3"
+    ],
+    "question": "A team wants Bedrock Guardrails checks on text from a model hosted outside Amazon Bedrock. How can it do this?",
+    "options": [
+     "It can't, because guardrails work only inside InvokeModel calls",
+     "Copy the external model into a guardrail",
+     "Train a new model that includes the guardrail",
+     "Call the ApplyGuardrail API on the text, without invoking a Bedrock model"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The ApplyGuardrail API evaluates text against a configured guardrail without invoking a foundation model, so the same checks can apply to inputs and outputs from any model.",
+    "distractor_rationales": [
+     "ApplyGuardrail works independently of model invocation.",
+     "Guardrails don't contain models.",
+     "Training isn't needed to apply a guardrail.",
+     ""
+    ],
+    "distractor_summary": "Guard any model's text: ApplyGuardrail.",
+    "docLinks": [
+     {
+      "title": "Use the ApplyGuardrail API in your application - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+     },
+     {
+      "title": "How Amazon Bedrock Guardrails works - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-255",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Bedrock AgentCore"
+    ],
+    "tags": [
+     "session-isolation",
+     "agents",
+     "skill-2-3-4"
+    ],
+    "question": "How does Amazon Bedrock AgentCore Runtime keep one user's agent session from reading another user's data?",
+    "options": [
+     "All sessions share one container, separated by folder names",
+     "Sessions are isolated only by a user ID field in the prompt",
+     "Each session gets a dedicated microVM that is wiped when the session ends",
+     "Users must run agents on their own laptops"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "In AgentCore Runtime, each session gets its own dedicated microVM with isolated compute, memory and file system. When the session ends, the microVM is terminated and its memory sanitized.",
+    "distractor_rationales": [
+     "A shared container doesn't isolate sessions.",
+     "A field in the prompt doesn't isolate execution.",
+     "",
+     "AgentCore Runtime runs agents in AWS."
+    ],
+    "distractor_summary": "AgentCore sessions: one isolated microVM each.",
+    "docLinks": [
+     {
+      "title": "Use isolated sessions for agents - Amazon Bedrock AgentCore",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-dva-c03-256",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "2. Security",
+    "domain_number": 2,
+    "subdomain": "2.3 Identify and mitigate security risks associated with using and integrating AI services into application development",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Bedrock Agents"
+    ],
+    "tags": [
+     "human-in-the-loop",
+     "skill-2-3-4"
+    ],
+    "question": "A Bedrock agent has an action group that can issue refunds. The business wants the end user to approve each refund before the function runs. What should the developer configure?",
+    "options": [
+     "A larger and more capable model for the agent",
+     "A longer idle session timeout for the agent",
+     "A denied topic for refunds in a guardrail",
+     "User confirmation for that action in the action group"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Bedrock Agents can request confirmation from the application's user before invoking an action group function. This adds a human-in-the-loop check for sensitive actions.",
+    "distractor_rationales": [
+     "Model size doesn't add approvals.",
+     "Session length doesn't add approvals.",
+     "A denied topic blocks the subject entirely.",
+     ""
+    ],
+    "distractor_summary": "Approve sensitive agent actions: user confirmation.",
+    "docLinks": [
+     {
+      "title": "Get user confirmation before invoking action group function - Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html"
      }
     ],
     "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
