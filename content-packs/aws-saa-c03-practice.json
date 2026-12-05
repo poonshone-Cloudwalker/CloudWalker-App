@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "956888eaa81173201e03248513c56d3d3e308c75b16035e2b6eef495fb93ed99"
+  "value": "c5bd44228aca2f72e3a4daff9c85af6d5d549baa8ad6d591c09f19e6fc86887d"
  },
  "content": {
   "exams": [],
@@ -1336,6 +1336,1159 @@
      {
       "title": "Managed certificate renewal in AWS Certificate Manager - AWS Certificate Manager",
       "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-231",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2 Auto Scaling"
+    ],
+    "tags": [
+     "horizontal-scaling",
+     "skill-2-1-2"
+    ],
+    "question": "A web tier handles more load by adding more EC2 instances behind a load balancer. What kind of scaling is this?",
+    "options": [
+     "Vertical scaling, which moves to a larger instance type",
+     "Diagonal scaling, which changes the instance family",
+     "Horizontal scaling, which adds more instances",
+     "Static scaling, which keeps a fixed instance count"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Adding or removing instances is horizontal scaling (scaling out and in). Moving to a bigger instance is vertical scaling.",
+    "distractor_rationales": [
+     "Vertical scaling changes instance size, not count.",
+     "Diagonal scaling isn't the term for adding instances.",
+     "",
+     "A fixed count doesn't scale at all."
+    ],
+    "distractor_summary": "More instances: horizontal scaling.",
+    "docLinks": [
+     {
+      "title": "What is Amazon EC2 Auto Scaling? - Amazon EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+     },
+     {
+      "title": "REL05-BP06 Make systems stateless where possible - Reliability Pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_stateless.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-232",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "long-polling",
+     "skill-2-1-3"
+    ],
+    "question": "Consumers poll an SQS queue that is often empty, and the team pays for many empty responses. Which setting reduces them?",
+    "options": [
+     "A shorter message retention period on the queue",
+     "A longer visibility timeout for received messages",
+     "A dead-letter queue for messages that fail often",
+     "Long polling, with a receive wait time of up to 20 s"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Long polling waits for messages to arrive, up to 20 seconds, which cuts empty responses and cost.",
+    "distractor_rationales": [
+     "Retention controls how long messages are kept.",
+     "Visibility timeout affects messages already received.",
+     "A DLQ holds failed messages.",
+     ""
+    ],
+    "distractor_summary": "Fewer empty receives: long polling.",
+    "docLinks": [
+     {
+      "title": "Amazon SQS short and long polling - Amazon Simple Queue Service",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-233",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon SNS",
+     "Amazon SQS"
+    ],
+    "tags": [
+     "pub-sub",
+     "queues",
+     "skill-2-1-3"
+    ],
+    "question": "What is the main delivery difference between Amazon SNS and Amazon SQS?",
+    "options": [
+     "SNS pushes each message to subscribers; SQS consumers poll for them",
+     "SNS stores messages for 14 days; SQS deletes them as they arrive",
+     "SNS works only inside a VPC; SQS works only over the internet",
+     "SNS needs consumers to poll; SQS pushes messages to endpoints"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "SNS is publish/subscribe: it pushes messages to subscribers. SQS is a queue that consumers poll.",
+    "distractor_rationales": [
+     "",
+     "SNS doesn't store messages for consumers to pull.",
+     "Neither has that network rule.",
+     "That reverses the two models."
+    ],
+    "distractor_summary": "SNS pushes; SQS is polled.",
+    "docLinks": [
+     {
+      "title": "What is Amazon SNS? - Amazon Simple Notification Service",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+     },
+     {
+      "title": "What is Amazon Simple Queue Service? - Amazon Simple Queue Service",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-234",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "storage-types",
+     "skill-2-1-6"
+    ],
+    "question": "An app stores images and reads them through HTTP API calls rather than a mounted file system. Which storage type does this describe?",
+    "options": [
+     "Block storage, such as an Amazon EBS volume",
+     "Object storage, such as Amazon S3",
+     "File storage, such as Amazon EFS",
+     "Instance store, attached to the host"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon S3 is object storage: objects are stored and read through API calls, not mounted as a disk or file share.",
+    "distractor_rationales": [
+     "EBS volumes are attached as block devices.",
+     "",
+     "EFS is mounted as a file system.",
+     "Instance store is a local block device."
+    ],
+    "distractor_summary": "API access to objects: S3.",
+    "docLinks": [
+     {
+      "title": "What is Amazon S3? - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-235",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Transfer Family",
+     "Amazon S3"
+    ],
+    "tags": [
+     "sftp",
+     "skill-2-1-7"
+    ],
+    "question": "Partners send daily files to a company over SFTP. The company wants the files in S3 and doesn't want to run its own SFTP servers. What should it use?",
+    "options": [
+     "An EC2 instance running an SFTP server that copies files to S3",
+     "Amazon S3 Transfer Acceleration turned on for the target bucket",
+     "AWS Transfer Family with an SFTP endpoint that stores in S3",
+     "AWS DataSync agents installed at each of the partner sites"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Transfer Family is a managed service for SFTP and other protocols, with S3 as storage.",
+    "distractor_rationales": [
+     "That means running servers, which the company wants to avoid.",
+     "Transfer Acceleration doesn't provide SFTP.",
+     "",
+     "DataSync isn't an SFTP endpoint for outside partners."
+    ],
+    "distractor_summary": "Managed SFTP into S3: Transfer Family.",
+    "docLinks": [
+     {
+      "title": "What is AWS Transfer Family? - AWS Transfer Family",
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-236",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Step Functions"
+    ],
+    "tags": [
+     "workflow",
+     "callback",
+     "skill-2-1-1"
+    ],
+    "question": "An order workflow in Step Functions must pause until a manager approves the order in a separate system, which can take days. Which pattern fits?",
+    "options": [
+     "A Wait state set to 24 hours, repeated in a loop until approval",
+     "A Lambda function that polls the approval system every minute",
+     "A Parallel state that runs the approval and the order at once",
+     "The wait-for-callback pattern with a task token sent for approval"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With .waitForTaskToken, Step Functions pauses until the token is returned, such as when a person approves.",
+    "distractor_rationales": [
+     "Looping Wait states guess at timing and waste transitions.",
+     "Polling adds cost and code.",
+     "Running both at once doesn't wait for approval.",
+     ""
+    ],
+    "distractor_summary": "Wait for an outside approval: task token callback.",
+    "docLinks": [
+     {
+      "title": "Discover service integration patterns in Step Functions - AWS Step Functions",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-237",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon API Gateway"
+    ],
+    "tags": [
+     "caching",
+     "skill-2-1-2"
+    ],
+    "question": "A REST API returns the same product data to many callers, and the backend is overloaded. Which API Gateway feature reduces the calls that reach it?",
+    "options": [
+     "Stage caching, which serves responses for a TTL",
+     "A usage plan that raises each client's quota",
+     "A custom domain name for the API's stages",
+     "Request validation for the API's methods"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "API caching stores responses for a TTL (300 seconds by default), which reduces calls to the endpoint.",
+    "distractor_rationales": [
+     "",
+     "Raising quotas sends more calls, not fewer.",
+     "A domain name doesn't reduce calls.",
+     "Validation rejects bad requests, not repeats."
+    ],
+    "distractor_summary": "Fewer backend calls: API Gateway caching.",
+    "docLinks": [
+     {
+      "title": "Cache settings for REST APIs in API Gateway - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-238",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon CloudFront"
+    ],
+    "tags": [
+     "cdn",
+     "edge-caching",
+     "skill-2-1-6"
+    ],
+    "question": "How does Amazon CloudFront speed up delivery of static content to users around the world?",
+    "options": [
+     "It copies the origin server into every AWS Region",
+     "It caches content at edge locations near the users",
+     "It compresses every object to under one kilobyte",
+     "It moves users' traffic onto a dedicated network line"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "CloudFront routes requests to the nearest edge location and serves cached content from there.",
+    "distractor_rationales": [
+     "CloudFront doesn't copy servers into Regions.",
+     "",
+     "It can compress, but not to a fixed size.",
+     "That describes Direct Connect, not CloudFront."
+    ],
+    "distractor_summary": "CloudFront: cache at the edge.",
+    "docLinks": [
+     {
+      "title": "What is Amazon CloudFront? - Amazon CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-239",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon ECS"
+    ],
+    "tags": [
+     "containers",
+     "task-definitions",
+     "skill-2-1-4"
+    ],
+    "question": "When moving an application into containers on Amazon ECS, what describes the container images, CPU, memory and ports to run?",
+    "options": [
+     "An Auto Scaling launch template for the cluster",
+     "An AppSpec file in the application repository",
+     "A task definition, written as a JSON blueprint",
+     "A CloudFront behavior for the application path"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A task definition is a JSON blueprint that describes one or more containers and their settings.",
+    "distractor_rationales": [
+     "Launch templates describe EC2 instances.",
+     "AppSpec files are for CodeDeploy.",
+     "",
+     "CloudFront behaviors route web requests."
+    ],
+    "distractor_summary": "Container settings on ECS: task definition.",
+    "docLinks": [
+     {
+      "title": "Amazon ECS task definitions - Amazon Elastic Container Service",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-240",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Lambda",
+     "AWS Fargate"
+    ],
+    "tags": [
+     "serverless",
+     "containers",
+     "skill-2-1-5"
+    ],
+    "question": "A nightly batch job runs for about two hours in one process. The team wants no servers to manage. Why is AWS Lambda a poor fit, and what fits better?",
+    "options": [
+     "Lambda can't run on a schedule; use Amazon EC2 Spot Instances",
+     "Lambda can't read from S3; use an Amazon EMR cluster instead",
+     "Lambda costs more per hour of use; use an EC2 Reserved Instance",
+     "One invocation can't run that long; use a task on AWS Fargate"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A Lambda invocation can run for at most 30 minutes. A container task on Fargate runs as long as needed with no servers to manage.",
+    "distractor_rationales": [
+     "Lambda can run on a schedule.",
+     "Lambda can read from S3.",
+     "Cost isn't the blocker; EC2 also adds servers.",
+     ""
+    ],
+    "distractor_summary": "Long job, no servers: Fargate.",
+    "docLinks": [
+     {
+      "title": "Lambda quotas - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+     },
+     {
+      "title": "AWS Fargate for Amazon ECS - Amazon Elastic Container Service",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-241",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon RDS"
+    ],
+    "tags": [
+     "read-replicas",
+     "skill-2-1-6"
+    ],
+    "question": "A team sends report queries to an RDS read replica. Why might a report miss a row that was written to the primary a moment ago?",
+    "options": [
+     "Replication to read replicas is asynchronous, so they can lag",
+     "Read replicas only receive changes once a day at midnight",
+     "Read replicas copy only tables that have a primary key",
+     "Reads on a replica are served from a weekly snapshot"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "RDS copies changes to read replicas asynchronously, so a replica can lag behind the primary.",
+    "distractor_rationales": [
+     "",
+     "Replication is continuous, not daily.",
+     "There's no primary-key rule like that.",
+     "Replicas don't serve reads from snapshots."
+    ],
+    "distractor_summary": "Read replicas can lag: async replication.",
+    "docLinks": [
+     {
+      "title": "Working with DB instance read replicas - Amazon Relational Database Service",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-242",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Elastic Load Balancing",
+     "AWS Lambda"
+    ],
+    "tags": [
+     "load-balancing",
+     "serverless",
+     "skill-2-1-5"
+    ],
+    "question": "An Application Load Balancer routes /api/* to containers. The team wants /webhook to be served by a Lambda function behind the same ALB. Is this possible?",
+    "options": [
+     "No, an ALB can only route to EC2 instances and IP addresses",
+     "Yes, Lambda functions can be registered as ALB targets",
+     "No, Lambda functions can only be called through API Gateway",
+     "Yes, but only through a Network Load Balancer placed in front"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Lambda functions can be registered as targets of an ALB, and a listener rule can route requests to them.",
+    "distractor_rationales": [
+     "ALBs also support Lambda targets.",
+     "",
+     "ALBs can invoke Lambda directly.",
+     "No NLB is needed."
+    ],
+    "distractor_summary": "ALB can target Lambda functions.",
+    "docLinks": [
+     {
+      "title": "Use Lambda functions as targets of an Application Load Balancer - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-243",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon SQS"
+    ],
+    "tags": [
+     "decoupling",
+     "retention",
+     "skill-2-1-3"
+    ],
+    "question": "An order service writes to an SQS queue. The processing service may be down for up to a week during a migration. How should the queue be set so no orders are lost?",
+    "options": [
+     "Keep the default retention, which holds messages for 30 days",
+     "Turn on long polling so messages wait for the consumer",
+     "Raise message retention, which can be set up to 14 days",
+     "Raise the visibility timeout to seven days on the queue"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SQS keeps messages for 4 days by default; retention can be raised to a maximum of 14 days.",
+    "distractor_rationales": [
+     "The default is 4 days, not 30.",
+     "Long polling doesn't change retention.",
+     "",
+     "Visibility timeout applies to received messages."
+    ],
+    "distractor_summary": "Hold messages longer: raise retention (max 14 days).",
+    "docLinks": [
+     {
+      "title": "Amazon SQS message quotas - Amazon Simple Queue Service",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
+     },
+     {
+      "title": "What is Amazon Simple Queue Service? - Amazon Simple Queue Service",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-244",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.1 Design scalable and loosely coupled architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon EC2 Auto Scaling",
+     "Amazon SQS"
+    ],
+    "tags": [
+     "scaling-metrics",
+     "skill-2-1-2"
+    ],
+    "question": "Workers in an Auto Scaling group read from an SQS queue. Which metric does AWS suggest for scaling them?",
+    "options": [
+     "Average CPU use of the worker instances alone",
+     "Number of messages deleted from the queue each hour",
+     "Number of instances that passed their health checks",
+     "Backlog per instance: visible messages divided by instances"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "AWS suggests a backlog-per-instance metric, compared with an acceptable backlog per instance, as the target for scaling.",
+    "distractor_rationales": [
+     "CPU may not track queue depth.",
+     "Deleted messages show past work, not backlog.",
+     "Healthy count doesn't show demand.",
+     ""
+    ],
+    "distractor_summary": "Scale queue workers on backlog per instance.",
+    "docLinks": [
+     {
+      "title": "Scaling policy based on Amazon SQS - Amazon EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-245",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Backup"
+    ],
+    "tags": [
+     "rpo",
+     "rto",
+     "skill-2-2-6"
+    ],
+    "question": "What does the recovery point objective (RPO) of a workload measure?",
+    "options": [
+     "The longest data loss, in time, that is acceptable",
+     "The longest downtime that is acceptable after a failure",
+     "The number of backups that are stored in another Region",
+     "The percentage of requests that succeed in one month"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "RPO is the maximum acceptable time since the last data recovery point. RTO is the maximum acceptable downtime.",
+    "distractor_rationales": [
+     "",
+     "That is the RTO.",
+     "RPO isn't a count of backups.",
+     "That is an availability measure."
+    ],
+    "distractor_summary": "RPO: acceptable data loss window.",
+    "docLinks": [
+     {
+      "title": "Business continuity plan (BCP) - Disaster Recovery of Workloads on AWS",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-246",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Elastic Disaster Recovery"
+    ],
+    "tags": [
+     "pilot-light",
+     "warm-standby",
+     "skill-2-2-6"
+    ],
+    "question": "What separates a warm standby DR strategy from pilot light?",
+    "options": [
+     "Warm standby keeps only backups; pilot light runs the full stack",
+     "Warm standby runs a scaled-down working copy; pilot light keeps servers off",
+     "Warm standby works only in one AZ; pilot light spans two Regions",
+     "Warm standby has no data copy; pilot light copies data each night"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Pilot light keeps data live but servers switched off. Warm standby runs a scaled-down but working copy that can take traffic.",
+    "distractor_rationales": [
+     "That reverses them, and pilot light doesn't run the full stack.",
+     "",
+     "Both are used across Regions.",
+     "Both keep data copies."
+    ],
+    "distractor_summary": "Warm standby runs scaled down; pilot light is off.",
+    "docLinks": [
+     {
+      "title": "Disaster recovery options in the cloud - Disaster Recovery of Workloads on AWS",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-247",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Service Quotas"
+    ],
+    "tags": [
+     "quotas",
+     "disaster-recovery",
+     "skill-2-2-2"
+    ],
+    "question": "A DR plan fails over to a second Region by scaling up 200 instances there. In a test, launches stop early with quota errors. What should have been done?",
+    "options": [
+     "Nothing, since quotas follow the account to every Region at once",
+     "Use larger instances, because quotas only limit instance count",
+     "Request matching quota increases in the DR Region ahead of time",
+     "Move the account into AWS Organizations to lift Region quotas"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Many service quotas are per Region, so the DR Region needs its own increases before a failover.",
+    "distractor_rationales": [
+     "Many quotas are Region-specific.",
+     "Changing size doesn't avoid quota limits.",
+     "",
+     "Organizations doesn't lift quotas."
+    ],
+    "distractor_summary": "Raise DR Region quotas in advance.",
+    "docLinks": [
+     {
+      "title": "What is Service Quotas? - Service Quotas",
+      "url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-248",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS CloudFormation",
+     "Amazon EC2"
+    ],
+    "tags": [
+     "immutable-infrastructure",
+     "skill-2-2-1"
+    ],
+    "question": "What does an immutable infrastructure approach mean for releasing a change to a fleet of servers?",
+    "options": [
+     "Patch each running server in place, one at a time",
+     "Freeze the servers so that no change is ever released",
+     "Snapshot each server, then edit its files directly",
+     "Build new servers with the change and replace the old ones"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Immutable infrastructure means no updates in place: changes ship as new resources that replace the old ones.",
+    "distractor_rationales": [
+     "In-place patching is what immutable avoids.",
+     "Changes still ship, as replacements.",
+     "Editing servers is an in-place change.",
+     ""
+    ],
+    "distractor_summary": "Immutable: replace, don't modify.",
+    "docLinks": [
+     {
+      "title": "REL08-BP04 Deploy using immutable infrastructure - Reliability Pillar",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_tracking_change_management_immutable_infrastructure.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-249",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS X-Ray"
+    ],
+    "tags": [
+     "observability",
+     "skill-2-2-2"
+    ],
+    "question": "A request passes through several microservices and is sometimes slow. Which service shows which component adds the delay?",
+    "options": [
+     "AWS X-Ray",
+     "AWS Config",
+     "AWS CloudTrail",
+     "AWS Trusted Advisor"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "X-Ray traces requests across the services they touch, so slow components can be found.",
+    "distractor_rationales": [
+     "",
+     "Config records resource settings.",
+     "CloudTrail records API calls.",
+     "Trusted Advisor checks best practices."
+    ],
+    "distractor_summary": "Find slow components: X-Ray traces.",
+    "docLinks": [
+     {
+      "title": "What is AWS X-Ray? - AWS X-Ray",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-250",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Comprehend"
+    ],
+    "tags": [
+     "managed-ai",
+     "skill-2-2-8"
+    ],
+    "question": "A support team wants to find out whether customer emails are positive or negative without building a model. Which service fits?",
+    "options": [
+     "Amazon Polly",
+     "Amazon Comprehend",
+     "Amazon Rekognition",
+     "Amazon Textract"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Amazon Comprehend uses natural language processing to find sentiment, entities and key phrases in text.",
+    "distractor_rationales": [
+     "Polly turns text into speech.",
+     "",
+     "Rekognition analyzes images and video.",
+     "Textract extracts text from documents."
+    ],
+    "distractor_summary": "Sentiment in text: Comprehend.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Comprehend? - Amazon Comprehend",
+      "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-251",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Polly"
+    ],
+    "tags": [
+     "managed-ai",
+     "skill-2-2-8"
+    ],
+    "question": "An app must read news articles aloud to users in natural-sounding voices. Which managed service does this?",
+    "options": [
+     "Amazon Transcribe",
+     "Amazon Translate",
+     "Amazon Polly",
+     "Amazon Lex"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon Polly converts text into lifelike speech.",
+    "distractor_rationales": [
+     "Transcribe turns speech into text.",
+     "Translate changes language.",
+     "",
+     "Lex builds chat and voice bots."
+    ],
+    "distractor_summary": "Text to speech: Polly.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Polly? - Amazon Polly",
+      "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-252",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "replication",
+     "skill-2-2-5"
+    ],
+    "question": "A team tries to add a Cross-Region Replication rule for DR and is told the configuration isn't valid. What is a requirement it may have missed?",
+    "options": [
+     "The destination must be in the same AWS account as the source",
+     "The source bucket must use the S3 One Zone-IA storage class",
+     "Both buckets must be in Regions on the same continent",
+     "Both buckets must have versioning turned on"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Replication needs versioning on both the source and destination buckets.",
+    "distractor_rationales": [
+     "Cross-account replication is supported.",
+     "There's no storage class requirement like that.",
+     "Regions can be anywhere.",
+     ""
+    ],
+    "distractor_summary": "Replication needs versioning on both buckets.",
+    "docLinks": [
+     {
+      "title": "Requirements and considerations for replication - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-253",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "durability",
+     "skill-2-2-5"
+    ],
+    "question": "Why does S3 Standard keep data through the loss of a whole Availability Zone?",
+    "options": [
+     "It stores data on devices in at least three AZs",
+     "It keeps a copy of all data in a second Region",
+     "It writes data to the EBS volumes of each instance",
+     "It holds data in memory until it is read again"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "S3 stores objects on multiple devices across at least three AZs in a Region, designed for 11 nines of durability.",
+    "distractor_rationales": [
+     "",
+     "Cross-Region copies need replication.",
+     "S3 doesn't use customers' EBS volumes.",
+     "S3 doesn't hold data only in memory."
+    ],
+    "distractor_summary": "S3 Standard: at least three AZs.",
+    "docLinks": [
+     {
+      "title": "Data protection in Amazon S3 - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-254",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon EC2 Auto Scaling"
+    ],
+    "tags": [
+     "legacy",
+     "self-healing",
+     "skill-2-2-7"
+    ],
+    "question": "A legacy app runs on one EC2 instance and can't be changed to run on more than one. When the instance fails, someone must rebuild it by hand. What improves recovery with no code change?",
+    "options": [
+     "Move the app to Lambda, with no changes to its code",
+     "Put it in an Auto Scaling group with min and max of 1",
+     "Take a daily snapshot and keep it in another Region",
+     "Run a second copy in another AZ, writing the same files"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An Auto Scaling group with one instance replaces it automatically when health checks fail, with no change to the app.",
+    "distractor_rationales": [
+     "Lambda needs the app to be rewritten.",
+     "",
+     "Snapshots help restore data, not replace instances automatically.",
+     "The app can't run as two copies."
+    ],
+    "distractor_summary": "Self-heal one instance: ASG of 1.",
+    "docLinks": [
+     {
+      "title": "Health checks for instances in an Auto Scaling group - Amazon EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-255",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Elastic Load Balancing",
+     "Amazon CloudWatch"
+    ],
+    "tags": [
+     "metrics",
+     "alarms",
+     "skill-2-2-3"
+    ],
+    "question": "A business needs at least four working web servers behind its ALB at all times. Which CloudWatch metric should drive the alarm?",
+    "options": [
+     "The ALB's RequestCount for the target group",
+     "The ALB's ConsumedLCUs for the load balancer",
+     "The ALB's HealthyHostCount for the target group",
+     "The ALB's ProcessedBytes for the load balancer"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "HealthyHostCount shows how many targets are healthy, which maps directly to the four-server requirement.",
+    "distractor_rationales": [
+     "RequestCount shows traffic, not working servers.",
+     "LCUs measure usage for billing.",
+     "",
+     "ProcessedBytes shows data volume."
+    ],
+    "distractor_summary": "Minimum working servers: HealthyHostCount.",
+    "docLinks": [
+     {
+      "title": "CloudWatch metrics for your Application Load Balancer - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-256",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "2. Design Resilient Architectures",
+    "domain_number": 2,
+    "subdomain": "2.2 Design highly available and/or fault-tolerant architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS CloudFormation"
+    ],
+    "tags": [
+     "drift-detection",
+     "skill-2-2-1"
+    ],
+    "question": "Infrastructure is deployed with CloudFormation, but someone may have changed resources by hand. How can the team find these changes?",
+    "options": [
+     "Run a change set against the stack's current template",
+     "Delete the stack and see which resources fail to delete",
+     "Turn on termination protection for the stack and wait",
+     "Run drift detection on the stack and its resources"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Drift detection finds stack resources whose configuration differs from what the template expects.",
+    "distractor_rationales": [
+     "A change set previews template changes, not manual changes.",
+     "Deleting the stack is destructive.",
+     "Termination protection only blocks stack deletion.",
+     ""
+    ],
+    "distractor_summary": "Find manual changes: drift detection.",
+    "docLinks": [
+     {
+      "title": "Detect unmanaged configuration changes to stacks and resources with drift detection - AWS CloudFormation",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
      }
     ],
     "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
