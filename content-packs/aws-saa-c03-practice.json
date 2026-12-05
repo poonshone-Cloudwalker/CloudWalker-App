@@ -1,0 +1,1348 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "aws-saa-c03-practice",
+ "packVersion": "2026.12.05",
+ "title": "AWS Solutions Architect - Associate (SAA-C03) practice pack",
+ "publishedAt": "2026-12-05",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "956888eaa81173201e03248513c56d3d3e308c75b16035e2b6eef495fb93ed99"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "aws-saa-c03-201",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "shared-responsibility",
+     "skill-1-1-1"
+    ],
+    "question": "Under the AWS shared responsibility model, who patches the guest operating system on an Amazon EC2 instance?",
+    "options": [
+     "The customer, who manages the guest OS and its applications",
+     "AWS, which patches every operating system that runs on its hosts",
+     "AWS for Linux instances and the customer for Windows instances",
+     "Nobody, because EC2 instances receive no operating system patches"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS patches the infrastructure; customers patch their guest OS and applications. EC2 is infrastructure as a service.",
+    "distractor_rationales": [
+     "",
+     "AWS manages the host OS and virtualization layer, not the guest OS.",
+     "The split doesn't depend on the OS family.",
+     "Guest operating systems do need patching."
+    ],
+    "distractor_summary": "EC2 guest OS patching: the customer.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-202",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon RDS"
+    ],
+    "tags": [
+     "shared-responsibility",
+     "skill-1-1-1"
+    ],
+    "question": "A team moves a database from EC2 to Amazon RDS. Which task stays with the team under the shared responsibility model?",
+    "options": [
+     "Patching the database host's operating system each month",
+     "Controlling which sources can connect, through security groups",
+     "Replacing failed disks in the hardware that runs the database",
+     "Installing database engine minor versions on the host by hand"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With RDS, AWS manages the host and the engine software, but the customer still controls network access with security groups and manages database users.",
+    "distractor_rationales": [
+     "AWS manages the OS for RDS.",
+     "",
+     "Hardware is always AWS's job.",
+     "RDS applies engine versions; the customer only chooses when."
+    ],
+    "distractor_summary": "On RDS, the customer still controls access.",
+    "docLinks": [
+     {
+      "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+     },
+     {
+      "title": "Security in Amazon RDS - Amazon Relational Database Service",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-203",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Identity and Access Management (IAM)"
+    ],
+    "tags": [
+     "root-user",
+     "skill-1-1-1"
+    ],
+    "question": "A company keeps its AWS account's root user locked away. Which task can only be done by signing in as the root user of a standalone account?",
+    "options": [
+     "Creating a new IAM user with administrator permissions",
+     "Launching an EC2 instance in a Region not used before",
+     "Closing the standalone AWS account for good",
+     "Creating an IAM role that a Lambda function can assume"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Closing a standalone account (one not in AWS Organizations) needs root user credentials. The other tasks can be done by IAM principals with permissions.",
+    "distractor_rationales": [
+     "An IAM administrator can create users.",
+     "Any principal with EC2 permissions can do this.",
+     "",
+     "An IAM principal with IAM permissions can create roles."
+    ],
+    "distractor_summary": "Close a standalone account: root user only.",
+    "docLinks": [
+     {
+      "title": "Tasks that require root user credentials - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-tasks.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-204",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Identity and Access Management (IAM)"
+    ],
+    "tags": [
+     "resource-policies",
+     "groups",
+     "skill-1-1-2"
+    ],
+    "question": "An admin wants an S3 bucket policy that grants access to an IAM group named Analysts. Why won't this work as written?",
+    "options": [
+     "Bucket policies can only name AWS services as principals",
+     "Groups can only be named in policies inside AWS Organizations",
+     "Bucket policies can only grant access to the bucket's own account",
+     "A user group can't be the principal in a resource-based policy"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A user group can't be a principal in a policy because groups relate to permissions, not authentication. Grant access through a role or the group's own identity policy instead.",
+    "distractor_rationales": [
+     "Bucket policies can name users, roles and accounts too.",
+     "Organizations doesn't change this rule.",
+     "Bucket policies can grant cross-account access.",
+     ""
+    ],
+    "distractor_summary": "Groups can't be principals.",
+    "docLinks": [
+     {
+      "title": "IAM JSON policy elements: Principal - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-205",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Identity and Access Management (IAM)"
+    ],
+    "tags": [
+     "policy-evaluation",
+     "skill-1-1-2"
+    ],
+    "question": "A user's identity policy allows s3:DeleteObject, but the bucket policy explicitly denies it for that user. What happens when the user tries to delete an object?",
+    "options": [
+     "The request is denied, because an explicit deny overrides an allow",
+     "The request is allowed, because identity policies take precedence",
+     "The request is allowed only if the user signed in with MFA",
+     "The request waits until an administrator approves it by hand"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In IAM policy evaluation, an explicit deny in any applicable policy overrides any allow.",
+    "distractor_rationales": [
+     "",
+     "Identity policies don't override a deny.",
+     "MFA doesn't override an explicit deny.",
+     "IAM has no manual approval step."
+    ],
+    "distractor_summary": "Explicit deny always wins.",
+    "docLinks": [
+     {
+      "title": "Policy evaluation logic - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-206",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AWS Identity and Access Management (IAM)",
+     "AWS STS"
+    ],
+    "tags": [
+     "cross-account",
+     "trust-policy",
+     "skill-1-1-3"
+    ],
+    "question": "Users in Account A must assume an audit role in Account B. Their IAM policies allow sts:AssumeRole on the role, but the call fails. What is most likely missing?",
+    "options": [
+     "An SCP in Account A that allows every STS action for its users",
+     "A trust policy on the role in Account B that trusts Account A",
+     "A VPC peering connection between the two accounts' VPCs",
+     "An access key for the role created in Account B for Account A"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A role's trust policy defines who may assume it. Account B's role must trust Account A (or its principals), as well as Account A's users being allowed to call AssumeRole.",
+    "distractor_rationales": [
+     "SCPs can't grant permissions; they only limit them.",
+     "",
+     "Assuming a role is an API call; no network link is needed.",
+     "Roles don't have long-term access keys."
+    ],
+    "distractor_summary": "Cross-account role: needs a trust policy.",
+    "docLinks": [
+     {
+      "title": "IAM roles - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+     },
+     {
+      "title": "Switch from a user to an IAM role (console) - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-207",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Identity and Access Management (IAM)"
+    ],
+    "tags": [
+     "role-switching",
+     "skill-1-1-3"
+    ],
+    "question": "A console user with read-only permissions switches to an admin role. Which permissions apply while the role is active?",
+    "options": [
+     "Both sets combined, the user's and the role's together",
+     "The user's permissions only, since the user signed in",
+     "Only the role's permissions, until the user switches back",
+     "Whichever set is smaller, to follow least privilege"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Permissions aren't cumulative: while the user acts in the role, only the role's permissions apply.",
+    "distractor_rationales": [
+     "The two sets are never combined.",
+     "The user gives up their own permissions while in the role.",
+     "",
+     "There is no smaller-set rule."
+    ],
+    "distractor_summary": "Switched role: only the role's permissions.",
+    "docLinks": [
+     {
+      "title": "Switch from a user to an IAM role (console) - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-208",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Lambda",
+     "Amazon S3"
+    ],
+    "tags": [
+     "resource-policies",
+     "skill-1-1-5"
+    ],
+    "question": "An S3 bucket must invoke a Lambda function when objects are uploaded. What gives Amazon S3 permission to call the function?",
+    "options": [
+     "An IAM user with lambda:InvokeFunction whose keys are given to S3",
+     "A security group rule that allows inbound traffic from S3",
+     "A bucket ACL that grants the function full control of the bucket",
+     "A statement in the function's resource-based policy allowing S3"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Lambda resource-based policies grant other AWS services, such as S3, permission to invoke the function.",
+    "distractor_rationales": [
+     "S3 doesn't use IAM user keys to invoke functions.",
+     "Lambda invocation isn't controlled by security groups.",
+     "ACLs grant bucket access, not invoke permission.",
+     ""
+    ],
+    "distractor_summary": "Let a service invoke Lambda: resource-based policy.",
+    "docLinks": [
+     {
+      "title": "Viewing resource-based IAM policies in Lambda - AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-209",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS IAM Identity Center"
+    ],
+    "tags": [
+     "permission-sets",
+     "skill-1-1-2"
+    ],
+    "question": "In AWS IAM Identity Center, what defines the access a workforce user gets in each assigned AWS account?",
+    "options": [
+     "A permission set assigned to the user or group for that account",
+     "An IAM user created in every account with the same password",
+     "A security group that lists the user's corporate IP address",
+     "An access key pair stored in the user's home directory"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A permission set is a template of policies. Assigning it for an account gives users or groups that access there.",
+    "distractor_rationales": [
+     "",
+     "Identity Center avoids per-account IAM users.",
+     "Security groups control network traffic.",
+     "Identity Center uses temporary credentials."
+    ],
+    "distractor_summary": "Identity Center access: permission sets.",
+    "docLinks": [
+     {
+      "title": "Permission sets - AWS IAM Identity Center",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-210",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.1 Design secure access to AWS resources",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Directory Service"
+    ],
+    "tags": [
+     "federation",
+     "active-directory",
+     "skill-1-1-6"
+    ],
+    "question": "A company wants AWS directory-aware services to use its on-premises Active Directory users. Security forbids copying or caching any directory data in AWS. What should it use?",
+    "options": [
+     "AWS Managed Microsoft AD, kept in sync with a one-way trust",
+     "AD Connector, which forwards requests to the on-premises directory",
+     "Simple AD, loaded each night with an export of the user list",
+     "IAM users created by a script for each employee in the directory"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AD Connector is a directory gateway that redirects requests to the on-premises Active Directory without caching any information in the cloud.",
+    "distractor_rationales": [
+     "Managed Microsoft AD is a separate directory hosted in AWS.",
+     "",
+     "Simple AD holds its own copy of users.",
+     "Copying users into IAM breaks the rule and adds work."
+    ],
+    "distractor_summary": "Use on-prem AD without caching: AD Connector.",
+    "docLinks": [
+     {
+      "title": "AD Connector - AWS Directory Service",
+      "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-211",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "network-acls",
+     "security-groups",
+     "skill-1-2-1"
+    ],
+    "question": "A subnet's custom network ACL allows inbound HTTPS. Web requests reach the instances, but responses never get back to clients. Why?",
+    "options": [
+     "Security groups block all outbound traffic from instances by default",
+     "Network ACLs only apply to traffic between two of the VPC's subnets",
+     "NACLs are stateless, so outbound rules must allow ephemeral ports",
+     "HTTPS needs a NAT gateway to send its responses back to clients"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Network ACLs are stateless: return traffic must be allowed explicitly, usually on ephemeral ports. Security groups are stateful.",
+    "distractor_rationales": [
+     "Security groups allow all outbound by default and are stateful.",
+     "NACLs apply to all traffic entering or leaving the subnet.",
+     "",
+     "Responses don't need a NAT gateway."
+    ],
+    "distractor_summary": "Stateless NACLs need return-port rules.",
+    "docLinks": [
+     {
+      "title": "Control subnet traffic with network access control lists - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+     },
+     {
+      "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-212",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "network-acls",
+     "skill-1-2-1"
+    ],
+    "question": "What do a VPC's default network ACL and a newly created custom network ACL allow before any rules are added?",
+    "options": [
+     "Both deny all traffic until rules are added",
+     "Both allow all traffic until rules are added",
+     "The default denies all; the custom allows all",
+     "The default allows all; the custom denies all"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The default network ACL allows all inbound and outbound IPv4 traffic. A custom network ACL denies all traffic until you add rules.",
+    "distractor_rationales": [
+     "The default NACL allows all traffic.",
+     "A new custom NACL denies all traffic.",
+     "It's the other way around.",
+     ""
+    ],
+    "distractor_summary": "Default NACL allows all; custom denies all.",
+    "docLinks": [
+     {
+      "title": "Default network ACL for a VPC - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html"
+     },
+     {
+      "title": "Custom network ACLs for your VPC - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-213",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "subnets",
+     "skill-1-2-2"
+    ],
+    "question": "What makes a subnet in a VPC a public subnet?",
+    "options": [
+     "Its route table has a route to an internet gateway",
+     "Its instances all use the largest available instance types",
+     "Its network ACL has no rules defined for inbound traffic",
+     "It is the first subnet that was created in the VPC"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A public subnet has a route to an internet gateway, so its resources can reach the public internet.",
+    "distractor_rationales": [
+     "",
+     "Instance size has nothing to do with it.",
+     "An empty custom NACL denies traffic.",
+     "Creation order doesn't matter."
+    ],
+    "distractor_summary": "Public subnet: route to an internet gateway.",
+    "docLinks": [
+     {
+      "title": "Subnets for your VPC - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-214",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "nat-gateway",
+     "skill-1-2-2"
+    ],
+    "question": "Instances in a private subnet need outbound internet access for updates. An architect adds a public NAT gateway. Where must it be placed?",
+    "options": [
+     "In the same private subnet as the instances that use it",
+     "In a public subnet, with an Elastic IP address attached",
+     "In a separate VPC that is peered with the instances' VPC",
+     "In the default VPC of the account, whatever VPC is used"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A public NAT gateway is created in a public subnet and gets an Elastic IP address at creation.",
+    "distractor_rationales": [
+     "A private subnet has no route to the internet gateway.",
+     "",
+     "Peered VPCs can't share a NAT gateway this way.",
+     "It must be in the same VPC as the instances."
+    ],
+    "distractor_summary": "Public NAT gateway: in a public subnet.",
+    "docLinks": [
+     {
+      "title": "NAT gateways - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-215",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "vpc-endpoints",
+     "skill-1-2-1"
+    ],
+    "question": "Which AWS services can be reached through gateway VPC endpoints?",
+    "options": [
+     "Amazon SQS and Amazon SNS",
+     "AWS KMS and AWS Secrets Manager",
+     "Amazon S3 and Amazon DynamoDB",
+     "Amazon EC2 and AWS Lambda"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Gateway endpoints support only Amazon S3 and DynamoDB. Other services use interface endpoints.",
+    "distractor_rationales": [
+     "SQS and SNS use interface endpoints.",
+     "KMS and Secrets Manager use interface endpoints.",
+     "",
+     "EC2 and Lambda use interface endpoints."
+    ],
+    "distractor_summary": "Gateway endpoints: S3 and DynamoDB only.",
+    "docLinks": [
+     {
+      "title": "Gateway endpoints - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-216",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon GuardDuty"
+    ],
+    "tags": [
+     "threat-detection",
+     "skill-1-2-3"
+    ],
+    "question": "Which service analyzes CloudTrail events, VPC Flow Logs and DNS logs to find signs of threats in an account?",
+    "options": [
+     "Amazon Macie",
+     "AWS Config",
+     "Amazon Inspector",
+     "Amazon GuardDuty"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "GuardDuty analyzes data sources such as CloudTrail management events, VPC Flow Logs and DNS logs to detect threats.",
+    "distractor_rationales": [
+     "Macie finds sensitive data in S3.",
+     "Config records resource settings.",
+     "Inspector scans for vulnerabilities.",
+     ""
+    ],
+    "distractor_summary": "Threats from logs: GuardDuty.",
+    "docLinks": [
+     {
+      "title": "What is Amazon GuardDuty? - Amazon GuardDuty",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-217",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Cognito"
+    ],
+    "tags": [
+     "identity-pools",
+     "skill-1-2-3"
+    ],
+    "question": "A mobile app signs users in through a social provider. Each user then needs short-lived AWS credentials to read their own files in S3. Which feature provides those credentials?",
+    "options": [
+     "A Cognito identity pool, which exchanges tokens for AWS credentials",
+     "A Cognito user pool app client with a long-lived client secret",
+     "An IAM user for each person, with keys stored in the mobile app",
+     "An S3 bucket policy that allows public reads on each user's prefix"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Identity pools generate temporary AWS credentials for users, including those signed in through social providers.",
+    "distractor_rationales": [
+     "",
+     "A user pool signs users in but doesn't issue AWS credentials itself.",
+     "Storing keys in apps is insecure.",
+     "Public reads expose everyone's files."
+    ],
+    "distractor_summary": "Temporary AWS credentials for app users: identity pools.",
+    "docLinks": [
+     {
+      "title": "Amazon Cognito identity pools - Amazon Cognito",
+      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-218",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Shield"
+    ],
+    "tags": [
+     "ddos",
+     "skill-1-2-3"
+    ],
+    "question": "What protection does a new AWS customer get against common network-layer DDoS attacks without signing up for anything?",
+    "options": [
+     "AWS WAF managed rules applied to every web application",
+     "AWS Shield Standard, applied automatically at no extra cost",
+     "AWS Shield Advanced, with access to the shield response team",
+     "Amazon GuardDuty, enabled in every Region by default"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "All AWS customers get Shield Standard automatically at no additional charge.",
+    "distractor_rationales": [
+     "WAF rules must be set up and are charged.",
+     "",
+     "Shield Advanced is a paid subscription.",
+     "GuardDuty must be enabled and is charged."
+    ],
+    "distractor_summary": "Free automatic DDoS protection: Shield Standard.",
+    "docLinks": [
+     {
+      "title": "AWS Shield Standard overview - AWS WAF, AWS Firewall Manager, and AWS Shield Advanced",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-219",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Direct Connect",
+     "AWS Site-to-Site VPN"
+    ],
+    "tags": [
+     "hybrid",
+     "encryption-in-transit",
+     "skill-1-2-4"
+    ],
+    "question": "A company links its data center to AWS with Direct Connect. Auditors require all traffic over that link to be encrypted. What should the architect know?",
+    "options": [
+     "Direct Connect encrypts all traffic with IPsec by default",
+     "Direct Connect traffic can't be encrypted, so the link must go",
+     "Direct Connect isn't encrypted by default; add an option such as VPN",
+     "Direct Connect is encrypted only when it uses a public virtual interface"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Direct Connect doesn't encrypt traffic by default. Encryption needs an added option, such as a VPN over the connection or MACsec where supported.",
+    "distractor_rationales": [
+     "It isn't encrypted by default.",
+     "Encryption options exist.",
+     "",
+     "The interface type doesn't encrypt traffic."
+    ],
+    "distractor_summary": "Direct Connect isn't encrypted by default.",
+    "docLinks": [
+     {
+      "title": "Encryption in AWS Direct Connect - AWS Direct Connect",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-220",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.2 Design secure workloads and applications",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS WAF",
+     "Amazon VPC"
+    ],
+    "tags": [
+     "sql-injection",
+     "skill-1-2-3"
+    ],
+    "question": "Why can't security groups protect a web application from SQL injection?",
+    "options": [
+     "They only work for databases, not for web servers",
+     "They inspect HTTPS bodies but can't decrypt them",
+     "They are stateless and can't follow a session",
+     "They filter by protocol, port and source, not request content"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Security groups allow traffic by protocol, port and source. SQL injection is in the request content, which AWS WAF can inspect with a SQL injection rule.",
+    "distractor_rationales": [
+     "Security groups apply to many resource types.",
+     "They don't inspect request bodies at all.",
+     "Security groups are stateful.",
+     ""
+    ],
+    "distractor_summary": "SQL injection needs layer-7 inspection: AWS WAF.",
+    "docLinks": [
+     {
+      "title": "SQL injection attack rule statement - AWS WAF",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-sqli-match.html"
+     },
+     {
+      "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-221",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Key Management Service (AWS KMS)"
+    ],
+    "tags": [
+     "key-policies",
+     "skill-1-3-4"
+    ],
+    "question": "An IAM policy allows kms:Decrypt on a customer managed key, but the key's policy doesn't allow IAM policies to grant access. What happens?",
+    "options": [
+     "Decrypt is denied, because access needs the key policy's permission",
+     "Decrypt is allowed, because IAM policies apply to every KMS key",
+     "Decrypt is allowed only for data encrypted in the last 24 hours",
+     "Decrypt is allowed after the request is approved in AWS KMS"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Key policies are the primary way to control access to KMS keys. Without permission from the key policy, IAM policies alone don't give access.",
+    "distractor_rationales": [
+     "",
+     "IAM policies only work if the key policy allows them.",
+     "There is no time-based rule.",
+     "KMS has no approval step."
+    ],
+    "distractor_summary": "KMS access starts with the key policy.",
+    "docLinks": [
+     {
+      "title": "Key policies in AWS KMS - AWS Key Management Service",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-222",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Key Management Service (AWS KMS)"
+    ],
+    "tags": [
+     "multi-region-keys",
+     "skill-1-3-2"
+    ],
+    "question": "Data is encrypted in one Region and replicated to a second Region. The app there must decrypt it without calling back to the first Region or re-encrypting. What helps?",
+    "options": [
+     "A single-Region key, with its ID shared with the second Region",
+     "Multi-Region keys, which share key ID and key material across Regions",
+     "An AWS managed key, which is valid in every Region automatically",
+     "A key with automatic rotation turned on in each Region it is used"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Multi-Region keys share the same key ID and key material, so data encrypted in one Region can be decrypted in another without re-encrypting or a cross-Region call.",
+    "distractor_rationales": [
+     "A single-Region key can't be used from another Region.",
+     "",
+     "AWS managed keys are Regional.",
+     "Rotation doesn't make a key usable in other Regions."
+    ],
+    "distractor_summary": "Decrypt in another Region: multi-Region keys.",
+    "docLinks": [
+     {
+      "title": "Multi-Region keys in AWS KMS - AWS Key Management Service",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-223",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Key Management Service (AWS KMS)"
+    ],
+    "tags": [
+     "key-rotation",
+     "skill-1-3-7"
+    ],
+    "question": "Automatic rotation is turned on for a customer managed KMS key with the default period. What happens to data encrypted before a rotation?",
+    "options": [
+     "It must be re-encrypted by the owner within 30 days of the rotation",
+     "It can no longer be decrypted, so it needs a backup copy",
+     "It still decrypts, because KMS keeps older key material",
+     "It is re-encrypted by KMS with the new material straight away"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The default rotation period is 365 days. KMS keeps all earlier key material, so older data still decrypts.",
+    "distractor_rationales": [
+     "No re-encryption is needed.",
+     "Old material is kept for decryption.",
+     "",
+     "KMS doesn't re-encrypt stored data."
+    ],
+    "distractor_summary": "Rotation keeps old material; old data decrypts.",
+    "docLinks": [
+     {
+      "title": "Rotate AWS KMS keys - AWS Key Management Service",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-224",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Certificate Manager (ACM)"
+    ],
+    "tags": [
+     "certificates",
+     "skill-1-3-7"
+    ],
+    "question": "Which certificates in AWS Certificate Manager does ACM not renew for you?",
+    "options": [
+     "Public certificates validated by DNS and used by a load balancer",
+     "Public certificates validated by DNS and used by CloudFront",
+     "Public certificates that are in use with an AWS integrated service",
+     "Certificates that were issued elsewhere and then imported"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "ACM provides managed renewal for certificates it issues. Imported certificates must be renewed by the owner and imported again.",
+    "distractor_rationales": [
+     "ACM renews DNS-validated certificates in use.",
+     "ACM renews these too.",
+     "In-use ACM-issued certificates are eligible.",
+     ""
+    ],
+    "distractor_summary": "Imported certificates: renew them yourself.",
+    "docLinks": [
+     {
+      "title": "Managed certificate renewal in AWS Certificate Manager - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+     },
+     {
+      "title": "Import certificates into AWS Certificate Manager - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-225",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "object-lock",
+     "skill-1-3-6"
+    ],
+    "question": "What is the difference between S3 Object Lock governance mode and compliance mode?",
+    "options": [
+     "Users with a special permission can bypass governance mode",
+     "Governance mode protects objects; compliance only logs access",
+     "Compliance mode can be shortened by the account's root user",
+     "Governance mode works only on buckets with versioning turned off"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In governance mode, users with permissions such as s3:BypassGovernanceRetention can override it. In compliance mode, no one, including the root user, can.",
+    "distractor_rationales": [
+     "",
+     "Both modes stop deletes and overwrites.",
+     "Compliance mode can't be shortened by anyone.",
+     "Object Lock needs versioning."
+    ],
+    "distractor_summary": "Governance can be bypassed; compliance can't.",
+    "docLinks": [
+     {
+      "title": "Locking objects with Object Lock - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-226",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Backup"
+    ],
+    "tags": [
+     "backups",
+     "cross-region",
+     "skill-1-3-5"
+    ],
+    "question": "A company uses AWS Backup and needs a copy of every nightly backup in a second Region for disaster recovery. What is the simplest approach?",
+    "options": [
+     "Write a script that downloads each backup and uploads it again",
+     "Add a cross-Region copy action to the backup plan's rule",
+     "Turn on S3 Cross-Region Replication for each backup vault",
+     "Take a second backup in the other Region at the same time"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS Backup can copy backups to other Regions automatically as part of a scheduled backup plan.",
+    "distractor_rationales": [
+     "Manual scripts add work and risk.",
+     "",
+     "Backup vaults aren't S3 buckets.",
+     "A second backup can't reach resources in the first Region."
+    ],
+    "distractor_summary": "Copies in another Region: a backup plan copy action.",
+    "docLinks": [
+     {
+      "title": "Creating backup copies across AWS Regions - AWS Backup",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-227",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "replication",
+     "skill-1-3-5"
+    ],
+    "question": "A team adds a replication rule to a bucket that already holds millions of objects. Which statement is true?",
+    "options": [
+     "Every existing object is copied to the destination within 15 minutes",
+     "Existing objects are copied only when they are next read by a client",
+     "Existing objects need S3 Batch Replication to be copied over",
+     "Existing objects are deleted after the rule finishes its first run"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Replication rules apply to new objects. S3 Batch Replication copies objects that existed before the rule.",
+    "distractor_rationales": [
+     "Live replication doesn't copy existing objects.",
+     "Reads don't trigger replication.",
+     "",
+     "Replication never deletes source objects."
+    ],
+    "distractor_summary": "Existing objects: S3 Batch Replication.",
+    "docLinks": [
+     {
+      "title": "Replicating existing objects with Batch Replication - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-228",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "lifecycle",
+     "retention",
+     "skill-1-3-6"
+    ],
+    "question": "A policy says log files in S3 must be deleted 400 days after they are created. What is the simplest way to do this?",
+    "options": [
+     "A Lambda function that lists and deletes old objects each night",
+     "An S3 Object Lock retention period of 400 days on each object",
+     "A bucket policy that denies reads to objects older than 400 days",
+     "An S3 Lifecycle rule with an expiration action set at 400 days"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "S3 Lifecycle expiration actions delete objects for you once they reach the set age.",
+    "distractor_rationales": [
+     "Custom code adds work for a built-in feature.",
+     "Object Lock stops deletion; it doesn't delete.",
+     "Denying reads leaves the data in place.",
+     ""
+    ],
+    "distractor_summary": "Delete by age: S3 Lifecycle expiration.",
+    "docLinks": [
+     {
+      "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-229",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Artifact"
+    ],
+    "tags": [
+     "compliance",
+     "skill-1-3-1"
+    ],
+    "question": "An auditor asks for AWS's SOC and ISO compliance reports. Where can the company download them?",
+    "options": [
+     "AWS Artifact",
+     "AWS Config",
+     "AWS Audit Manager",
+     "AWS Trusted Advisor"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS Artifact provides on-demand access to AWS compliance reports such as SOC, ISO and PCI.",
+    "distractor_rationales": [
+     "",
+     "Config records resource settings.",
+     "Audit Manager collects the customer's own evidence.",
+     "Trusted Advisor gives best-practice checks."
+    ],
+    "distractor_summary": "AWS compliance reports: AWS Artifact.",
+    "docLinks": [
+     {
+      "title": "What is AWS Artifact? - AWS Artifact",
+      "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-230",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "1. Design Secure Architectures",
+    "domain_number": 1,
+    "subdomain": "1.3 Determine appropriate data security controls",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Elastic Load Balancing",
+     "AWS Certificate Manager (ACM)"
+    ],
+    "tags": [
+     "encryption-in-transit",
+     "tls",
+     "skill-1-3-3"
+    ],
+    "question": "A public web app behind an Application Load Balancer must encrypt traffic from browsers with TLS. The team wants the certificate managed for it. What should it do?",
+    "options": [
+     "Turn on encryption at rest for the EBS volumes behind the ALB",
+     "Add an HTTPS listener to the ALB with a certificate from ACM",
+     "Put the ALB in a private subnet so its traffic stays inside AWS",
+     "Use an HTTP listener and a security group that allows port 443"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An HTTPS listener terminates TLS at the load balancer using a server certificate, which ACM can issue and renew.",
+    "distractor_rationales": [
+     "EBS encryption covers data at rest, not traffic.",
+     "",
+     "A private ALB can't serve public browsers.",
+     "An HTTP listener doesn't encrypt anything."
+    ],
+    "distractor_summary": "TLS for an ALB: HTTPS listener + ACM.",
+    "docLinks": [
+     {
+      "title": "Create an HTTPS listener for your Application Load Balancer - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+     },
+     {
+      "title": "Managed certificate renewal in AWS Certificate Manager - AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   }
+  ]
+ }
+}
