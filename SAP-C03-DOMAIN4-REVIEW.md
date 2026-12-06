@@ -5,7 +5,7 @@
 - Domain 4: +15 → 45/45 ✓ (existing 001–200 had 30 D4)
 - New mix: concept 5 / scenario 10; easy 2 / medium 8 / hard 5; answers A4 B4 C4 D3
 - Unique ids (no collision with 001–265) ✓
-- Answer-length check FLAGS [{"id":"aws-sap-c03-277","cl":54,"sl":43}]
+- Answer-length check ✓
 - Stem similarity (Sørensen-Dice trigram, >0.6): clean ✓
 - Doc links: all docs.aws.amazon.com, resolved live (no index redirects) ✓
 - Checksum verified (computed === stored) ✓
@@ -128,7 +128,7 @@ A company must make its AWS Backup vault immutable so that backups cannot be del
 - A. A standard backup vault with KMS encryption
 - B. Cross-Region copy of backups
 - C. AWS Backup restore testing
-- D. AWS Backup Vault Lock in governance or compliance mode  ✅
+- D. AWS Backup Vault Lock to enforce immutability  ✅
 Rationale: AWS Backup Vault Lock enforces immutability, preventing deletion of backups by anyone for the retention period, even a compromised admin.
 Takeaway: Backup Vault Lock makes backups immutable.
 Links: AWS Backup Vault Lock - AWS Backup — https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html
