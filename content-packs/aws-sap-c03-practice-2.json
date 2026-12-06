@@ -7,7 +7,7 @@
   "minAppSchema": 1,
   "checksum": {
     "alg": "SHA-256",
-    "value": "9fb4d21770e559809115ed94cbb0651f1a2fea31da229f7243c9a3dbb3b3ad68"
+    "value": "8ef66d189e7d319d6e51545005c123530d614f0786363020ef077cc106cca32a"
   },
   "content": {
     "exams": [
@@ -2250,6 +2250,671 @@
           {
             "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock",
             "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-251",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.1 Design architectures based on AWS pricing models",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EC2",
+          "AWS Graviton"
+        ],
+        "tags": [
+          "graviton",
+          "price-performance",
+          "skill-3-1-2"
+        ],
+        "question": "A company runs a memory- and CPU-intensive analytics workload on x86 EC2 instances and wants to lower compute cost without reducing throughput. The application is already ARM-compatible. Which change should the solutions architect recommend for the lowest-cost compute?",
+        "options": [
+          "Migrate to AWS Graviton-based EC2 instances for a lower price",
+          "Move the workload to AWS Lambda with Provisioned Concurrency",
+          "Switch to Spot Instances with the lowest-price allocation strategy",
+          "Purchase Compute Savings Plans for the existing x86 instances"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Graviton-based instances deliver a lower price-performance ratio for compatible workloads, reducing compute cost without reducing throughput.",
+        "distractor_rationales": [
+          "",
+          "Lambda is not suited for long-running analytics workloads.",
+          "Spot risks interruptions that can reduce throughput.",
+          "Savings Plans discount x86 but Graviton lowers the base rate more."
+        ],
+        "distractor_summary": "Graviton instances lower compute cost for compatible workloads.",
+        "docLinks": [
+          {
+            "title": "Amazon Elastic Compute Cloud",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/processor_architectures.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-252",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.1 Design architectures based on AWS pricing models",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Step Functions"
+        ],
+        "tags": [
+          "express-workflows",
+          "standard-workflows",
+          "skill-3-1-2"
+        ],
+        "question": "A team runs a high-volume event processing workflow with millions of short, non-critical executions per day and wants the lowest-cost Step Functions option. Which workflow type should they use?",
+        "options": [
+          "Standard Workflows for exactly-once execution history",
+          "Express Workflows for high-volume, short executions",
+          "A single long-running Standard Workflow with a Wait",
+          "Standard Workflows with retry on every state"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Express Workflows are designed for high-volume, short-duration, event-processing workloads at lower cost; Standard Workflows suit long-running, auditable workflows.",
+        "distractor_rationales": [
+          "Standard charges per state transition and is costlier for millions of short runs.",
+          "",
+          "A single long-running workflow does not fit high-volume events.",
+          "Retries do not change the per-transition billing model."
+        ],
+        "distractor_summary": "Express Workflows cut cost for millions of short runs.",
+        "docLinks": [
+          {
+            "title": "Choosing workflow type in Step Functions - AWS Step Functions",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-253",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.1 Design architectures based on AWS pricing models",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "AWS Compute Optimizer"
+        ],
+        "tags": [
+          "rightsizing",
+          "compute-optimizer",
+          "skill-3-1-3"
+        ],
+        "question": "A finance team wants automated recommendations on which EC2 instances, Auto Scaling groups, and Lambda functions are oversized or undersized, based on utilization metrics, to rightsize and cut cost. Which AWS service should they use?",
+        "options": [
+          "AWS Trusted Advisor cost checks",
+          "AWS Cost Explorer recommendations",
+          "AWS Compute Optimizer for rightsizing",
+          "AWS Systems Manager Patch Manager"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Compute Optimizer analyzes utilization and recommends right-sized compute resources to reduce cost while meeting performance.",
+        "distractor_rationales": [
+          "Trusted Advisor has limited, manual cost checks.",
+          "Cost Explorer shows spend trends, not resource rightsizing.",
+          "",
+          "Patch Manager is for patching, not rightsizing."
+        ],
+        "distractor_summary": "Compute Optimizer recommends right-sized compute.",
+        "docLinks": [
+          {
+            "title": "What is AWS Compute Optimizer? - AWS Compute Optimizer",
+            "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-254",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.1 Design architectures based on AWS pricing models",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "prompt-caching",
+          "ai-cost",
+          "skill-3-1-4"
+        ],
+        "question": "A generative AI chat app on Amazon Bedrock sends many requests that repeat long, identical context such as system prompts and documents, and the team wants to reduce inference cost and latency. Which Bedrock feature should they use?",
+        "options": [
+          "Bedrock Guardrails to filter repeated content",
+          "Bedrock inference profiles to route requests",
+          "Bedrock Knowledge Bases to cache documents",
+          "Bedrock prompt caching to reuse cached context"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Amazon Bedrock prompt caching caches repeated context to lower input token cost and latency for subsequent requests.",
+        "distractor_rationales": [
+          "Guardrails filter content, they do not reduce token cost.",
+          "Inference profiles govern model access, not token caching.",
+          "Knowledge Bases retrieve, they do not cache context tokens.",
+          ""
+        ],
+        "distractor_summary": "Prompt caching reuses repeated context to cut cost.",
+        "docLinks": [
+          {
+            "title": "Prompt caching for faster model inference - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-255",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.2 Optimize data transfer and network costs",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudFront"
+        ],
+        "tags": [
+          "price-class",
+          "edge-locations",
+          "skill-3-2-1"
+        ],
+        "question": "A company's CloudFront distribution serves users mostly in North America and Europe, but pays for edge locations worldwide. The team wants to reduce CloudFront cost by limiting distribution to cheaper edge locations without affecting these users. What should they configure?",
+        "options": [
+          "A Price Class that excludes expensive edge locations",
+          "A higher origin cache TTL on all objects",
+          "A Lambda@Edge function to block non-target regions",
+          "Origin Shield in every edge location"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "CloudFront Price Classes control which edge locations serve content; a lower Price Class excludes the most expensive locations to cut cost for target geographies.",
+        "distractor_rationales": [
+          "",
+          "TTL affects caching, not edge location cost.",
+          "Lambda@Edge adds cost and is not the right control.",
+          "Origin Shield reduces origin load, not edge location pricing."
+        ],
+        "distractor_summary": "A lower Price Class excludes costly edge locations.",
+        "docLinks": [
+          {
+            "title": "CDN Pricing, Plans &amp; Free Tier - Amazon CloudFront - AWS",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PriceClass.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-256",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.2 Optimize data transfer and network costs",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon SQS",
+          "Amazon EC2"
+        ],
+        "tags": [
+          "az-aware",
+          "cross-az-transfer",
+          "skill-3-2-2"
+        ],
+        "question": "A batch processing app consumes data from an SQS queue and writes results to S3. The queue and the processing EC2 instances are in different Availability Zones, and cross-AZ data transfer costs are growing. Which change should the solutions architect make to reduce these charges?",
+        "options": [
+          "Replace SQS with a FIFO queue in the same AZ",
+          "Run consumers in the same AZ as the queue",
+          "Add a NAT gateway in each Availability Zone",
+          "Move the queue to a second Region"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Keeping producers and consumers in the same Availability Zone avoids cross-AZ data transfer charges, which apply to traffic between AZs.",
+        "distractor_rationales": [
+          "A FIFO queue does not change the AZ placement.",
+          "",
+          "A NAT gateway adds cost and does not fix AZ placement.",
+          "A second Region does not reduce cross-AZ transfer."
+        ],
+        "distractor_summary": "Run consumers in the same AZ as the queue.",
+        "docLinks": [
+          {
+            "title": "Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-data-transfer.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-257",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.2 Optimize data transfer and network costs",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "cross-region-replication",
+          "data-transfer-cost",
+          "skill-3-2-3"
+        ],
+        "question": "A company replicates a large S3 bucket to a second Region for disaster recovery, and the replication produces significant monthly cost. Which two factors most directly drive the cost of S3 Cross-Region Replication?",
+        "options": [
+          "The bucket name and Region of the source only",
+          "The storage class of the destination and number of tags",
+          "The data transferred and the request count for replication",
+          "The number of objects and the bucket versioning setting"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "S3 Cross-Region Replication costs include the data transferred to the destination Region and the per-request PUT or Copy operations for each replicated object.",
+        "distractor_rationales": [
+          "Bucket name and source Region do not drive transfer cost.",
+          "Destination storage class and tags are not the primary transfer cost drivers.",
+          "",
+          "Versioning enables replication but is not billed as transfer."
+        ],
+        "distractor_summary": "CRR cost is data transferred plus per-request operations.",
+        "docLinks": [
+          {
+            "title": "Replicating objects within and across Regions - Amazon Simple Storage Service",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-258",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.2 Optimize data transfer and network costs",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS Transit Gateway",
+          "Amazon VPC"
+        ],
+        "tags": [
+          "transit-gateway",
+          "data-processing-charge",
+          "skill-3-2-4"
+        ],
+        "question": "A company connects many VPCs with VPC peering and is evaluating Transit Gateway, but is concerned about the data processing charge per GB that Transit Gateway adds. Which statement is correct about this trade-off?",
+        "options": [
+          "VPC peering has a per-GB data processing charge like Transit Gateway",
+          "Transit Gateway has no data processing charge, so it is always cheaper",
+          "VPC peering and Transit Gateway both charge the same flat monthly fee",
+          "VPC peering has no data processing charge; Transit Gateway charges per GB"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "VPC peering has no per-GB data processing fee, while Transit Gateway charges a data processing fee per GB processed, traded for centralized, scalable routing.",
+        "distractor_rationales": [
+          "",
+          "Transit Gateway does charge per GB, so it is not always cheaper.",
+          "Neither charges a flat monthly fee.",
+          ""
+        ],
+        "distractor_summary": "TGW adds per-GB processing; peering does not.",
+        "docLinks": [
+          {
+            "title": "What is a transit gateway? - Amazon VPC",
+            "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-259",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.3 Design cost allocation and visibility solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Cost and Usage Report",
+          "Amazon Athena"
+        ],
+        "tags": [
+          "cur",
+          "athena",
+          "skill-3-3-2"
+        ],
+        "question": "A company needs detailed, custom cost analytics beyond what Cost Explorer shows, including joins with business data, using the hourly granularity of the AWS Cost and Usage Report. Which AWS service should they use to query the report?",
+        "options": [
+          "Amazon Athena to run SQL on the Cost and Usage Report",
+          "Amazon QuickSight on the Cost Explorer API only",
+          "Amazon RDS to import the monthly invoice",
+          "AWS Budgets reports emailed to finance"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "The AWS Cost and Usage Report can be delivered to S3 and queried with Amazon Athena for detailed, custom cost analytics.",
+        "distractor_rationales": [
+          "",
+          "QuickSight on the Cost Explorer API is limited to summary data.",
+          "RDS import is manual and not hourly granularity.",
+          "Budgets reports are summaries, not detailed SQL."
+        ],
+        "distractor_summary": "Query the CUR in S3 with Athena.",
+        "docLinks": [
+          {
+            "title": "Querying Cost and Usage Reports using Amazon Athena - AWS Data Exports",
+            "url": "https://docs.aws.amazon.com/cur/latest/userguide/cur-query-athena.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-260",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.3 Design cost allocation and visibility solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "tag-policy",
+          "enforcement",
+          "skill-3-3-3"
+        ],
+        "question": "An organization requires every new resource to carry a CostCenter tag and wants to block the creation of untagged resources automatically without writing custom Lambda. Which AWS mechanism should they use?",
+        "options": [
+          "AWS Config rules that detect missing tags after creation",
+          "A tag policy in AWS Organizations that blocks untagged resources",
+          "Amazon CloudWatch Logs alerts on missing tags",
+          "Cost Explorer filtering by tag after the fact"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Organizations tag policies, with SCPs, can enforce tag compliance and block the creation of resources that violate tag requirements.",
+        "distractor_rationales": [
+          "Config detects missing tags after creation, not at creation time.",
+          "",
+          "CloudWatch Logs is reactive, not a blocking control.",
+          "Cost Explorer is reporting only, not enforcement."
+        ],
+        "distractor_summary": "Tag policies block untagged resource creation.",
+        "docLinks": [
+          {
+            "title": "Tag policies - AWS Organizations",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-261",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.3 Design cost allocation and visibility solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Bedrock",
+          "AWS Billing"
+        ],
+        "tags": [
+          "split-cost-allocation",
+          "token-chargeback",
+          "skill-3-3-4"
+        ],
+        "question": "A company wants to charge each internal team for the Amazon Bedrock tokens their applications consume, using AWS billing data. Which capability should they use to allocate Bedrock token usage to teams?",
+        "options": [
+          "Bedrock Guardrails tagged per team",
+          "Bedrock inference profiles without tags",
+          "Split cost allocation for Bedrock token usage by tag",
+          "AWS Cost Explorer without any tagging"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS split cost allocation supports Amazon Bedrock, allowing token usage to be allocated to teams by tag for chargeback.",
+        "distractor_rationales": [
+          "Guardrails do not track token spend.",
+          "Inference profiles without tags do not allocate spend.",
+          "",
+          "Cost Explorer without tags cannot split spend by team."
+        ],
+        "distractor_summary": "Split cost allocation splits Bedrock token spend by tag.",
+        "docLinks": [
+          {
+            "title": "Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/token-monitoring.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-262",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.3 Design cost allocation and visibility solutions",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "AWS Budgets"
+        ],
+        "tags": [
+          "forecasted-budget",
+          "alerts",
+          "skill-3-3-5"
+        ],
+        "question": "A team wants to be alerted before this month's spend is likely to exceed a target, based on the spend trend so far, so they can act before month-end. Which AWS Budget type should they create?",
+        "options": [
+          "A Cost budget with only actual spend alerts",
+          "A Usage budget for EC2 running hours",
+          "A Reservation utilization budget",
+          "A Cost budget with a forecasted spend alert"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A Cost budget can trigger alerts on forecasted spend, predicting whether the budget will be exceeded based on the trend, so teams can act before month-end.",
+        "distractor_rationales": [
+          "Actual-spend-only alerts fire too late to act.",
+          "Usage budgets track running hours, not spend.",
+          "Reservation utilization budgets track RI use, not spend.",
+          ""
+        ],
+        "distractor_summary": "Forecasted spend alerts warn before month-end.",
+        "docLinks": [
+          {
+            "title": "Managing your costs with AWS Budgets - AWS Cost Management",
+            "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-263",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.4 Optimize storage and database costs",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon Aurora"
+        ],
+        "tags": [
+          "aurora-io-optimized",
+          "io-cost",
+          "skill-3-4-3"
+        ],
+        "question": "An Aurora PostgreSQL cluster runs an analytics workload with very high read I/O, and I/O charges now exceed the compute cost. The team wants to reduce the I/O portion of the bill while keeping the same cluster. Which Aurora configuration should they use?",
+        "options": [
+          "Aurora I/O-Optimized, which includes I/O in the storage price",
+          "Aurora Serverless v2 with a lower minimum capacity",
+          "A standard Aurora cluster with larger instances",
+          "Aurora Global Database for read replicas"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Aurora I/O-Optimized is a cluster configuration that includes I/O in the storage price, lowering cost for I/O-intensive workloads.",
+        "distractor_rationales": [
+          "",
+          "Serverless v2 scales compute, not I/O pricing.",
+          "Larger instances do not reduce I/O charges.",
+          "Global Database is for multi-Region reads, not I/O pricing."
+        ],
+        "distractor_summary": "Aurora I/O-Optimized prices I/O into storage.",
+        "docLinks": [
+          {
+            "title": "Amazon Aurora",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-io-optimized.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-264",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.4 Optimize storage and database costs",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Backup"
+        ],
+        "tags": [
+          "cold-storage",
+          "retention",
+          "skill-3-4-4"
+        ],
+        "question": "A company backs up large databases daily with AWS Backup and keeps backups for years, but rarely restores backups older than 30 days. Backup storage cost is high. Which AWS Backup feature should they use to reduce cost for old backups?",
+        "options": [
+          "Delete all backups after 30 days with no retention",
+          "Move backups to cold storage after a set period via a backup vault",
+          "Store backups in S3 Standard instead of AWS Backup",
+          "Increase the backup frequency to reduce storage"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Backup supports cold storage tiers; backups can transition to cold storage after a defined period to reduce cost for long-term retention.",
+        "distractor_rationales": [
+          "Deleting breaks the required retention.",
+          "",
+          "S3 Standard is not a managed backup with cataloging.",
+          "More frequent backups increase storage, not reduce it."
+        ],
+        "distractor_summary": "Transition old backups to cold storage.",
+        "docLinks": [
+          {
+            "title": "What is AWS Backup? - AWS Backup",
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-265",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "3. Cost-Optimized Architecture Design",
+        "domain_number": 3,
+        "subdomain": "3.4 Optimize storage and database costs",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "log-retention",
+          "cost-optimization",
+          "skill-3-4-5"
+        ],
+        "question": "A team ingests many application logs into CloudWatch Logs and storage cost grows because logs are kept indefinitely. Which two actions should they take to reduce log storage cost while keeping recent logs queryable?",
+        "options": [
+          "Keep logs forever and export them to S3 each month",
+          "Disable CloudWatch Logs entirely and use only S3",
+          "Set a log group retention period and filter to ingest only needed logs",
+          "Increase the log group storage with no retention limit"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Setting a retention period on log groups deletes old logs after a set time, and log filtering reduces ingested volume, lowering storage cost.",
+        "distractor_rationales": [
+          "Keeping and exporting does not reduce CloudWatch cost.",
+          "Disabling logs loses observability.",
+          "",
+          "No retention limit increases cost over time."
+        ],
+        "distractor_summary": "Retention plus filtering lowers log storage cost.",
+        "docLinks": [
+          {
+            "title": "Amazon CloudWatch Logs",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/working-with-log-groups.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
