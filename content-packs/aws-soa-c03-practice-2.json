@@ -2115,11 +2115,2121 @@
         "origin": "generated-practice",
         "reviewStatus": "draft",
         "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-251",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudWatch"
+        ],
+        "tags": [
+          "dashboards",
+          "cross-account"
+        ],
+        "question": "A team needs a single dashboard showing metrics from several accounts. Which CloudWatch feature enables this?",
+        "options": [
+          "CloudWatch cross-account dashboards, enabled by sharing accounts with a monitoring account.",
+          "A dashboard per account only.",
+          "A CloudTrail trail.",
+          "A metric filter."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Cross-account dashboards let a monitoring account display metrics from shared accounts in one view.",
+        "distractor_rationales": [
+          "",
+          "Per-account dashboards cannot show cross-account data.",
+          "A CloudTrail trail logs API calls, not metrics.",
+          "A metric filter emits a metric, not a dashboard."
+        ],
+        "distractor_summary": "Per-account cannot cross-show; CloudTrail logs APIs; filters emit metrics.",
+        "docLinks": [
+          {
+            "title": "Cross-account dashboards",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Cross-Account-Cross-Region.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-252",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudWatch"
+        ],
+        "tags": [
+          "container-insights",
+          "ecs"
+        ],
+        "question": "A team must collect and view ECS and EKS cluster metrics, logs, and performance at the container level. Which CloudWatch feature provides this?",
+        "options": [
+          "CloudTrail only.",
+          "CloudWatch Container Insights.",
+          "VPC Flow Logs.",
+          "AWS Config."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Container Insights collects metrics, logs, and performance for container workloads (ECS and EKS).",
+        "distractor_rationales": [
+          "CloudTrail logs API calls, not container metrics.",
+          "",
+          "Flow Logs show network traffic.",
+          "Config records configuration."
+        ],
+        "distractor_summary": "CloudTrail logs APIs; Flow Logs show traffic; Config records config.",
+        "docLinks": [
+          {
+            "title": "CloudWatch Container Insights",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-253",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon CloudWatch",
+          "Amazon EC2"
+        ],
+        "tags": [
+          "agent",
+          "metrics"
+        ],
+        "question": "The CloudWatch agent is installed on an EC2 instance but no custom metrics appear in CloudWatch. The instance has outbound access. What should the engineer verify first?",
+        "options": [
+          "That the instance has a public IP.",
+          "That CloudTrail is enabled.",
+          "That the agent's IAM role has cloudwatch:PutMetricData permission and the agent config defines the metrics to collect.",
+          "That VPC Flow Logs are on."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "The agent needs an instance role with PutMetricData permission and a config that specifies the metrics to publish.",
+        "distractor_rationales": [
+          "A public IP is not required for the agent to publish.",
+          "CloudTrail is unrelated to agent metrics.",
+          "",
+          "Flow Logs show traffic, not agent config."
+        ],
+        "distractor_summary": "Public IP is not required; CloudTrail is unrelated; Flow Logs show traffic.",
+        "docLinks": [
+          {
+            "title": "CloudWatch agent",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Agent-on-EC2-Instance-fleet.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-254",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudTrail"
+        ],
+        "tags": [
+          "audit",
+          "iam"
+        ],
+        "question": "A CloudOps team needs to audit which IAM user stopped an EC2 instance last week. Which log source provides this?",
+        "options": [
+          "CloudWatch Logs.",
+          "VPC Flow Logs.",
+          "AWS Config configuration items.",
+          "AWS CloudTrail management events."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudTrail management events record the API call including the IAM principal that called it.",
+        "distractor_rationales": [
+          "CloudWatch Logs hold application logs, not API caller info.",
+          "Flow Logs show traffic.",
+          "Config items show configuration, not the caller identity with timing like CloudTrail.",
+          ""
+        ],
+        "distractor_summary": "CloudWatch Logs are app logs; Flow Logs are traffic; Config shows config.",
+        "docLinks": [
+          {
+            "title": "CloudTrail concepts",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-255",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.3 Implement performance optimization strategies for compute, storage, and database resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "storage-lens",
+          "trends"
+        ],
+        "question": "A team wants organization-wide visibility into S3 storage trends, including bucket sizes and object counts. Which feature provides this?",
+        "options": [
+          "Amazon S3 Storage Lens.",
+          "CloudWatch S3 metrics only.",
+          "AWS Cost Explorer.",
+          "S3 server access logs."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "S3 Storage Lens aggregates storage usage and activity metrics across the organization into dashboards.",
+        "distractor_rationales": [
+          "",
+          "CloudWatch S3 metrics are per-bucket, not organization-wide trends.",
+          "Cost Explorer shows spend, not storage trends.",
+          "Access logs record requests, not aggregate trends."
+        ],
+        "distractor_summary": "CloudWatch is per-bucket; Cost Explorer is spend; access logs record requests.",
+        "docLinks": [
+          {
+            "title": "S3 Storage Lens",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-256",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.3 Implement performance optimization strategies for compute, storage, and database resources.",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "Amazon RDS"
+        ],
+        "tags": [
+          "read-replica",
+          "scaling"
+        ],
+        "question": "A read-heavy database is saturating the primary instance. Which approach scales read capacity without changing the primary?",
+        "options": [
+          "Increase the primary instance size only.",
+          "Add Amazon RDS read replicas and route read traffic to them.",
+          "Enable Multi-AZ.",
+          "Take more snapshots."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Read replicas offload read traffic to additional instances, scaling reads independently.",
+        "distractor_rationales": [
+          "Upsizing the primary is a one-time fix, not scaling.",
+          "",
+          "Multi-AZ provides HA, not read scaling.",
+          "Snapshots are backups, not read capacity."
+        ],
+        "distractor_summary": "Upsizing is one-time; Multi-AZ is HA; snapshots are backups.",
+        "docLinks": [
+          {
+            "title": "RDS read replicas",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-257",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon ECS",
+          "Application Auto Scaling"
+        ],
+        "tags": [
+          "target-tracking",
+          "ecs"
+        ],
+        "question": "An ECS service must scale Fargate tasks to keep average CPU near 60%. Which Application Auto Scaling configuration meets this?",
+        "options": [
+          "Manual scaling on a schedule.",
+          "A step policy with no metric.",
+          "A target tracking scaling policy on the ECS service targeting Average CPUUtilization at 60%.",
+          "An ALB connection limit."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Application Auto Scaling supports target tracking on ECS services using CloudWatch metrics like Average CPUUtilization.",
+        "distractor_rationales": [
+          "Manual scheduled scaling is not metric-driven.",
+          "A step policy needs thresholds and is less smooth.",
+          "",
+          "ALB connection limit is not an ECS scaling metric."
+        ],
+        "distractor_summary": "Manual is not metric-driven; step needs thresholds; ALB limit is not ECS.",
+        "docLinks": [
+          {
+            "title": "ECS service auto scaling",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-autoscaling.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-258",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon SQS",
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "backlog",
+          "scaling"
+        ],
+        "question": "An SQS-backed worker fleet under-provisions because scaling triggers only after the queue is large. The team wants to scale earlier on the rate of growth. Which approach improves responsiveness?",
+        "options": [
+          "Increase the cooldown to 300 seconds.",
+          "Disable scaling.",
+          "Scale on CPU utilization only.",
+          "Use a target tracking policy on the BacklogPerInstance metric, with a lower target."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "BacklogPerInstance (a custom metric via metric math) lets target tracking scale in proportion to per-worker backlog, improving responsiveness.",
+        "distractor_rationales": [
+          "A longer cooldown delays scaling further.",
+          "Disabling removes autoscaling.",
+          "CPU does not reflect queue backlog for worker services.",
+          ""
+        ],
+        "distractor_summary": "Longer cooldown delays; disabling removes; CPU misses queue backlog.",
+        "docLinks": [
+          {
+            "title": "Scaling based on Amazon SQS",
+            "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-259",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "tags": [
+          "health-checks",
+          "alb"
+        ],
+        "question": "Targets in an ALB target group keep flapping between healthy and unhealthy. Which setting should the engineer tune first?",
+        "options": [
+          "The health check interval, threshold, and path, ensuring the target responds reliably within the timeout.",
+          "The deregistration delay.",
+          "The idle timeout of the ALB.",
+          "The listener protocol."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Health check interval, healthy and unhealthy thresholds, path, and timeout govern how quickly and reliably a target's health is judged.",
+        "distractor_rationales": [
+          "",
+          "Deregistration delay governs draining on removal, not health checks.",
+          "The idle timeout is for connections, not health checks.",
+          "The listener protocol is separate from the health check config."
+        ],
+        "distractor_summary": "Deregistration is draining; idle timeout is connections; listener protocol is separate.",
+        "docLinks": [
+          {
+            "title": "ALB health checks",
+            "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-260",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon Route 53",
+          "Elastic Load Balancing"
+        ],
+        "tags": [
+          "failover",
+          "multi-region"
+        ],
+        "question": "A team wants a regional failure to route users to a standby Region automatically, running an ALB in each Region fronting EC2. Which design meets this?",
+        "options": [
+          "An ALB in one Region spanning both.",
+          "Route 53 health checks on each ALB endpoint with a failover routing policy, primary to the main Region and secondary to the standby.",
+          "A Network Load Balancer cross-Region.",
+          "Simple routing with one record."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Route 53 failover with health checks on each regional ALB moves traffic to the standby when the primary ALB fails its health check.",
+        "distractor_rationales": [
+          "An ALB is Regional, it cannot span Regions.",
+          "",
+          "An NLB cannot span Regions either.",
+          "Simple routing has no health-based failover."
+        ],
+        "distractor_summary": "ALB is Regional; NLB cannot span; simple has no failover.",
+        "docLinks": [
+          {
+            "title": "Route 53 failover routing",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-261",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.3 Implement backup and restore strategies.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Backup"
+        ],
+        "tags": [
+          "centralized",
+          "policy"
+        ],
+        "question": "A team must back up EC2, RDS, and EFS resources under one central policy with cross-account reporting. Which service centralizes this?",
+        "options": [
+          "Individual EBS snapshots per resource.",
+          "AMIs only.",
+          "AWS Backup with backup plans and an organization backup policy.",
+          "CloudTrail."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Backup centralizes backup plans across services and accounts with an organization policy.",
+        "distractor_rationales": [
+          "Per-resource snapshots are manual and not centralized.",
+          "AMIs back up EC2 only, not RDS or EFS.",
+          "",
+          "CloudTrail logs API calls, not backups."
+        ],
+        "distractor_summary": "Snapshots are manual; AMIs are EC2 only; CloudTrail logs APIs.",
+        "docLinks": [
+          {
+            "title": "AWS Backup",
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-262",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.3 Implement backup and restore strategies.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EFS"
+        ],
+        "tags": [
+          "lifecycle",
+          "ia"
+        ],
+        "question": "An EFS file system stores infrequently accessed files that bloat cost. Which feature moves them to a lower-cost tier automatically?",
+        "options": [
+          "An EBS snapshot.",
+          "An S3 lifecycle rule.",
+          "EFS encryption.",
+          "EFS Infrequent Access lifecycle management with a policy."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "EFS lifecycle management moves files not accessed for the configured days to the Infrequent Access tier.",
+        "distractor_rationales": [
+          "EBS snapshots are for EBS volumes, not EFS.",
+          "S3 lifecycle is for S3, not EFS.",
+          "Encryption secures data, it does not tier it.",
+          ""
+        ],
+        "distractor_summary": "EBS snapshots are for EBS; S3 lifecycle is for S3; encryption secures not tiers.",
+        "docLinks": [
+          {
+            "title": "EFS lifecycle management",
+            "url": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-263",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "cfn-guard",
+          "policy"
+        ],
+        "question": "Before deploying a CloudFormation template, a team wants to catch policy violations such as public S3 buckets in CI. Which tool checks templates against rules?",
+        "options": [
+          "cfn-lint or AWS CloudFormation Guard to validate templates against policy rules.",
+          "CloudFormation drift detection.",
+          "CloudTrail Insights.",
+          "AWS Config snapshots."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "cfn-lint and Guard validate templates against rules before deployment, shifting security left.",
+        "distractor_rationales": [
+          "",
+          "Drift detection runs after deployment.",
+          "CloudTrail Insights detects API anomalies, not template issues.",
+          "Config snapshots are post-deployment configuration."
+        ],
+        "distractor_summary": "Drift is post-deploy; CloudTrail Insights is API anomalies; Config is post-deploy.",
+        "docLinks": [
+          {
+            "title": "CloudFormation Guard",
+            "url": "https://docs.aws.amazon.com/cfn-guard/latest/userguide/what-is-guard.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-264",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "stacksets",
+          "delegated"
+        ],
+        "question": "A team must deploy stacks to accounts in an organization via CloudFormation StackSets, but the management account should not run the deployments. Which feature enables this securely?",
+        "options": [
+          "Run StackSets only from the management account with admin.",
+          "CloudFormation StackSets with delegated administration, granting a member account permission to manage stack set deployments.",
+          "Use nested stacks.",
+          "Disable StackSets."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "StackSets support delegated administration so a chosen member account can deploy to the organization without using the management account.",
+        "distractor_rationales": [
+          "Using the management account with admin is exactly what the team wants to avoid.",
+          "",
+          "Nested stacks do not deploy cross-account.",
+          "Disabling StackSets removes the capability."
+        ],
+        "distractor_summary": "Management account is what to avoid; nested is single-account; disabling removes capability.",
+        "docLinks": [
+          {
+            "title": "StackSets delegated administration",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-265",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "managed-instances",
+          "agent"
+        ],
+        "question": "An EC2 instance does not appear in Systems Manager Fleet Manager or Run Command targets. What must be true for SSM to manage it?",
+        "options": [
+          "The instance must have a public IP only.",
+          "CloudTrail must be enabled.",
+          "The instance must run the SSM Agent and have an instance profile with the AmazonSSMManagedInstanceCore policy, plus network access to SSM endpoints.",
+          "The instance must be in a VPC peered to the SSM account."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "SSM management requires the SSM Agent, an IAM instance profile with SSM permissions, and connectivity to SSM endpoints, directly or via VPC endpoints.",
+        "distractor_rationales": [
+          "A public IP is not required when VPC endpoints are used.",
+          "CloudTrail is unrelated to SSM management.",
+          "",
+          "No VPC peering to an SSM account is needed."
+        ],
+        "distractor_summary": "Public IP not required with endpoints; CloudTrail unrelated; no SSM peering needed.",
+        "docLinks": [
+          {
+            "title": "Systems Manager managed instances",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/managed_instances.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-266",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "automation",
+          "workflow"
+        ],
+        "question": "A team needs a multi-step workflow that patches, restarts, and verifies instances across a fleet, with state between steps. Which Systems Manager capability fits?",
+        "options": [
+          "Run Command as a single command.",
+          "Patch Manager alone.",
+          "Session Manager.",
+          "AWS Systems Manager Automation runbooks, which run multi-step workflows with state and approvals."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Automation runbooks run multi-step workflows with state, branching, and approvals across resources.",
+        "distractor_rationales": [
+          "Run Command runs a single document once with no multi-step state.",
+          "Patch Manager patches only, it does not orchestrate custom workflows.",
+          "Session Manager provides shell access.",
+          ""
+        ],
+        "distractor_summary": "Run Command is single-step; Patch Manager patches only; Session gives shell.",
+        "docLinks": [
+          {
+            "title": "Systems Manager Automation",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-267",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CodeDeploy",
+          "Amazon EC2"
+        ],
+        "tags": [
+          "blue-green",
+          "rollback"
+        ],
+        "question": "A team deploys an EC2 application with a new version that must replace the old one gradually while shifting traffic and rolling back on failure. Which service supports this?",
+        "options": [
+          "AWS CodeDeploy with a blue/green or in-place deployment for EC2, with deployment groups and rollback alarms.",
+          "Manually terminating instances.",
+          "An S3 lifecycle rule.",
+          "CloudFormation drift detection."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "CodeDeploy orchestrates EC2 deployments with traffic shifting, health checks, and automatic rollback on alarm.",
+        "distractor_rationales": [
+          "",
+          "Manual termination is not a controlled rollout.",
+          "An S3 lifecycle rule moves objects, not deployments.",
+          "Drift detection reports differences, not deployments."
+        ],
+        "distractor_summary": "Manual is not controlled; lifecycle moves objects; drift reports differences.",
+        "docLinks": [
+          {
+            "title": "CodeDeploy deployments",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-268",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation",
+          "AWS Config"
+        ],
+        "tags": [
+          "drift",
+          "config"
+        ],
+        "question": "Which AWS service can detect when a CloudFormation-managed resource is changed outside the stack and report it?",
+        "options": [
+          "Only CloudTrail.",
+          "Both CloudFormation drift detection and AWS Config; drift detection reports stack vs resource, Config records configuration changes over time.",
+          "Only CloudWatch Logs.",
+          "Only IAM."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudFormation drift detection reports template-vs-actual drift; AWS Config records configuration history and changes.",
+        "distractor_rationales": [
+          "CloudTrail logs the API call but does not report drift.",
+          "",
+          "CloudWatch Logs hold application logs, not configuration drift.",
+          "IAM does not track resource drift."
+        ],
+        "distractor_summary": "CloudTrail logs calls; CloudWatch Logs are app logs; IAM tracks not drift.",
+        "docLinks": [
+          {
+            "title": "CloudFormation drift",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-269",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "auto-remediation",
+          "rules"
+        ],
+        "question": "A team wants noncompliant resources remediated automatically when a Config rule finds a violation. Which feature should they enable?",
+        "options": [
+          "A CloudTrail trail.",
+          "A CloudWatch dashboard.",
+          "AWS Config automatic remediation using SSM Automation documents on rule noncompliance.",
+          "An IAM password policy."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Config can trigger SSM Automation remediation automatically when a rule evaluates noncompliant.",
+        "distractor_rationales": [
+          "A CloudTrail trail logs API calls, it does not remediate.",
+          "A dashboard displays, it does not remediate.",
+          "",
+          "An IAM password policy governs users, not resource remediation."
+        ],
+        "distractor_summary": "CloudTrail logs; dashboards display; IAM policy governs users.",
+        "docLinks": [
+          {
+            "title": "Config remediation",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-270",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon GuardDuty"
+        ],
+        "tags": [
+          "organizations",
+          "auto-enable"
+        ],
+        "question": "An organization wants threat detection across all accounts with minimal setup. Which approach uses the management account to enable GuardDuty everywhere?",
+        "options": [
+          "Enable GuardDuty manually in each account.",
+          "Use CloudTrail only.",
+          "Use AWS Config only.",
+          "Designate a delegated administrator and enable auto-enable for member accounts in AWS Organizations."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A delegated GuardDuty administrator with auto-enable covers all member accounts, including new ones, centrally.",
+        "distractor_rationales": [
+          "Manual enablement does not cover new accounts and is error-prone.",
+          "CloudTrail logs API calls, not threats.",
+          "Config records configuration, not threats.",
+          ""
+        ],
+        "distractor_summary": "Manual does not scale; CloudTrail logs APIs; Config records config.",
+        "docLinks": [
+          {
+            "title": "GuardDuty organizations",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-271",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "versioning",
+          "mfa-delete"
+        ],
+        "question": "A team must protect an S3 bucket from accidental or malicious deletion of objects. Which two features together provide this?",
+        "options": [
+          "S3 versioning to keep object versions and MFA delete to require a second factor for deleting versions or the bucket.",
+          "Versioning alone without MFA delete.",
+          "A bucket policy only.",
+          "S3 lifecycle rules."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Versioning retains prior versions; MFA delete requires MFA to delete versions or the bucket, preventing accidental or malicious deletes.",
+        "distractor_rationales": [
+          "",
+          "Versioning alone still allows deleting versions without MFA.",
+          "A bucket policy can be changed by an admin.",
+          "Lifecycle moves objects, it does not protect against deletion."
+        ],
+        "distractor_summary": "Versioning alone lacks MFA; bucket policy is changeable; lifecycle moves objects.",
+        "docLinks": [
+          {
+            "title": "S3 versioning",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-272",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "service-linked-roles",
+          "delegation"
+        ],
+        "question": "Which IAM feature lets a service perform actions on your behalf without you manually managing the role's permissions, scoped to that service?",
+        "options": [
+          "An IAM user with admin access.",
+          "AWS service-linked roles, which are predefined and trusted by a specific service.",
+          "A resource-based policy.",
+          "An IAM group."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Service-linked roles are predefined by a service and scoped to its needs, simplifying delegation and auditing.",
+        "distractor_rationales": [
+          "An IAM user with admin access is over-broad and not service-scoped.",
+          "",
+          "A resource-based policy is on a resource, not a service delegation.",
+          "An IAM group is for users, not service delegation."
+        ],
+        "distractor_summary": "Admin user is over-broad; resource policy is on a resource; group is for users.",
+        "docLinks": [
+          {
+            "title": "AWS service-linked roles",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-273",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.1 Implement and optimize networking features and connectivity.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Direct Connect"
+        ],
+        "tags": [
+          "hybrid",
+          "connectivity"
+        ],
+        "question": "A company needs a private, consistent, low-latency connection from an on-premises data center to AWS. Which option fits best?",
+        "options": [
+          "A Site-to-Site VPN over the internet.",
+          "An internet gateway.",
+          "AWS Direct Connect.",
+          "VPC peering."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Direct Connect provides a private, dedicated connection with consistent bandwidth and lower latency than VPN over the internet.",
+        "distractor_rationales": [
+          "A VPN uses the internet with variable latency.",
+          "An internet gateway is for VPC internet access, not private hybrid connectivity.",
+          "",
+          "VPC peering connects VPCs, not on-premises."
+        ],
+        "distractor_summary": "VPN uses internet; IGW is VPC internet; peering is VPC-to-VPC.",
+        "docLinks": [
+          {
+            "title": "AWS Direct Connect",
+            "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/concepts.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-274",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.2 Configure domains, DNS services, and content delivery.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudFront"
+        ],
+        "tags": [
+          "origin-groups",
+          "failover"
+        ],
+        "question": "A team serves content from two S3 origins and wants CloudFront to fail over to the secondary if the primary is unhealthy. Which feature configures this?",
+        "options": [
+          "A single origin.",
+          "A Lambda@Edge function.",
+          "A cache behavior with no origin group.",
+          "CloudFront origin groups with a primary and secondary origin and failover criteria."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Origin groups pair origins and fail over to the secondary when the primary fails the configured criteria.",
+        "distractor_rationales": [
+          "A single origin cannot fail over.",
+          "Lambda@Edge runs at the edge, it does not configure origin failover.",
+          "A cache behavior needs an origin or group to fail over.",
+          ""
+        ],
+        "distractor_summary": "Single origin cannot fail over; Lambda@Edge runs at edge; cache behavior needs a group.",
+        "docLinks": [
+          {
+            "title": "CloudFront origin groups",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-275",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.3 Troubleshoot network connectivity issues.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon VPC",
+          "AWS Transit Gateway"
+        ],
+        "tags": [
+          "asymmetric-routing",
+          "nat"
+        ],
+        "question": "A VPC has two NAT Gateways in different AZs and a transit gateway. Some return traffic arrives from a peered VPC via the transit gateway but egresses through the other AZ's NAT, causing sessions to drop. What causes this and how is it fixed?",
+        "options": [
+          "DNS misconfiguration.",
+          "The NAT Gateway is down.",
+          "Asymmetric routing through different egress paths; the fix is to make route tables send return traffic for those flows through the same path, or use a symmetric design.",
+          "An IAM policy issue."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Asymmetric routing occurs when outbound and return traffic take different paths, breaking stateful firewalls and sessions; symmetric routing resolves it.",
+        "distractor_rationales": [
+          "DNS misconfiguration affects name resolution, not path asymmetry.",
+          "If a NAT were down, all traffic through it would fail, not intermittent sessions.",
+          "",
+          "IAM does not affect network paths."
+        ],
+        "distractor_summary": "DNS affects names; a NAT outage fails all its traffic; IAM is unrelated to paths.",
+        "docLinks": [
+          {
+            "title": "VPC route tables",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-276",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch"
+        ],
+        "tags": [
+          "container-insights",
+          "eks"
+        ],
+        "question": "A team running EKS wants curated metrics and dashboards for pods and clusters. Which CloudWatch feature collects these automatically with an add-on?",
+        "options": [
+          "CloudWatch Container Insights with the CloudWatch observability add-on for EKS.",
+          "CloudTrail only.",
+          "VPC Flow Logs.",
+          "AWS Config."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Container Insights, via the CloudWatch observability add-on for EKS, collects curated pod and cluster metrics.",
+        "distractor_rationales": [
+          "",
+          "CloudTrail logs API calls, not container metrics.",
+          "Flow Logs show traffic.",
+          "Config records configuration."
+        ],
+        "distractor_summary": "CloudTrail logs APIs; Flow Logs show traffic; Config records config.",
+        "docLinks": [
+          {
+            "title": "Container Insights for EKS",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-metrics-EKS.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-277",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "retention",
+          "log-group"
+        ],
+        "question": "A CloudWatch log group is growing without bound. Which setting controls how long logs are kept before deletion?",
+        "options": [
+          "A metric filter.",
+          "The log group's retention policy.",
+          "A CloudTrail trail.",
+          "An S3 lifecycle rule."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "A log group retention policy deletes log events older than the configured period.",
+        "distractor_rationales": [
+          "A metric filter emits metrics, it does not delete logs.",
+          "",
+          "A CloudTrail trail is a separate logging mechanism.",
+          "An S3 lifecycle rule is for S3, not CloudWatch Logs."
+        ],
+        "distractor_summary": "Metric filter emits metrics; CloudTrail is separate; lifecycle is for S3.",
+        "docLinks": [
+          {
+            "title": "CloudWatch Logs retention",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-278",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudTrail"
+        ],
+        "tags": [
+          "insights",
+          "anomaly"
+        ],
+        "question": "Which CloudTrail feature automatically flags unusual or anomalous API activity for investigation?",
+        "options": [
+          "CloudTrail log file validation.",
+          "CloudWatch metric math.",
+          "CloudTrail Insights.",
+          "AWS Config rules."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "CloudTrail Insights analyzes management events and flags anomalous write API activity.",
+        "distractor_rationales": [
+          "Log file validation checks integrity, not anomalies.",
+          "Metric math combines metrics, not API anomalies.",
+          "",
+          "Config rules evaluate configuration, not API anomalies."
+        ],
+        "distractor_summary": "Validation checks integrity; metric math combines metrics; Config evaluates config.",
+        "docLinks": [
+          {
+            "title": "CloudTrail Insights",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-279",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CloudTrail",
+          "AWS Lambda"
+        ],
+        "tags": [
+          "root-cause",
+          "logs"
+        ],
+        "question": "An auto-remediation Lambda stopped firing after a role was changed. The engineer must identify the cause using AWS logs. Which combination reveals the IAM change and the stopped invocations?",
+        "options": [
+          "Only CloudWatch CPU metrics.",
+          "Only VPC Flow Logs.",
+          "Only an S3 access log.",
+          "CloudTrail management events to find the role policy change, and CloudWatch Logs and EventBridge metrics to confirm the Lambda stopped being invoked."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudTrail records the IAM policy change; CloudWatch Logs and EventBridge invocation metrics show when the Lambda stopped firing, pinpointing the root cause.",
+        "distractor_rationales": [
+          "CPU metrics do not reveal IAM changes or Lambda invocations.",
+          "Flow Logs show traffic, not IAM or Lambda invocations.",
+          "S3 access logs record S3 requests, not IAM changes.",
+          ""
+        ],
+        "distractor_summary": "CPU misses IAM and invocations; Flow Logs show traffic; S3 logs record S3 requests.",
+        "docLinks": [
+          {
+            "title": "CloudTrail concepts",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-280",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.3 Implement performance optimization strategies for compute, storage, and database resources.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon ElastiCache"
+        ],
+        "tags": [
+          "cache",
+          "offload"
+        ],
+        "question": "A database is overloaded by repetitive read queries. Which AWS service caches results to reduce DB load?",
+        "options": [
+          "Amazon ElastiCache (Redis or Memcached).",
+          "Amazon RDS Proxy only.",
+          "AWS Config.",
+          "CloudWatch Logs."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "ElastiCache caches frequent reads in memory, reducing load on the database.",
+        "distractor_rationales": [
+          "",
+          "RDS Proxy pools connections, it does not cache query results.",
+          "Config records configuration, not caching.",
+          "CloudWatch Logs hold logs, not cached data."
+        ],
+        "distractor_summary": "RDS Proxy pools connections; Config records config; Logs hold logs.",
+        "docLinks": [
+          {
+            "title": "Amazon ElastiCache",
+            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-281",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "launch-template",
+          "versions"
+        ],
+        "question": "An Auto Scaling group needs the latest launch configuration features, including versioning and multiple instance type support. Which should the team use?",
+        "options": [
+          "Launch configurations, which are legacy and cannot be modified.",
+          "Launch templates, which support versioning, multiple instance types, and mixed-instance fleets.",
+          "User data only.",
+          "An AMI only."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Launch templates are the recommended replacement for launch configurations, supporting versioning, mixed fleets, and more.",
+        "distractor_rationales": [
+          "Launch configurations are legacy and cannot be edited after creation.",
+          "",
+          "User data alone is not a launch specification.",
+          "An AMI is one part of a launch template, not the whole."
+        ],
+        "distractor_summary": "Configurations are legacy; user data is one part; an AMI is one part.",
+        "docLinks": [
+          {
+            "title": "Launch templates",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-282",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon ECS",
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "capacity-provider",
+          "spot"
+        ],
+        "question": "An ECS cluster mixes on-demand and Spot capacity for cost savings and must rebalance when Spot is reclaimed. Which mechanism handles this automatically?",
+        "options": [
+          "Manual termination of Spot instances.",
+          "A single on-demand instance.",
+          "An ECS capacity provider with managed termination and instance warm-up, attached to an Auto Scaling group with Spot.",
+          "A CloudWatch alarm only."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Capacity providers manage scaling and rebalance tasks when Spot instances are reclaimed, preserving desired capacity.",
+        "distractor_rationales": [
+          "Manual termination is not automatic rebalancing.",
+          "A single instance is not a fleet.",
+          "",
+          "An alarm alerts, it does not rebalance tasks."
+        ],
+        "distractor_summary": "Manual is not auto; single is not a fleet; alarm alerts not rebalances.",
+        "docLinks": [
+          {
+            "title": "ECS capacity providers",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-capacity-providers.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-283",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon RDS"
+        ],
+        "tags": [
+          "proxy",
+          "pooling"
+        ],
+        "question": "A serverless application opens many short-lived database connections, exhausting the RDS instance. Which feature pools and reuses connections?",
+        "options": [
+          "ElastiCache.",
+          "A read replica.",
+          "Multi-AZ.",
+          "Amazon RDS Proxy."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "RDS Proxy pools database connections, reducing connection overhead and failover impact.",
+        "distractor_rationales": [
+          "ElastiCache caches data, it does not pool DB connections.",
+          "A read replica scales reads, it does not pool connections.",
+          "Multi-AZ provides HA, not connection pooling.",
+          ""
+        ],
+        "distractor_summary": "ElastiCache caches; read replicas scale reads; Multi-AZ is HA.",
+        "docLinks": [
+          {
+            "title": "RDS Proxy",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-284",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "crr",
+          "replication"
+        ],
+        "question": "A team must keep copies of S3 objects in another Region for disaster recovery. Which feature replicates objects automatically?",
+        "options": [
+          "S3 Cross-Region Replication, enabled with versioning on both buckets.",
+          "An EBS snapshot.",
+          "A lifecycle rule.",
+          "An S3 access log."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Cross-Region Replication automatically copies new objects to a destination bucket in another Region.",
+        "distractor_rationales": [
+          "",
+          "EBS snapshots are for EBS, not S3 objects.",
+          "A lifecycle rule moves objects within or out of a bucket, not cross-Region replication.",
+          "An access log records requests, it does not replicate."
+        ],
+        "distractor_summary": "EBS is for EBS; lifecycle moves within; access logs record requests.",
+        "docLinks": [
+          {
+            "title": "S3 replication",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-285",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.3 Implement backup and restore strategies.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon Aurora"
+        ],
+        "tags": [
+          "backtrack",
+          "undo"
+        ],
+        "question": "A team uses Aurora and wants to undo a recent change to the database without restoring a snapshot, within seconds. Which feature supports this?",
+        "options": [
+          "Restoring from a manual snapshot.",
+          "Aurora Backtrack, which rewinds the cluster to a prior point in time without a restore from snapshot.",
+          "Rebooting the writer.",
+          "Creating a read replica."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Aurora Backtrack rewinds a cluster to a prior time quickly using the distributed storage log, without a snapshot restore.",
+        "distractor_rationales": [
+          "A snapshot restore is slower and creates a new cluster.",
+          "",
+          "Rebooting does not undo data changes.",
+          "A read replica does not undo writes."
+        ],
+        "distractor_summary": "Snapshot restore is slow; reboot does not undo data; replica does not undo writes.",
+        "docLinks": [
+          {
+            "title": "Aurora Backtrack",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-286",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "change-sets",
+          "preview"
+        ],
+        "question": "Before applying a CloudFormation stack update, a team wants to preview the resources that will change. Which feature shows this?",
+        "options": [
+          "Drift detection.",
+          "A custom resource.",
+          "A CloudFormation change set.",
+          "A deletion policy."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "A change set previews the changes CloudFormation will make before you execute them.",
+        "distractor_rationales": [
+          "Drift detection reports template-vs-actual after deploy.",
+          "A custom resource provisions unsupported resources.",
+          "",
+          "A deletion policy governs resource behavior on stack deletion."
+        ],
+        "distractor_summary": "Drift is post-deploy; custom resources provision; deletion policy is for deletion.",
+        "docLinks": [
+          {
+            "title": "CloudFormation change sets",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-287",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "dependson",
+          "ordering"
+        ],
+        "question": "A CloudFormation stack creates a VPC in nested stack A and then subnets in nested stack B that depend on A's outputs. Stack B sometimes starts before A finishes. Which feature ensures the correct order?",
+        "options": [
+          "Removing the dependency.",
+          "A DeletionPolicy of Retain.",
+          "A CreationPolicy on A only.",
+          "A DependsOn on stack B referencing stack A, or Outputs from A passed as Parameters to B, so B waits for A."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "DependsOn or passing A's outputs as B's parameters makes CloudFormation wait for A to complete before B.",
+        "distractor_rationales": [
+          "Removing the dependency allows the race condition.",
+          "A DeletionPolicy governs deletion, not creation order.",
+          "A CreationPolicy waits for signals within A, it does not order B after A.",
+          ""
+        ],
+        "distractor_summary": "Removing allows the race; DeletionPolicy is for deletion; CreationPolicy signals within A.",
+        "docLinks": [
+          {
+            "title": "CloudFormation DependsOn",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-288",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "session-manager",
+          "audit"
+        ],
+        "question": "A team must grant engineers shell access to EC2 instances and log all sessions for audit. Which feature supports this without SSH?",
+        "options": [
+          "AWS Systems Manager Session Manager with session logging to S3 or CloudWatch Logs.",
+          "SSH with shared keys.",
+          "A bastion host.",
+          "An internet gateway."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Session Manager provides shell access through SSM with optional session logging to S3 or CloudWatch Logs.",
+        "distractor_rationales": [
+          "",
+          "SSH with shared keys is insecure and not logged centrally.",
+          "A bastion host requires open SSH.",
+          "An internet gateway is for internet access, not shell sessions."
+        ],
+        "distractor_summary": "SSH keys are insecure; bastion needs open SSH; IGW is internet access.",
+        "docLinks": [
+          {
+            "title": "Session Manager logging",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-289",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "patch-manager",
+          "hybrid"
+        ],
+        "question": "A team must patch on-premises servers and EC2 instances with the same approved baseline. Which Systems Manager capability supports hybrid fleets?",
+        "options": [
+          "Run Command only.",
+          "AWS Systems Manager Patch Manager, which manages both EC2 and on-premises managed instances.",
+          "Inventory Manager only.",
+          "AWS Config rules."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Patch Manager applies patch baselines to hybrid fleets of managed instances, including on-premises servers.",
+        "distractor_rationales": [
+          "Run Command runs ad hoc commands, it does not enforce baselines.",
+          "",
+          "Inventory Manager collects data, it does not patch.",
+          "Config rules evaluate configuration, not patching."
+        ],
+        "distractor_summary": "Run Command is ad hoc; Inventory collects; Config evaluates config.",
+        "docLinks": [
+          {
+            "title": "Systems Manager Patch Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-290",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS Systems Manager",
+          "Amazon EC2"
+        ],
+        "tags": [
+          "golden-ami",
+          "pipeline"
+        ],
+        "question": "A team must keep a hardened golden AMI updated monthly, scanning it and distributing it to all accounts. Which automated pipeline meets this?",
+        "options": [
+          "Manual AMI creation each month.",
+          "A single CloudFormation stack.",
+          "An SSM Automation runbook that builds an instance from a base AMI, patches it, runs scans, creates a new AMI, and shares it to target accounts on a schedule.",
+          "An S3 lifecycle rule."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "SSM Automation can orchestrate the full golden-AMI pipeline of build, patch, scan, create, and share on a schedule.",
+        "distractor_rationales": [
+          "Manual creation is error-prone and not scheduled.",
+          "A CloudFormation stack describes resources, not a build pipeline.",
+          "",
+          "An S3 lifecycle rule moves objects, not AMIs."
+        ],
+        "distractor_summary": "Manual is error-prone; CFN describes resources; lifecycle moves objects.",
+        "docLinks": [
+          {
+            "title": "Systems Manager Automation",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-291",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "scp",
+          "requested-region"
+        ],
+        "question": "A CloudOps team wants to prevent any account in the organization from launching instances in unsupported Regions. Which mechanism enforces this org-wide?",
+        "options": [
+          "An IAM policy per user.",
+          "A bucket policy.",
+          "A CloudWatch alarm.",
+          "A service control policy (SCP) denying ec2:RunInstances in those Regions via the aws:RequestedRegion condition."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "An SCP with a Deny using aws:RequestedRegion prevents launches in specified Regions across all accounts.",
+        "distractor_rationales": [
+          "IAM user policies are per-user and not org-wide.",
+          "A bucket policy applies to a bucket, not EC2 launches.",
+          "An alarm monitors, it does not prevent.",
+          ""
+        ],
+        "distractor_summary": "IAM policies are per-user; bucket policy is for a bucket; alarms monitor.",
+        "docLinks": [
+          {
+            "title": "Service control policies",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-292",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "password-policy",
+          "rotation"
+        ],
+        "question": "A team must enforce minimum password length and rotation for IAM users. Where is this configured?",
+        "options": [
+          "In the account IAM password policy.",
+          "In an S3 bucket policy.",
+          "In a CloudTrail trail.",
+          "In a Route 53 record."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "The account IAM password policy enforces password rules for IAM users.",
+        "distractor_rationales": [
+          "",
+          "A bucket policy governs S3 access, not passwords.",
+          "A CloudTrail trail logs API calls, not passwords.",
+          "A Route 53 record is DNS, not passwords."
+        ],
+        "distractor_summary": "Bucket policy is S3; CloudTrail logs APIs; Route 53 is DNS.",
+        "docLinks": [
+          {
+            "title": "IAM password policy",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-293",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "AWS Secrets Manager"
+        ],
+        "tags": [
+          "multi-region",
+          "replica"
+        ],
+        "question": "An application in two Regions needs the same secret available in both for failover. Which Secrets Manager feature meets this?",
+        "options": [
+          "Copy the secret manually each rotation.",
+          "Secrets Manager multi-Region secrets with replica secrets in the secondary Region.",
+          "Store it in Parameter Store in one Region only.",
+          "Use an S3 bucket."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Secrets Manager supports multi-Region secrets that replicate to other Regions and stay in sync across rotations.",
+        "distractor_rationales": [
+          "Manual copies break on rotation.",
+          "",
+          "A single-Region parameter is not available in the other Region.",
+          "An S3 bucket is not a secret store with rotation."
+        ],
+        "distractor_summary": "Manual copies break; single-Region lacks failover; S3 is not a secret store.",
+        "docLinks": [
+          {
+            "title": "Secrets Manager multi-Region",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create-manage-multi-region-secrets.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-294",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS KMS"
+        ],
+        "tags": [
+          "generatedatakey",
+          "envelope"
+        ],
+        "question": "An application must encrypt large files locally before uploading. Which KMS operation generates a data key for envelope encryption without sending file contents to KMS?",
+        "options": [
+          "Encrypt, which encrypts small data directly.",
+          "Decrypt on the file.",
+          "GenerateDataKey, which returns a plaintext data key and a copy encrypted under a CMK.",
+          "GenerateRandom only."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "GenerateDataKey returns a plaintext data key and its encrypted copy; the app encrypts the file with the data key and stores the encrypted key.",
+        "distractor_rationales": [
+          "Encrypt is for small data, not large files via envelope encryption.",
+          "Decrypt reverses encryption, it does not generate keys.",
+          "",
+          "GenerateRandom returns random bytes, not a data key tied to a CMK."
+        ],
+        "distractor_summary": "Encrypt is for small data; Decrypt reverses; GenerateRandom is not a CMK-bound key.",
+        "docLinks": [
+          {
+            "title": "KMS envelope encryption",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#enveloping"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-295",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.1 Implement and optimize networking features and connectivity.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "endpoint-policy",
+          "access"
+        ],
+        "question": "A team wants to restrict which principals can use a VPC interface endpoint to access a service. Which feature controls access to the endpoint?",
+        "options": [
+          "A bucket policy on an S3 bucket.",
+          "An EC2 security group only.",
+          "A Route 53 record.",
+          "A VPC endpoint policy attached to the endpoint."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A VPC endpoint policy controls which principals and resources can use the endpoint to access the service.",
+        "distractor_rationales": [
+          "A bucket policy is for S3, not a VPC endpoint.",
+          "A security group controls network access, not endpoint permissions.",
+          "A Route 53 record is DNS, not endpoint access.",
+          ""
+        ],
+        "distractor_summary": "Bucket policy is S3; security groups are network; Route 53 is DNS.",
+        "docLinks": [
+          {
+            "title": "VPC endpoint policies",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoint-policies.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-296",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.1 Implement and optimize networking features and connectivity.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "security-group",
+          "peered"
+        ],
+        "question": "A security group must allow inbound traffic from a peered VPC's CIDR. Which reference should the rule use?",
+        "options": [
+          "The peered VPC's CIDR block, or a prefix list, as the source.",
+          "The local VPC's CIDR.",
+          "An internet gateway.",
+          "0.0.0.0/0."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Security group rules can reference a peered VPC's CIDR or a managed prefix list as the source.",
+        "distractor_rationales": [
+          "",
+          "The local CIDR would allow local traffic, not the peer.",
+          "An internet gateway is not a source reference.",
+          "0.0.0.0/0 allows everyone, not the peer."
+        ],
+        "distractor_summary": "Local CIDR allows local; IGW is not a source; 0.0.0.0/0 allows all.",
+        "docLinks": [
+          {
+            "title": "VPC security groups",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-297",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.2 Configure domains, DNS services, and content delivery.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "resolver",
+          "hybrid-dns"
+        ],
+        "question": "On-premises servers must resolve AWS private hosted zone names, and VPC instances must resolve on-premises names. Which feature enables bidirectional DNS resolution?",
+        "options": [
+          "A public hosted zone only.",
+          "Route 53 Resolver inbound and outbound endpoints with forwarding rules.",
+          "An internet gateway.",
+          "A VPC peering connection."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Resolver inbound endpoints let on-premises forward to AWS, and outbound endpoints with rules forward AWS queries to on-premises DNS.",
+        "distractor_rationales": [
+          "A public hosted zone is for public names, not private hybrid DNS.",
+          "",
+          "An internet gateway is for internet, not DNS resolution between networks.",
+          "VPC peering connects VPCs, not DNS with on-premises."
+        ],
+        "distractor_summary": "Public zone is public; IGW is internet; peering is VPC-to-VPC.",
+        "docLinks": [
+          {
+            "title": "Route 53 Resolver",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-298",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.2 Configure domains, DNS services, and content delivery.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudFront"
+        ],
+        "tags": [
+          "signed-urls",
+          "private"
+        ],
+        "question": "A team must restrict access to premium video content so only paying customers can stream it through CloudFront. Which feature should they use?",
+        "options": [
+          "CloudFront signed URLs or signed cookies with a trusted key group.",
+          "A public S3 bucket.",
+          "An ALB security group.",
+          "A Route 53 simple record."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Signed URLs or cookies grant time-limited access to CloudFront content for authorized users.",
+        "distractor_rationales": [
+          "",
+          "A public S3 bucket exposes content to everyone.",
+          "An ALB security group controls network access, not content authorization.",
+          "A simple DNS record does not authorize content."
+        ],
+        "distractor_summary": "Public bucket exposes content; ALB SG is network; simple record is DNS.",
+        "docLinks": [
+          {
+            "title": "CloudFront private content",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-299",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.3 Troubleshoot network connectivity issues.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "flow-logs",
+          "connectivity"
+        ],
+        "question": "A security engineer must determine which security group rule is blocking traffic between two instances. Which data source shows accepted and rejected packets?",
+        "options": [
+          "CloudTrail only.",
+          "VPC Flow Logs, which record accepted and rejected traffic.",
+          "AWS Config snapshots.",
+          "IAM policies."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "VPC Flow Logs capture whether traffic was accepted or rejected, helping identify the blocking rule.",
+        "distractor_rationales": [
+          "CloudTrail logs API calls, not packet acceptance.",
+          "",
+          "Config snapshots record configuration, not traffic.",
+          "IAM policies control API access, not packet flow."
+        ],
+        "distractor_summary": "CloudTrail logs APIs; Config records config; IAM is API access.",
+        "docLinks": [
+          {
+            "title": "VPC Flow Logs",
+            "url": "https://docs.aws.amazon.com/vpc/latest/flow-logs/flow-logs.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-300",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.3 Troubleshoot network connectivity issues.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "nat-gateway",
+          "port-exhaustion"
+        ],
+        "question": "Instances behind a NAT Gateway see intermittent connection failures to external services during traffic spikes, despite sufficient bandwidth. What is the likely cause and mitigation?",
+        "options": [
+          "Insufficient bandwidth only.",
+          "A DNS issue.",
+          "SNAT port exhaustion on the NAT Gateway; mitigate by distributing outbound traffic across multiple NAT Gateways or using connection pooling.",
+          "An IAM policy."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Each NAT Gateway has limited concurrent connections to a single destination; high spikes cause SNAT port exhaustion, fixed by spreading traffic or pooling.",
+        "distractor_rationales": [
+          "Bandwidth is typically sufficient; the limit is concurrent connections to one destination.",
+          "DNS would cause name resolution failures, not intermittent connection failures.",
+          "",
+          "IAM does not affect network connections."
+        ],
+        "distractor_summary": "Bandwidth is usually fine; DNS affects names; IAM is unrelated.",
+        "docLinks": [
+          {
+            "title": "NAT Gateways",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
       }
     ]
   },
   "checksum": {
     "alg": "SHA-256",
-    "value": "f5afaba272389c5874a311d961ccefb800577315d8022b418889959b649fdb22"
+    "value": "6ff324fb00a52be3f308e0cb4b8d64506b072b64cab4a84038a0260cdf7527e3"
   }
 }
