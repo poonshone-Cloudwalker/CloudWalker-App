@@ -7,7 +7,7 @@
   "minAppSchema": 1,
   "checksum": {
     "alg": "SHA-256",
-    "value": "63158050c6e52ade3f82219a603a4dacc9cb53c6b287de36a54931b0068f04b0"
+    "value": "80547e4e7de9b14f5a8559c766868939b76227bad9225d516b5d7f05d8e11fad"
   },
   "content": {
     "exams": [
@@ -3576,6 +3576,892 @@
           {
             "title": "What is AWS Resilience Hub? - AWS Resilience Hub",
             "url": "https://docs.aws.amazon.com/resilience-hub/latest/userguide/what-is.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-281",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.1 Design infrastructure as code",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS SAM",
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "sam",
+          "serverless",
+          "skill-5-1-1"
+        ],
+        "question": "A team builds serverless APIs with API Gateway and Lambda and wants to define them in a single template with simplified syntax for serverless resources, deployable through CloudFormation. Which AWS service should they use?",
+        "options": [
+          "AWS SAM (Serverless Application Model)",
+          "AWS CloudFormation raw templates only",
+          "AWS CDK in Python",
+          "AWS Elastic Beanstalk for web apps"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS SAM extends CloudFormation with simplified syntax for serverless resources like API Gateway and Lambda, deployed as CloudFormation stacks.",
+        "distractor_rationales": [
+          "",
+          "Raw CloudFormation is verbose for serverless resources.",
+          "CDK is general infrastructure as code, not serverless-specific syntax.",
+          "Elastic Beanstalk is for web apps, not serverless SAM."
+        ],
+        "distractor_summary": "AWS SAM simplifies serverless CloudFormation.",
+        "docLinks": [
+          {
+            "title": "What is the AWS Serverless Application Model (AWS SAM)? - AWS Serverless Application Model",
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-282",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.1 Design infrastructure as code",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CDK"
+        ],
+        "tags": [
+          "cdk-aspects",
+          "policy-as-code",
+          "skill-5-1-2"
+        ],
+        "question": "An AWS CDK team wants to enforce that every S3 bucket in their app has versioning enabled, by inspecting and modifying the construct tree automatically during synthesis. Which CDK feature should they use?",
+        "options": [
+          "CDK context variables for runtime values",
+          "CDK aspects to modify the construct tree",
+          "CDK tags applied to constructs",
+          "CDK bootstrapping of the environment"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CDK aspects visit every construct in the tree during synthesis and can modify resources, enabling policy enforcement like requiring bucket versioning.",
+        "distractor_rationales": [
+          "Context variables pass runtime values, they do not modify constructs.",
+          "",
+          "Tags label resources, they do not enforce policy.",
+          "Bootstrapping prepares the environment, it does not enforce policy."
+        ],
+        "distractor_summary": "CDK aspects enforce policy across the construct tree.",
+        "docLinks": [
+          {
+            "title": "Aspects and the AWS CDK - AWS Cloud Development Kit (AWS CDK) v2",
+            "url": "https://docs.aws.amazon.com/cdk/v2/guide/aspects.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-283",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.1 Design infrastructure as code",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "parameter-store",
+          "securestring",
+          "skill-5-1-3"
+        ],
+        "question": "An application needs a configuration value that changes per environment and must be encrypted at rest, retrieved at runtime without hardcoding it in the template. Which AWS service should they use to store it?",
+        "options": [
+          "Amazon S3 for a config file",
+          "AWS Secrets Manager for credentials",
+          "Parameter Store SecureString for config",
+          "An environment variable in the AMI"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Systems Manager Parameter Store SecureString stores encrypted configuration values retrieved at runtime, with KMS encryption.",
+        "distractor_rationales": [
+          "S3 is not encrypted parameter access.",
+          "Secrets Manager is for secrets with rotation, not general config.",
+          "",
+          "An AMI environment variable is baked into the image."
+        ],
+        "distractor_summary": "Parameter Store SecureString encrypts runtime config.",
+        "docLinks": [
+          {
+            "title": "AWS Systems Manager Parameter Store - AWS Systems Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-284",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.1 Design infrastructure as code",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "stacksets",
+          "multi-region",
+          "skill-5-1-4"
+        ],
+        "question": "A company must deploy the same CloudFormation stack to selected accounts across multiple Regions from a central administrator account, applying the same template everywhere with a single operation. Which CloudFormation feature should they use?",
+        "options": [
+          "CloudFormation nested stacks in each account",
+          "CloudFormation change sets per Region",
+          "CloudFormation drift detection",
+          "CloudFormation StackSets cross-account and multi-Region"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudFormation StackSets deploy a single template to multiple accounts and Regions from one administrator account in a single operation.",
+        "distractor_rationales": [
+          "Nested stacks are within one stack, not multi-account.",
+          "Change sets preview changes, they do not deploy across accounts.",
+          "Drift detection checks divergence, it does not deploy.",
+          ""
+        ],
+        "distractor_summary": "StackSets deploy one template across accounts and Regions.",
+        "docLinks": [
+          {
+            "title": "Managing stacks across accounts and Regions with StackSets - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-285",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.1 Design infrastructure as code",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "modules",
+          "reusable-templates",
+          "skill-5-1-1"
+        ],
+        "question": "A team wants to package a reusable, versioned set of CloudFormation resources that other teams can include in their templates with controlled inputs and outputs. Which CloudFormation feature should they use?",
+        "options": [
+          "CloudFormation Modules for reusable resources",
+          "CloudFormation custom resources with Lambda",
+          "CloudFormation macros for transforms",
+          "CloudFormation StackSets for accounts"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "CloudFormation Modules let you package reusable, versioned resource collections with defined inputs and outputs for inclusion in templates.",
+        "distractor_rationales": [
+          "",
+          "Custom resources run Lambda, they are not packaged modules.",
+          "Macros transform templates, they are not reusable modules.",
+          "StackSets deploy to multiple accounts, not reusable templates."
+        ],
+        "distractor_summary": "CloudFormation Modules package reusable resource sets.",
+        "docLinks": [
+          {
+            "title": "Create reusable resource configurations that can be included across templates with CloudFo",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-286",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.2 Design CI/CD and DevSecOps pipelines",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Signer"
+        ],
+        "tags": [
+          "code-signing",
+          "artifact-integrity",
+          "skill-5-2-2"
+        ],
+        "question": "A company must digitally sign its code artifacts so that deployments can verify they were not tampered with after the build. Which AWS service should they use to sign and verify artifacts?",
+        "options": [
+          "AWS Certificate Manager for TLS",
+          "AWS Signer to sign code artifacts",
+          "AWS KMS to encrypt artifacts at rest",
+          "AWS Secrets Manager for build keys"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Signer digitally signs code artifacts and lets deployments verify their integrity and origin before running them.",
+        "distractor_rationales": [
+          "ACM is for TLS certificates, not code signing.",
+          "",
+          "KMS encrypts at rest, it does not sign for tamper detection.",
+          "Secrets Manager stores secrets, it does not sign artifacts."
+        ],
+        "distractor_summary": "AWS Signer signs artifacts for tamper verification.",
+        "docLinks": [
+          {
+            "title": "What is AWS Signer? - AWS Signer",
+            "url": "https://docs.aws.amazon.com/signer/latest/developerguide/Welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-287",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.2 Design CI/CD and DevSecOps pipelines",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CodeDeploy",
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "blue-green",
+          "deployment-strategy",
+          "skill-5-2-5"
+        ],
+        "question": "A company deploys a new application version to an EC2 Auto Scaling group and wants to replace instances gradually with the new version, keeping the old version running until the new one is healthy, with rollback on failure. Which AWS service and strategy should they use?",
+        "options": [
+          "AWS CodeDeploy with an all-at-once deployment",
+          "AWS CodePipeline with no strategy",
+          "AWS CodeDeploy with a blue/green deployment",
+          "EC2 Auto Scaling replacing instances manually"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS CodeDeploy supports blue/green deployments for EC2, provisioning the new environment and shifting traffic with rollback on failure.",
+        "distractor_rationales": [
+          "All-at-once has no rollback safety.",
+          "No strategy is risky and has no rollback.",
+          "",
+          "Manual replacement is not automated."
+        ],
+        "distractor_summary": "CodeDeploy blue/green deploys with rollback.",
+        "docLinks": [
+          {
+            "title": "Working with deployment configurations in CodeDeploy - AWS CodeDeploy",
+            "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-288",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.2 Design CI/CD and DevSecOps pipelines",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS CodePipeline"
+        ],
+        "tags": [
+          "multi-region-pipeline",
+          "deployment",
+          "skill-5-2-3"
+        ],
+        "question": "A company's CodePipeline builds in one Region but must deploy the same release to production stacks in several Regions, with a stage per Region. Which CodePipeline capability should they use?",
+        "options": [
+          "A single deploy stage to one Region",
+          "Manual deployments per Region",
+          "CloudFormation drift detection per Region",
+          "CodePipeline with a deploy stage per Region"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CodePipeline can include multiple deployment stages, each targeting a different Region, to release to several Regions from one pipeline.",
+        "distractor_rationales": [
+          "A single stage deploys to one Region only.",
+          "Manual deployment is not automated.",
+          "Drift detection does not deploy.",
+          ""
+        ],
+        "distractor_summary": "CodePipeline deploys to multiple Regions in stages.",
+        "docLinks": [
+          {
+            "title": "What is AWS CodePipeline? - AWS CodePipeline",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-289",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.2 Design CI/CD and DevSecOps pipelines",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "bedrock-evaluations",
+          "model-selection",
+          "skill-5-2-4"
+        ],
+        "question": "A team must compare several foundation models on quality, accuracy, and safety before choosing one for production. Which Amazon Bedrock feature should they use?",
+        "options": [
+          "Amazon Bedrock Evaluations to compare models",
+          "Amazon Bedrock Guardrails for content",
+          "Amazon Bedrock Knowledge Bases",
+          "Amazon Bedrock Agents"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Bedrock Evaluations let you compare foundation models on quality, accuracy, and safety before production use.",
+        "distractor_rationales": [
+          "",
+          "Guardrails filter content, they do not evaluate models.",
+          "Knowledge Bases are for RAG, not evaluation.",
+          "Agents orchestrate tasks, not model comparison."
+        ],
+        "distractor_summary": "Bedrock Evaluations compare models before production.",
+        "docLinks": [
+          {
+            "title": "Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluations.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-290",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.2 Design CI/CD and DevSecOps pipelines",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS CodePipeline"
+        ],
+        "tags": [
+          "manual-approval",
+          "stage-gate",
+          "skill-5-2-1"
+        ],
+        "question": "Before a release reaches production, a release manager must review and approve it in the pipeline, and the pipeline must not deploy until approval is given. Which CodePipeline feature should they use?",
+        "options": [
+          "A source stage that only pulls code",
+          "A manual approval action before deploy",
+          "A build stage with no test gates",
+          "An SNS notification to the team"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CodePipeline manual approval actions pause the pipeline until an approver approves, gating production deployment.",
+        "distractor_rationales": [
+          "A source stage only pulls code, it does not gate.",
+          "",
+          "A build stage without tests does not gate.",
+          "An SNS notification only informs, it does not gate."
+        ],
+        "distractor_summary": "Manual approval gates the production deploy.",
+        "docLinks": [
+          {
+            "title": "Add a manual approval action to a stage - AWS CodePipeline",
+            "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-291",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.3 Design observability and monitoring solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Distro for OpenTelemetry",
+          "Amazon CloudWatch"
+        ],
+        "tags": [
+          "adot",
+          "opentelemetry",
+          "skill-5-3-1"
+        ],
+        "question": "A team wants to collect metrics, logs, and traces from their applications using open standards and send them to CloudWatch and X-Ray. Which AWS service should they use?",
+        "options": [
+          "Amazon CloudWatch Logs for logs only",
+          "AWS X-Ray daemon for traces only",
+          "AWS Distro for OpenTelemetry (ADOT)",
+          "Amazon EventBridge for event routing"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Distro for OpenTelemetry provides a standards-based way to collect metrics, logs, and traces and send them to CloudWatch and X-Ray.",
+        "distractor_rationales": [
+          "CloudWatch Logs is logs only.",
+          "X-Ray daemon is traces only.",
+          "",
+          "EventBridge is for event routing, not telemetry."
+        ],
+        "distractor_summary": "ADOT collects metrics, logs, and traces.",
+        "docLinks": [
+          {
+            "title": "AWS Distro for OpenTelemetry",
+            "url": "https://docs.aws.amazon.com/otel/latest/what-is-opentelemetry.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-292",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.3 Design observability and monitoring solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch",
+          "Amazon EKS"
+        ],
+        "tags": [
+          "container-insights",
+          "monitoring",
+          "skill-5-3-2"
+        ],
+        "question": "A team runs Amazon EKS and wants to collect metrics and logs from their containers, including cluster and pod-level metrics, surfaced in CloudWatch dashboards. Which CloudWatch feature should they enable?",
+        "options": [
+          "CloudWatch Logs Insights for text only",
+          "CloudWatch RUM for end users",
+          "CloudWatch anomaly detection",
+          "CloudWatch Container Insights for EKS"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudWatch Container Insights collects metrics and logs from EKS and ECS clusters, pods, and tasks, surfacing them in dashboards.",
+        "distractor_rationales": [
+          "Logs Insights queries text, not container metrics.",
+          "RUM is for browser users, not containers.",
+          "Anomaly detection is for metric anomalies, not container metrics.",
+          ""
+        ],
+        "distractor_summary": "Container Insights surfaces EKS cluster and pod metrics.",
+        "docLinks": [
+          {
+            "title": "Container Insights for Amazon EKS - Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-293",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.3 Design observability and monitoring solutions",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "log-subscription",
+          "centralization",
+          "skill-5-3-3"
+        ],
+        "question": "A company wants to forward all CloudWatch Logs from many accounts to a central security account in near real time for aggregation, without each account managing its own copy. Which CloudWatch Logs feature should they use?",
+        "options": [
+          "CloudWatch Logs subscriptions to a central account",
+          "Downloading logs to S3 each night",
+          "Running CloudTrail in each account",
+          "CloudWatch Logs Insights queries per account"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "CloudWatch Logs cross-account subscriptions forward log events in near real time to a central destination account for aggregation.",
+        "distractor_rationales": [
+          "",
+          "Downloading to S3 nightly is not real time.",
+          "CloudTrail records API calls, not application logs.",
+          "Insights queries but does not forward logs."
+        ],
+        "distractor_summary": "Cross-account subscriptions forward logs centrally.",
+        "docLinks": [
+          {
+            "title": "Real-time processing of log data with subscriptions - Amazon CloudWatch Logs",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-294",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.3 Design observability and monitoring solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch RUM"
+        ],
+        "tags": [
+          "rum",
+          "user-experience",
+          "skill-5-3-6"
+        ],
+        "question": "A team wants to monitor the real user experience of their web application, including page load times and client-side errors, from actual user sessions. Which CloudWatch feature should they use?",
+        "options": [
+          "CloudWatch Synthetics canaries",
+          "CloudWatch RUM for real user data",
+          "CloudWatch Container Insights",
+          "CloudWatch anomaly detection"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudWatch RUM collects real user performance and error data from actual browser sessions to monitor user experience.",
+        "distractor_rationales": [
+          "Synthetics runs scripted checks, not real user data.",
+          "",
+          "Container Insights is for containers, not browsers.",
+          "Anomaly detection is for metrics, not user sessions."
+        ],
+        "distractor_summary": "CloudWatch RUM monitors real user sessions.",
+        "docLinks": [
+          {
+            "title": "CloudWatch RUM - Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-295",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.3 Design observability and monitoring solutions",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon CloudWatch",
+          "AWS Application Signals"
+        ],
+        "tags": [
+          "slo",
+          "application-signals",
+          "skill-5-3-7"
+        ],
+        "question": "A team wants to define service-level objectives for their application, such as 99.9% availability, with CloudWatch automatically tracking burn rate and alerting before the budget is exceeded. Which CloudWatch feature should they use?",
+        "options": [
+          "CloudWatch Logs Insights for log queries",
+          "CloudWatch Container Insights metrics",
+          "CloudWatch Application Signals for SLOs",
+          "CloudWatch RUM for UX"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "CloudWatch Application Signals lets you define SLOs with measurable indicators and burn-rate-based alerting for application services.",
+        "distractor_rationales": [
+          "Logs Insights queries logs, not SLOs.",
+          "Container Insights is container metrics, not SLOs.",
+          "",
+          "RUM is client-side UX, not SLO burn rate."
+        ],
+        "distractor_summary": "Application Signals tracks SLOs and burn rate.",
+        "docLinks": [
+          {
+            "title": "Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-296",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.4 Design operational automation and resilient systems",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "AWS Service Quotas"
+        ],
+        "tags": [
+          "service-quotas",
+          "capacity-planning",
+          "skill-5-4-1"
+        ],
+        "question": "A team is preparing to scale a service and wants to know whether they will hit AWS service limits, and to request increases automatically before they run out. Which AWS service should they use?",
+        "options": [
+          "AWS Trusted Advisor limit checks",
+          "AWS Cost Explorer for cost",
+          "AWS Budgets for spend",
+          "AWS Service Quotas to manage limits"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "AWS Service Quotas lists service limits, monitors usage, and lets you request increases (including via CloudWatch alarms) before hitting limits.",
+        "distractor_rationales": [
+          "Trusted Advisor has limited limit checks.",
+          "Cost Explorer is for cost, not limits.",
+          "Budgets is for spend, not service limits.",
+          ""
+        ],
+        "distractor_summary": "Service Quotas tracks and raises service limits.",
+        "docLinks": [
+          {
+            "title": "What is Service Quotas? - Service Quotas",
+            "url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-297",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.4 Design operational automation and resilient systems",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Well-Architected Framework"
+        ],
+        "tags": [
+          "circuit-breaker",
+          "retry-backoff",
+          "skill-5-4-2"
+        ],
+        "question": "A service calls a third-party API that sometimes fails for short periods. The team wants to stop sending requests when failures persist, and to retry with increasing wait times when they do. Which two patterns should they apply?",
+        "options": [
+          "A circuit breaker with retry and backoff",
+          "A single retry with no delay or backoff",
+          "Increasing the request timeout only",
+          "Disabling retries and failing fast"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "A circuit breaker stops calls when failures persist, and retry with exponential backoff applies increasing delays between retries to avoid overwhelming the service.",
+        "distractor_rationales": [
+          "",
+          "A single retry with no delay hammers the service.",
+          "A longer timeout does not stop failing calls.",
+          "Disabling retries gives up immediately."
+        ],
+        "distractor_summary": "Circuit breaker plus exponential backoff.",
+        "docLinks": [
+          {
+            "title": "Reliability - AWS Well-Architected Framework",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-298",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.4 Design operational automation and resilient systems",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "target-tracking",
+          "scaling-policy",
+          "skill-5-4-3"
+        ],
+        "question": "An Auto Scaling group needs to scale based on a target metric value (like 50% CPU) rather than specific threshold breaches. Which scaling policy should they use?",
+        "options": [
+          "A step scaling policy",
+          "A target tracking scaling policy",
+          "A predictive scaling policy",
+          "A scheduled scaling policy"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "A target tracking scaling policy maintains a target metric value (e.g., 50% CPU) by adjusting capacity automatically as the metric changes.",
+        "distractor_rationales": [
+          "Step scaling uses threshold breaches and step adjustments.",
+          "",
+          "Predictive scaling uses forecasts, not a target metric.",
+          "Scheduled scaling scales at set times, not by metric."
+        ],
+        "distractor_summary": "Target tracking holds a target metric value.",
+        "docLinks": [
+          {
+            "title": "Target tracking scaling policies for Amazon EC2 Auto Scaling - Amazon EC2 Auto Scaling",
+            "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-299",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.4 Design operational automation and resilient systems",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Lambda",
+          "Amazon SQS"
+        ],
+        "tags": [
+          "dlq",
+          "async-retry",
+          "skill-5-4-4"
+        ],
+        "question": "A Lambda function processes asynchronous events, and a few events fail after all retries. The team wants to keep those failed events for later inspection rather than losing them. What should they configure?",
+        "options": [
+          "A longer function timeout setting",
+          "More provisioned concurrency for cold starts",
+          "A dead-letter queue for failed events",
+          "A higher memory allocation"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "For async invocations, Lambda retries twice; an on-failure destination or dead-letter queue sends events that exhaust retries for later inspection.",
+        "distractor_rationales": [
+          "A longer timeout does not capture failed events.",
+          "Provisioned concurrency is for cold starts, not failures.",
+          "",
+          "More memory does not persist failed events."
+        ],
+        "distractor_summary": "A DLQ or on-failure destination keeps failed events.",
+        "docLinks": [
+          {
+            "title": "Invoking a Lambda Event Function asynchronously - AWS Lambda",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-300",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "5. Operational Excellence and Automation",
+        "domain_number": 5,
+        "subdomain": "5.4 Design operational automation and resilient systems",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "incident-manager",
+          "incident-response",
+          "skill-5-4-5"
+        ],
+        "question": "A company wants a centralized service to run incidents, with chat channels, escalation plans, and automated runbooks that engage on-call responders when a critical alarm fires. Which AWS service should they use?",
+        "options": [
+          "AWS Systems Manager Patch Manager",
+          "AWS Systems Manager Parameter Store",
+          "Amazon CloudWatch Logs",
+          "AWS Systems Manager Incident Manager"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Systems Manager Incident Manager provides incident management with chat, escalation plans, engagement, and automated runbook engagement on alarms.",
+        "distractor_rationales": [
+          "Patch Manager is for patching, not incidents.",
+          "Parameter Store is for config, not incidents.",
+          "CloudWatch Logs stores logs, it does not run incidents.",
+          ""
+        ],
+        "distractor_summary": "Incident Manager runs incidents with runbooks.",
+        "docLinks": [
+          {
+            "title": "What Is AWS Systems Manager Incident Manager? - Incident Manager",
+            "url": "https://docs.aws.amazon.com/incident-manager/latest/userguide/what-is-incident-manager.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
