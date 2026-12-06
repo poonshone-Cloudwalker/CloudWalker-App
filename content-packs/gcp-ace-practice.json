@@ -1,0 +1,4407 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-ace-practice",
+ "packVersion": "2026.12.02",
+ "title": "Google Cloud Associate Cloud Engineer (ACE) practice pack",
+ "publishedAt": "2026-12-02",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "f79bdda5c7069c9e2e57dfc35021c5cf56ce8497de365e67de59c9456cbc0141"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "gcp-ace-201",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Asset Inventory"
+    ],
+    "tags": [
+     "asset-inventory",
+     "search",
+     "obj-1-1j"
+    ],
+    "question": "A security lead needs to find every Cloud Storage bucket across all projects in the organization, without opening each project. Which service fits?",
+    "options": [
+     "Cloud Billing reports by project",
+     "Cloud DNS managed zones",
+     "Cloud Asset Inventory search",
+     "Cloud Trace request spans"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Asset Inventory can search resources across an organization, folder, or project, such as listing every bucket in the organization.",
+    "distractor_rationales": [
+     "Billing reports show costs, not an inventory.",
+     "DNS zones hold DNS records.",
+     "",
+     "Cloud Trace measures request latency."
+    ],
+    "distractor_summary": "Cloud Asset Inventory searches resources org-wide.",
+    "docLinks": [
+     {
+      "title": "Search for resources | Cloud Asset Inventory | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/asset-inventory/docs/searching-resources"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-202",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Asset Inventory",
+     "BigQuery"
+    ],
+    "tags": [
+     "asset-inventory",
+     "export",
+     "obj-1-1j"
+    ],
+    "question": "An auditor wants a point-in-time snapshot of all resources and IAM policies in the organization, loaded where it can be analyzed with SQL. What should the engineer do?",
+    "options": [
+     "Take screenshots of each project's IAM page",
+     "Export Cloud Asset Inventory metadata to BigQuery",
+     "Enable VPC Flow Logs on every subnet",
+     "Create a Cloud Monitoring dashboard"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Asset Inventory can export asset metadata, including resources and IAM policies, at a point in time to BigQuery or Cloud Storage for analysis.",
+    "distractor_rationales": [
+     "Screenshots don't scale or support SQL.",
+     "",
+     "Flow Logs capture network traffic, not assets.",
+     "Dashboards show metrics, not an asset snapshot."
+    ],
+    "distractor_summary": "Export asset metadata to BigQuery for SQL analysis.",
+    "docLinks": [
+     {
+      "title": "View your assets | Cloud Asset Inventory | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/asset-inventory/docs/export-asset-metadata"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-203",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Asset Inventory",
+     "Pub/Sub"
+    ],
+    "tags": [
+     "asset-inventory",
+     "feeds",
+     "obj-1-1j"
+    ],
+    "question": "A team wants to be notified in near real time whenever an IAM policy changes on any project in a folder. What should it set up?",
+    "options": [
+     "A daily export of asset metadata to Cloud Storage",
+     "A billing budget with a 100% threshold",
+     "A Cloud Asset Inventory feed that publishes changes to Pub/Sub",
+     "A Cloud Scheduler job that lists IAM policies weekly"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Asset Inventory feeds send real-time notifications about resource and policy changes, including IAM policies, to a Pub/Sub topic.",
+    "distractor_rationales": [
+     "Daily exports aren't real time.",
+     "Budgets track spend, not IAM changes.",
+     "",
+     "A weekly job isn't near real time."
+    ],
+    "distractor_summary": "Asset feeds publish real-time changes to Pub/Sub.",
+    "docLinks": [
+     {
+      "title": "Monitor asset changes with Pub/Sub | Cloud Asset Inventory | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/asset-inventory/docs/monitor-asset-changes"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-204",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Gemini Cloud Assist"
+    ],
+    "tags": [
+     "gemini-cloud-assist",
+     "obj-1-1j"
+    ],
+    "question": "What does Gemini Cloud Assist help cloud engineers do?",
+    "options": [
+     "Sign contracts for new billing accounts",
+     "Replace the need for any IAM permissions",
+     "Physically install servers in data centers",
+     "Analyze cloud resources in natural language"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Gemini Cloud Assist is an AI assistant that helps engineers understand, analyze, and manage their Google Cloud resources and environments using natural language.",
+    "distractor_rationales": [
+     "It doesn't sign contracts.",
+     "IAM still controls what users can do.",
+     "It doesn't install hardware.",
+     ""
+    ],
+    "distractor_summary": "Gemini Cloud Assist analyzes resources through natural language.",
+    "docLinks": [
+     {
+      "title": "Gemini Cloud Assist overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/cloud-assist/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-205",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "workforce-identity-federation",
+     "obj-1-1l"
+    ],
+    "question": "How does Workforce Identity Federation differ from using Google Cloud Directory Sync with Cloud Identity?",
+    "options": [
+     "It copies every user account into Cloud Identity each night",
+     "It works only for service accounts, never for people",
+     "It lets IdP users sign in with no account sync to Google",
+     "It requires each user to create a personal Gmail account"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Workforce Identity Federation is sync-less: users authenticate through the external IdP with SSO, and Google Cloud doesn't store their accounts, so tools such as GCDS aren't needed.",
+    "distractor_rationales": [
+     "That describes synchronization.",
+     "It's for workforce users, not service accounts.",
+     "",
+     "No personal accounts are needed."
+    ],
+    "distractor_summary": "Workforce Identity Federation federates without syncing accounts.",
+    "docLinks": [
+     {
+      "title": "Workforce Identity Federation | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/workforce-identity-federation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-206",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "workforce-identity-federation",
+     "obj-1-1l"
+    ],
+    "question": "A company's employees sign in with an external identity provider, and policy forbids copying their identities into Google-managed accounts. They still need console and gcloud access to Google Cloud. What should the engineer configure?",
+    "options": [
+     "Workforce Identity Federation with a workforce pool for the IdP",
+     "Google Cloud Directory Sync from the IdP every hour",
+     "A shared service account key for all employees",
+     "Personal Google accounts for each employee"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Workforce Identity Federation lets users from an external IdP access Google Cloud through SSO, authorized by IAM policies, without synchronizing identities.",
+    "distractor_rationales": [
+     "",
+     "GCDS copies identities, which policy forbids.",
+     "Shared keys break accountability and security.",
+     "Personal accounts aren't company-managed."
+    ],
+    "distractor_summary": "Use Workforce Identity Federation to avoid identity sync.",
+    "docLinks": [
+     {
+      "title": "Workforce Identity Federation | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/workforce-identity-federation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-207",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "availability",
+     "locations",
+     "obj-1-1i"
+    ],
+    "question": "Before a launch, an engineer must confirm that a specific GPU type is offered in the zones the team plans to use. Where should they check?",
+    "options": [
+     "The Cloud Billing invoice for last month",
+     "The GPU locations list for each zone",
+     "The project's IAM allow policy",
+     "The list of Cloud Storage buckets"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Not every product or machine type is available everywhere. GPU availability is listed per region and zone, and can also be checked by listing accelerator types for a zone.",
+    "distractor_rationales": [
+     "Invoices don't show availability.",
+     "",
+     "IAM doesn't show product availability.",
+     "Buckets don't show product availability."
+    ],
+    "distractor_summary": "Check GPU availability per zone before deploying.",
+    "docLinks": [
+     {
+      "title": "GPU locations | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/gpus/gpu-regions-zones"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-208",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "availability",
+     "regions",
+     "obj-1-1i"
+    ],
+    "question": "Why should an engineer verify product availability by location before choosing a region?",
+    "options": [
+     "Because every product is offered in every zone",
+     "Because regions change their names every month",
+     "Because each zone can only host a single project",
+     "Because products and machine types vary by location"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Product and feature availability varies by region and zone, so checking availability prevents choosing a location that can't support the design.",
+    "distractor_rationales": [
+     "Availability varies by location.",
+     "Region names are stable.",
+     "Zones host many projects.",
+     ""
+    ],
+    "distractor_summary": "Availability varies by region and zone.",
+    "docLinks": [
+     {
+      "title": "Regions and zones | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/regions-zones"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-209",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Resource Manager"
+    ],
+    "tags": [
+     "organization",
+     "standalone",
+     "obj-1-1h"
+    ],
+    "question": "A new Google Cloud customer signs up without an existing Google Workspace or Cloud Identity account. What happens regarding the organization resource?",
+    "options": [
+     "No organization can ever be created for this customer",
+     "The customer must buy a separate product to get folders",
+     "An organization is created with default policies applied",
+     "All projects go into another customer's organization"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Google Cloud automatically creates an organization resource for new customers, including Free Trial customers, and enforces a default set of organization policies on it.",
+    "distractor_rationales": [
+     "An organization resource is created.",
+     "No extra product is needed.",
+     "",
+     "Customers get their own organization."
+    ],
+    "distractor_summary": "New customers get an organization automatically.",
+    "docLinks": [
+     {
+      "title": "Set up a Google Cloud organization resource | Resource Manager | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-210",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Resource Manager"
+    ],
+    "tags": [
+     "organization",
+     "default-policies",
+     "obj-1-1h"
+    ],
+    "question": "Why does Google Cloud enforce a default set of organization policies on newly created organizations?",
+    "options": [
+     "To block all project creation until support approves it",
+     "To give new organizations a secure, adjustable baseline",
+     "To stop administrators from ever changing any policies",
+     "To charge extra fees for each policy that is enforced"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Default organization policies apply secure baseline constraints from the start. Administrators can review and change them to suit their needs.",
+    "distractor_rationales": [
+     "Project creation isn't blocked.",
+     "",
+     "Administrators can adjust them.",
+     "Policies don't carry fees."
+    ],
+    "distractor_summary": "Default org policies give a secure baseline.",
+    "docLinks": [
+     {
+      "title": "Set up a Google Cloud organization resource | Resource Manager | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-211",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "networking",
+     "custom-mode",
+     "obj-1-1i2"
+    ],
+    "question": "For a production environment, why do teams usually create a custom mode VPC rather than rely on an auto mode network?",
+    "options": [
+     "It lets them pick which regions get subnets and IP ranges",
+     "It creates subnets in every region automatically",
+     "It doesn't allow any firewall rules to be created",
+     "It is the only network type that supports VMs"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Custom mode VPC networks give full control over which subnets exist, in which regions, and with which IP ranges. Auto mode creates a subnet in every region with predefined ranges.",
+    "distractor_rationales": [
+     "",
+     "That describes auto mode.",
+     "Firewall rules apply to both.",
+     "Both support VMs."
+    ],
+    "distractor_summary": "Custom mode VPCs give control over subnets.",
+    "docLinks": [
+     {
+      "title": "VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-212",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Service Usage"
+    ],
+    "tags": [
+     "apis",
+     "obj-1-1e"
+    ],
+    "question": "An engineer wants to see which APIs are already enabled in the current project before deploying. Which command shows this?",
+    "options": [
+     "gcloud projects list",
+     "gcloud services list --enabled",
+     "gcloud compute zones list",
+     "gcloud auth list"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud services list --enabled` lists the services (APIs) enabled in the current project.",
+    "distractor_rationales": [
+     "That lists projects.",
+     "",
+     "That lists zones.",
+     "That lists credentialed accounts."
+    ],
+    "distractor_summary": "Use gcloud services list --enabled.",
+    "docLinks": [
+     {
+      "title": "List services | Service Usage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/service-usage/docs/list-services"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-213",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Logging"
+    ],
+    "tags": [
+     "observability",
+     "log-sinks",
+     "obj-1-1f"
+    ],
+    "question": "Every project gets two system-created log sinks, _Required and _Default. How do they differ?",
+    "options": [
+     "_Required stores every log forever; _Default stores nothing at all",
+     "_Default routes audit logs that can never be excluded; _Required can be turned off",
+     "Both sinks can be deleted from any project to save money",
+     "_Required routes key audit logs with no exclusions; _Default is configurable"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The _Required sink routes a subset of audit logs, such as Admin Activity, to the _Required bucket and doesn't use exclusion filters. The _Default sink routes the other log entries and can be configured or disabled.",
+    "distractor_rationales": [
+     "Neither behaves that way.",
+     "This reverses the two sinks.",
+     "The _Required sink can't be removed.",
+     ""
+    ],
+    "distractor_summary": "_Required keeps key audit logs; _Default is configurable.",
+    "docLinks": [
+     {
+      "title": "Route log entries | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/routing/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-214",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Identity"
+    ],
+    "tags": [
+     "cloud-identity",
+     "provisioning",
+     "obj-1-1d"
+    ],
+    "question": "A company wants new hires created in its HR-driven identity provider to appear automatically as Cloud Identity users, without an administrator adding each one. What approach fits?",
+    "options": [
+     "Ask each new hire to create a personal Google account",
+     "Automated provisioning from the IdP into Cloud Identity",
+     "Share one Cloud Identity account across the whole team",
+     "Create each new user by hand in the console on Mondays"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Identity users and groups can be managed automatically, for example through provisioning from an external identity provider, so accounts are created and removed without manual steps.",
+    "distractor_rationales": [
+     "Personal accounts aren't company-managed.",
+     "",
+     "Shared accounts break accountability.",
+     "Manual creation is slow and error-prone."
+    ],
+    "distractor_summary": "Automate user provisioning into Cloud Identity.",
+    "docLinks": [
+     {
+      "title": "Overview of Cloud Identity | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/identity/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-215",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.1 Setting up cloud projects and accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "iam",
+     "gcloud",
+     "obj-1-1c"
+    ],
+    "question": "Which command grants a group a role on a project?",
+    "options": [
+     "gcloud projects add-iam-policy-binding PROJECT --member=group:G --role=R",
+     "gcloud projects create PROJECT --labels=team=G --set-role=R",
+     "gcloud iam roles delete R --project=PROJECT --member=group:G",
+     "gcloud services enable R --project=PROJECT --member=group:G"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud projects add-iam-policy-binding` adds a member, such as a group, to a role on the project's allow policy.",
+    "distractor_rationales": [
+     "",
+     "That creates a project.",
+     "That deletes a custom role.",
+     "That enables an API."
+    ],
+    "distractor_summary": "Use add-iam-policy-binding to grant roles.",
+    "docLinks": [
+     {
+      "title": "Manage access to projects, folders, and organizations | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-216",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.2 Managing billing configuration",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Billing"
+    ],
+    "tags": [
+     "billing-accounts",
+     "roles",
+     "obj-1-2a"
+    ],
+    "question": "An administrator needs permission to create new Cloud Billing accounts in the organization. Which role grants this?",
+    "options": [
+     "Billing Account Viewer",
+     "Project Billing Manager",
+     "Billing Account Creator",
+     "Billing Account User"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The Billing Account Creator role, granted at the organization level, lets users create new billing accounts.",
+    "distractor_rationales": [
+     "Viewer only reads billing data.",
+     "Project Billing Manager links projects to billing.",
+     "",
+     "Billing Account User links projects to an existing account."
+    ],
+    "distractor_summary": "Billing Account Creator can create billing accounts.",
+    "docLinks": [
+     {
+      "title": "Cloud Billing access control and permissions | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/billing-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-217",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.2 Managing billing configuration",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Billing",
+     "BigQuery"
+    ],
+    "tags": [
+     "billing-export",
+     "pricing",
+     "obj-1-2d"
+    ],
+    "question": "Finance wants a regularly updated table of list prices and the company's contract prices for Google Cloud SKUs, to compare against usage. Which export provides this?",
+    "options": [
+     "The pricing data export to BigQuery",
+     "The VPC Flow Logs export",
+     "A Cloud Monitoring uptime check",
+     "The Cloud Asset Inventory feed"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud Billing can export pricing data to BigQuery, including list prices and any contract pricing for SKUs.",
+    "distractor_rationales": [
+     "",
+     "Flow Logs record network traffic.",
+     "Uptime checks test availability.",
+     "Asset feeds report resource changes."
+    ],
+    "distractor_summary": "Pricing data export provides SKU prices.",
+    "docLinks": [
+     {
+      "title": "Structure of pricing data export | Cloud Billing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/pricing-data"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-218",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.2 Managing billing configuration",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Billing"
+    ],
+    "tags": [
+     "budgets",
+     "forecast",
+     "obj-1-2c"
+    ],
+    "question": "A team wants a budget alert before spending actually reaches its limit, based on where costs are heading this month. What should it use?",
+    "options": [
+     "An IAM deny policy on the billing account",
+     "A lien placed on the project",
+     "A quota decrease for the project",
+     "A threshold based on forecasted spend"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Budget alert thresholds can be based on forecasted spend, warning teams before actual costs reach the threshold.",
+    "distractor_rationales": [
+     "Deny policies control access, not alerts.",
+     "Liens prevent project deletion.",
+     "Quotas limit resources but don't forecast spend.",
+     ""
+    ],
+    "distractor_summary": "Forecast-based thresholds warn early.",
+    "docLinks": [
+     {
+      "title": "Create, edit, or delete budgets and budget alerts | Cloud Billing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-219",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.2 Managing billing configuration",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Billing"
+    ],
+    "tags": [
+     "billing",
+     "change-account",
+     "obj-1-2b"
+    ],
+    "question": "An engineer must move a project from one Cloud Billing account to another. Which permissions does this require?",
+    "options": [
+     "Viewer on the project, plus Viewer on the organization",
+     "Billing Account Viewer on both the old and the new account",
+     "Organization Policy Administrator on the whole organization",
+     "Project Billing Manager, plus Billing Account User on the new account"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Changing a project's billing account requires permission to manage billing on the project, such as Project Billing Manager or Owner, and permission to use the target billing account, such as Billing Account User.",
+    "distractor_rationales": [
+     "Viewer can't change billing.",
+     "Viewer roles can't link projects.",
+     "That role manages policies, not billing links.",
+     ""
+    ],
+    "distractor_summary": "Changing billing needs rights on both the project and new account.",
+    "docLinks": [
+     {
+      "title": "Enable, disable, or change billing for a project | Cloud Billing | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/modify-project"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-220",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "1. Setting Up a Cloud Solution Environment",
+    "domain_number": 1,
+    "subdomain": "1.2 Managing billing configuration",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Billing"
+    ],
+    "tags": [
+     "billing-roles",
+     "obj-1-2a"
+    ],
+    "question": "Who can manage a Cloud Billing account's settings, such as payment details and user access to the account?",
+    "options": [
+     "Anyone with Billing Account Viewer",
+     "A Billing Account Administrator",
+     "Any project Editor",
+     "Any user with Compute Admin"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The Billing Account Administrator role manages billing account settings, including payment instruments and access to the account.",
+    "distractor_rationales": [
+     "Viewer is read-only.",
+     "",
+     "Project roles don't manage billing accounts.",
+     "Compute roles don't manage billing."
+    ],
+    "distractor_summary": "Billing Account Administrators manage billing accounts.",
+    "docLinks": [
+     {
+      "title": "Manage your Cloud Billing account | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/manage-billing-account"
+     },
+     {
+      "title": "Cloud Billing access control and permissions | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/billing-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-221",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "domain_number": 2,
+    "subdomain": "2.1 Planning and configuring compute",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Runtime"
+    ],
+    "tags": [
+     "compute-choice",
+     "agent-runtime",
+     "obj-2-1a"
+    ],
+    "question": "A team built an AI agent with the Agent Development Kit and wants a managed, scalable runtime built for agents, with support for long-running agents, instead of operating its own servers. Which compute choice fits?",
+    "options": [
+     "A single Compute Engine VM with a startup script",
+     "Agent Runtime on Gemini Enterprise Agent Platform",
+     "A Cloud Storage bucket with static hosting",
+     "A Bigtable instance"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Agent Runtime is a managed, high-performance runtime for deploying and managing agents, including long-running agents, on Gemini Enterprise Agent Platform.",
+    "distractor_rationales": [
+     "A single VM means managing and scaling it yourself.",
+     "",
+     "Static hosting can't run an agent.",
+     "Bigtable is a database."
+    ],
+    "distractor_summary": "Agent Runtime is the managed home for agents.",
+    "docLinks": [
+     {
+      "title": "Agent Platform overview | Gemini Enterprise Agent Platform | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview"
+     },
+     {
+      "title": "Deploy an agent | Gemini Enterprise Agent Platform | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-222",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "domain_number": 2,
+    "subdomain": "2.1 Planning and configuring compute",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud TPU",
+     "Compute Engine"
+    ],
+    "tags": [
+     "gpus-vs-tpus",
+     "obj-2-1l"
+    ],
+    "question": "A research team trains very large models dominated by matrix operations, using a framework with TPU support, and wants the best cost-performance at scale. Another team needs accelerators for a wide range of frameworks and graphics rendering. Which pairing fits?",
+    "options": [
+     "GPUs for the large-model training; TPUs for the rendering",
+     "CPUs only for both teams, to keep the setup simple",
+     "TPUs for both teams, since TPUs support every workload",
+     "TPUs for the large-model training; GPUs for the other team"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "TPUs are custom accelerators built for large-scale ML matrix operations. GPUs are more general-purpose, supporting a wider range of frameworks and workloads such as rendering.",
+    "distractor_rationales": [
+     "This reverses the fit.",
+     "CPUs are much slower for these workloads.",
+     "TPUs don't suit every workload, such as rendering.",
+     ""
+    ],
+    "distractor_summary": "TPUs suit large ML training; GPUs suit broad workloads.",
+    "docLinks": [
+     {
+      "title": "Introduction to Cloud TPU | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-223",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "domain_number": 2,
+    "subdomain": "2.2 Planning and configuring data storage",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Managed Service for Apache Kafka"
+    ],
+    "tags": [
+     "data-products",
+     "kafka",
+     "obj-2-2a"
+    ],
+    "question": "A company runs self-managed Apache Kafka clusters and wants Google to operate the clusters while its existing Kafka producers and consumers keep working. Which product fits?",
+    "options": [
+     "Managed Service for Apache Kafka",
+     "Memorystore for Redis Cluster",
+     "Firestore in Native mode only",
+     "Cloud SQL for PostgreSQL"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Managed Service for Apache Kafka runs Apache Kafka clusters for you and works with existing Kafka clients.",
+    "distractor_rationales": [
+     "",
+     "Memorystore is a managed in-memory data store.",
+     "Firestore is a document database.",
+     "Cloud SQL is a relational database."
+    ],
+    "distractor_summary": "Managed Kafka keeps Kafka clients working without self-managing.",
+    "docLinks": [
+     {
+      "title": "Managed Service for Apache Kafka overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-224",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "domain_number": 2,
+    "subdomain": "2.3 Planning and configuring networking",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall",
+     "secure-tags",
+     "obj-2-3c"
+    ],
+    "question": "A network team wants a global network firewall policy rule to target only VMs tagged as \"payments\", and wants only authorized administrators to be able to apply that tag. What should it use?",
+    "options": [
+     "Network tags added freely to instances",
+     "VM instance names in the rule",
+     "Secure tags, governed by IAM",
+     "Subnet labels"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Secure tags are IAM-governed tag keys and values that firewall policies can use as sources and targets. Network tags have no access controls and can't be used in network firewall policies.",
+    "distractor_rationales": [
+     "Network tags have no access controls and don't work in these policies.",
+     "Firewall rules don't target VM names.",
+     "",
+     "Labels aren't used as firewall targets."
+    ],
+    "distractor_summary": "Use IAM-governed secure tags in firewall policies.",
+    "docLinks": [
+     {
+      "title": "Secure tags for firewalls | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/tags-firewalls-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-225",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "3. Deploying and Implementing a Cloud Solution",
+    "domain_number": 3,
+    "subdomain": "3.6 Implementing resources via infrastructure as code",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Application Design Center"
+    ],
+    "tags": [
+     "ai-assisted",
+     "application-design-center",
+     "obj-3-6b"
+    ],
+    "question": "How does Application Design Center help platform and development teams?",
+    "options": [
+     "It replaces IAM with a simpler permission model",
+     "It stores application logs for seven years",
+     "It offers shared, compliant templates to deploy",
+     "It encrypts data with customer-managed keys"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Application Design Center lets platform teams create and share templates that follow organizational standards, so developers can design and deploy applications quickly.",
+    "distractor_rationales": [
+     "It doesn't replace IAM.",
+     "Log storage is Cloud Logging.",
+     "",
+     "CMEK is configured in Cloud KMS."
+    ],
+    "distractor_summary": "Application Design Center shares compliant templates.",
+    "docLinks": [
+     {
+      "title": "Application Design Center overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/application-design-center/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-226",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "view-instances",
+     "obj-4-1b"
+    ],
+    "question": "An engineer wants a quick list of only the VMs that are currently running in the project, across all zones. Which command fits?",
+    "options": [
+     "gcloud compute instances list --filter=\"status=RUNNING\"",
+     "gcloud compute zones list --filter=\"status=RUNNING\"",
+     "gcloud compute images list --filter=\"status=RUNNING\"",
+     "gcloud compute disks list --filter=\"status=RUNNING\""
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud compute instances list` lists VMs across zones, and a filter on status narrows it to running instances.",
+    "distractor_rationales": [
+     "",
+     "That lists zones, not VMs.",
+     "That lists images.",
+     "That lists disks."
+    ],
+    "distractor_summary": "Filter instances list by status to see running VMs.",
+    "docLinks": [
+     {
+      "title": "Compute Engine instances | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-227",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "machine-images",
+     "snapshots",
+     "obj-4-1c"
+    ],
+    "question": "A team must back up a VM with three attached disks, including its configuration, metadata, and permissions, in one resource. What is the right choice compared with disk snapshots?",
+    "options": [
+     "Three standard snapshots, since snapshots also capture VM metadata",
+     "A custom image, since images capture multiple disks",
+     "An instance template, since templates store disk data",
+     "A machine image, which stores the configuration and data from multiple disks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A machine image stores all the configuration, metadata, permissions, and data from multiple disks of an instance. Standard snapshots back up a single disk's data.",
+    "distractor_rationales": [
+     "Snapshots capture one disk's data, not VM configuration.",
+     "Custom images capture a single disk.",
+     "Instance templates don't store disk data.",
+     ""
+    ],
+    "distractor_summary": "Machine images capture a whole multi-disk VM.",
+    "docLinks": [
+     {
+      "title": "Machine images | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/machine-images"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-228",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "snapshots",
+     "instant-snapshots",
+     "obj-4-1c"
+    ],
+    "question": "Why shouldn't an instant snapshot be relied on as the only backup of a disk?",
+    "options": [
+     "Because instant snapshots can't be restored to a disk at all",
+     "Because instant snapshots are stored only on offline tape",
+     "Because they last only until the source disk is deleted",
+     "Because instant snapshots cost more than any other backup"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Instant snapshots are deleted when the source disk is deleted. Standard and archive snapshots are kept independently of the source disk.",
+    "distractor_rationales": [
+     "They can be restored quickly.",
+     "They aren't stored on tape.",
+     "",
+     "Cost isn't the main issue."
+    ],
+    "distractor_summary": "Instant snapshots don't outlive the source disk.",
+    "docLinks": [
+     {
+      "title": "About archive and standard disk snapshots | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/disks/snapshots"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-229",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "snapshots",
+     "archive",
+     "obj-4-1c"
+    ],
+    "question": "A compliance rule requires keeping disk backups for seven years, and they'll almost never be restored. Which snapshot type fits best?",
+    "options": [
+     "Archive snapshots",
+     "Instant snapshots",
+     "A running copy of the VM",
+     "A larger boot disk"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Archive snapshots cost less and suit long-term retention for compliance and audit when access is rare.",
+    "distractor_rationales": [
+     "",
+     "Instant snapshots don't outlive the source disk.",
+     "A running VM is costly and isn't a backup.",
+     "Disk size isn't a backup."
+    ],
+    "distractor_summary": "Archive snapshots suit long-term, rarely used backups.",
+    "docLinks": [
+     {
+      "title": "About archive and standard disk snapshots | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/disks/snapshots"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-230",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "gpus",
+     "obj-4-1m"
+    ],
+    "question": "An engineer wants to change the number of GPUs attached to an existing VM. What must happen first?",
+    "options": [
+     "The VM's boot disk must be deleted",
+     "The VM must be stopped before its GPU configuration is edited",
+     "The VM's project must be moved to a new folder",
+     "Nothing; GPUs can be changed while the VM keeps running"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "To change the number of GPUs on an instance, you stop it and then edit its configuration.",
+    "distractor_rationales": [
+     "The boot disk is kept.",
+     "",
+     "Folder moves don't affect GPUs.",
+     "The VM must be stopped first."
+    ],
+    "distractor_summary": "Stop a VM before changing its GPUs.",
+    "docLinks": [
+     {
+      "title": "Add or remove GPUs | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/gpus/add-remove-gpus"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-231",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "remote-access",
+     "windows",
+     "obj-4-1a"
+    ],
+    "question": "An administrator needs to connect to a new Windows Server VM with Remote Desktop but has no credentials yet. What should they do?",
+    "options": [
+     "Use OS Login SSH keys to sign in over RDP",
+     "Reboot the VM into Windows safe mode first",
+     "Generate a Windows password for a user",
+     "Attach a GPU so that RDP is enabled"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "For Windows VMs, you can generate a password for a user account and then connect with Remote Desktop.",
+    "distractor_rationales": [
+     "SSH keys aren't used for RDP sign-in.",
+     "Safe mode doesn't create credentials.",
+     "",
+     "GPUs are unrelated to RDP access."
+    ],
+    "distractor_summary": "Generate a Windows password, then use RDP.",
+    "docLinks": [
+     {
+      "title": "Manage accounts and credentials on Windows VMs | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances/windows/generating-credentials"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-232",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Compute Engine"
+    ],
+    "tags": [
+     "images",
+     "deprecation",
+     "obj-4-1c"
+    ],
+    "question": "A security team publishes a hardened image each month in an image family. A flaw is found in last month's image, and teams must stop creating VMs from it. What should the team do?",
+    "options": [
+     "Delete every VM that has ever used the image",
+     "Rename the image family each month",
+     "Copy the image into every project",
+     "Set the flawed image's state to deprecated or obsolete"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Image deprecation states let you warn about or block the use of an outdated image, while the image family continues to point users to the newest image.",
+    "distractor_rationales": [
+     "Deleting every VM is disruptive and unnecessary.",
+     "Renaming families breaks automation.",
+     "Copying spreads the flawed image.",
+     ""
+    ],
+    "distractor_summary": "Deprecate outdated images to steer users away.",
+    "docLinks": [
+     {
+      "title": "Image management best practices | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/images/image-management-best-practices"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-233",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.1 Compute Engine",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine",
+     "IAM"
+    ],
+    "tags": [
+     "images",
+     "sharing",
+     "obj-4-1c"
+    ],
+    "question": "A central team keeps hardened images in project `img-prod`. Application teams in other projects must create VMs from them without being able to change them. What should be granted?",
+    "options": [
+     "Compute Image User on the images",
+     "Compute Storage Admin on img-prod",
+     "Project Owner on the img-prod project",
+     "Editor on every application project"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The Compute Image User role lets users list, read, and use images in their requests without other permissions on them.",
+    "distractor_rationales": [
+     "",
+     "Storage Admin allows creating and deleting images.",
+     "Owner grants far too much.",
+     "Editor on their own projects doesn't grant use of img-prod images."
+    ],
+    "distractor_summary": "Compute Image User shares images read-only.",
+    "docLinks": [
+     {
+      "title": "Manage access to custom images | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/images/managing-access-custom-images"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-234",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "inventory",
+     "kubectl",
+     "obj-4-2d"
+    ],
+    "question": "Which command lists the nodes in the GKE cluster that kubectl is currently configured to use?",
+    "options": [
+     "gcloud compute zones list",
+     "kubectl get nodes",
+     "gcloud services list",
+     "kubectl config view --raw"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`kubectl get nodes` lists the cluster's nodes and their status.",
+    "distractor_rationales": [
+     "That lists zones.",
+     "",
+     "That lists enabled APIs.",
+     "That shows kubeconfig settings, not nodes."
+    ],
+    "distractor_summary": "kubectl get nodes lists cluster nodes.",
+    "docLinks": [
+     {
+      "title": "Install kubectl and configure cluster access | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-235",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "inventory",
+     "services",
+     "obj-4-2d"
+    ],
+    "question": "An engineer exposed a Deployment with a LoadBalancer Service and wants to find its external IP address. Which command shows it?",
+    "options": [
+     "kubectl get pods",
+     "kubectl get nodes",
+     "kubectl get configmaps",
+     "kubectl get services"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`kubectl get services` lists Services, including the external IP of a LoadBalancer Service.",
+    "distractor_rationales": [
+     "Pods don't show the load balancer's IP.",
+     "Node IPs aren't the Service's external IP.",
+     "ConfigMaps hold configuration data.",
+     ""
+    ],
+    "distractor_summary": "kubectl get services shows external IPs.",
+    "docLinks": [
+     {
+      "title": "Install kubectl and configure cluster access | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-236",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "obj-4-2f"
+    ],
+    "question": "A GKE Standard cluster needs a second group of nodes with a different machine type for a new workload. What should the engineer do?",
+    "options": [
+     "Create a new node pool with the required machine type",
+     "Delete the cluster and create a new one",
+     "Change the machine type of the control plane",
+     "Add more Pods to the default node pool"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Node pools are groups of nodes with the same configuration. Adding a node pool lets a cluster run nodes with different machine types.",
+    "distractor_rationales": [
+     "",
+     "Recreating the cluster is unnecessary.",
+     "The control plane is Google-managed.",
+     "More Pods don't change machine types."
+    ],
+    "distractor_summary": "Add a node pool for a different machine type.",
+    "docLinks": [
+     {
+      "title": "Add and manage node pools | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pools"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-237",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "autoscaling",
+     "obj-4-2f"
+    ],
+    "question": "A node pool should grow when Pods can't be scheduled for lack of capacity, and shrink when nodes are underused, staying between 2 and 10 nodes. What should be configured?",
+    "options": [
+     "A HorizontalPodAutoscaler with 2 to 10 replicas",
+     "A fixed node count of 10 on the node pool",
+     "Cluster autoscaler on the pool, min 2 and max 10",
+     "A larger machine type for every node in the pool"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The cluster autoscaler adds and removes nodes in a node pool based on Pod scheduling needs, within the configured minimum and maximum.",
+    "distractor_rationales": [
+     "HPA scales Pods, not nodes.",
+     "A fixed count doesn't scale.",
+     "",
+     "Bigger machines don't add autoscaling."
+    ],
+    "distractor_summary": "Cluster autoscaler scales node pools within limits.",
+    "docLinks": [
+     {
+      "title": "About GKE cluster autoscaling | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-238",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "node-pools",
+     "delete",
+     "obj-4-2f"
+    ],
+    "question": "What happens to running Pods when a node pool is deleted from a GKE cluster?",
+    "options": [
+     "They keep running on the deleted nodes indefinitely",
+     "They are live-migrated with no restart at all",
+     "They are converted into Compute Engine VMs",
+     "Nodes are drained and Pods rescheduled elsewhere"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Deleting a node pool drains and removes its nodes. Pods managed by controllers are rescheduled onto other nodes if there is capacity.",
+    "distractor_rationales": [
+     "The nodes are removed.",
+     "Pods are restarted elsewhere, not live-migrated.",
+     "Pods aren't converted to VMs.",
+     ""
+    ],
+    "distractor_summary": "Deleting a node pool drains its nodes.",
+    "docLinks": [
+     {
+      "title": "Add and manage node pools | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pools"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-239",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "GKE Autopilot"
+    ],
+    "tags": [
+     "autopilot",
+     "resource-requests",
+     "obj-4-2i"
+    ],
+    "question": "In GKE Autopilot, what happens if a Pod specification doesn't set CPU and memory requests?",
+    "options": [
+     "The Pod is rejected and never runs",
+     "Autopilot applies default requests",
+     "The Pod gets a whole node to itself",
+     "The Pod runs with no resources at all"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Autopilot applies default values to Pods that don't specify requests, and enforces minimum and maximum values, so setting requests deliberately keeps workloads efficient.",
+    "distractor_rationales": [
+     "Autopilot applies defaults rather than rejecting.",
+     "",
+     "Pods don't get whole nodes by default.",
+     "Pods always get some resources."
+    ],
+    "distractor_summary": "Autopilot applies default requests when none are set.",
+    "docLinks": [
+     {
+      "title": "Resource requests in Autopilot | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-240",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "hpa",
+     "vpa",
+     "obj-4-2h"
+    ],
+    "question": "A team wants both horizontal and vertical Pod autoscaling on a Deployment. What does GKE advise against?",
+    "options": [
+     "Using HPA on custom metrics while VPA adjusts requests",
+     "Standard HPA and VPA together on CPU or memory",
+     "Using a HorizontalPodAutoscaler on a Deployment",
+     "Running VPA in recommendation-only mode"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Unless you use specific supported combinations, you shouldn't use standard HPA together with standard VPA on CPU or memory, because they conflict. HPA on other metrics, or multidimensional autoscaling, can be combined.",
+    "distractor_rationales": [
+     "That combination is allowed.",
+     "",
+     "HPA works on Deployments.",
+     "Recommendation mode doesn't change Pods."
+    ],
+    "distractor_summary": "Don't combine standard HPA and VPA on CPU or memory.",
+    "docLinks": [
+     {
+      "title": "Horizontal Pod autoscaling | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-241",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "gateway",
+     "obj-4-2k"
+    ],
+    "question": "On GKE, a team wants to send 90% of HTTP traffic to version 1 of a service and 10% to version 2, managed declaratively. What should it use?",
+    "options": [
+     "Two clusters behind different DNS names",
+     "A NodePort Service opened on each node",
+     "A Gateway HTTPRoute with weighted backends",
+     "A larger node pool reserved for version 2"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "With the Gateway API, an HTTPRoute can split traffic across backend Services by weight, such as 90/10.",
+    "distractor_rationales": [
+     "Separate clusters don't split traffic by percentage.",
+     "NodePort doesn't split traffic by weight.",
+     "",
+     "Node pool size doesn't route traffic."
+    ],
+    "distractor_summary": "Gateway HTTPRoute weights split traffic.",
+    "docLinks": [
+     {
+      "title": "Deploying Gateways | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/deploying-gateways"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-242",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.2 GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "Artifact Registry"
+    ],
+    "tags": [
+     "troubleshooting",
+     "image-pull",
+     "obj-4-2e"
+    ],
+    "question": "A new Pod is stuck in ImagePullBackOff. What is the best first step to find the cause?",
+    "options": [
+     "Delete the cluster and recreate it from scratch",
+     "Increase the size of the node pool right away",
+     "Restart Cloud Shell and try the deployment again",
+     "Run kubectl describe pod and read the events"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`kubectl describe pod` shows events with the exact image pull error, such as a wrong image path or missing permissions on the registry.",
+    "distractor_rationales": [
+     "Recreating the cluster won't fix the cause.",
+     "More nodes don't fix pull errors.",
+     "Cloud Shell isn't involved.",
+     ""
+    ],
+    "distractor_summary": "Describe the Pod to see the pull error.",
+    "docLinks": [
+     {
+      "title": "Troubleshoot image pulls | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/image-pulls"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-243",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "revisions",
+     "obj-4-3a"
+    ],
+    "question": "What happens when you change the configuration of a Cloud Run service, such as an environment variable?",
+    "options": [
+     "The running revision is edited in place",
+     "The service is deleted and recreated",
+     "A new, immutable revision is created",
+     "Nothing changes until the project is restarted"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Deploying to a Cloud Run service or changing its configuration creates a new, immutable revision.",
+    "distractor_rationales": [
+     "Revisions are immutable.",
+     "The service is kept.",
+     "",
+     "Projects aren't restarted."
+    ],
+    "distractor_summary": "Config changes create new immutable revisions.",
+    "docLinks": [
+     {
+      "title": "Manage revisions | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/managing/revisions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-244",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "revisions",
+     "obj-4-3a"
+    ],
+    "question": "Before rolling back, an on-call engineer needs every revision of the Cloud Run service `checkout`. Which command lists them?",
+    "options": [
+     "gcloud run revisions list --service=checkout",
+     "gcloud compute instances list --filter=checkout",
+     "gcloud services list --enabled",
+     "kubectl get pods"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud run revisions list` lists a service's revisions.",
+    "distractor_rationales": [
+     "",
+     "That lists VMs.",
+     "That lists APIs.",
+     "kubectl is for GKE."
+    ],
+    "distractor_summary": "List revisions with gcloud run revisions list.",
+    "docLinks": [
+     {
+      "title": "Manage revisions | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/managing/revisions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-245",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run functions"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "functions",
+     "obj-4-3b"
+    ],
+    "question": "A team deploys a Cloud Run function and wants to test a new version on a tag URL without sending it live traffic. How?",
+    "options": [
+     "Functions can't use revisions, so create a second project",
+     "Deploy with --no-traffic and a tag, the same as for a service",
+     "Edit the live function's code in place",
+     "Use a Compute Engine instance group"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cloud Run functions deploy as Cloud Run services with revisions, so you can deploy with `--no-traffic` and `--tag` and test the tagged URL.",
+    "distractor_rationales": [
+     "Functions do use revisions.",
+     "",
+     "Code can't be edited in place.",
+     "Instance groups aren't involved."
+    ],
+    "distractor_summary": "Functions support no-traffic tagged deploys.",
+    "docLinks": [
+     {
+      "title": "Rollbacks, gradual rollouts, and traffic migration | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-246",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "autoscaling",
+     "min-instances",
+     "obj-4-3c"
+    ],
+    "question": "What tradeoff does setting minimum instances above zero on a Cloud Run service involve?",
+    "options": [
+     "It removes all request limits but blocks scaling up",
+     "It disables revisions and traffic splitting",
+     "It reduces cold starts, but idle instances are kept and billed",
+     "It makes the service private to the project"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Minimum instances keep instances ready to serve, which reduces cold-start latency, but those instances incur cost even when idle.",
+    "distractor_rationales": [
+     "Services still scale up.",
+     "Revisions still work.",
+     "",
+     "Access settings are separate."
+    ],
+    "distractor_summary": "Min instances trade cost for fewer cold starts.",
+    "docLinks": [
+     {
+      "title": "Set minimum instances for services | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/configuring/min-instances"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-247",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Run",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "traffic-splitting",
+     "obj-4-3b"
+    ],
+    "question": "After a new revision fails, which command sends all traffic back to the previous revision `pay-00041`?",
+    "options": [
+     "gcloud run services delete pay --region=REGION --quiet",
+     "gcloud run deploy pay --no-traffic --image=IMAGE_URL",
+     "gcloud run revisions delete pay-00041 --region=REGION",
+     "gcloud run services update-traffic pay --to-revisions=pay-00041=100"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "`gcloud run services update-traffic` with `--to-revisions=REVISION=100` routes all traffic to that revision.",
+    "distractor_rationales": [
+     "Deleting the service causes an outage.",
+     "--no-traffic deploys a new revision.",
+     "Deleting the good revision is wrong.",
+     ""
+    ],
+    "distractor_summary": "update-traffic rolls back to a known revision.",
+    "docLinks": [
+     {
+      "title": "Rollbacks, gradual rollouts, and traffic migration | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-248",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Runtime"
+    ],
+    "tags": [
+     "agent-runtime",
+     "deploy",
+     "obj-4-7a"
+    ],
+    "question": "A developer has an agent's container image in Artifact Registry and wants it running remotely to handle requests. Where can it be deployed directly?",
+    "options": [
+     "Agent Runtime on Agent Platform",
+     "A Cloud Storage static website",
+     "Cloud DNS as a TXT record",
+     "A Cloud Billing export dataset"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Agent Runtime deploys agents to handle requests remotely, from sources including local files, a Dockerfile, or a container image in Artifact Registry.",
+    "distractor_rationales": [
+     "",
+     "Static websites can't run agents.",
+     "DNS records don't run code.",
+     "Billing datasets hold cost data."
+    ],
+    "distractor_summary": "Agent Runtime can deploy agents from container images.",
+    "docLinks": [
+     {
+      "title": "Deploy an agent | Gemini Enterprise Agent Platform | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-249",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery",
+     "Colab Enterprise"
+    ],
+    "tags": [
+     "notebooks",
+     "obj-4-7b"
+    ],
+    "question": "What do Colab Enterprise notebooks in BigQuery let analysts do?",
+    "options": [
+     "Only run single SQL queries with no other code at all",
+     "Combine SQL, Python, text, and charts in one notebook",
+     "Create and manage VPC firewall rules for the project",
+     "Create billing accounts and link projects to them"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Colab Enterprise notebooks in BigQuery combine SQL queries with Python code, rich text, and visualizations for end-to-end data science workflows.",
+    "distractor_rationales": [
+     "Notebooks go beyond single SQL queries.",
+     "",
+     "Firewall rules aren't managed in notebooks.",
+     "Billing accounts aren't created in notebooks."
+    ],
+    "distractor_summary": "BigQuery notebooks combine SQL, Python, and visuals.",
+    "docLinks": [
+     {
+      "title": "Notebooks and programmatic analysis tools | BigQuery | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/bigquery/docs/notebooks-introduction"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-250",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Workstations"
+    ],
+    "tags": [
+     "developer-environments",
+     "obj-4-7c"
+    ],
+    "question": "A platform team wants every developer to get the same secure, preconfigured development environment without installing tools locally. What should it set up?",
+    "options": [
+     "A shared laptop that developers take turns using",
+     "A wiki page listing tools to install by hand",
+     "Cloud Workstations with a workstation configuration",
+     "One large VM that every developer uses as root"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Workstations provides managed development environments. A workstation configuration defines the environment reproducibly for every developer.",
+    "distractor_rationales": [
+     "Shared laptops don't scale or stay secure.",
+     "Manual installs drift and vary.",
+     "",
+     "Shared root access is insecure."
+    ],
+    "distractor_summary": "Workstation configurations standardize dev environments.",
+    "docLinks": [
+     {
+      "title": "Cloud Workstations overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/workstations/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-251",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.7 AI workloads and developer environments",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Workstations"
+    ],
+    "tags": [
+     "developer-environments",
+     "updates",
+     "obj-4-7c"
+    ],
+    "question": "The platform team updates a Cloud Workstations configuration with a new tool version. When do developers' workstations pick up the change?",
+    "options": [
+     "Only after each developer reinstalls their laptop",
+     "Never; existing workstations keep the old setup",
+     "Only when the project moves to a new folder",
+     "The next time that each workstation starts"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Updates to a workstation configuration automatically apply to workstations the next time they start.",
+    "distractor_rationales": [
+     "Laptops aren't involved.",
+     "Changes do apply.",
+     "Folder moves are unrelated.",
+     ""
+    ],
+    "distractor_summary": "Config updates apply at the next workstation start.",
+    "docLinks": [
+     {
+      "title": "Cloud Workstations overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/workstations/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-252",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "ubla",
+     "acls",
+     "obj-4-4a"
+    ],
+    "question": "What changes when uniform bucket-level access is enabled on a Cloud Storage bucket?",
+    "options": [
+     "Objects become public to anyone on the internet",
+     "Each object gets its own separate IAM policy",
+     "ACLs are disabled, so only bucket-level IAM grants access",
+     "The bucket's storage class changes to Archive"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "With uniform bucket-level access, ACLs are disabled and only bucket-level IAM permissions grant access to the bucket and its objects.",
+    "distractor_rationales": [
+     "It doesn't make objects public.",
+     "IAM is set at the bucket level, not per object.",
+     "",
+     "Storage class is unaffected."
+    ],
+    "distractor_summary": "UBLA disables ACLs in favor of bucket IAM.",
+    "docLinks": [
+     {
+      "title": "Uniform bucket-level access | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-253",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "public-access-prevention",
+     "obj-4-4a"
+    ],
+    "question": "A bucket holds sensitive exports, and the team wants a guarantee that no one can ever make its data public, even by mistake. What should it enable?",
+    "options": [
+     "Public access prevention on the bucket",
+     "Object Versioning on the bucket",
+     "The Nearline storage class",
+     "A lifecycle rule that deletes old objects"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Public access prevention stops data in a bucket from being made publicly accessible.",
+    "distractor_rationales": [
+     "",
+     "Versioning keeps object versions; it doesn't block public access.",
+     "Storage class doesn't control access.",
+     "Lifecycle rules manage age, not access."
+    ],
+    "distractor_summary": "Public access prevention blocks public exposure.",
+    "docLinks": [
+     {
+      "title": "Public access prevention | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/public-access-prevention"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-254",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Spanner"
+    ],
+    "tags": [
+     "queries",
+     "spanner",
+     "obj-4-4c"
+    ],
+    "question": "An engineer needs to run a quick SQL query against a Spanner database from the command line. Which command fits?",
+    "options": [
+     "bq query --use_legacy_sql=false 'SELECT ...' --project_id=P",
+     "gcloud spanner databases execute-sql DB --instance=I --sql='...'",
+     "gcloud sql connect INSTANCE --user=root --database=DB",
+     "cbt -project=P -instance=I read TABLE count=10"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud spanner databases execute-sql` runs a SQL statement against a Spanner database.",
+    "distractor_rationales": [
+     "bq queries BigQuery.",
+     "",
+     "gcloud sql connect is for Cloud SQL.",
+     "cbt reads Bigtable tables."
+    ],
+    "distractor_summary": "Use gcloud spanner databases execute-sql for Spanner.",
+    "docLinks": [
+     {
+      "title": "Query syntax in GoogleSQL | Spanner | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/spanner/docs/reference/standard-sql/query-syntax"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-255",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "BigQuery"
+    ],
+    "tags": [
+     "cost-estimation",
+     "long-term-storage",
+     "obj-4-4d"
+    ],
+    "question": "When estimating BigQuery storage costs, how is a table that hasn't been modified for 90 consecutive days priced?",
+    "options": [
+     "At about double the active storage price",
+     "It is deleted automatically to save money",
+     "At the same price as active storage",
+     "As long-term storage, at about 50% lower price"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "BigQuery charges active storage for tables or partitions modified in the last 90 days. Data unmodified for 90 consecutive days moves to long-term storage, priced about 50% lower, with no change in performance.",
+    "distractor_rationales": [
+     "Long-term storage costs less, not more.",
+     "Tables aren't deleted.",
+     "The price drops for long-term storage.",
+     ""
+    ],
+    "distractor_summary": "Unmodified BigQuery data becomes cheaper long-term storage.",
+    "docLinks": [
+     {
+      "title": "BigQuery pricing | Google Cloud",
+      "url": "https://cloud.google.com/bigquery/pricing"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-256",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "BigQuery"
+    ],
+    "tags": [
+     "job-status",
+     "obj-4-4f"
+    ],
+    "question": "A nightly BigQuery load failed, and the on-call engineer has its job ID. How can they see the job's status and error messages in the CLI?",
+    "options": [
+     "bq show --job=true JOB_ID",
+     "gcloud compute instances describe JOB_ID",
+     "gcloud services list --enabled",
+     "kubectl describe job JOB_ID"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`bq show` with `--job=true` and a job ID shows a BigQuery job's details, including its status and errors.",
+    "distractor_rationales": [
+     "",
+     "That describes a VM.",
+     "That lists APIs.",
+     "kubectl is for Kubernetes jobs."
+    ],
+    "distractor_summary": "bq show --job shows BigQuery job status.",
+    "docLinks": [
+     {
+      "title": "Manage jobs | BigQuery | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-257",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Database Center"
+    ],
+    "tags": [
+     "database-center",
+     "obj-4-4g"
+    ],
+    "question": "What does Database Center provide?",
+    "options": [
+     "A tool for designing database schemas by hand",
+     "A full replacement for all database backups",
+     "A single AI-assisted view of fleet health",
+     "A way to move databases between organizations"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Database Center is an AI-assisted dashboard giving one centralized view across a database fleet, with health issues and recommendations.",
+    "distractor_rationales": [
+     "It isn't a schema design tool.",
+     "Backups are still needed.",
+     "",
+     "It doesn't move databases."
+    ],
+    "distractor_summary": "Database Center gives a fleet-wide view.",
+    "docLinks": [
+     {
+      "title": "Database Center overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/database-center/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-258",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud SQL",
+     "Cloud KMS"
+    ],
+    "tags": [
+     "cmek",
+     "obj-4-4h"
+    ],
+    "question": "A team creates a Cloud SQL instance with a customer-managed key, but creation fails with a permission error on the key. What is most likely missing?",
+    "options": [
+     "A public IP address on the Cloud SQL instance",
+     "An Archive storage class on the backup bucket",
+     "A larger machine type for the instance",
+     "The Cloud SQL service agent's permission on the key"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With CMEK, the service's service agent must be allowed to use the Cloud KMS key to encrypt and decrypt, typically through the CryptoKey Encrypter/Decrypter role.",
+    "distractor_rationales": [
+     "IP settings don't affect key access.",
+     "Storage class doesn't affect key access.",
+     "Machine size doesn't affect key access.",
+     ""
+    ],
+    "distractor_summary": "The service agent needs permission to use the CMEK key.",
+    "docLinks": [
+     {
+      "title": "About customer-managed encryption keys (CMEK) | Cloud SQL for MySQL | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/sql/docs/mysql/cmek"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-259",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.4 Storage and databases",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Spanner"
+    ],
+    "tags": [
+     "backup-restore",
+     "obj-4-4e"
+    ],
+    "question": "A Spanner table was corrupted by a bad batch job. The team has a backup from last night and wants to recover. How does a Spanner backup restore work?",
+    "options": [
+     "The backup overwrites the live database in place",
+     "The backup is restored to a new database",
+     "Backups can only be read, never restored",
+     "The instance must be deleted first"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Restoring a Spanner backup creates a new database from the backup, rather than overwriting the existing database.",
+    "distractor_rationales": [
+     "It doesn't overwrite the live database.",
+     "",
+     "Backups can be restored.",
+     "The instance is kept."
+    ],
+    "distractor_summary": "Spanner restores backups into a new database.",
+    "docLinks": [
+     {
+      "title": "Backups overview | Spanner | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/spanner/docs/backup"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-260",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "subnets",
+     "expand",
+     "obj-4-5a"
+    ],
+    "question": "A subnet is running out of IP addresses for new VMs. What can the engineer do without recreating the subnet?",
+    "options": [
+     "Expand the subnet's primary IPv4 range",
+     "Shrink the range of a neighboring subnet",
+     "Change the VPC to auto mode",
+     "Delete the VPC's firewall rules"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A subnet's primary IPv4 range can be expanded in place, as long as it doesn't overlap other ranges.",
+    "distractor_rationales": [
+     "",
+     "Primary ranges can't be shrunk.",
+     "Changing modes doesn't add addresses.",
+     "Firewall rules don't affect IP capacity."
+    ],
+    "distractor_summary": "Expand a subnet's range to add addresses.",
+    "docLinks": [
+     {
+      "title": "Quickstart: Create and manage VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-261",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "subnets",
+     "shrink",
+     "obj-4-5a"
+    ],
+    "question": "Why should an engineer expand a subnet's primary IPv4 range conservatively?",
+    "options": [
+     "Because expansion deletes all VMs in the subnet",
+     "Because it can't be undone and can't be shrunk",
+     "Because expanded subnets can't use firewall rules",
+     "Because expansion moves the subnet to a new region"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Expanding a subnet's primary IPv4 range can't be undone, and the range can't be shrunk, so it may conflict with future connected networks.",
+    "distractor_rationales": [
+     "VMs aren't deleted.",
+     "",
+     "Firewall rules still apply.",
+     "The subnet stays in its region."
+    ],
+    "distractor_summary": "Subnet expansion is irreversible.",
+    "docLinks": [
+     {
+      "title": "Quickstart: Create and manage VPC networks | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-262",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "VPC"
+    ],
+    "tags": [
+     "routes",
+     "obj-4-5c"
+    ],
+    "question": "All traffic to an on-premises range must pass through a network appliance VM that inspects it. What should the engineer add?",
+    "options": [
+     "A firewall rule that allows the range",
+     "A Cloud DNS private zone for the range",
+     "A static route with the appliance as next hop",
+     "A larger machine type for the appliance VM"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A route has a destination range and a next hop. A custom static route can send traffic for the on-premises range to the appliance VM as its next hop.",
+    "distractor_rationales": [
+     "Firewall rules allow or deny traffic; they don't route it.",
+     "DNS zones resolve names, not route packets.",
+     "",
+     "Machine size doesn't change routing."
+    ],
+    "distractor_summary": "Static routes send traffic through a next hop.",
+    "docLinks": [
+     {
+      "title": "Routes | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/routes"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-263",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dns",
+     "private-zone",
+     "obj-4-5d"
+    ],
+    "question": "Internal services must resolve names such as `db.internal.example.com` only from within the company's VPC networks. What should the engineer create?",
+    "options": [
+     "A public Cloud DNS managed zone",
+     "A Cloud NAT gateway on the router",
+     "An external Application Load Balancer",
+     "A private zone for those VPC networks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Private DNS zones are visible only to the VPC networks you authorize, so internal names resolve only inside them.",
+    "distractor_rationales": [
+     "Public zones are visible on the internet.",
+     "Cloud NAT handles outbound traffic.",
+     "Load balancers distribute traffic.",
+     ""
+    ],
+    "distractor_summary": "Private zones resolve names only inside chosen VPCs.",
+    "docLinks": [
+     {
+      "title": "Create, modify, and delete zones | Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-264",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.5 Networking",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall-policies",
+     "evaluation-order",
+     "obj-4-5e"
+    ],
+    "question": "A folder has a hierarchical firewall policy, and a project in it has VPC firewall rules. Which rules does Google Cloud evaluate first for traffic to a VM?",
+    "options": [
+     "The hierarchical firewall policy rules",
+     "The VPC firewall rules in the project",
+     "Whichever rule was created most recently",
+     "Only the rule with the lowest port number"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Hierarchical firewall policy rules are evaluated before other policies and VPC firewall rules, so organization or folder controls apply first.",
+    "distractor_rationales": [
+     "",
+     "Project rules are evaluated after hierarchical policies.",
+     "Creation time doesn't set the order.",
+     "Port numbers don't set the order."
+    ],
+    "distractor_summary": "Hierarchical firewall policies are evaluated first.",
+    "docLinks": [
+     {
+      "title": "Firewall policies and rules | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-policies-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-265",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Monitoring"
+    ],
+    "tags": [
+     "alerting",
+     "obj-4-6a"
+    ],
+    "question": "The team wants an alert only when a VM's CPU utilization stays above 90% for 10 minutes, not for brief spikes. What should it configure?",
+    "options": [
+     "An uptime check on the VM's IP address",
+     "A threshold alert with a 10-minute window",
+     "A log sink that routes to BigQuery",
+     "A billing budget alert at 90 percent"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Metric-based alerting policies can require a condition to hold for a set duration before firing, which filters out brief spikes.",
+    "distractor_rationales": [
+     "Uptime checks test reachability, not CPU.",
+     "",
+     "Sinks route logs; they don't alert on CPU.",
+     "Budgets track spend."
+    ],
+    "distractor_summary": "Use a threshold alert with a duration window.",
+    "docLinks": [
+     {
+      "title": "Behavior of metric-based alerting policies | Cloud Monitoring | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/monitoring/alerts/concepts-indepth"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-266",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPC Flow Logs"
+    ],
+    "tags": [
+     "flow-logs",
+     "obj-4-6c"
+    ],
+    "question": "A security team wants records of the network flows sent and received by VMs in a subnet, for traffic analysis. What should be enabled?",
+    "options": [
+     "VPC Flow Logs on the subnet",
+     "Data Access audit logs on the project",
+     "Object Versioning on a bucket",
+     "Cloud Profiler on the VMs"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "VPC Flow Logs record samples of network flows sent and received by VM instances, enabled per subnet or by other supported scopes.",
+    "distractor_rationales": [
+     "",
+     "Data Access logs record API data access.",
+     "Versioning is for objects.",
+     "Profiler analyzes code performance."
+    ],
+    "distractor_summary": "VPC Flow Logs record network flows.",
+    "docLinks": [
+     {
+      "title": "VPC Flow Logs | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/flow-logs"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-267",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "firewall-logging",
+     "obj-4-6c"
+    ],
+    "question": "What does enabling logging on a firewall rule provide?",
+    "options": [
+     "A copy of every file transferred",
+     "Automatic blocking of all traffic",
+     "Faster network throughput for VMs",
+     "Records of allowed or denied connections"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Firewall rules logging records connections matched by a rule, showing whether they were allowed or denied, to help audit and troubleshoot.",
+    "distractor_rationales": [
+     "It doesn't copy file contents.",
+     "Logging doesn't change enforcement.",
+     "Logging doesn't speed traffic.",
+     ""
+    ],
+    "distractor_summary": "Firewall logging records matched connections.",
+    "docLinks": [
+     {
+      "title": "Firewall policy rules logging overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-rules-logging"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-268",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Audit Logs"
+    ],
+    "tags": [
+     "data-access-logs",
+     "obj-4-6c"
+    ],
+    "question": "An auditor asks who read data in a Cloud Storage bucket last week, but no records exist. What is the most likely reason?",
+    "options": [
+     "Admin Activity logs were deleted by Google last week",
+     "Data Access logs are off by default and weren't enabled",
+     "Cloud Storage never writes any audit logs at all",
+     "The bucket used the Standard storage class"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Data Access audit logs, which record reads of user data, are disabled by default for most services and must be explicitly enabled.",
+    "distractor_rationales": [
+     "Admin Activity logs don't record reads.",
+     "",
+     "Cloud Storage supports audit logs.",
+     "Storage class doesn't affect logging."
+    ],
+    "distractor_summary": "Enable Data Access logs to record data reads.",
+    "docLinks": [
+     {
+      "title": "Enable Data Access audit logs | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-269",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Logging",
+     "Pub/Sub"
+    ],
+    "tags": [
+     "log-export",
+     "siem",
+     "obj-4-6d"
+    ],
+    "question": "A company must stream selected Google Cloud logs to an on-premises SIEM in near real time. What should the engineer configure?",
+    "options": [
+     "A log bucket with 30-day retention",
+     "A daily CSV download from the console",
+     "A sink routing the logs to Pub/Sub for the SIEM",
+     "A Cloud Monitoring dashboard for the logs"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Log sinks can route matching logs to Pub/Sub, from which external systems, such as an on-premises SIEM, can consume them.",
+    "distractor_rationales": [
+     "Log buckets store logs in Cloud Logging.",
+     "Manual downloads aren't real time.",
+     "",
+     "Dashboards display metrics."
+    ],
+    "distractor_summary": "Route logs to Pub/Sub for external systems.",
+    "docLinks": [
+     {
+      "title": "Route logs to supported destinations | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/export/configure_export_v2"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-270",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Logging"
+    ],
+    "tags": [
+     "log-analytics",
+     "obj-4-6e"
+    ],
+    "question": "An analyst wants to query application logs with SQL, without first copying them into BigQuery. What should be used?",
+    "options": [
+     "Observability Analytics on the log bucket",
+     "A Cloud Storage lifecycle rule on logs",
+     "A firewall rule with logging turned on",
+     "A Compute Engine snapshot schedule"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Upgrading a log bucket lets Observability Analytics query its logs with SQL. A linked BigQuery dataset is needed only to use BigQuery tools.",
+    "distractor_rationales": [
+     "",
+     "Lifecycle rules manage objects.",
+     "Firewall logging doesn't query logs.",
+     "Snapshots back up disks."
+    ],
+    "distractor_summary": "Observability Analytics queries logs with SQL.",
+    "docLinks": [
+     {
+      "title": "Query and analyze logs with Observability Analytics | Cloud Logging | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/analyze/query-and-view"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-271",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Logging"
+    ],
+    "tags": [
+     "log-filtering",
+     "obj-4-6f"
+    ],
+    "question": "In Logs Explorer, an engineer wants only entries with severity ERROR or higher. Which query fits?",
+    "options": [
+     "resource.type=\"gce_instance\"",
+     "logName:\"activity\"",
+     "textPayload:\"hello\"",
+     "severity>=ERROR"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "In the Logging query language, `severity>=ERROR` matches entries with ERROR severity or higher.",
+    "distractor_rationales": [
+     "That filters by resource type.",
+     "That filters by log name.",
+     "That matches text.",
+     ""
+    ],
+    "distractor_summary": "Filter by severity>=ERROR.",
+    "docLinks": [
+     {
+      "title": "Logging query language | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/logging/docs/view/logging-query-language"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-272",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud SQL"
+    ],
+    "tags": [
+     "diagnostics",
+     "query-insights",
+     "obj-4-6h"
+    ],
+    "question": "A Cloud SQL for MySQL database is slow during business hours, and the team wants to find which queries consume the most load. What should it use?",
+    "options": [
+     "Query insights for Cloud SQL",
+     "VPC Flow Logs for the subnet",
+     "Cloud Billing cost reports",
+     "Cloud Storage Object Versioning"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Query insights helps detect, diagnose, and prevent query performance problems in Cloud SQL by showing which queries drive load.",
+    "distractor_rationales": [
+     "",
+     "Flow Logs show network flows, not queries.",
+     "Billing reports show costs.",
+     "Versioning is for Cloud Storage."
+    ],
+    "distractor_summary": "Query insights finds costly database queries.",
+    "docLinks": [
+     {
+      "title": "Use query insights to improve query performance | Cloud SQL for MySQL | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/sql/docs/mysql/using-query-insights"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-273",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Personalized Service Health"
+    ],
+    "tags": [
+     "service-health",
+     "obj-4-6i"
+    ],
+    "question": "What does Personalized Service Health show an operations team?",
+    "options": [
+     "Its employees' personal health records",
+     "Google Cloud incidents that affect its projects",
+     "Only last year's billing totals by service",
+     "A list of all public websites on the internet"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Personalized Service Health identifies Google Cloud service health events that are relevant to an organization's projects.",
+    "distractor_rationales": [
+     "It doesn't show personal health data.",
+     "",
+     "It isn't a billing tool.",
+     "It doesn't list websites."
+    ],
+    "distractor_summary": "PSH shows incidents relevant to your projects.",
+    "docLinks": [
+     {
+      "title": "Personalized Service Health overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/service-health/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-274",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Active Assist",
+     "Compute Engine"
+    ],
+    "tags": [
+     "active-assist",
+     "idle-vms",
+     "obj-4-6m"
+    ],
+    "question": "Finance suspects that some VMs are running but doing nothing. How can the engineer find and act on them?",
+    "options": [
+     "Delete VMs at random to see who complains",
+     "Increase every VM's machine type to be safe",
+     "Use idle VM recommendations and stop idle VMs",
+     "Enable Data Access audit logs on the project"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Idle VM recommendations, part of Active Assist, identify idle instances so they can be stopped to reduce waste and cost.",
+    "distractor_rationales": [
+     "Random deletion is risky.",
+     "Bigger VMs raise costs.",
+     "",
+     "Audit logs don't find idle VMs."
+    ],
+    "distractor_summary": "Idle VM recommendations cut waste.",
+    "docLinks": [
+     {
+      "title": "View and apply idle VM recommendations | Compute Engine | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/compute/docs/instances/viewing-and-applying-idle-vm-recommendations"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-275",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "4. Ensuring Successful Operation of a Cloud Solution",
+    "domain_number": 4,
+    "subdomain": "4.6 Monitoring and logging",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Hub"
+    ],
+    "tags": [
+     "cloud-hub",
+     "obj-4-6n"
+    ],
+    "question": "What is Cloud Hub designed to give operations teams?",
+    "options": [
+     "A replacement for the company's VPC networks",
+     "A service for storing container images",
+     "A billing account for each application",
+     "A central view of operations data and insights"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cloud Hub provides a centralized view of operations data and insights for Google Cloud applications and resources, bringing information together in one place.",
+    "distractor_rationales": [
+     "It doesn't replace networking.",
+     "Images go in Artifact Registry.",
+     "It isn't a billing account.",
+     ""
+    ],
+    "distractor_summary": "Cloud Hub centralizes operations insights.",
+    "docLinks": [
+     {
+      "title": "Cloud Hub overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/hub/docs/overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-276",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "role-types",
+     "obj-5-1c"
+    ],
+    "question": "Which type of IAM role does Google recommend over basic roles such as Editor, for granting least privilege?",
+    "options": [
+     "Owner roles on every project",
+     "Predefined roles for specific services",
+     "Basic Viewer roles at the organization",
+     "Personal Gmail accounts"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Predefined roles give granular access to specific services. Basic roles such as Owner, Editor, and Viewer are broad and generally avoided in production.",
+    "distractor_rationales": [
+     "Owner is the broadest basic role.",
+     "",
+     "Basic roles are broad.",
+     "Accounts aren't role types."
+    ],
+    "distractor_summary": "Prefer predefined roles over basic roles.",
+    "docLinks": [
+     {
+      "title": "Roles overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-277",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "support-levels",
+     "obj-5-1c"
+    ],
+    "question": "An engineer builds a custom role, but one permission they want is marked NOT_SUPPORTED for custom roles. What does this mean?",
+    "options": [
+     "The permission can't be included in custom roles",
+     "The permission works but is still being tested",
+     "The permission is supported only at the folder level",
+     "The permission is deprecated in all roles"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Each permission has a support level for custom roles: SUPPORTED, TESTING, or NOT_SUPPORTED. NOT_SUPPORTED permissions can't be included in custom roles.",
+    "distractor_rationales": [
+     "",
+     "That describes TESTING.",
+     "Support levels don't depend on hierarchy level.",
+     "It's about custom roles, not deprecation."
+    ],
+    "distractor_summary": "NOT_SUPPORTED permissions can't go in custom roles.",
+    "docLinks": [
+     {
+      "title": "Roles overview: custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/understanding-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-278",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "scope",
+     "obj-5-1c"
+    ],
+    "question": "A security team needs the same custom role in 40 projects. Where should it create the role?",
+    "options": [
+     "Separately inside each of the 40 projects",
+     "As a JSON file in a Cloud Storage bucket",
+     "At the organization, to grant across projects",
+     "Inside the company's Cloud Billing account"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom roles can be created at the organization or project level. An organization-level custom role can be granted on resources across the organization.",
+    "distractor_rationales": [
+     "That creates 40 copies to maintain.",
+     "A file isn't a role.",
+     "",
+     "Billing accounts don't hold IAM roles."
+    ],
+    "distractor_summary": "Create shared custom roles at the organization.",
+    "docLinks": [
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-279",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "inheritance",
+     "obj-5-1b"
+    ],
+    "question": "How is the effective allow policy for a project determined?",
+    "options": [
+     "Only the project's own allow policy counts",
+     "Only the organization's allow policy counts",
+     "The most recent policy replaces all others",
+     "The union of its own and inherited policies"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Resources inherit allow policies from their parents. The effective policy is the union of the resource's own policy and the policies inherited from its ancestors.",
+    "distractor_rationales": [
+     "Ancestor policies also apply.",
+     "The project's own policy also applies.",
+     "Policies combine; they don't replace each other.",
+     ""
+    ],
+    "distractor_summary": "Effective access is the union of inherited policies.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-280",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "inheritance",
+     "limits",
+     "obj-5-1b"
+    ],
+    "question": "A user has Viewer granted at a folder. A project owner wants to remove that access for one project using only the project's allow policy. Why won't this work?",
+    "options": [
+     "Projects can't have allow policies of their own",
+     "Folder-level roles expire after 24 hours automatically",
+     "Allow policies combine, so it can't revoke inherited grants",
+     "Only Google support can remove a Viewer role grant"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Allow policies are additive: a project's allow policy can't revoke a role inherited from a folder. Removing the grant at the folder, or using a deny policy, is needed.",
+    "distractor_rationales": [
+     "Projects do have allow policies.",
+     "Folder roles don't expire automatically.",
+     "",
+     "Administrators can change grants."
+    ],
+    "distractor_summary": "Allow policies can't revoke inherited access.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     },
+     {
+      "title": "Understanding allow policies | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/allow-policies"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-281",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Storage",
+     "IAM"
+    ],
+    "tags": [
+     "view-policy",
+     "obj-5-1a"
+    ],
+    "question": "An engineer needs to see which principals have roles on the bucket `finance-reports` itself. Which command shows the bucket's IAM policy?",
+    "options": [
+     "gcloud projects get-iam-policy finance-reports",
+     "gcloud storage buckets get-iam-policy gs://finance-reports",
+     "gcloud iam roles list --project=finance-reports",
+     "gcloud services list --enabled"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud storage buckets get-iam-policy` shows the IAM policy set on a bucket.",
+    "distractor_rationales": [
+     "That reads a project's policy.",
+     "",
+     "That lists custom roles.",
+     "That lists APIs."
+    ],
+    "distractor_summary": "Read a bucket's IAM policy with gcloud storage.",
+    "docLinks": [
+     {
+      "title": "Set and manage IAM policies on buckets | Cloud Storage | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/storage/docs/access-control/using-iam-permissions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-282",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "role-details",
+     "obj-5-1c"
+    ],
+    "question": "Before granting `roles/pubsub.editor`, an engineer wants to see exactly which permissions it includes. Which command shows this?",
+    "options": [
+     "gcloud iam roles describe roles/pubsub.editor",
+     "gcloud pubsub topics list",
+     "gcloud projects get-iam-policy PROJECT",
+     "gcloud auth list"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud iam roles describe` shows a role's details, including its permissions.",
+    "distractor_rationales": [
+     "",
+     "That lists topics.",
+     "That shows who has roles, not what a role contains.",
+     "That lists signed-in accounts."
+    ],
+    "distractor_summary": "Describe a role to see its permissions.",
+    "docLinks": [
+     {
+      "title": "Roles overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-283",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "create",
+     "obj-5-1c"
+    ],
+    "question": "A team keeps its custom role definition in a YAML file in version control. How should it create the role in a project?",
+    "options": [
+     "gcloud iam service-accounts create ROLE_ID --file=role.yaml",
+     "gcloud projects create PROJECT --file=role.yaml --quiet",
+     "gcloud iam roles create ROLE_ID --project=P --file=role.yaml",
+     "gcloud services enable role.yaml --project=PROJECT"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "`gcloud iam roles create` can create a custom role from a YAML definition file.",
+    "distractor_rationales": [
+     "That creates service accounts.",
+     "That creates projects.",
+     "",
+     "That enables APIs."
+    ],
+    "distractor_summary": "Create custom roles from YAML files.",
+    "docLinks": [
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-284",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "folders",
+     "grants",
+     "obj-5-1b"
+    ],
+    "question": "The finance team should have Viewer access to all current and future projects in the Finance folder. Where should the role be granted?",
+    "options": [
+     "On each project, one by one",
+     "On the organization",
+     "On a single project in the folder",
+     "On the Finance folder"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Granting a role on a folder applies it to all projects in that folder, including ones created later, through inheritance.",
+    "distractor_rationales": [
+     "Per-project grants miss future projects.",
+     "The organization grants access too broadly.",
+     "One project doesn't cover the others.",
+     ""
+    ],
+    "distractor_summary": "Grant at the folder to cover its projects.",
+    "docLinks": [
+     {
+      "title": "Using resource hierarchy for access control | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-285",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.1 Managing Identity and Access Management",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "custom-roles",
+     "lifecycle",
+     "obj-5-1c"
+    ],
+    "question": "A custom role is being retired. Before deleting it, the team wants to stop it granting access while keeping the definition in case something breaks. What should it do?",
+    "options": [
+     "Rename the role",
+     "Remove all bindings from every project immediately and delete it",
+     "Grant the role to more users",
+     "Set the role's launch stage to DISABLED"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Custom roles have launch stages. The DISABLED stage disables a custom role, so its bindings stop granting access, while the role still exists.",
+    "distractor_rationales": [
+     "Renaming doesn't change access.",
+     "Deleting immediately leaves no fallback.",
+     "That increases access.",
+     ""
+    ],
+    "distractor_summary": "Disable a custom role before deleting it.",
+    "docLinks": [
+     {
+      "title": "Roles overview: custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/understanding-custom-roles"
+     },
+     {
+      "title": "Create and manage custom roles | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-286",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "create-sa",
+     "obj-5-2a"
+    ],
+    "question": "A new reporting job needs its own identity. Which command creates a service account named `report-runner` in the current project?",
+    "options": [
+     "gcloud iam roles create report-runner --project=P",
+     "gcloud iam service-accounts create report-runner",
+     "gcloud projects create report-runner --folder=F",
+     "gcloud auth login report-runner --no-launch"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "`gcloud iam service-accounts create` creates a user-managed service account.",
+    "distractor_rationales": [
+     "That creates a custom role.",
+     "",
+     "That creates a project.",
+     "That signs a user in."
+    ],
+    "distractor_summary": "Create service accounts with gcloud iam service-accounts create.",
+    "docLinks": [
+     {
+      "title": "Create service accounts | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-accounts-create"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-287",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-email",
+     "obj-5-2a"
+    ],
+    "question": "What does the email address of a user-managed service account in project `acme-prod` look like?",
+    "options": [
+     "NAME@acme-prod.iam.gserviceaccount.com",
+     "NAME@gmail.com",
+     "NAME@cloud.google.com",
+     "acme-prod@NAME.iam.gserviceaccount.com"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "User-managed service accounts have emails in the form NAME@PROJECT_ID.iam.gserviceaccount.com.",
+    "distractor_rationales": [
+     "",
+     "Service accounts aren't Gmail accounts.",
+     "That isn't the service account domain.",
+     "The parts are reversed."
+    ],
+    "distractor_summary": "SA emails follow NAME@PROJECT_ID.iam.gserviceaccount.com.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-288",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-as-resource",
+     "obj-5-2b"
+    ],
+    "question": "Why might an administrator grant a role on a service account itself, rather than granting the service account a role?",
+    "options": [
+     "To make the service account an organization owner",
+     "To give the service account access to a bucket",
+     "To control who can use or manage the account",
+     "To change the service account's email address"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A service account is also a resource. Roles granted on it, such as Service Account User, control who can use, impersonate, or manage it.",
+    "distractor_rationales": [
+     "That isn't what a grant on the account does.",
+     "That's granting the account a role, the other direction.",
+     "",
+     "Emails can't be changed this way."
+    ],
+    "distractor_summary": "Roles on a service account control who can use it.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-289",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud Run",
+     "IAM"
+    ],
+    "tags": [
+     "attach-sa",
+     "obj-5-2c"
+    ],
+    "question": "A Cloud Run service should run as a dedicated service account `orders-sa` instead of the default. What should the engineer do?",
+    "options": [
+     "Store orders-sa's key in the container image",
+     "Grant orders-sa the Owner role on the project",
+     "Rename the default service account to orders-sa",
+     "Deploy the service with orders-sa as its service identity"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Each Cloud Run service has a service identity, a service account its code runs as. Setting it to a dedicated account supports least privilege.",
+    "distractor_rationales": [
+     "Embedding keys is insecure and unnecessary.",
+     "Owner grants far too much.",
+     "Default accounts can't be renamed this way.",
+     ""
+    ],
+    "distractor_summary": "Set a dedicated service identity for Cloud Run.",
+    "docLinks": [
+     {
+      "title": "Introduction to service identity | Cloud Run | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/run/docs/securing/service-identity"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-290",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "IAM"
+    ],
+    "tags": [
+     "gke",
+     "node-sa",
+     "obj-5-2g"
+    ],
+    "question": "By default, a team's GKE nodes run as the Compute Engine default service account. Security wants nodes to have only what they need for logging and monitoring. What should be done?",
+    "options": [
+     "Grant the default account Owner on the project",
+     "Use a dedicated SA with the default node SA role",
+     "Remove all service accounts from the nodes",
+     "Share one engineer's credentials on every node"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Node service accounts need at least the Kubernetes Engine Default Node Service Account role. A dedicated, minimally privileged account is better than the broad default.",
+    "distractor_rationales": [
+     "Owner is far too broad.",
+     "",
+     "Nodes need an identity for system tasks.",
+     "Shared user credentials are insecure."
+    ],
+    "distractor_summary": "Use a minimally privileged node service account.",
+    "docLinks": [
+     {
+      "title": "About service accounts in GKE | GKE security | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/service-accounts"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-291",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "impersonation",
+     "gcloud",
+     "obj-5-2f"
+    ],
+    "question": "An engineer has permission to impersonate `deploy-sa` and wants to run one gcloud command as that account with short-lived credentials. Which flag fits?",
+    "options": [
+     "--impersonate-service-account=deploy-sa@P.iam.gserviceaccount.com",
+     "--key-file=/home/user/keys/deploy-sa-private-key.json",
+     "--account=root@P.iam.gserviceaccount.com --quiet",
+     "--project=deploy-sa --configuration=deploy-sa"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The `--impersonate-service-account` flag runs a gcloud command with short-lived credentials for the named service account.",
+    "distractor_rationales": [
+     "",
+     "Key files are long-lived and avoidable.",
+     "That isn't a valid identity.",
+     "That sets the project, not the identity."
+    ],
+    "distractor_summary": "Use --impersonate-service-account for short-lived access.",
+    "docLinks": [
+     {
+      "title": "Use service account impersonation | Authentication | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/authentication/use-service-account-impersonation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-292",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Run"
+    ],
+    "tags": [
+     "tokens",
+     "id-token",
+     "obj-5-2f"
+    ],
+    "question": "A service calls a private Cloud Run service that requires authentication. Which kind of token should it present?",
+    "options": [
+     "An API key for the project",
+     "An ID token for the service",
+     "A refresh token for a user",
+     "The billing account ID"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Authenticated calls to Cloud Run services use an ID (OIDC) token whose audience is the service. Access tokens are for calling Google APIs.",
+    "distractor_rationales": [
+     "API keys don't authenticate identities for Cloud Run.",
+     "",
+     "Refresh tokens get other tokens; they aren't presented to services.",
+     "Billing IDs aren't credentials."
+    ],
+    "distractor_summary": "Call authenticated Cloud Run services with ID tokens.",
+    "docLinks": [
+     {
+      "title": "Token types | Authentication | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/authentication/token-types"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-293",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Pub/Sub",
+     "Cloud Run"
+    ],
+    "tags": [
+     "push-auth",
+     "obj-5-2c"
+    ],
+    "question": "A Pub/Sub push subscription must deliver to a Cloud Run service that rejects unauthenticated requests. What should be configured?",
+    "options": [
+     "Make the Cloud Run service public so pushes succeed",
+     "Store a service account key file inside the topic",
+     "Switch to a pull subscription polled every minute",
+     "Set a push auth SA that can invoke the service"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Push subscriptions can attach a token from a chosen service account. That account needs permission to invoke the Cloud Run service.",
+    "distractor_rationales": [
+     "Making it public removes protection.",
+     "Topics don't hold key files.",
+     "Changing to pull adds work and doesn't answer the need.",
+     ""
+    ],
+    "distractor_summary": "Use a push auth service account to call private endpoints.",
+    "docLinks": [
+     {
+      "title": "Authentication for push subscriptions | Pub/Sub | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/pubsub/docs/authenticate-push-subscriptions"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-294",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Scheduler",
+     "Cloud Run"
+    ],
+    "tags": [
+     "scheduler",
+     "oidc",
+     "obj-5-2c"
+    ],
+    "question": "A Cloud Scheduler job must call a private Cloud Run endpoint every hour. Which authentication setting fits?",
+    "options": [
+     "An OAuth token, since Cloud Run is a Google API",
+     "No authentication, since Scheduler is internal",
+     "An OIDC token from an SA that can invoke it",
+     "A user's password in the job's HTTP headers"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud Scheduler can send an OIDC token from a service account to HTTP targets. OAuth tokens are used only for Google APIs on *.googleapis.com.",
+    "distractor_rationales": [
+     "Cloud Run endpoints expect OIDC tokens, not OAuth.",
+     "Private endpoints require authentication.",
+     "",
+     "Passwords in headers are insecure."
+    ],
+    "distractor_summary": "Scheduler calls Cloud Run with OIDC tokens.",
+    "docLinks": [
+     {
+      "title": "Use authentication with HTTP targets | Cloud Scheduler | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/scheduler/docs/http-target-auth"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-295",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "keys",
+     "list",
+     "obj-5-2d"
+    ],
+    "question": "During an audit, an engineer must list the keys that exist for service account `etl-sa`. Which command fits?",
+    "options": [
+     "gcloud iam roles list --project=PROJECT --show-deleted",
+     "gcloud projects list --filter=etl-sa --format=json",
+     "gcloud iam service-accounts keys list --iam-account=etl-sa@P...",
+     "gcloud auth list --filter-account=etl-sa@P..."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "`gcloud iam service-accounts keys list` lists the keys for a service account.",
+    "distractor_rationales": [
+     "That lists roles.",
+     "That lists projects.",
+     "",
+     "That lists signed-in accounts."
+    ],
+    "distractor_summary": "List a service account's keys with keys list.",
+    "docLinks": [
+     {
+      "title": "List and get service account keys | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/keys-list-get"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-296",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "grant-sa",
+     "obj-5-2b"
+    ],
+    "question": "A service account `loader-sa` must write to BigQuery datasets in project `analytics`. How should the role be granted at the project level?",
+    "options": [
+     "gcloud projects add-iam-policy-binding analytics --member=serviceAccount:loader-sa@... --role=R",
+     "gcloud iam service-accounts create loader-sa --role=roles/bigquery.dataEditor --project=analytics",
+     "gcloud services enable roles/bigquery.dataEditor --project=analytics --member=loader-sa",
+     "gcloud iam roles create bigquery --project=analytics --member=serviceAccount:loader-sa"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Service accounts are granted roles like other principals, with the `serviceAccount:` prefix in a policy binding.",
+    "distractor_rationales": [
+     "",
+     "Creating an account doesn't grant roles.",
+     "That enables APIs.",
+     "That creates a custom role."
+    ],
+    "distractor_summary": "Grant roles to service accounts with serviceAccount: bindings.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-297",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Compute Engine",
+     "IAM"
+    ],
+    "tags": [
+     "default-sa",
+     "obj-5-2e"
+    ],
+    "question": "A new project's VMs all use the Compute Engine default service account, which in many projects was granted broad access. What is the recommended practice?",
+    "options": [
+     "Grant the default account Owner to avoid errors",
+     "Create dedicated service accounts with only the roles each workload needs",
+     "Delete all service accounts in the project",
+     "Use the default account for every workload in every project"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Dedicated, minimally privileged service accounts per workload follow least privilege better than broad default accounts.",
+    "distractor_rationales": [
+     "Owner is far too broad.",
+     "",
+     "Workloads need identities.",
+     "Sharing one broad account increases risk."
+    ],
+    "distractor_summary": "Use dedicated, least-privilege service accounts.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-298",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "keys",
+     "expiry",
+     "obj-5-2f"
+    ],
+    "question": "A team must keep a few service account keys for a legacy system. Which practice limits the damage if a key leaks unnoticed?",
+    "options": [
+     "Share each key by email so that others can check it",
+     "Store the keys in the application's public repository",
+     "Never rotate keys, so that the legacy system stays stable",
+     "Use expiry times so keys expire, and rotate them"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Best practices for keys include rotating them and using expiry times so keys expire automatically, limiting how long a leaked key is useful.",
+    "distractor_rationales": [
+     "Email spreads keys further.",
+     "Public repositories expose keys.",
+     "Unrotated keys stay useful to attackers.",
+     ""
+    ],
+    "distractor_summary": "Rotate keys and let them expire automatically.",
+    "docLinks": [
+     {
+      "title": "Best practices for managing service account keys | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-299",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "wif",
+     "attribute-condition",
+     "obj-5-2h"
+    ],
+    "question": "A Workload Identity Federation pool trusts an external identity provider shared by many teams. Only workloads from one specific repository should be accepted. What should be configured?",
+    "options": [
+     "A longer key expiry on the service account",
+     "A larger quota on the project",
+     "An attribute condition checking the repository",
+     "A Cloud DNS private zone for the pool"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An attribute condition is a CEL expression that checks credential attributes. Credentials that don't match, such as those from other repositories, are rejected.",
+    "distractor_rationales": [
+     "Keys aren't part of federation.",
+     "Quotas don't control identity.",
+     "",
+     "DNS doesn't control identity."
+    ],
+    "distractor_summary": "Attribute conditions restrict which identities are accepted.",
+    "docLinks": [
+     {
+      "title": "Workload Identity Federation | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-ace-300",
+    "exam": "Google Cloud Associate Cloud Engineer",
+    "exam_code": "ACE",
+    "domain": "5. Configuring Access and Security",
+    "domain_number": 5,
+    "subdomain": "5.2 Managing service accounts",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "IAM"
+    ],
+    "tags": [
+     "sa-types",
+     "obj-5-2a"
+    ],
+    "question": "How do service agents differ from user-managed service accounts?",
+    "options": [
+     "Service agents are personal accounts for employees",
+     "Google creates and manages them so services can act",
+     "Users can freely delete and recreate service agents",
+     "Service agents exist only inside billing accounts"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Service agents are Google-managed service accounts that let Google Cloud services access resources on your behalf. User-managed service accounts are created by you for your workloads.",
+    "distractor_rationales": [
+     "They aren't personal accounts.",
+     "",
+     "They're managed by Google.",
+     "They exist in projects and other resources."
+    ],
+    "distractor_summary": "Service agents are Google-managed.",
+    "docLinks": [
+     {
+      "title": "Service accounts overview | Identity and Access Management (IAM) | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/iam/docs/service-account-overview"
+     }
+    ],
+    "examGuideVersion": "Associate Cloud Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   }
+  ]
+ }
+}
