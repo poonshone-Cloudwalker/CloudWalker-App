@@ -2454,11 +2454,533 @@
           }
         ],
         "id": "aws-scs-c03-285"
+      },
+      {
+        "domain_number": 1,
+        "domain": "Detection",
+        "subdomain": "Logging and Monitoring",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which AWS service is designed to aggregate security data from multiple sources into a centralized data lake using the Open Cybersecurity Schema Framework (OCSF)?",
+        "options": [
+          "Amazon Security Lake",
+          "AWS Security Hub",
+          "Amazon CloudWatch Logs",
+          "AWS CloudTrail"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Security Lake automatically collects, combines, and analyzes security data from AWS and third-party sources using the OCSF standard.",
+        "distractor_rationales": [
+          "Security Hub aggregates findings, not raw logs into a data lake.",
+          "CloudWatch Logs is a log storage service, not a security data lake.",
+          "CloudTrail records API activity but is not a data lake for OCSF.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is Amazon Security Lake?",
+            "url": "https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html"
+          }
+        ],
+        "id": "aws-scs-c03-286"
+      },
+      {
+        "domain_number": 1,
+        "domain": "Detection",
+        "subdomain": "Threat Detection",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security engineer needs to ensure that Amazon GuardDuty is enabled for all current and future accounts in an AWS Organization. What is the most efficient way to achieve this?",
+        "options": [
+          "Configure a delegated administrator for GuardDuty in the organization and enable auto-enablement.",
+          "Write a Lambda function to iterate through all accounts and enable GuardDuty.",
+          "Use an SCP to force GuardDuty to be enabled in all member accounts.",
+          "Manually enable GuardDuty in each account as they are created."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Using a delegated administrator with auto-enablement ensures consistent coverage across the organization without manual intervention.",
+        "distractor_rationales": [
+          "Lambda is complex and requires maintenance.",
+          "SCPs restrict actions; they cannot enable services.",
+          "Manual enablement is error-prone and not scalable.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Managing GuardDuty accounts with AWS Organizations",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html"
+          }
+        ],
+        "id": "aws-scs-c03-287"
+      },
+      {
+        "domain_number": 1,
+        "domain": "Detection",
+        "subdomain": "Logging",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which feature of AWS CloudTrail provides evidence that log files have not been modified, deleted, or forged after delivery to S3?",
+        "options": [
+          "CloudTrail log file integrity validation",
+          "S3 Object Lock",
+          "CloudTrail Insights",
+          "SSE-KMS encryption"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Log file integrity validation uses SHA-256 hashing and digital signatures to verify the authenticity of log files.",
+        "distractor_rationales": [
+          "S3 Object Lock prevents deletion but does not verify integrity.",
+          "CloudTrail Insights detects unusual API activity.",
+          "Encryption protects confidentiality, not integrity.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Validating CloudTrail log file integrity",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+          }
+        ],
+        "id": "aws-scs-c03-288"
+      },
+      {
+        "domain_number": 2,
+        "domain": "Incident Response",
+        "subdomain": "Automation",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company wants to automate the response to GuardDuty findings by isolating instances and notifying the security team. Which service combination is best for this orchestration?",
+        "options": [
+          "EventBridge and AWS Step Functions",
+          "CloudWatch Alarms and SNS",
+          "AWS Config and S3",
+          "AWS Systems Manager and CloudTrail"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "EventBridge can trigger Step Functions workflows, which are ideal for multi-step, stateful, and retryable incident response processes.",
+        "distractor_rationales": [
+          "SNS only sends notifications, it does not orchestrate complex workflows.",
+          "Config is for compliance, not incident orchestration.",
+          "Systems Manager is a component, but Step Functions provides the orchestration logic.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Automating response to GuardDuty findings",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_automated_remediation.html"
+          }
+        ],
+        "id": "aws-scs-c03-289"
+      },
+      {
+        "domain_number": 2,
+        "domain": "Incident Response",
+        "subdomain": "Investigation",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which service allows security investigators to visualize the relationship between entities like IAM users, IP addresses, and EC2 instances during an investigation?",
+        "options": [
+          "Amazon Detective",
+          "AWS Security Hub",
+          "Amazon GuardDuty",
+          "AWS Config"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Detective builds a graph model of AWS resources to help investigators understand the scope and timeline of security events.",
+        "distractor_rationales": [
+          "Security Hub aggregates findings.",
+          "GuardDuty detects threats.",
+          "Config tracks resource configuration changes.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is Amazon Detective?",
+            "url": "https://docs.aws.amazon.com/detective/latest/adminguide/what-is-detective.html"
+          }
+        ],
+        "id": "aws-scs-c03-290"
+      },
+      {
+        "domain_number": 3,
+        "domain": "Infrastructure Security",
+        "subdomain": "Network Security",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A web application is under a Layer 7 DDoS attack. Which service should be used to block malicious requests based on custom rules?",
+        "options": [
+          "AWS WAF",
+          "AWS Shield Standard",
+          "Amazon Route 53",
+          "AWS Network Firewall"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS WAF is a web application firewall that allows you to monitor and block malicious HTTP/S requests.",
+        "distractor_rationales": [
+          "Shield Standard provides basic DDoS protection but lacks custom Layer 7 rules.",
+          "Route 53 is a DNS service.",
+          "Network Firewall is for Layer 3/4 traffic filtering.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS WAF?",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+          }
+        ],
+        "id": "aws-scs-c03-291"
+      },
+      {
+        "domain_number": 3,
+        "domain": "Infrastructure Security",
+        "subdomain": "Edge Security",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "How can you protect an S3 bucket so that it is only accessible via a specific CloudFront distribution?",
+        "options": [
+          "Use Origin Access Control (OAC) on the CloudFront distribution.",
+          "Make the S3 bucket public and use a bucket policy to restrict by IP.",
+          "Use an IAM user for the CloudFront distribution.",
+          "Enable S3 Block Public Access and use a pre-signed URL."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Origin Access Control (OAC) is the recommended way to restrict S3 access to specific CloudFront distributions.",
+        "distractor_rationales": [
+          "Public buckets are a security risk.",
+          "CloudFront does not use IAM users for origin access.",
+          "Pre-signed URLs are for temporary access, not distribution-wide restriction.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Restricting access to Amazon S3 content by using an origin access control",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+          }
+        ],
+        "id": "aws-scs-c03-292"
+      },
+      {
+        "domain_number": 3,
+        "domain": "Infrastructure Security",
+        "subdomain": "Compute Security",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which service provides a managed environment to scan container images for vulnerabilities?",
+        "options": [
+          "Amazon Inspector",
+          "AWS Systems Manager",
+          "Amazon GuardDuty",
+          "AWS Config"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Inspector automatically discovers and scans container images in ECR for software vulnerabilities.",
+        "distractor_rationales": [
+          "Systems Manager is for configuration management.",
+          "GuardDuty is for threat detection.",
+          "Config is for resource compliance.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Scanning container images with Amazon Inspector",
+            "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html"
+          }
+        ],
+        "id": "aws-scs-c03-293"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "Authentication",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which service is the recommended solution for managing single sign-on (SSO) access to multiple AWS accounts for human users?",
+        "options": [
+          "AWS IAM Identity Center",
+          "Amazon Cognito",
+          "AWS Directory Service",
+          "AWS IAM Users"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "IAM Identity Center is the central service for managing SSO access across an entire AWS Organization.",
+        "distractor_rationales": [
+          "Cognito is for customer-facing applications.",
+          "Directory Service is for AD integration.",
+          "IAM Users are not scalable for multi-account management.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS IAM Identity Center?",
+            "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+          }
+        ],
+        "id": "aws-scs-c03-294"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "Authorization",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the purpose of an IAM policy condition key?",
+        "options": [
+          "To specify the circumstances under which a policy is in effect.",
+          "To define the identity of the user.",
+          "To list the resources the policy applies to.",
+          "To set the maximum duration of a session."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Condition keys allow you to restrict access based on context, such as IP address, time of day, or MFA status.",
+        "distractor_rationales": [
+          "The Principal element defines the identity.",
+          "The Resource element defines the target.",
+          "Session duration is set via role configuration, not policy conditions.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "IAM policy elements: Condition",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html"
+          }
+        ],
+        "id": "aws-scs-c03-295"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "Authorization",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "A developer needs to access an S3 bucket in a different AWS account. What is the most secure way to grant this access?",
+        "options": [
+          "Configure a cross-account IAM role in the destination account and allow the developer to assume it.",
+          "Create an IAM user for the developer in the destination account.",
+          "Make the S3 bucket public and restrict access by IP.",
+          "Share the destination account's root credentials with the developer."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Cross-account roles follow the principle of least privilege and avoid long-term credential sharing.",
+        "distractor_rationales": [
+          "Creating users in multiple accounts is difficult to manage.",
+          "Public buckets are insecure.",
+          "Sharing root credentials is a severe security violation.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Providing access to an IAM user in another AWS account",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+          }
+        ],
+        "id": "aws-scs-c03-296"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "Encryption",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which AWS service allows you to manage the lifecycle of cryptographic keys and provides an audit trail of key usage?",
+        "options": [
+          "AWS Key Management Service (KMS)",
+          "AWS CloudHSM",
+          "AWS Secrets Manager",
+          "AWS Certificate Manager"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS KMS provides centralized key management and integrates with CloudTrail to log all key usage.",
+        "distractor_rationales": [
+          "CloudHSM is for dedicated hardware security modules.",
+          "Secrets Manager is for storing secrets, not managing encryption keys.",
+          "Certificate Manager is for SSL/TLS certificates.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Key Management Service?",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+          }
+        ],
+        "id": "aws-scs-c03-297"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "Data Discovery",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which service uses machine learning to automatically discover and protect sensitive data like PII in S3 buckets?",
+        "options": [
+          "Amazon Macie",
+          "Amazon GuardDuty",
+          "AWS Config",
+          "AWS Security Hub"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Macie is specifically designed to identify and classify sensitive data in S3.",
+        "distractor_rationales": [
+          "GuardDuty is for threat detection.",
+          "Config is for resource configuration.",
+          "Security Hub is for finding aggregation.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is Amazon Macie?",
+            "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+          }
+        ],
+        "id": "aws-scs-c03-298"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "Governance",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which service is used to group AWS accounts and apply policies across the entire organization?",
+        "options": [
+          "AWS Organizations",
+          "AWS Control Tower",
+          "AWS IAM",
+          "AWS Resource Access Manager"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Organizations is the foundational service for managing multiple accounts and applying Service Control Policies (SCPs).",
+        "distractor_rationales": [
+          "Control Tower builds on top of Organizations.",
+          "IAM is for identity management.",
+          "RAM is for sharing resources.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Organizations?",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+          }
+        ],
+        "id": "aws-scs-c03-299"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "Compliance",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the primary purpose of a Service Control Policy (SCP)?",
+        "options": [
+          "To define the maximum available permissions for accounts in an organization.",
+          "To grant permissions to IAM users.",
+          "To automatically remediate non-compliant resources.",
+          "To monitor API activity in an account."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "SCPs act as guardrails to restrict the maximum permissions that can be granted to entities within an account.",
+        "distractor_rationales": [
+          "IAM policies grant permissions, not SCPs.",
+          "Config rules remediate resources.",
+          "CloudTrail monitors API activity.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Service control policies (SCPs)",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "id": "aws-scs-c03-300"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "Governance",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which service provides a pre-configured landing zone with guardrails to ensure a secure multi-account environment?",
+        "options": [
+          "AWS Control Tower",
+          "AWS Organizations",
+          "AWS Config",
+          "AWS Security Hub"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Control Tower automates the setup of a landing zone with best-practice guardrails.",
+        "distractor_rationales": [
+          "Organizations is the base, but doesn't provide the landing zone automation.",
+          "Config is for monitoring compliance.",
+          "Security Hub is for finding aggregation.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Control Tower?",
+            "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+          }
+        ],
+        "id": "aws-scs-c03-301"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "Compliance",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which service allows you to evaluate the configuration of your AWS resources against best practices and compliance standards?",
+        "options": [
+          "AWS Config",
+          "AWS Security Hub",
+          "Amazon Inspector",
+          "AWS Trusted Advisor"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Config continuously monitors and records resource configurations to evaluate compliance.",
+        "distractor_rationales": [
+          "Security Hub aggregates findings.",
+          "Inspector is for vulnerability scanning.",
+          "Trusted Advisor provides cost and performance optimization.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Config?",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+          }
+        ],
+        "id": "aws-scs-c03-302"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "Data Protection",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the most effective way to protect data in transit for an application running on EC2?",
+        "options": [
+          "Use TLS/SSL certificates with an Application Load Balancer.",
+          "Use S3 bucket policies.",
+          "Use IAM roles for EC2.",
+          "Use AWS WAF."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Terminating TLS/SSL at the load balancer ensures data is encrypted in transit between the client and the application.",
+        "distractor_rationales": [
+          "Bucket policies protect data at rest in S3.",
+          "IAM roles manage access, not encryption in transit.",
+          "WAF filters traffic, it does not encrypt it.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Encryption in transit in AWS",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-security-best-practices/encryption-in-transit.html"
+          }
+        ],
+        "id": "aws-scs-c03-303"
       }
     ]
   },
   "checksum": {
     "algorithm": "sha256",
-    "value": "b6074cba44b9c4d81394fec986261c2adef776556dc8dbf16782a15c1f1cdbae"
+    "value": "bbbc369ffe7d679c75fa6cba40e3239c44ed7cfe7dd5d00dac2493bebeffd14a"
   }
 }
