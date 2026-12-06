@@ -2116,11 +2116,2118 @@
         "origin": "generated-practice",
         "reviewStatus": "draft",
         "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-251",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "managed-rule",
+          "public-bucket"
+        ],
+        "question": "A team must be alerted whenever an S3 bucket becomes publicly readable. Which approach detects this continuously?",
+        "options": [
+          "An AWS Config managed rule (s3-bucket-public-read-prohibited) that reports noncompliance and can drive a Security Hub or EventBridge alert.",
+          "A one-time CLI check of bucket ACLs.",
+          "A CloudTrail trail that records PutBucketPolicy calls.",
+          "An IAM policy attached to the bucket owner."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "A Config managed rule continuously evaluates bucket public-read state and reports noncompliance that can drive alerts.",
+        "distractor_rationales": [
+          "",
+          "A one-time CLI check is not continuous.",
+          "CloudTrail records the API call but does not evaluate the resulting public state.",
+          "An IAM policy grants access, it does not detect public exposure."
+        ],
+        "distractor_summary": "CLI is one-time; CloudTrail records calls not state; IAM grants access.",
+        "docLinks": [
+          {
+            "title": "AWS Config managed rules",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-252",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Macie"
+        ],
+        "tags": [
+          "macie",
+          "pii"
+        ],
+        "question": "Which AWS service automatically discovers and helps protect sensitive data such as PII stored in Amazon S3?",
+        "options": [
+          "Amazon Inspector.",
+          "Amazon Macie.",
+          "AWS Shield.",
+          "AWS WAF."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Macie uses ML to discover sensitive data in S3 and alerts on access or exposure.",
+        "distractor_rationales": [
+          "Inspector scans for vulnerabilities, not sensitive data.",
+          "",
+          "Shield protects against DDoS.",
+          "WAF inspects web requests, not S3 contents."
+        ],
+        "distractor_summary": "Inspector scans vulns; Shield stops DDoS; WAF checks web requests.",
+        "docLinks": [
+          {
+            "title": "What is Amazon Macie",
+            "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-253",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS CloudTrail"
+        ],
+        "tags": [
+          "data-events",
+          "s3"
+        ],
+        "question": "A team needs to log every S3 GetObject and PutObject call. Which CloudTrail event type must they enable?",
+        "options": [
+          "CloudTrail management events only.",
+          "CloudTrail Insights.",
+          "CloudTrail data events for S3.",
+          "CloudTrail log file integrity validation."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "S3 object-level operations are data events, which must be enabled separately from management events.",
+        "distractor_rationales": [
+          "Management events record control-plane API calls, not object access.",
+          "Insights detects anomalies, not object access.",
+          "",
+          "Integrity validation verifies files, it does not log objects."
+        ],
+        "distractor_summary": "Management events are control-plane; Insights is anomalies; integrity verifies files.",
+        "docLinks": [
+          {
+            "title": "Logging data events with CloudTrail",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-254",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "cross-account",
+          "log-aggregation"
+        ],
+        "question": "A company wants all member accounts to stream application logs to a central logging account. Which CloudWatch Logs feature enables cross-account delivery?",
+        "options": [
+          "A single CloudTrail organization trail.",
+          "An S3 bucket with a bucket policy.",
+          "Amazon Kinesis Data Firehose with no destination configured.",
+          "CloudWatch Logs destinations with a subscription filter in each member account that delivers to the central account."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A CloudWatch Logs destination in the central account, with subscription filters in member accounts, streams logs cross-account.",
+        "distractor_rationales": [
+          "A CloudTrail trail logs API events, not application logs.",
+          "A bucket with a bucket policy stores objects, it does not stream logs.",
+          "Firehose needs a configured destination, not a bare stream.",
+          ""
+        ],
+        "distractor_summary": "CloudTrail is API events; S3 stores objects; Firehose needs a destination.",
+        "docLinks": [
+          {
+            "title": "Cross-account log data sharing",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-255",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.3 Troubleshoot security monitoring, logging, and alerting solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon GuardDuty"
+        ],
+        "tags": [
+          "region",
+          "detector"
+        ],
+        "question": "GuardDuty findings are missing for a workload in a Region the team recently adopted; no detector is listed there. What is the cause?",
+        "options": [
+          "GuardDuty is not enabled in that Region; a detector must be created there.",
+          "GuardDuty is global and needs no per-Region setup.",
+          "The CloudTrail trail is in the wrong bucket.",
+          "IAM is denying GuardDuty."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "GuardDuty is regional; each Region used needs its own detector enabled.",
+        "distractor_rationales": [
+          "",
+          "GuardDuty is regional, not global.",
+          "The trail bucket is unrelated to detector enablement.",
+          "IAM permission would surface as an error, not a missing detector."
+        ],
+        "distractor_summary": "GuardDuty is regional; bucket location is unrelated; IAM errors would show.",
+        "docLinks": [
+          {
+            "title": "Setting up GuardDuty",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-setting-up.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-256",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.3 Troubleshoot security monitoring, logging, and alerting solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "metric-filter",
+          "troubleshoot"
+        ],
+        "question": "A CloudWatch Logs metric filter was added but the alarm never fires, even when the pattern appears in logs. What should the team check?",
+        "options": [
+          "That the S3 bucket has versioning enabled.",
+          "That the metric filter pattern matches the actual log event format and the metric namespace and name match the alarm.",
+          "That the EC2 instance has an Elastic IP.",
+          "That Route 53 is using a private hosted zone."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Metric filters must match the exact log event structure, and the alarm must reference the same metric namespace and name.",
+        "distractor_rationales": [
+          "Bucket versioning is unrelated to metric filters.",
+          "",
+          "An Elastic IP is unrelated to log alerting.",
+          "A Route 53 hosted zone is unrelated."
+        ],
+        "distractor_summary": "Versioning, Elastic IP, and hosted zones are unrelated to metric filters.",
+        "docLinks": [
+          {
+            "title": "Creating metric filters",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-257",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "managed-rules",
+          "compliance"
+        ],
+        "question": "Which AWS service provides prebuilt rules to continuously evaluate resource configuration against best practices?",
+        "options": [
+          "AWS CloudTrail.",
+          "Amazon Macie.",
+          "AWS Config managed rules.",
+          "AWS Shield."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Config managed rules evaluate resource configuration continuously for compliance.",
+        "distractor_rationales": [
+          "CloudTrail logs API calls, not configuration compliance.",
+          "Macie discovers sensitive data, not configuration compliance.",
+          "",
+          "Shield protects against DDoS."
+        ],
+        "distractor_summary": "CloudTrail logs; Macie finds data; Shield stops DDoS.",
+        "docLinks": [
+          {
+            "title": "AWS Config managed rules",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-258",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS CloudTrail",
+          "AWS KMS"
+        ],
+        "tags": [
+          "log-encryption",
+          "sse-kms"
+        ],
+        "question": "A team must encrypt CloudTrail log files at rest with a customer-managed key. Where should they configure this?",
+        "options": [
+          "Only on the S3 bucket default encryption.",
+          "Re-encrypt each log object after delivery manually.",
+          "On the IAM user that writes logs.",
+          "On the CloudTrail trail, by specifying an SSE-KMS customer-managed key."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudTrail supports specifying an SSE-KMS key on the trail to encrypt log files at rest.",
+        "distractor_rationales": [
+          "S3 default encryption encrypts objects, but the trail setting is what grants CloudTrail KMS use; the trail setting is required.",
+          "Re-encrypting after delivery is impractical and not the trail setting.",
+          "IAM users do not control log encryption.",
+          ""
+        ],
+        "distractor_summary": "S3 default alone is insufficient; post-delivery is impractical; IAM does not control encryption.",
+        "docLinks": [
+          {
+            "title": "Encrypting CloudTrail log files with KMS",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-259",
+        "exam_code": "SCS-C03",
+        "domain": "1. Detection",
+        "domain_number": 1,
+        "subdomain": "1.3 Troubleshoot security monitoring, logging, and alerting solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Security Hub"
+        ],
+        "tags": [
+          "aggregator",
+          "members"
+        ],
+        "question": "Security Hub findings from member accounts are not appearing in the central administrator account's view. What is the most likely cause?",
+        "options": [
+          "The member accounts have not been added as Security Hub members, or the service is not enabled in each Region.",
+          "CloudTrail is disabled in the members.",
+          "The management account is not the billing payer.",
+          "GuardDuty is not enabled."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Security Hub requires member accounts to be invited and linked, and the service enabled in each Region of interest.",
+        "distractor_rationales": [
+          "",
+          "CloudTrail being disabled does not block Security Hub aggregation.",
+          "The billing payer role is unrelated to Security Hub membership.",
+          "GuardDuty is a separate service."
+        ],
+        "distractor_summary": "CloudTrail, billing, and GuardDuty are unrelated to Security Hub membership.",
+        "docLinks": [
+          {
+            "title": "Managing Security Hub members",
+            "url": "https://docs.aws.amazon.com/security-hub/latest/userguide/securityhub-manage-members.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-260",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "ir-phases",
+          "lifecycle"
+        ],
+        "question": "Which sequence of incident response phases is correct?",
+        "options": [
+          "Recovery, eradication, containment, detection.",
+          "Preparation, detection and analysis, containment, eradication, recovery, post-incident activity.",
+          "Containment, preparation, recovery, detection.",
+          "Detection, recovery, eradication, preparation."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "The NIST/AWS IR lifecycle proceeds from preparation through detection, containment, eradication, recovery, and post-incident.",
+        "distractor_rationales": [
+          "Recovery before containment is out of order.",
+          "",
+          "Preparation after containment is out of order.",
+          "Preparation last is out of order."
+        ],
+        "distractor_summary": "All three alternatives scramble the phase order.",
+        "docLinks": [
+          {
+            "title": "AWS incident response process",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-incident-response/incident-response-process.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-261",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "preparation",
+          "ir"
+        ],
+        "question": "During which incident response phase does a team build runbooks, enable logging, and set up alerting before an incident occurs?",
+        "options": [
+          "Containment.",
+          "Eradication.",
+          "Preparation.",
+          "Post-incident activity."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Preparation is the phase where tooling, runbooks, logging, and alerting are established before incidents.",
+        "distractor_rationales": [
+          "Containment happens during an incident, after detection.",
+          "Eradication removes the threat after containment.",
+          "",
+          "Post-incident activity is after recovery."
+        ],
+        "distractor_summary": "Containment, eradication, and post-incident all occur after preparation.",
+        "docLinks": [
+          {
+            "title": "AWS incident response process",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-incident-response/incident-response-process.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-262",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon GuardDuty"
+        ],
+        "tags": [
+          "credential-exfiltration",
+          "containment"
+        ],
+        "question": "GuardDuty reports UnauthorizedAccess:IAM/InstanceCredentialExfiltration, with the instance role credentials used from an external IP. What should the team do first?",
+        "options": [
+          "Delete the VPC.",
+          "Restart the instance to rotate the role.",
+          "Add more S3 buckets.",
+          "Block the external IP at the egress (security group or Network Firewall) and revoke the instance role credentials."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Containment blocks the exfiltration path and revokes the credentials being abused externally.",
+        "distractor_rationales": [
+          "Deleting the VPC is destructive and disproportionate.",
+          "Restarting the instance does not revoke active STS credentials immediately.",
+          "Adding buckets is unrelated.",
+          ""
+        ],
+        "distractor_summary": "Deleting the VPC is destructive; restart does not revoke creds; buckets are unrelated.",
+        "docLinks": [
+          {
+            "title": "GuardDuty IAM finding types",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-263",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Inspector",
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "patch",
+          "remediation"
+        ],
+        "question": "Amazon Inspector finds a vulnerable package on several EC2 instances. Which remediation applies patches at scale?",
+        "options": [
+          "AWS Systems Manager Patch Manager patching the instances on a maintenance window schedule.",
+          "Manually SSH to each instance.",
+          "Delete the instances.",
+          "Disable Inspector."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Patch Manager applies patches across many instances on a maintenance window schedule.",
+        "distractor_rationales": [
+          "",
+          "Manual SSH does not scale.",
+          "Deleting instances destroys workloads.",
+          "Disabling Inspector hides the finding, it does not fix it."
+        ],
+        "distractor_summary": "Manual SSH does not scale; deleting destroys workloads; disabling hides findings.",
+        "docLinks": [
+          {
+            "title": "AWS Systems Manager Patch Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-264",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Shield"
+        ],
+        "tags": [
+          "ddos",
+          "drt"
+        ],
+        "question": "Which AWS service provides managed DDoS protection with access to the DDoS Response Team (DRT) for protected resources?",
+        "options": [
+          "AWS Shield Standard.",
+          "AWS Shield Advanced.",
+          "AWS WAF.",
+          "Amazon GuardDuty."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Shield Advanced adds DDoS mitigation, DRT access, and protection for covered resources for a fee.",
+        "distractor_rationales": [
+          "Shield Standard protects against most L3/L4 DDoS at no cost but has no DRT access.",
+          "",
+          "WAF inspects web requests, it is not DDoS protection with DRT.",
+          "GuardDuty detects threats, it does not mitigate DDoS."
+        ],
+        "distractor_summary": "Standard has no DRT; WAF inspects requests; GuardDuty detects threats.",
+        "docLinks": [
+          {
+            "title": "AWS Shield Advanced",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-265",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EC2"
+        ],
+        "tags": [
+          "forensics",
+          "evidence"
+        ],
+        "question": "A compromised EC2 instance must be preserved for forensic analysis. What should the team do before isolating it?",
+        "options": [
+          "Terminate the instance immediately.",
+          "Reboot the instance to clear memory.",
+          "Create EBS snapshots of all attached volumes (and memory capture if needed), tag them for forensics, then isolate the instance.",
+          "Detach all EBS volumes and delete the instance."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Snapshotting volumes preserves disk evidence before isolation; memory capture may also be needed.",
+        "distractor_rationales": [
+          "Termination destroys evidence.",
+          "Rebooting clears volatile memory evidence.",
+          "",
+          "Detaching and deleting destroys evidence."
+        ],
+        "distractor_summary": "Terminate, reboot, and delete all destroy forensic evidence.",
+        "docLinks": [
+          {
+            "title": "Forensic investigation environment",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-incident-response/forensic-investigation-environment.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-266",
+        "exam_code": "SCS-C03",
+        "domain": "2. Incident Response",
+        "domain_number": 2,
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS CloudTrail"
+        ],
+        "tags": [
+          "forensics",
+          "timeline"
+        ],
+        "question": "Which AWS log source provides the API call timeline used to reconstruct an attacker's actions during an incident?",
+        "options": [
+          "VPC Flow Logs.",
+          "Amazon CloudWatch metric alarms.",
+          "AWS Config configuration snapshots.",
+          "AWS CloudTrail management events."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "CloudTrail management events record the API calls that reconstruct the timeline of actions.",
+        "distractor_rationales": [
+          "Flow Logs show network traffic, not API actions.",
+          "Metric alarms alert, they do not provide a timeline.",
+          "Config snapshots record configuration, not the call sequence.",
+          ""
+        ],
+        "distractor_summary": "Flow Logs show traffic; alarms alert; Config records config.",
+        "docLinks": [
+          {
+            "title": "CloudTrail concepts",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-267",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Shield"
+        ],
+        "tags": [
+          "shield-standard",
+          "ddos"
+        ],
+        "question": "Which statement about AWS Shield Standard is correct?",
+        "options": [
+          "Shield Standard is enabled by default at no extra cost and protects against most common L3/L4 DDoS attacks.",
+          "Shield Standard requires a subscription fee.",
+          "Shield Standard includes the DDoS Response Team.",
+          "Shield Standard inspects application-layer requests."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Shield Standard is automatic and free, protecting against most network and transport layer DDoS.",
+        "distractor_rationales": [
+          "",
+          "Standard has no fee; Advanced does.",
+          "The DRT is an Advanced feature.",
+          "Application-layer inspection is WAF, not Shield Standard."
+        ],
+        "distractor_summary": "Standard is free; DRT is Advanced; app-layer is WAF.",
+        "docLinks": [
+          {
+            "title": "AWS Shield",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-268",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "dnssec",
+          "spoofing"
+        ],
+        "question": "A company wants to protect its Route 53 public hosted zone against DNS spoofing and cache poisoning. What should they enable?",
+        "options": [
+          "A CloudFront distribution.",
+          "DNSSEC signing on the Route 53 hosted zone.",
+          "An Application Load Balancer with HTTPS.",
+          "A private hosted zone."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "DNSSEC signs zone data so resolvers can validate authenticity and reject spoofed records.",
+        "distractor_rationales": [
+          "CloudFront is content delivery, not DNS signing.",
+          "",
+          "An ALB is load balancing, not DNS security.",
+          "A private hosted zone is internal, not public DNS spoofing protection."
+        ],
+        "distractor_summary": "CloudFront is CDN; ALB is load balancing; private zone is internal.",
+        "docLinks": [
+          {
+            "title": "Configuring DNSSEC",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-269",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon API Gateway"
+        ],
+        "tags": [
+          "throttling",
+          "usage-plans"
+        ],
+        "question": "A public REST API in API Gateway is being abused by high request rates. Which built-in feature limits request rates per client?",
+        "options": [
+          "An EC2 security group.",
+          "A network ACL on the API.",
+          "API Gateway usage plans with API keys and throttling rate limits.",
+          "S3 bucket versioning."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Usage plans with API keys enforce throttling and quota limits per client on API Gateway.",
+        "distractor_rationales": [
+          "Security groups do not apply to API Gateway stages.",
+          "NACLs apply to subnets, not API Gateway.",
+          "",
+          "S3 versioning is unrelated."
+        ],
+        "distractor_summary": "Security groups and NACLs do not apply; versioning is unrelated.",
+        "docLinks": [
+          {
+            "title": "API Gateway throttling",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-270",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.2 Design, implement, and troubleshoot security controls for compute workloads",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EC2",
+          "AWS IAM"
+        ],
+        "tags": [
+          "instance-profile",
+          "credentials"
+        ],
+        "question": "An application running on EC2 needs to read from an S3 bucket. Which secure approach avoids long-lived credentials?",
+        "options": [
+          "Embed an IAM access key in the application config.",
+          "Share the root account access key.",
+          "Use HTTP basic auth.",
+          "Attach an IAM instance profile (role) to the EC2 instance and grant the role access to the bucket."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "An instance profile provides temporary STS credentials to the instance metadata, with no long-lived keys.",
+        "distractor_rationales": [
+          "Embedding access keys in config is risky if compromised.",
+          "Sharing root keys is unsafe.",
+          "HTTP basic auth is unrelated to AWS auth.",
+          ""
+        ],
+        "distractor_summary": "Embedded keys are risky; root keys are unsafe; basic auth is unrelated.",
+        "docLinks": [
+          {
+            "title": "IAM roles for Amazon EC2",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-271",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.2 Design, implement, and troubleshoot security controls for compute workloads",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EKS",
+          "AWS IAM"
+        ],
+        "tags": [
+          "irsa",
+          "service-account"
+        ],
+        "question": "How can a pod in Amazon EKS get AWS permissions scoped to just that service account, without the node role?",
+        "options": [
+          "IAM Roles for Service Accounts (IRSA), which associates an IAM role with a Kubernetes service account.",
+          "Attach the EKS node IAM role to the pod.",
+          "Use an access key in a ConfigMap.",
+          "Disable IRSA and share the node role."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "IRSA binds an IAM role to a service account via OIDC, scoping permissions per pod.",
+        "distractor_rationales": [
+          "",
+          "The node role is shared by all pods on the node, not scoped.",
+          "An access key in a ConfigMap is a long-lived secret and unsafe.",
+          "Sharing the node role over-grants all pods."
+        ],
+        "distractor_summary": "Node role is shared; ConfigMap keys are unsafe; sharing over-grants.",
+        "docLinks": [
+          {
+            "title": "IAM roles for service accounts",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-272",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.2 Design, implement, and troubleshoot security controls for compute workloads",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Lambda"
+        ],
+        "tags": [
+          "resource-policy",
+          "invoke"
+        ],
+        "question": "A Lambda function must be invokable only by a specific API Gateway REST API. What should the team use?",
+        "options": [
+          "An IAM user with admin access.",
+          "A Lambda resource-based policy that grants lambda:InvokeFunction to the API Gateway service principal for that API.",
+          "A bucket policy on the Lambda package.",
+          "Disabling the function URL."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "A Lambda resource-based policy can restrict invocation to the API Gateway invoking it.",
+        "distractor_rationales": [
+          "An IAM user with admin access is unrelated and over-broad.",
+          "",
+          "Lambda has no bucket policy.",
+          "The function URL is a separate public endpoint, unrelated to API Gateway invocation."
+        ],
+        "distractor_summary": "Admin user is over-broad; bucket policy does not apply; function URL is separate.",
+        "docLinks": [
+          {
+            "title": "Lambda resource-based policies",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-273",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.3 Design and troubleshoot network security controls",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Transit Gateway"
+        ],
+        "tags": [
+          "tgw",
+          "scaling"
+        ],
+        "question": "Which AWS networking option centralizes routing among many VPCs and scales better than full-mesh VPC peering?",
+        "options": [
+          "VPC peering with every pair.",
+          "An internet gateway per VPC.",
+          "AWS Transit Gateway.",
+          "A public subnet per VPC."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Transit Gateway provides a central hub so VPCs connect once instead of full-mesh peering.",
+        "distractor_rationales": [
+          "Full-mesh peering does not scale with many VPCs.",
+          "Internet gateways expose VPCs to the internet, they are not a hub.",
+          "",
+          "Public subnets do not interconnect VPCs."
+        ],
+        "distractor_summary": "Full-mesh does not scale; IGW exposes to internet; public subnets do not connect VPCs.",
+        "docLinks": [
+          {
+            "title": "AWS Transit Gateway",
+            "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-274",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.3 Design and troubleshoot network security controls",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "nacl",
+          "deny"
+        ],
+        "question": "A team must block a known list of malicious source IP ranges at the subnet boundary. Which control applies?",
+        "options": [
+          "A security group, which is stateful and allow-only.",
+          "An IAM policy.",
+          "A CloudWatch alarm.",
+          "A network ACL with deny rules for those CIDR ranges, evaluated by rule number lowest first."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "NACLs are stateless and support explicit deny rules by CIDR at the subnet boundary.",
+        "distractor_rationales": [
+          "Security groups are allow-only and cannot specify deny rules.",
+          "IAM policies control API access, not network traffic.",
+          "An alarm monitors, it does not block.",
+          ""
+        ],
+        "distractor_summary": "Security groups cannot deny; IAM is API access; alarms monitor.",
+        "docLinks": [
+          {
+            "title": "Network ACLs",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-275",
+        "exam_code": "SCS-C03",
+        "domain": "3. Infrastructure Security",
+        "domain_number": 3,
+        "subdomain": "3.3 Design and troubleshoot network security controls",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "gateway-endpoint",
+          "s3"
+        ],
+        "question": "Which VPC endpoint type is used for Amazon S3 and DynamoDB traffic and does not incur per-hour endpoint charges?",
+        "options": [
+          "A gateway VPC endpoint.",
+          "An interface VPC endpoint (PrivateLink).",
+          "A transit gateway.",
+          "An internet gateway."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Gateway endpoints route S3 and DynamoDB traffic through the AWS network at no per-hour cost.",
+        "distractor_rationales": [
+          "",
+          "Interface endpoints use PrivateLink ENIs and have per-hour charges.",
+          "Transit Gateway is routing, not an endpoint.",
+          "Internet gateways are public egress, not endpoints."
+        ],
+        "distractor_summary": "Interface endpoints have charges; transit gateway is routing; IGW is public.",
+        "docLinks": [
+          {
+            "title": "Gateway VPC endpoints",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-276",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "roles",
+          "sts"
+        ],
+        "question": "Why are IAM roles preferred over IAM users for workloads needing AWS access?",
+        "options": [
+          "Roles cannot be assumed across accounts.",
+          "Roles provide short-lived temporary credentials via STS, avoiding long-lived access keys.",
+          "Users are stateless.",
+          "Roles require a password."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Roles use STS to issue temporary credentials, which rotate automatically and reduce key exposure.",
+        "distractor_rationales": [
+          "Roles can be assumed cross-account.",
+          "",
+          "Users are not stateless; they hold long-lived credentials.",
+          "Roles do not use passwords."
+        ],
+        "distractor_summary": "Roles are cross-account; users hold long-lived keys; roles use no passwords.",
+        "docLinks": [
+          {
+            "title": "IAM roles",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-277",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Cognito"
+        ],
+        "tags": [
+          "user-pools",
+          "app-auth"
+        ],
+        "question": "A web application needs user sign-up, sign-in, and token issuance for application users (not AWS access). Which AWS service should they use?",
+        "options": [
+          "IAM SAML identity providers.",
+          "AWS STS.",
+          "Amazon Cognito user pools.",
+          "AWS Organizations."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Cognito user pools manage application user directories and issue JWTs for app auth.",
+        "distractor_rationales": [
+          "SAML IAM IdPs are for AWS console federation, not app user directories.",
+          "STS issues AWS temporary credentials, not app user tokens.",
+          "",
+          "Organizations manages accounts, not users."
+        ],
+        "distractor_summary": "SAML IdP is console federation; STS is AWS creds; Organizations is accounts.",
+        "docLinks": [
+          {
+            "title": "Amazon Cognito user pools",
+            "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-278",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "mfa",
+          "best-practice"
+        ],
+        "question": "Which best practice reduces the risk of compromised credentials for IAM users and the root account?",
+        "options": [
+          "Share root access keys among admins.",
+          "Use one IAM user for the whole team.",
+          "Disable CloudTrail to hide activity.",
+          "Enable MFA on the root account and all IAM users with console or privileged access."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "MFA adds a second factor, blocking most credential-only compromises.",
+        "distractor_rationales": [
+          "Sharing root keys is unsafe.",
+          "One shared IAM user is unmanageable and not least-privilege.",
+          "Disabling CloudTrail hides activity and is unsafe.",
+          ""
+        ],
+        "distractor_summary": "Shared root keys are unsafe; one shared user is not least-privilege; disabling logs is unsafe.",
+        "docLinks": [
+          {
+            "title": "Using MFA in AWS",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-279",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "session-policy",
+          "assume-role"
+        ],
+        "question": "An administrator assumes a role but needs to further restrict the session to read-only for a specific task. How can they scope the session?",
+        "options": [
+          "Pass a session policy and a permissions boundary when calling AssumeRole, which intersect with the role's policies.",
+          "Add an inline admin policy to the role permanently.",
+          "Delete the role's existing policies.",
+          "Disable STS."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Session policies and session boundaries further restrict the temporary credentials for that session only.",
+        "distractor_rationales": [
+          "",
+          "Permanently editing the role changes it for everyone.",
+          "Deleting role policies breaks other sessions.",
+          "Disabling STS prevents assume role entirely."
+        ],
+        "distractor_summary": "Permanent edits affect everyone; deleting breaks sessions; disabling STS blocks assume role.",
+        "docLinks": [
+          {
+            "title": "IAM policies",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-280",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "scp",
+          "fullawsaccess"
+        ],
+        "question": "An OU has the AWS managed FullAWSAccess SCP removed. What is the effect on member accounts in that OU?",
+        "options": [
+          "Nothing changes; FullAWSAccess is decorative.",
+          "All permissions in member accounts are denied unless another SCP explicitly allows them, because SCPs are a deny-by-default filter.",
+          "Members gain more permissions.",
+          "Only the management account is affected."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Removing the default allow SCP leaves no allow at that OU, so member account permissions are filtered to none unless another SCP permits them.",
+        "distractor_rationales": [
+          "FullAWSAccess is the default allow; removing it changes access.",
+          "",
+          "Members do not gain; they lose access.",
+          "SCP inheritance affects the OU's accounts, not only the management account."
+        ],
+        "distractor_summary": "FullAWSAccess is not decorative; members lose access; it affects the OU accounts.",
+        "docLinks": [
+          {
+            "title": "SCP inheritance",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-281",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "resource-policy",
+          "identity-policy"
+        ],
+        "question": "What distinguishes a resource-based policy from an identity-based policy?",
+        "options": [
+          "Both are attached to users.",
+          "Resource policies grant API access to EC2.",
+          "A resource-based policy is attached to the resource (such as an S3 bucket) and specifies who can access it; an identity-based policy is attached to a principal.",
+          "Identity policies are attached to buckets."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Resource-based policies are evaluated on the resource and can grant cross-account access; identity policies are attached to IAM principals.",
+        "distractor_rationales": [
+          "Both are not attached to users.",
+          "Resource policies do not grant EC2 API access.",
+          "",
+          "Identity policies are not attached to buckets."
+        ],
+        "distractor_summary": "Both are not on users; resource policies are not EC2 API; identity policies are not on buckets.",
+        "docLinks": [
+          {
+            "title": "Identity-based vs resource-based policies",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-282",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon S3",
+          "AWS IAM"
+        ],
+        "tags": [
+          "cross-account",
+          "bucket-policy"
+        ],
+        "question": "Account A's IAM role must read objects in account B's S3 bucket. What is required for this to work?",
+        "options": [
+          "Only the role's identity policy; the bucket policy is irrelevant.",
+          "Only the bucket policy; the role needs no permission.",
+          "An SCP denying S3 in account B.",
+          "Account B's bucket policy must allow the role in account A, and the role's identity policy must allow s3:GetObject on the bucket."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Cross-account access needs both the resource policy (bucket) to grant the role and the identity policy to grant the role access.",
+        "distractor_rationales": [
+          "The identity policy alone cannot grant cross-account access to another account's bucket.",
+          "The bucket policy alone does not grant the role's own principal permission.",
+          "An SCP denying S3 would block it.",
+          ""
+        ],
+        "distractor_summary": "Identity policy alone is insufficient; bucket policy alone misses principal; an SCP would deny.",
+        "docLinks": [
+          {
+            "title": "Cross-account access",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-account.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-283",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "sourcearn",
+          "confused-deputy"
+        ],
+        "question": "Which condition key best prevents a service from reusing a resource-based permission on an unintended resource (confused deputy)?",
+        "options": [
+          "aws:SourceArn (with aws:SourceAccount), scoped to the specific resource in the trust or resource policy.",
+          "aws:userid only.",
+          "s3:prefix.",
+          "aws:EpochTime."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "aws:SourceArn ties the assumed-role permission to the specific resource that triggered the assume, preventing reuse elsewhere.",
+        "distractor_rationales": [
+          "",
+          "aws:userid alone does not scope to the source resource.",
+          "s3:prefix is an S3 key condition, unrelated.",
+          "aws:EpochTime checks request time, not source."
+        ],
+        "distractor_summary": "userid does not scope source; s3:prefix is S3; EpochTime is time.",
+        "docLinks": [
+          {
+            "title": "IAM condition keys",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-284",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "scp",
+          "inheritance"
+        ],
+        "question": "A parent OU has an SCP that denies a set of services. A child OU under it has an SCP that permits one of those services. What is the effective result in a member account under the child OU?",
+        "options": [
+          "The child OU's allow overrides the parent's deny.",
+          "The denied service remains denied, because a Deny at a parent OU cannot be overridden by an Allow SCP at a child OU.",
+          "The parent SCP is ignored.",
+          "Both SCPs merge additively as plain allows."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "SCPs are a maximum-permissions filter; a Deny at any level in the hierarchy cannot be overridden by an Allow lower down.",
+        "distractor_rationales": [
+          "A child allow cannot override a parent deny in SCPs.",
+          "",
+          "The parent SCP is not ignored; it applies down the hierarchy.",
+          "SCPs are not merged additively as allows; denies win."
+        ],
+        "distractor_summary": "Child allow cannot override; parent is not ignored; denies win.",
+        "docLinks": [
+          {
+            "title": "SCP inheritance",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-285",
+        "exam_code": "SCS-C03",
+        "domain": "4. Identity and Access Management",
+        "domain_number": 4,
+        "subdomain": "4.2 Design, implement, and troubleshoot authorization strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM Access Analyzer"
+        ],
+        "tags": [
+          "external-access",
+          "review"
+        ],
+        "question": "Which AWS service should a team review periodically to find S3, KMS, and Secrets Manager resources shared outside the account?",
+        "options": [
+          "AWS Trusted Advisor.",
+          "Amazon Inspector.",
+          "IAM Access Analyzer.",
+          "AWS Budgets."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Access Analyzer continuously analyzes resource-based policies and reports resources shared externally.",
+        "distractor_rationales": [
+          "Trusted Advisor gives best-practice checks, not external-access findings.",
+          "Inspector scans for vulnerabilities.",
+          "",
+          "Budgets tracks cost."
+        ],
+        "distractor_summary": "Trusted Advisor gives checks; Inspector scans vulns; Budgets track cost.",
+        "docLinks": [
+          {
+            "title": "IAM Access Analyzer",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-286",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.1 Design and implement controls for data in transit",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Certificate Manager"
+        ],
+        "tags": [
+          "tls",
+          "alb"
+        ],
+        "question": "A team needs to terminate TLS on an Application Load Balancer. Which AWS service provides the certificates?",
+        "options": [
+          "AWS Secrets Manager.",
+          "AWS KMS.",
+          "Amazon CloudFront field-level encryption.",
+          "AWS Certificate Manager (ACM)."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "ACM provisions and manages TLS certificates for ALBs and integrates renewal.",
+        "distractor_rationales": [
+          "Secrets Manager stores secrets, not TLS certs for ALBs.",
+          "KMS manages encryption keys, not TLS certificates.",
+          "Field-level encryption is a CloudFront feature, not ALB TLS.",
+          ""
+        ],
+        "distractor_summary": "Secrets Manager stores secrets; KMS manages keys; field-level is CloudFront.",
+        "docLinks": [
+          {
+            "title": "ACM certificates",
+            "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-287",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.1 Design and implement controls for data in transit",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon API Gateway"
+        ],
+        "tags": [
+          "mtls",
+          "certificates"
+        ],
+        "question": "A B2B partner must present a client certificate to call an API Gateway endpoint. Which feature enforces mutual TLS?",
+        "options": [
+          "API Gateway mutual TLS authentication with a truststore of client CA certificates on a custom domain.",
+          "An API key only.",
+          "A usage plan with throttling.",
+          "An IAM policy on the API."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "API Gateway mTLS validates client certificates against a truststore uploaded to a custom domain.",
+        "distractor_rationales": [
+          "",
+          "API keys identify callers, they do not validate certificates.",
+          "Usage plans throttle, they do not authenticate clients.",
+          "IAM policies do not validate client certificates at the edge."
+        ],
+        "distractor_summary": "API keys identify; usage plans throttle; IAM does not validate certs.",
+        "docLinks": [
+          {
+            "title": "API Gateway mutual TLS",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-mutual-tls.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-288",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EFS",
+          "AWS KMS"
+        ],
+        "tags": [
+          "encryption",
+          "efs"
+        ],
+        "question": "How can a team enable encryption at rest for a new Amazon EFS file system?",
+        "options": [
+          "Encrypt each file manually after mounting.",
+          "Enable encryption of data at rest when creating the file system, using a KMS key.",
+          "Enable EFS encryption by editing the mount target after creation.",
+          "Use S3 server-side encryption on the file system."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "EFS supports KMS encryption of data at rest at creation time; it cannot be added to an existing unencrypted file system.",
+        "distractor_rationales": [
+          "Manual per-file encryption is impractical and not native EFS encryption.",
+          "",
+          "EFS encryption at rest must be set at creation.",
+          "EFS is not backed by S3 server-side encryption."
+        ],
+        "distractor_summary": "Manual is impractical; post-creation is unsupported; EFS is not S3-backed.",
+        "docLinks": [
+          {
+            "title": "EFS data encryption",
+            "url": "https://docs.aws.amazon.com/efs/latest/ug/encryption-at-rest.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-289",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "object-lock",
+          "worm"
+        ],
+        "question": "A regulated workload requires immutable, write-once-read-many retention of audit logs in S3. Which feature enforces this?",
+        "options": [
+          "S3 versioning with MFA delete only.",
+          "A bucket policy denying s3:DeleteObject.",
+          "S3 Object Lock with compliance mode for the retention period.",
+          "S3 lifecycle transition to Glacier."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Object Lock in compliance mode prevents deletion (even by the root account) for the retention period, providing WORM.",
+        "distractor_rationales": [
+          "Versioning with MFA delete can be bypassed by privileged users and is not WORM.",
+          "A bucket policy can be changed by an admin, so it is not immutable.",
+          "",
+          "Lifecycle moves objects to Glacier, it does not enforce WORM."
+        ],
+        "distractor_summary": "Versioning+MFA is bypassable; bucket policy is changeable; lifecycle moves classes.",
+        "docLinks": [
+          {
+            "title": "S3 Object Lock",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-290",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.3 Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS KMS",
+          "Amazon S3"
+        ],
+        "tags": [
+          "cross-account",
+          "key-policy"
+        ],
+        "question": "Account B must decrypt objects encrypted with a KMS key in account A. What must account A do?",
+        "options": [
+          "Share the key material with account B over email.",
+          "Only grant B's IAM role s3:GetObject.",
+          "Disable the key policy.",
+          "Add account B to the KMS key policy allowing kms:Decrypt, and ensure the bucket policy allows B's principals."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Cross-account KMS use requires the key policy to permit account B, plus the S3 bucket policy to allow B's principals.",
+        "distractor_rationales": [
+          "Sharing key material over email is unsafe and impossible with KMS.",
+          "GetObject alone does not grant KMS Decrypt.",
+          "Disabling the key policy blocks all use.",
+          ""
+        ],
+        "distractor_summary": "Emailing key material is unsafe; GetObject alone misses KMS; disabling blocks all.",
+        "docLinks": [
+          {
+            "title": "KMS key policies",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-291",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.3 Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Secrets Manager"
+        ],
+        "tags": [
+          "secrets-manager",
+          "rotation"
+        ],
+        "question": "Which AWS service is best for storing a secret that needs automatic rotation and cross-service retrieval?",
+        "options": [
+          "AWS Secrets Manager.",
+          "AWS Systems Manager Parameter Store with a plain String.",
+          "An S3 public bucket.",
+          "AWS Cloud9."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Secrets Manager supports automatic rotation and fine-grained retrieval with KMS encryption.",
+        "distractor_rationales": [
+          "",
+          "Parameter Store plain String is not encrypted and does not rotate.",
+          "An S3 public bucket exposes the secret.",
+          "Cloud9 is an IDE, not secret storage."
+        ],
+        "distractor_summary": "Plain Parameter String is not encrypted; S3 public exposes; Cloud9 is an IDE.",
+        "docLinks": [
+          {
+            "title": "What is AWS Secrets Manager",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-292",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "default-encryption",
+          "sse"
+        ],
+        "question": "Which S3 feature automatically encrypts every new object uploaded to a bucket without changing application code?",
+        "options": [
+          "Client-side encryption per upload.",
+          "S3 bucket default encryption (SSE-S3 or SSE-KMS).",
+          "S3 Transfer Acceleration.",
+          "S3 lifecycle rules."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Bucket default encryption applies server-side encryption to all new objects automatically.",
+        "distractor_rationales": [
+          "Client-side encryption requires application changes per upload.",
+          "",
+          "Transfer Acceleration speeds uploads, it does not encrypt.",
+          "Lifecycle rules move objects, they do not encrypt."
+        ],
+        "distractor_summary": "Client-side needs app changes; acceleration is speed; lifecycle moves objects.",
+        "docLinks": [
+          {
+            "title": "S3 default encryption",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryption.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-293",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.3 Design and implement controls to protect confidential data, credentials, secrets, and cryptographic key materials",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS KMS"
+        ],
+        "tags": [
+          "grant",
+          "delegate"
+        ],
+        "question": "A team must let a specific application decrypt with a KMS key without adding it to the key policy permanently. Which KMS feature grants temporary, revocable access?",
+        "options": [
+          "Editing the key policy to allow Principal '*'.",
+          "Deleting the key policy.",
+          "A KMS grant to the application's IAM role for the Decrypt operation.",
+          "Rotating the key material."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "A grant delegates a subset of permissions to a grantee principal and can be retired or revoked.",
+        "distractor_rationales": [
+          "Allowing '*' in the key policy is over-broad and permanent.",
+          "Deleting the key policy blocks all access.",
+          "",
+          "Rotating key material does not delegate access."
+        ],
+        "distractor_summary": "'*' is over-broad; deleting blocks access; rotation does not delegate.",
+        "docLinks": [
+          {
+            "title": "KMS grants",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-294",
+        "exam_code": "SCS-C03",
+        "domain": "5. Data Protection",
+        "domain_number": 5,
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EBS"
+        ],
+        "tags": [
+          "snapshot",
+          "encryption"
+        ],
+        "question": "A team has an unencrypted EBS snapshot and needs an encrypted copy. What should they do?",
+        "options": [
+          "Modify the snapshot in place to enable encryption.",
+          "Delete and recreate the volume.",
+          "Attach the snapshot encrypted.",
+          "Copy the snapshot with encryption enabled, specifying a KMS key."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Copying a snapshot with encryption enabled creates a new encrypted snapshot; the original stays unencrypted.",
+        "distractor_rationales": [
+          "Snapshots cannot be encrypted in place.",
+          "Deleting loses the data; recreation is not encryption.",
+          "Snapshots are not attached; volumes are.",
+          ""
+        ],
+        "distractor_summary": "In-place is unsupported; deletion loses data; snapshots are not attached.",
+        "docLinks": [
+          {
+            "title": "Amazon EBS encryption",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-295",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.1 Develop a strategy to centrally deploy and manage AWS accounts",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "tag-policy",
+          "enforcement"
+        ],
+        "question": "A company must enforce consistent tags across all member accounts for cost and security reporting. Which Organizations policy type should they use?",
+        "options": [
+          "A service control policy.",
+          "An Organizations tag policy.",
+          "A CloudTrail trail.",
+          "A CloudWatch alarm."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Tag policies enforce tag keys and values across accounts in an Organization.",
+        "distractor_rationales": [
+          "SCPs control permissions, not tag values.",
+          "",
+          "A CloudTrail trail logs API calls, not tags.",
+          "A CloudWatch alarm monitors metrics, not tags."
+        ],
+        "distractor_summary": "SCPs control permissions; CloudTrail logs calls; alarms monitor metrics.",
+        "docLinks": [
+          {
+            "title": "Tag policies",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-296",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.1 Develop a strategy to centrally deploy and manage AWS accounts",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Organizations"
+        ],
+        "tags": [
+          "account-structure",
+          "separation"
+        ],
+        "question": "For a secure multi-account design, where should security and log data be separated?",
+        "options": [
+          "All in the management account.",
+          "All in one shared workload account.",
+          "Only in the payer account.",
+          "In dedicated accounts: a log archive account for immutable logs and a security tooling account for detective services."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Best practice separates logs and security tooling into dedicated accounts to limit access and blast radius.",
+        "distractor_rationales": [
+          "Storing everything in the management account increases blast radius.",
+          "A shared workload account mixes data and security tooling.",
+          "The payer role is billing, not security data.",
+          ""
+        ],
+        "distractor_summary": "All-in-management increases blast radius; shared workload mixes data; payer is billing.",
+        "docLinks": [
+          {
+            "title": "Organizing your AWS environment",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-297",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.2 Implement a secure and consistent deployment strategy for cloud resources",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS IAM"
+        ],
+        "tags": [
+          "permission-boundary",
+          "cicd"
+        ],
+        "question": "A CI/CD pipeline creates IAM roles for new services. To cap the maximum permissions the pipeline can grant, what should they enforce?",
+        "options": [
+          "Give the pipeline an admin role with no limits.",
+          "Attach a permissions boundary to every role the pipeline creates and grant the pipeline a scoped IAM role.",
+          "Let developers set policies freely.",
+          "Disable IAM in the pipeline account."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Permissions boundaries cap the effective permissions of created roles regardless of their identity policies.",
+        "distractor_rationales": [
+          "An admin pipeline role has no cap.",
+          "",
+          "Free developer policies are not least-privilege.",
+          "Disabling IAM breaks the pipeline."
+        ],
+        "distractor_summary": "Admin has no cap; free policies are not least-privilege; disabling breaks the pipeline.",
+        "docLinks": [
+          {
+            "title": "Permissions boundaries",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-298",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.2 Implement a secure and consistent deployment strategy for cloud resources",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "aggregator",
+          "cross-account"
+        ],
+        "question": "Which AWS Config feature collects rule evaluations and resource configurations from many accounts and Regions into one account?",
+        "options": [
+          "A CloudTrail organization trail.",
+          "A service control policy.",
+          "A tag policy.",
+          "An AWS Config aggregator."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "An aggregator collects Config data across accounts and Regions into an authorized aggregator account.",
+        "distractor_rationales": [
+          "A CloudTrail trail logs API calls, not Config evaluations.",
+          "SCPs control permissions, not Config aggregation.",
+          "Tag policies enforce tags, not aggregation.",
+          ""
+        ],
+        "distractor_summary": "CloudTrail logs calls; SCPs control permissions; tag policies enforce tags.",
+        "docLinks": [
+          {
+            "title": "Config aggregators",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-299",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.3 Evaluate the compliance of AWS resources",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Audit Manager"
+        ],
+        "tags": [
+          "assessment",
+          "evidence"
+        ],
+        "question": "A compliance officer must collect evidence that controls in a framework are being met across AWS accounts. Which AWS service automates this?",
+        "options": [
+          "AWS Artifact reports, which are static documents about AWS.",
+          "Amazon Macie.",
+          "AWS Shield.",
+          "AWS Audit Manager, by running an assessment against a selected framework that maps controls to evidence sources."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Audit Manager assessments collect evidence for controls mapped to AWS services over a period.",
+        "distractor_rationales": [
+          "Artifact provides AWS-side compliance reports, not your control evidence.",
+          "Macie discovers sensitive data, not control evidence.",
+          "Shield mitigates DDoS, not compliance evidence.",
+          ""
+        ],
+        "distractor_summary": "Artifact is AWS-side reports; Macie finds data; Shield stops DDoS.",
+        "docLinks": [
+          {
+            "title": "AWS Audit Manager assessments",
+            "url": "https://docs.aws.amazon.com/auditmanager/latest/userguide/assessments.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-scs-c03-300",
+        "exam_code": "SCS-C03",
+        "domain": "6. Security Foundations and Governance",
+        "domain_number": 6,
+        "subdomain": "6.3 Evaluate the compliance of AWS resources",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Well-Architected Tool"
+        ],
+        "tags": [
+          "well-architected",
+          "security-pillar"
+        ],
+        "question": "Which AWS tool helps a team review their workload against security best practices across pillars?",
+        "options": [
+          "AWS Budgets.",
+          "Amazon Inspector only.",
+          "AWS Pricing Calculator.",
+          "The AWS Well-Architected Tool."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "The Well-Architected Tool lets teams review workloads against the six pillars including security.",
+        "distractor_rationales": [
+          "Budgets track cost, not architecture review.",
+          "Inspector scans for vulnerabilities, not a full pillar review.",
+          "The Pricing Calculator estimates cost, not architecture.",
+          ""
+        ],
+        "distractor_summary": "Budgets track cost; Inspector scans vulns; Pricing estimates cost.",
+        "docLinks": [
+          {
+            "title": "AWS Well-Architected Tool",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/wellarchitected-tool.html"
+          }
+        ],
+        "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
       }
     ]
   },
   "checksum": {
     "alg": "SHA-256",
-    "value": "0484cafe6da06e183fbd4753ffb1114d19ddc238094937b460e438c73ac027e9"
+    "value": "242a248c45b7c42a699f8b6730eb6fb6d8be1fafaa5c677adbc4643cd3e6b377"
   }
 }
