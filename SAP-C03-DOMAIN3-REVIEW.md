@@ -3,9 +3,9 @@
 - Pack: https://github.com/poonshone-Cloudwalker/CloudWalker-App/blob/sap-c03-batch1-review/content-packs/aws-sap-c03-practice-2.json
 - Now contains 201–265: D1 201–225 + D2 226–250 + D3 251–265
 - Domain 3: +15 → 45/45 ✓ (existing 001–200 had 30 D3)
-- New mix: concept 5 / scenario 10; easy 3 / medium 7 / hard 5; answers A4 B4 C4 D3
+- New mix: concept 5 / scenario 10; easy 3 / medium 8 / hard 4; answers A4 B4 C4 D3
 - Unique ids (no collision with 001–250) ✓
-- Answer-length check FLAGS [{"id":"aws-sap-c03-261","cl":52,"sl":39},{"id":"aws-sap-c03-264","cl":66,"sl":50},{"id":"aws-sap-c03-265","cl":70,"sl":54}]
+- Answer-length check ✓
 - Stem similarity (Sørensen-Dice trigram, >0.6): clean ✓
 - Doc links: all docs.aws.amazon.com, resolved live (no index redirects) ✓
 - Checksum verified (computed === stored) ✓
@@ -117,7 +117,7 @@ Links: Tag policies - AWS Organizations — https://docs.aws.amazon.com/organiza
 A company wants to charge each internal team for the Amazon Bedrock tokens their applications consume, using AWS billing data. Which capability should they use to allocate Bedrock token usage to teams?
 - A. Bedrock Guardrails tagged per team
 - B. Bedrock inference profiles without tags
-- C. Split cost allocation for Bedrock token usage by tag  ✅
+- C. Split cost allocation for Bedrock tokens by tag  ✅
 - D. AWS Cost Explorer without any tagging
 Rationale: AWS split cost allocation supports Amazon Bedrock, allowing token usage to be allocated to teams by tag for chargeback.
 Takeaway: Split cost allocation splits Bedrock token spend by tag.
@@ -146,7 +146,7 @@ Links: Amazon Aurora — https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUser
 ## aws-sap-c03-264 — 3.4 · scenario · medium · B
 A company backs up large databases daily with AWS Backup and keeps backups for years, but rarely restores backups older than 30 days. Backup storage cost is high. Which AWS Backup feature should they use to reduce cost for old backups?
 - A. Delete all backups after 30 days with no retention
-- B. Move backups to cold storage after a set period via a backup vault  ✅
+- B. Move backups to cold storage after a set period  ✅
 - C. Store backups in S3 Standard instead of AWS Backup
 - D. Increase the backup frequency to reduce storage
 Rationale: AWS Backup supports cold storage tiers; backups can transition to cold storage after a defined period to reduce cost for long-term retention.
@@ -157,7 +157,7 @@ Links: What is AWS Backup? - AWS Backup — https://docs.aws.amazon.com/aws-back
 A team ingests many application logs into CloudWatch Logs and storage cost grows because logs are kept indefinitely. Which two actions should they take to reduce log storage cost while keeping recent logs queryable?
 - A. Keep logs forever and export them to S3 each month
 - B. Disable CloudWatch Logs entirely and use only S3
-- C. Set a log group retention period and filter to ingest only needed logs  ✅
+- C. Set a log group retention period and filter ingested logs  ✅
 - D. Increase the log group storage with no retention limit
 Rationale: Setting a retention period on log groups deletes old logs after a set time, and log filtering reduces ingested volume, lowering storage cost.
 Takeaway: Retention plus filtering lowers log storage cost.
