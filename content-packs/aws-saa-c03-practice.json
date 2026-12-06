@@ -7,7 +7,7 @@
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "c5bd44228aca2f72e3a4daff9c85af6d5d549baa8ad6d591c09f19e6fc86887d"
+  "value": "23ea8ec19be8d50d021cbbc365f99408c0491e1939bbc2567729eefb6ec4b14a"
  },
  "content": {
   "exams": [],
@@ -2489,6 +2489,1917 @@
      {
       "title": "Detect unmanaged configuration changes to stacks and resources with drift detection - AWS CloudFormation",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-257",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.2 Storage",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EBS",
+     "Amazon EC2"
+    ],
+    "tags": [
+     "block-storage",
+     "skill-3-1-1"
+    ],
+    "question": "An EBS volume was created in us-east-1a. Which EC2 instances can it be attached to?",
+    "options": [
+     "Instances in the same Availability Zone, us-east-1a",
+     "Instances in any Availability Zone in us-east-1",
+     "Instances in any Region, through a VPC peering link",
+     "Only instances that were launched from the same AMI"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "EBS volumes can only be attached to instances in the same Availability Zone as the volume.",
+    "distractor_rationales": [
+     "",
+     "Other AZs need a snapshot and a new volume.",
+     "Volumes can't cross Regions.",
+     "The AMI doesn't matter."
+    ],
+    "distractor_summary": "EBS volumes attach within one AZ.",
+    "docLinks": [
+     {
+      "title": "Attach an Amazon EBS volume to an Amazon EC2 instance - Amazon EBS",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-attaching-volume.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-258",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.2 Storage",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EFS"
+    ],
+    "tags": [
+     "file-storage",
+     "scaling",
+     "skill-3-1-2"
+    ],
+    "question": "A shared file system's size is hard to predict and may reach many terabytes. Which Amazon EFS trait helps most?",
+    "options": [
+     "It must be resized by hand before it fills up",
+     "It grows and shrinks automatically as files change",
+     "It is limited to one EC2 instance in one AZ",
+     "It stores data on the instance's local disks"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "EFS grows and shrinks automatically as files are added and removed, and Regional file systems store data across AZs.",
+    "distractor_rationales": [
+     "No manual resizing is needed.",
+     "",
+     "Many instances across AZs can mount it.",
+     "EFS is a managed network file system."
+    ],
+    "distractor_summary": "EFS scales automatically.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Elastic File System? - Amazon Elastic File System",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-259",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.2 Storage",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Storage Gateway",
+     "Amazon S3"
+    ],
+    "tags": [
+     "hybrid-storage",
+     "skill-3-1-1"
+    ],
+    "question": "On-premises apps write files over NFS. The company wants those files stored as objects in S3, with recently used files cached on site for low latency. What should it deploy?",
+    "options": [
+     "AWS DataSync, which runs a one-time copy to S3 each night",
+     "An S3 Interface endpoint reached through Direct Connect",
+     "Amazon S3 File Gateway, which serves NFS backed by S3",
+     "Amazon EFS, mounted on site over the internet by NFS"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "S3 File Gateway gives on-premises apps NFS or SMB access to files stored as S3 objects, with a local cache.",
+    "distractor_rationales": [
+     "DataSync moves data; it doesn't serve files with a cache.",
+     "Endpoints don't present NFS shares.",
+     "",
+     "EFS doesn't store files as S3 objects or cache on site."
+    ],
+    "distractor_summary": "On-prem NFS backed by S3: File Gateway.",
+    "docLinks": [
+     {
+      "title": "What is Amazon S3 File Gateway - AWS Storage Gateway",
+      "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-260",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.2 Storage",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Storage Gateway"
+    ],
+    "tags": [
+     "backup",
+     "hybrid-storage",
+     "skill-3-1-2"
+    ],
+    "question": "A company's backup software writes to a physical tape library that is costly to maintain. Which option lets the same software keep working with no tape hardware?",
+    "options": [
+     "S3 File Gateway mounted as a network drive",
+     "Volume Gateway in cached volume mode",
+     "Amazon FSx for Windows File Server",
+     "Tape Gateway, which presents virtual tapes"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Tape Gateway presents a virtual tape library to existing backup software and stores the tapes in AWS.",
+    "distractor_rationales": [
+     "Tape software expects a tape library, not a file share.",
+     "Volume Gateway presents block volumes.",
+     "FSx is a file server.",
+     ""
+    ],
+    "distractor_summary": "Replace tape hardware: Tape Gateway.",
+    "docLinks": [
+     {
+      "title": "What is Tape Gateway - AWS Storage Gateway",
+      "url": "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-261",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.2 Storage",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "instance-store",
+     "skill-3-1-1"
+    ],
+    "question": "An app keeps scratch data on an EC2 instance store volume for speed. When is that data lost?",
+    "options": [
+     "When the instance is stopped, hibernated or terminated",
+     "Only when the instance is terminated by its owner",
+     "Every time the instance reboots after an update",
+     "Never, because instance store is copied to EBS"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Instance store data survives a reboot but not a stop, hibernation or termination.",
+    "distractor_rationales": [
+     "",
+     "Stopping also loses the data.",
+     "Data persists through a reboot.",
+     "Instance store isn't copied to EBS."
+    ],
+    "distractor_summary": "Instance store: lost on stop or terminate.",
+    "docLinks": [
+     {
+      "title": "Data persistence for Amazon EC2 instance store volumes - Amazon Elastic Compute Cloud",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-262",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.1 Compute",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Batch"
+    ],
+    "tags": [
+     "batch-computing",
+     "skill-3-2-3"
+    ],
+    "question": "Which service runs queued batch jobs and provisions the compute they need, without the team managing a scheduler?",
+    "options": [
+     "Amazon EMR",
+     "AWS Batch",
+     "Amazon MQ",
+     "AWS Glue"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS Batch provisions compute resources in response to submitted jobs and manages the job queues.",
+    "distractor_rationales": [
+     "EMR runs big data frameworks.",
+     "",
+     "MQ is a message broker.",
+     "Glue is for ETL."
+    ],
+    "distractor_summary": "Queued batch jobs: AWS Batch.",
+    "docLinks": [
+     {
+      "title": "What is AWS Batch? - AWS Batch",
+      "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-263",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.1 Compute",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EMR"
+    ],
+    "tags": [
+     "big-data",
+     "skill-3-2-3"
+    ],
+    "question": "A team needs a managed cluster to run Apache Spark and Hadoop jobs over large datasets. Which service fits?",
+    "options": [
+     "AWS Batch",
+     "Amazon Athena",
+     "Amazon EMR",
+     "AWS Lambda"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Amazon EMR runs big data frameworks such as Apache Spark and Hadoop on managed clusters.",
+    "distractor_rationales": [
+     "Batch runs generic batch jobs, not Spark clusters.",
+     "Athena runs SQL queries, not Spark clusters.",
+     "",
+     "Lambda isn't a Spark cluster."
+    ],
+    "distractor_summary": "Spark and Hadoop clusters: EMR.",
+    "docLinks": [
+     {
+      "title": "What is Amazon EMR? - Amazon EMR",
+      "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-264",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.1 Compute",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon EC2 Auto Scaling"
+    ],
+    "tags": [
+     "target-tracking",
+     "skill-3-2-2"
+    ],
+    "question": "What does a target tracking scaling policy do?",
+    "options": [
+     "It adds a fixed number of instances at a set time each day",
+     "It replaces unhealthy instances and keeps the count fixed",
+     "It scales by different amounts based on alarm breach size",
+     "It adjusts capacity to keep a metric near a target value"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With target tracking, you choose a metric and a target value, and Auto Scaling adjusts capacity to keep the metric near it.",
+    "distractor_rationales": [
+     "That is scheduled scaling.",
+     "That is health replacement, not scaling.",
+     "That is step scaling.",
+     ""
+    ],
+    "distractor_summary": "Target tracking holds a metric at a target.",
+    "docLinks": [
+     {
+      "title": "Target tracking scaling policies for Amazon EC2 Auto Scaling - Amazon EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-265",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.1 Compute",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon ECS"
+    ],
+    "tags": [
+     "container-scaling",
+     "skill-3-2-1"
+    ],
+    "question": "An ECS service on EC2 adds tasks when load rises, but new tasks stay pending because the cluster's instances are full. What is missing?",
+    "options": [
+     "Cluster auto scaling with a capacity provider for the instances",
+     "A higher desired count for the service, set by hand",
+     "A larger task definition for each of the service's tasks",
+     "A second service that runs the same task definition"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Service auto scaling changes the number of tasks. A capacity provider with managed scaling adds EC2 instances to fit them.",
+    "distractor_rationales": [
+     "",
+     "More tasks still have nowhere to run.",
+     "Larger tasks make the problem worse.",
+     "A second service needs the same capacity."
+    ],
+    "distractor_summary": "Tasks need instances: capacity provider scaling.",
+    "docLinks": [
+     {
+      "title": "Automatically scale your Amazon ECS service - Amazon Elastic Container Service",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html"
+     },
+     {
+      "title": "Automatically manage Amazon ECS capacity with cluster auto scaling - Amazon Elastic Container Service",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-auto-scaling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-266",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.1 Compute",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Fargate"
+    ],
+    "tags": [
+     "right-sizing",
+     "skill-3-2-4"
+    ],
+    "question": "When running a container on AWS Fargate, how does a team size the compute for it?",
+    "options": [
+     "By choosing an EC2 instance type for the cluster",
+     "By setting CPU and memory in the task definition",
+     "By attaching a larger EBS volume to each host",
+     "By picking a placement group for the tasks"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With Fargate there are no instances to choose; CPU and memory are set at the task level.",
+    "distractor_rationales": [
+     "Fargate has no instances to choose.",
+     "",
+     "Fargate hosts aren't managed by the customer.",
+     "Placement groups are for EC2 instances."
+    ],
+    "distractor_summary": "Fargate sizing: task CPU and memory.",
+    "docLinks": [
+     {
+      "title": "Amazon ECS task definition differences for Fargate - Amazon Elastic Container Service",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-267",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.3 Databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Aurora"
+    ],
+    "tags": [
+     "storage",
+     "durability",
+     "skill-3-3-2"
+    ],
+    "question": "How does Amazon Aurora store a cluster's data?",
+    "options": [
+     "On one EBS volume attached to the writer instance",
+     "On instance store disks of each reader instance",
+     "In a cluster volume with copies across three AZs",
+     "In S3, read back to the writer on every query"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Aurora keeps copies of the data across three Availability Zones in a cluster volume that grows automatically.",
+    "distractor_rationales": [
+     "Aurora doesn't use a single EBS volume.",
+     "Instance store isn't used for data.",
+     "",
+     "Queries aren't served from S3."
+    ],
+    "distractor_summary": "Aurora storage: copies across three AZs.",
+    "docLinks": [
+     {
+      "title": "Amazon Aurora storage - Amazon Aurora",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-268",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.3 Databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "capacity-units",
+     "skill-3-3-4"
+    ],
+    "question": "A provisioned DynamoDB table must handle 100 strongly consistent reads per second of 4 KB items. How many read capacity units does it need?",
+    "options": [
+     "25 RCUs",
+     "50 RCUs",
+     "400 RCUs",
+     "100 RCUs"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "One RCU is one strongly consistent read per second of an item up to 4 KB, so 100 reads need 100 RCUs.",
+    "distractor_rationales": [
+     "That's too few for strong reads.",
+     "50 would fit eventually consistent reads.",
+     "Items up to 4 KB need one RCU each.",
+     ""
+    ],
+    "distractor_summary": "One RCU per strong 4 KB read per second.",
+    "docLinks": [
+     {
+      "title": "DynamoDB provisioned capacity mode - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-269",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.3 Databases",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon ElastiCache"
+    ],
+    "tags": [
+     "caching-strategy",
+     "skill-3-3-5"
+    ],
+    "question": "An app puts ElastiCache in front of its database. Only data that users actually request should go into the cache. Which strategy fits?",
+    "options": [
+     "Lazy loading, which fills the cache on a miss",
+     "Write-through, which writes on each update",
+     "Read replicas, which copy the whole database",
+     "Multi-AZ, which keeps a standby node ready"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Lazy loading adds data to the cache only when it is requested and missing. Write-through writes every update, even data never read.",
+    "distractor_rationales": [
+     "",
+     "Write-through caches all written data.",
+     "Replicas aren't a cache strategy.",
+     "Multi-AZ is for availability."
+    ],
+    "distractor_summary": "Cache only requested data: lazy loading.",
+    "docLinks": [
+     {
+      "title": "Caching strategies - Amazon ElastiCache",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-270",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.3 Databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon RDS"
+    ],
+    "tags": [
+     "engine-choice",
+     "skill-3-3-3"
+    ],
+    "question": "A mapping app needs to store and query spatial data, such as distances between points, inside its relational database. Which RDS engine fits best?",
+    "options": [
+     "RDS for MariaDB, with JSON columns",
+     "RDS for PostgreSQL, with PostGIS",
+     "RDS for MySQL, with full-text indexes",
+     "RDS for SQL Server, with Express edition"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "PostGIS is a PostgreSQL extension for storing and managing spatial data.",
+    "distractor_rationales": [
+     "JSON columns don't add spatial functions.",
+     "",
+     "Full-text indexes are for text search.",
+     "Express edition is a licensing tier."
+    ],
+    "distractor_summary": "Spatial data: PostgreSQL with PostGIS.",
+    "docLinks": [
+     {
+      "title": "Managing spatial data with the PostGIS extension - Amazon Relational Database Service",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.PostGIS.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-271",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.3 Databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Database Migration Service (AWS DMS)"
+    ],
+    "tags": [
+     "heterogeneous-migration",
+     "skill-3-3-3"
+    ],
+    "question": "A company is moving from Oracle to Aurora PostgreSQL. Why does this need more than copying the data?",
+    "options": [
+     "Aurora can't import data from any other database type",
+     "Data copies between engines are only possible offline",
+     "Schemas and code must be converted to the new engine",
+     "Oracle data must first be moved to RDS for Oracle"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A heterogeneous migration changes engines, so schemas and code are converted, for example with DMS Schema Conversion, before data moves.",
+    "distractor_rationales": [
+     "Aurora can import data from other engines.",
+     "DMS can copy data online.",
+     "",
+     "No intermediate RDS for Oracle step is required."
+    ],
+    "distractor_summary": "Engine change: convert the schema too.",
+    "docLinks": [
+     {
+      "title": "Converting database schemas using DMS Schema Conversion - AWS Database Migration Service",
+      "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-272",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.4 Network architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "vpc-peering",
+     "skill-3-4-1"
+    ],
+    "question": "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can instances in VPC A reach VPC C through VPC B?",
+    "options": [
+     "Yes, routes pass through B automatically",
+     "Yes, if B has a NAT gateway in each AZ",
+     "Yes, if all three VPCs are in one Region",
+     "No, because peering isn't transitive"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "VPC peering doesn't support transitive relationships. A and C need their own peering connection or a hub such as Transit Gateway.",
+    "distractor_rationales": [
+     "Routes don't pass through a peered VPC.",
+     "A NAT gateway doesn't make peering transitive.",
+     "Being in one Region doesn't change it.",
+     ""
+    ],
+    "distractor_summary": "VPC peering isn't transitive.",
+    "docLinks": [
+     {
+      "title": "VPC peering connections - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-273",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.4 Network architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "ip-addressing",
+     "skill-3-4-2"
+    ],
+    "question": "Two teams both used 10.0.0.0/16 for their VPCs and now want to peer them. What happens?",
+    "options": [
+     "The peering can't be made because the CIDR blocks overlap",
+     "The peering works, and AWS renumbers one VPC automatically",
+     "The peering works, but only for IPv6 traffic between them",
+     "The peering works if both VPCs are in the same account"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A peering connection can't be created between VPCs with overlapping CIDR blocks, so address plans should avoid overlaps.",
+    "distractor_rationales": [
+     "",
+     "AWS doesn't renumber VPCs.",
+     "Overlap blocks the peering itself.",
+     "Account ownership doesn't matter."
+    ],
+    "distractor_summary": "Overlapping CIDRs can't peer.",
+    "docLinks": [
+     {
+      "title": "VPC peering connections - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-274",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.4 Network architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "subnet-sizing",
+     "skill-3-4-2"
+    ],
+    "question": "An architect sizes a subnet with a /28 IPv4 block, which has 16 addresses. How many can be used for resources?",
+    "options": [
+     "16",
+     "11",
+     "14",
+     "15"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS reserves five addresses in each subnet: the first four and the last. A /28 leaves 11 usable.",
+    "distractor_rationales": [
+     "AWS reserves addresses.",
+     "",
+     "AWS reserves five, not two.",
+     "AWS reserves five, not one."
+    ],
+    "distractor_summary": "Five reserved per subnet.",
+    "docLinks": [
+     {
+      "title": "Subnet CIDR blocks - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-275",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.4 Network architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Elastic Load Balancing"
+    ],
+    "tags": [
+     "gateway-load-balancer",
+     "skill-3-4-4"
+    ],
+    "question": "A company wants all VPC traffic to pass through a fleet of third-party firewall appliances that scale with demand. Which load balancer is made for this?",
+    "options": [
+     "Application Load Balancer",
+     "Network Load Balancer",
+     "Gateway Load Balancer",
+     "Classic Load Balancer"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Gateway Load Balancers deploy, scale and manage virtual appliances such as firewalls.",
+    "distractor_rationales": [
+     "ALBs route HTTP requests.",
+     "NLBs balance TCP/UDP traffic to targets.",
+     "",
+     "Classic is a previous generation."
+    ],
+    "distractor_summary": "Firewall appliance fleets: GWLB.",
+    "docLinks": [
+     {
+      "title": "What is a Gateway Load Balancer? - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-276",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.4 Network architectures",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon VPC",
+     "Elastic Load Balancing"
+    ],
+    "tags": [
+     "multi-tier",
+     "skill-3-4-3"
+    ],
+    "question": "A two-tier web app must be reachable from the internet, but its application servers must not have public IP addresses. How should resources be placed?",
+    "options": [
+     "Servers and load balancer both in private subnets",
+     "Servers in public subnets with public IP addresses",
+     "Servers and load balancer both in public subnets",
+     "Load balancer in public subnets, servers in private"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An internet-facing load balancer sits in public subnets and forwards to servers in private subnets with no public IPs.",
+    "distractor_rationales": [
+     "An internet-facing load balancer needs public subnets.",
+     "That gives servers public IPs.",
+     "Servers in public subnets are more exposed.",
+     ""
+    ],
+    "distractor_summary": "Public LB, private servers.",
+    "docLinks": [
+     {
+      "title": "Subnets for your VPC - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-277",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.5 Data ingestion and transformation",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Data Firehose"
+    ],
+    "tags": [
+     "streaming",
+     "skill-3-5-2"
+    ],
+    "question": "A team wants streaming data delivered into S3 without writing or running any consumer code. Which service fits?",
+    "options": [
+     "Amazon Data Firehose",
+     "Amazon SQS FIFO queue",
+     "Amazon Kinesis Video Streams",
+     "AWS Step Functions"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Amazon Data Firehose is a fully managed service that delivers streaming data to destinations such as S3.",
+    "distractor_rationales": [
+     "",
+     "SQS needs consumers to move data.",
+     "Video Streams is for video.",
+     "Step Functions runs workflows."
+    ],
+    "distractor_summary": "Stream to S3 with no consumers: Firehose.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Data Firehose? - Amazon Data Firehose",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-278",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.5 Data ingestion and transformation",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Quick"
+    ],
+    "tags": [
+     "visualization",
+     "skill-3-5-4"
+    ],
+    "question": "Business users need interactive dashboards built on data the company queries in AWS. Which service provides BI dashboards?",
+    "options": [
+     "AWS Glue DataBrew projects",
+     "AWS Quick (Quick Sight)",
+     "Amazon Kinesis Data Streams",
+     "AWS Lake Formation tags"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AWS Quick, which evolved from QuickSight, provides visualization and business intelligence dashboards through Quick Sight.",
+    "distractor_rationales": [
+     "DataBrew prepares data.",
+     "",
+     "Kinesis streams data.",
+     "Lake Formation governs data lakes."
+    ],
+    "distractor_summary": "BI dashboards: Quick Sight.",
+    "docLinks": [
+     {
+      "title": "What is AWS Quick? - AWS Quick",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+     },
+     {
+      "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate (SAA-C03)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-279",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.5 Data ingestion and transformation",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Amazon Data Firehose"
+    ],
+    "tags": [
+     "buffering",
+     "skill-3-5-6"
+    ],
+    "question": "A team sends events through Firehose to S3 and sees each file appear a few minutes after its events. Which setting explains the delay?",
+    "options": [
+     "The stream's shard count, which limits write speed",
+     "The bucket's lifecycle rule, which moves new files",
+     "The buffer size and interval, which batch the data",
+     "The S3 storage class, which delays object writes"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Firehose buffers incoming data up to a size or for an interval before delivering it, so delivery is near real time.",
+    "distractor_rationales": [
+     "Firehose doesn't use shards that way.",
+     "Lifecycle rules don't delay delivery.",
+     "",
+     "Storage classes don't delay writes."
+    ],
+    "distractor_summary": "Firehose delay: buffering hints.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Data Firehose? - Amazon Data Firehose",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-280",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "domain_number": 3,
+    "subdomain": "3.5 Data ingestion and transformation",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "data-lakes",
+     "access-points",
+     "skill-3-5-1"
+    ],
+    "question": "A data lake bucket serves many teams, and one bucket policy is getting too complex. Which S3 feature gives each team its own endpoint and policy?",
+    "options": [
+     "S3 Object Lock in governance mode",
+     "S3 Transfer Acceleration endpoints",
+     "S3 Inventory reports for each team",
+     "S3 access points, each with its own policy"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Access points simplify access to shared datasets, each with its own name and access policy.",
+    "distractor_rationales": [
+     "Object Lock prevents deletion.",
+     "Transfer Acceleration speeds uploads.",
+     "Inventory lists objects.",
+     ""
+    ],
+    "distractor_summary": "Per-team access to shared data: access points.",
+    "docLinks": [
+     {
+      "title": "Managing access to shared datasets with access points - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-281",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "requester-pays",
+     "skill-4-1-1"
+    ],
+    "question": "A research group shares a large public dataset in S3 and wants downloaders, not the group, to pay transfer costs. What should it use?",
+    "options": [
+     "A Requester Pays bucket",
+     "S3 Transfer Acceleration",
+     "S3 Cross-Region Replication",
+     "S3 Object Lambda"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "With Requester Pays, the requester pays for requests and data transfer; the owner pays for storage.",
+    "distractor_rationales": [
+     "",
+     "Acceleration adds cost for the owner.",
+     "Replication adds cost for the owner.",
+     "Object Lambda transforms data."
+    ],
+    "distractor_summary": "Downloaders pay: Requester Pays.",
+    "docLinks": [
+     {
+      "title": "Using Requester Pays general purpose buckets for storage transfers and usage - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-282",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "archive",
+     "skill-4-1-6"
+    ],
+    "question": "Records in S3 Glacier Deep Archive are needed for an audit. With a standard retrieval, about how long until they can be read?",
+    "options": [
+     "Milliseconds, like S3 Standard",
+     "Typically within 12 hours",
+     "About one to five minutes",
+     "Exactly seven days"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Standard retrievals from S3 Glacier Deep Archive typically finish within 12 hours.",
+    "distractor_rationales": [
+     "Millisecond access is Glacier Instant Retrieval.",
+     "",
+     "Minutes apply to expedited retrievals in Flexible Retrieval.",
+     "There is no seven-day retrieval."
+    ],
+    "distractor_summary": "Deep Archive standard retrieval: within 12 hours.",
+    "docLinks": [
+     {
+      "title": "Understanding archive retrieval options - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-283",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon S3"
+    ],
+    "tags": [
+     "storage-classes",
+     "skill-4-1-8"
+    ],
+    "question": "A team moves objects that are deleted after 10 days into S3 Standard-IA to save money. The bill goes up. Why?",
+    "options": [
+     "Standard-IA charges a fee for every object that is uploaded",
+     "Standard-IA keeps three copies, so storage is tripled",
+     "Standard-IA bills at least 30 days of storage per object",
+     "Standard-IA can't be used for objects under 1 GB in size"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Standard-IA has a 30-day minimum storage duration; objects deleted earlier are still charged for 30 days.",
+    "distractor_rationales": [
+     "The charge is the minimum duration.",
+     "Storage isn't tripled in billing.",
+     "",
+     "There's no 1 GB limit; small objects are billed at 128 KB."
+    ],
+    "distractor_summary": "Standard-IA: 30-day minimum charge.",
+    "docLinks": [
+     {
+      "title": "Understanding and managing Amazon S3 storage classes - Amazon Simple Storage Service",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-284",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EBS"
+    ],
+    "tags": [
+     "right-sizing",
+     "skill-4-1-2"
+    ],
+    "question": "A team gave a database server a 2 TB EBS volume, but it uses 300 GB and grows slowly. Next time, how can it start smaller and still grow later?",
+    "options": [
+     "Use instance store, which grows automatically with data",
+     "Buy a larger instance size, which adds more EBS space",
+     "Attach the volume to two instances to share its space",
+     "Start smaller and grow the volume later with Elastic Volumes"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Elastic Volumes can increase size or change type and performance on a live volume, so it can start small.",
+    "distractor_rationales": [
+     "Instance store doesn't grow and isn't persistent.",
+     "Instance size doesn't change volume size.",
+     "Sharing doesn't add space.",
+     ""
+    ],
+    "distractor_summary": "Start small; grow with Elastic Volumes.",
+    "docLinks": [
+     {
+      "title": "Modify an Amazon EBS volume using Elastic Volumes operations - Amazon EBS",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-285",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Billing and Cost Management"
+    ],
+    "tags": [
+     "cost-allocation-tags",
+     "skill-4-1-1"
+    ],
+    "question": "Resources are tagged with Project, but the tag doesn't appear in billing reports. What must be done?",
+    "options": [
+     "Activate Project as a cost allocation tag in Billing",
+     "Turn on AWS Config to record the tags on resources",
+     "Copy the tag onto every resource's CloudWatch logs",
+     "Buy a Savings Plan that names the Project tag"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "User-defined tags must be activated as cost allocation tags before they appear in billing reports.",
+    "distractor_rationales": [
+     "",
+     "Config doesn't control billing reports.",
+     "Logs don't carry cost data.",
+     "Savings Plans don't enable tags."
+    ],
+    "distractor_summary": "Tags in bills: activate them.",
+    "docLinks": [
+     {
+      "title": "Activating user-defined cost allocation tags - AWS Billing",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-286",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.2 Cost-optimized compute",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "hibernation",
+     "skill-4-2-2"
+    ],
+    "question": "An app takes 15 minutes to warm its in-memory state. To save money, the team wants to stop instances overnight but resume quickly. What helps?",
+    "options": [
+     "Stopping the instance with instance store root volumes",
+     "Hibernation, which saves RAM to the EBS root volume",
+     "Rebooting each night so that memory stays allocated",
+     "Detaching the EBS root volume before each shutdown"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Hibernation saves memory to the EBS root volume and restores it on start, so the app resumes with its state.",
+    "distractor_rationales": [
+     "Instance store root volumes don't support this.",
+     "",
+     "A reboot doesn't stop billing.",
+     "Detaching the root volume breaks the instance."
+    ],
+    "distractor_summary": "Stop and resume with memory: hibernation.",
+    "docLinks": [
+     {
+      "title": "Hibernate your Amazon EC2 instance - Amazon Elastic Compute Cloud",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-287",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.2 Cost-optimized compute",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "AWS Outposts"
+    ],
+    "tags": [
+     "hybrid-compute",
+     "skill-4-2-3"
+    ],
+    "question": "A factory app needs AWS services but must run on site for very low latency to local machines. Which option fits?",
+    "options": [
+     "AWS Local Zones in the nearest city",
+     "Amazon EC2 in the nearest Region",
+     "AWS Outposts installed on premises",
+     "AWS Snowball Edge shipped monthly"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "AWS Outposts brings AWS infrastructure and services on premises for workloads that must run close to local data and systems.",
+    "distractor_rationales": [
+     "Local Zones are AWS sites, not on premises.",
+     "A Region adds network latency.",
+     "",
+     "Snowball is mainly for data transfer and edge jobs, not ongoing hosting."
+    ],
+    "distractor_summary": "AWS on premises: Outposts.",
+    "docLinks": [
+     {
+      "title": "What is AWS Outposts? - AWS Outposts",
+      "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-288",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.2 Cost-optimized compute",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "spot-instances",
+     "skill-4-2-3"
+    ],
+    "question": "How much warning does an EC2 Spot Instance get before it is interrupted?",
+    "options": [
+     "None at all",
+     "Ten seconds",
+     "One full hour",
+     "Two minutes"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Spot Instances get a two-minute interruption notice.",
+    "distractor_rationales": [
+     "There is a notice.",
+     "The notice is longer.",
+     "The notice is shorter.",
+     ""
+    ],
+    "distractor_summary": "Spot notice: two minutes.",
+    "docLinks": [
+     {
+      "title": "Spot Instance interruption notices - Amazon Elastic Compute Cloud",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-289",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.2 Cost-optimized compute",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "availability-classes",
+     "skill-4-2-4"
+    ],
+    "question": "Production runs across three AZs. A test environment used for daily builds runs the same way, and cost is a concern. What should change?",
+    "options": [
+     "Run the test environment in a single AZ with fewer instances",
+     "Move the test environment to Dedicated Hosts in each AZ",
+     "Add a fourth AZ to test environment for higher availability",
+     "Keep test the same and buy Reserved Instances for production"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Non-production workloads usually don't need production's availability, so they can run in one AZ with less capacity.",
+    "distractor_rationales": [
+     "",
+     "Dedicated Hosts cost more.",
+     "That adds cost.",
+     "It leaves the test waste in place."
+    ],
+    "distractor_summary": "Non-prod needs less availability.",
+    "docLinks": [
+     {
+      "title": "Content Domain 4: Design Cost-Optimized Architectures - AWS Certified Solutions Architect - Associate (SAA-C03)",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-290",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.2 Cost-optimized compute",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Elastic Load Balancing"
+    ],
+    "tags": [
+     "load-balancing",
+     "skill-4-2-1"
+    ],
+    "question": "An app needs routing by URL path and HTTP headers. Which load balancer works at the layer that can see them?",
+    "options": [
+     "Network Load Balancer, at layer 4",
+     "Application Load Balancer, at layer 7",
+     "Gateway Load Balancer, at layer 3",
+     "Classic Load Balancer, at layer 2"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An ALB works at the application layer (layer 7), so it can route on paths and headers. An NLB works at layer 4.",
+    "distractor_rationales": [
+     "Layer 4 can't see HTTP paths or headers.",
+     "",
+     "GWLB is for virtual appliances.",
+     "Classic doesn't work at layer 2."
+    ],
+    "distractor_summary": "Path and header routing: ALB (layer 7).",
+    "docLinks": [
+     {
+      "title": "What is an Application Load Balancer? - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+     },
+     {
+      "title": "What is a Network Load Balancer? - Elastic Load Balancing",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-291",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.3 Cost-optimized databases",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "Amazon Aurora"
+    ],
+    "tags": [
+     "serverless",
+     "skill-4-3-3"
+    ],
+    "question": "A dev database is idle most nights and weekends. How can Aurora Serverless v2 avoid charging for compute capacity while it is idle?",
+    "options": [
+     "By moving it to a smaller instance class each night",
+     "By deleting the cluster and restoring it each morning",
+     "By setting the minimum capacity to 0 ACUs to auto-pause",
+     "By switching it to a read replica outside work hours"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Aurora Serverless v2 can scale to 0 ACUs and pause automatically, and capacity isn't charged while paused.",
+    "distractor_rationales": [
+     "Serverless v2 doesn't use instance classes that way.",
+     "Deleting and restoring adds work and risk.",
+     "",
+     "A replica still has capacity running."
+    ],
+    "distractor_summary": "Idle Aurora: scale to 0 ACUs.",
+    "docLinks": [
+     {
+      "title": "Scaling to Zero ACUs with automatic pause and resume for Aurora Serverless v2 - Amazon Aurora",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-292",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.3 Cost-optimized databases",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Amazon DynamoDB"
+    ],
+    "tags": [
+     "database-choice",
+     "skill-4-3-3"
+    ],
+    "question": "A new app stores user carts by user ID and reads them by that key only, with spiky traffic. The team wants no servers to manage. Which database fits?",
+    "options": [
+     "Amazon RDS for MySQL on a large instance",
+     "Amazon Redshift with a cart table",
+     "Amazon Neptune with a graph model",
+     "Amazon DynamoDB, a serverless key-value database"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "DynamoDB is a serverless key-value and document database that suits simple key lookups at any scale.",
+    "distractor_rationales": [
+     "An instance to manage and size.",
+     "Redshift is for analytics.",
+     "Neptune is for graph relationships.",
+     ""
+    ],
+    "distractor_summary": "Key lookups, serverless: DynamoDB.",
+    "docLinks": [
+     {
+      "title": "What is Amazon DynamoDB? - Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-293",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.3 Cost-optimized databases",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon Timestream"
+    ],
+    "tags": [
+     "time-series",
+     "skill-4-3-4"
+    ],
+    "question": "An IoT app stores trillions of timestamped sensor readings and queries them by time range. Which purpose-built database fits?",
+    "options": [
+     "Amazon Timestream",
+     "Amazon Neptune",
+     "Amazon DocumentDB",
+     "Amazon Keyspaces"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Timestream is a purpose-built time series database for storing and analyzing large numbers of data points.",
+    "distractor_rationales": [
+     "",
+     "Neptune is a graph database.",
+     "DocumentDB stores JSON documents.",
+     "Keyspaces is for Cassandra workloads."
+    ],
+    "distractor_summary": "Time series data: Timestream.",
+    "docLinks": [
+     {
+      "title": "What is Amazon Timestream? - Amazon Timestream",
+      "url": "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-294",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.3 Cost-optimized databases",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon RDS"
+    ],
+    "tags": [
+     "backup-retention",
+     "skill-4-3-1"
+    ],
+    "question": "A team wants RDS automated backups kept for 90 days. What does it need to know?",
+    "options": [
+     "Automated backups can be kept for up to 10 years",
+     "Automated backups are limited to 35 days of retention",
+     "Automated backups are kept until the instance is deleted",
+     "Automated backups are kept for exactly 7 days, always"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The automated backup retention period is up to 35 days. Longer retention needs manual snapshots or AWS Backup.",
+    "distractor_rationales": [
+     "The limit is much shorter.",
+     "",
+     "Retention follows the set period.",
+     "The period can be set from 0 to 35 days."
+    ],
+    "distractor_summary": "RDS automated backups: up to 35 days.",
+    "docLinks": [
+     {
+      "title": "Backup retention period - Amazon Relational Database Service",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-295",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.3 Cost-optimized databases",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "AWS Database Migration Service (AWS DMS)"
+    ],
+    "tags": [
+     "migration",
+     "skill-4-3-5"
+    ],
+    "question": "A company moves a MySQL database to Amazon RDS for MySQL and can allow only minutes of downtime. How should it use AWS DMS?",
+    "options": [
+     "Take a one-time dump each weekend and restore it later",
+     "Copy the database files to S3 and attach them to RDS",
+     "Run a full load, then replicate ongoing changes until cutover",
+     "Use DMS Schema Conversion first to convert to PostgreSQL"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DMS can do a full load and then replicate ongoing changes, so the cutover takes only minutes.",
+    "distractor_rationales": [
+     "A weekend dump means long downtime and lost changes.",
+     "RDS doesn't attach raw database files.",
+     "",
+     "No engine change is needed."
+    ],
+    "distractor_summary": "Minimal downtime: full load plus ongoing replication.",
+    "docLinks": [
+     {
+      "title": "What is AWS Database Migration Service? - AWS Database Migration Service",
+      "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-296",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.4 Cost-optimized network architectures",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Amazon VPC"
+    ],
+    "tags": [
+     "nat-gateway",
+     "skill-4-4-1"
+    ],
+    "question": "A production VPC uses one NAT gateway for private subnets in three AZs. What is the trade-off of moving to one NAT gateway per AZ?",
+    "options": [
+     "Lower cost, but each AZ loses outbound access",
+     "No cost change, but the routes become static",
+     "Lower cost, and internet traffic stays inside AWS",
+     "Higher cost, but each AZ stays up if another fails"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Each NAT gateway is in one AZ. One per AZ costs more but avoids losing access when one AZ fails and avoids cross-AZ traffic.",
+    "distractor_rationales": [
+     "Adding gateways costs more, not less.",
+     "More gateways add hourly charges.",
+     "Cost goes up, not down.",
+     ""
+    ],
+    "distractor_summary": "NAT per AZ: more cost, more resilience.",
+    "docLinks": [
+     {
+      "title": "NAT gateway basics - Amazon Virtual Private Cloud",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-297",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.4 Cost-optimized network architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon EC2"
+    ],
+    "tags": [
+     "data-transfer",
+     "skill-4-4-5"
+    ],
+    "question": "When a company moves data from the internet into Amazon EC2, how is that data transfer priced?",
+    "options": [
+     "Data transfer in from the internet is free",
+     "It is charged per GB at the outbound rate",
+     "It is charged per hour of open connection",
+     "It is free only for the first 100 GB each day"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "AWS doesn't charge for data transferred into EC2 from the internet; data out is charged.",
+    "distractor_rationales": [
+     "",
+     "Inbound isn't charged at the outbound rate.",
+     "There's no hourly connection fee.",
+     "There's no daily cap on free inbound."
+    ],
+    "distractor_summary": "Data in is free.",
+    "docLinks": [
+     {
+      "title": "Amazon EC2 On-Demand Pricing",
+      "url": "https://aws.amazon.com/ec2/pricing/on-demand/"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-298",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.4 Cost-optimized network architectures",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AWS Site-to-Site VPN"
+    ],
+    "tags": [
+     "hybrid-connectivity",
+     "skill-4-4-2"
+    ],
+    "question": "A small office needs secure access to one VPC this week for light traffic. Which connection is most cost-effective?",
+    "options": [
+     "A dedicated 10 Gbps Direct Connect link",
+     "A Site-to-Site VPN over the internet",
+     "A Transit Gateway in every AWS Region",
+     "An AWS Outposts rack in the small office"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Site-to-Site VPN sets up quickly over the internet at low cost, which suits light traffic.",
+    "distractor_rationales": [
+     "Direct Connect takes longer and costs more.",
+     "",
+     "Transit Gateways aren't needed for one VPC.",
+     "Outposts is far more costly."
+    ],
+    "distractor_summary": "Light, quick hybrid link: Site-to-Site VPN.",
+    "docLinks": [
+     {
+      "title": "What is AWS Site-to-Site VPN? - AWS Site-to-Site VPN",
+      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-299",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.4 Cost-optimized network architectures",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Amazon API Gateway"
+    ],
+    "tags": [
+     "throttling",
+     "skill-4-4-6"
+    ],
+    "question": "An API's backend gets overwhelmed when a few clients send bursts of requests. Which API Gateway feature protects it?",
+    "options": [
+     "Turning on CORS for every API method",
+     "Adding a custom domain for each stage",
+     "Setting throttling limits and quotas",
+     "Exporting the API definition as OpenAPI"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Throttling and quotas limit how many requests reach the backend, protecting it from bursts.",
+    "distractor_rationales": [
+     "CORS controls browser access.",
+     "Domains don't limit requests.",
+     "",
+     "Exports don't limit requests."
+    ],
+    "distractor_summary": "Protect the backend: throttling.",
+    "docLinks": [
+     {
+      "title": "Throttle requests to your REST APIs for better throughput in API Gateway - Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "aws-saa-c03-300",
+    "exam": "AWS Certified Solutions Architect – Associate (SAA-C03)",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "domain_number": 4,
+    "subdomain": "4.4 Cost-optimized network architectures",
+    "question_type": "concept",
+    "difficulty": "hard",
+    "services": [
+     "AWS Direct Connect"
+    ],
+    "tags": [
+     "bandwidth",
+     "skill-4-4-7"
+    ],
+    "question": "A company is sizing a dedicated Direct Connect connection. Which port speeds can it choose?",
+    "options": [
+     "Any speed from 1 Mbps to 1 Gbps",
+     "Only 50 Mbps or 500 Mbps",
+     "Only 2 Gbps or 20 Gbps",
+     "1, 10, 100 or 400 Gbps"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Dedicated connections come at 1, 10, 100 and 400 Gbps. Lower speeds are available through hosted connections.",
+    "distractor_rationales": [
+     "Dedicated ports have set speeds.",
+     "Those are hosted connection speeds.",
+     "Those aren't dedicated speeds.",
+     ""
+    ],
+    "distractor_summary": "Dedicated DX: 1/10/100/400 Gbps.",
+    "docLinks": [
+     {
+      "title": "Dedicated connections - AWS Direct Connect",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html"
      }
     ],
     "examGuideVersion": "AWS Certified Solutions Architect - Associate (SAA-C03) exam guide, docs.aws.amazon.com (read 2026-12-05)",
