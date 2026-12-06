@@ -16,7 +16,6 @@ Your last round of changes to `poonshone-Cloudwalker/CloudWalker-App` left the q
 - **SAP-C03:**
   - The 25 existing questions `aws-sap-c03-201` to `225` were replaced, though the instructions said to add from 226.
   - Two of the new questions have broken rationales.
-  - The new questions miss the agreed mix.
 - **SCS-C03, SOA-C03 and AZ-305 are still at 200 questions.**
 - **Your earlier report was wrong.** It said the app fetches the repo at runtime. This repo's app has no such fetch: packs load only when someone imports them on the Content updates page.
 
@@ -78,15 +77,9 @@ Don't touch the other packs. For example, `aws-saa-c03-practice.json`, `gcp-ace-
 2. **Keep your ids `226` to `300` for Domains 2–5**, with these fixes:
    - **`aws-sap-c03-250`:** `correct_index` is 1, but the empty rationale is at index 3. Check against the docs which option is actually correct. Then make `correct_index` and the `""` agree, with real rationales for the three wrong options.
    - **`aws-sap-c03-258`:** it has two empty rationales. Write the missing one so only `correct_index` has `""`.
-   - **Rebalance 226–300 to the agreed mix:**
-     - 56 concept / 19 scenario.
-     - 34 easy / 41 medium / **0 hard**.
-     - Correct answers: A 19, B 18, C 20, D 18.
-     - Do this by rewording your own questions (stem type, difficulty, answer position). Don't touch 201–225.
+   - Leave everything else in 226–300 as it is. Your mix (including the hard questions) is accepted. Don't touch 201–225.
 3. Keep `exams` (copied from `aws-sap-c03-practice.json`), the format and the other envelope fields. Bump `packVersion`, then recompute the checksum.
-4. **Pass:** the validator with SAP-C03, 0 errors and 0 warnings. The exam totals must come out as:
-   - domains 75 / 75 / 45 / 45 / 60
-   - answers 75 / 75 / 75 / 75
+4. **Pass:** the validator with SAP-C03, 0 errors and 0 warnings. The exam's domain totals must come out as 75 / 75 / 45 / 45 / 60.
 
 ## Step 3: Write SCS-C03, SOA-C03 and AZ-305 properly
 
