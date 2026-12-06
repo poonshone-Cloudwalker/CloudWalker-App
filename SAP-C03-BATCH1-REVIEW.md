@@ -47,7 +47,7 @@ A security team must find resources, such as S3 buckets or KMS keys, whose resou
 - A. Unused access analysis to find idle IAM permissions
 - B. A network analyzer for VPC reachability
 - C. Automated Lambda remediation for every finding
-- D. External access analysis to find resources shared outside the zone of trust  ✅
+- D. External access analysis for resources shared outside the org  ✅
 Rationale: IAM Access Analyzer external access analysis reviews resource-based policies to find resources shared with external principals outside the organization's zone of trust.
 Takeaway: Access Analyzer external access finds cross-organization grants.
 Links: Using AWS Identity and Access Management Access Analyzer - AWS Identity and Access Management — https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
