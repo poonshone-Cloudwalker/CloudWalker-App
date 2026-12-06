@@ -1,0 +1,1333 @@
+{
+  "format": "cloudwalker-practice-pack",
+  "packId": "aws-scs-c03-practice-2",
+  "packVersion": "2026.12.6",
+  "title": "AWS Certified Security - Specialty (SCS-C03) practice pack 2",
+  "content": {
+    "questions": [
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company wants to ensure that the root user sign-in event is detected across all accounts in their AWS Organization within minutes. Which solution is the most effective and scalable?",
+        "options": [
+          "Create an EventBridge rule in each member account that triggers an SNS notification for root login events.",
+          "Configure an organization-wide EventBridge rule in the management account to capture root login events from all accounts and send them to an SNS topic.",
+          "Run a daily AWS Config rule to check for root user activity in the CloudTrail logs.",
+          "Enable the IAM credential report and have a Lambda function parse it every hour for root login activity."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "EventBridge in the management account can receive events from all member accounts via the default event bus, allowing for centralized, near real-time alerting on specific events like root login.",
+        "distractor_rationales": [
+          "Creating rules in every account is not scalable and creates significant management overhead.",
+          "",
+          "AWS Config is for resource configuration state, not for real-time event-based alerting on API activity.",
+          "Credential reports are point-in-time snapshots and are not suitable for near real-time alerting."
+        ],
+        "docLinks": [
+          {
+            "title": "Creating an Amazon EventBridge rule that triggers on an AWS API call",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-event-pattern.html"
+          }
+        ],
+        "id": "aws-scs-c03-201"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "A security engineer is configuring an organization-wide CloudTrail trail. To ensure the integrity of the log files, which feature must be enabled?",
+        "options": [
+          "S3 Object Lock in compliance mode.",
+          "CloudTrail log file integrity validation.",
+          "KMS CMK encryption with rotation enabled.",
+          "S3 bucket versioning."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudTrail log file integrity validation provides a mechanism to verify that log files have not been modified, deleted, or forged after delivery to S3.",
+        "distractor_rationales": [
+          "S3 Object Lock prevents deletion but does not verify if the content of the file was modified.",
+          "",
+          "KMS encryption protects the confidentiality of the logs, not their integrity against tampering.",
+          "Versioning protects against accidental deletion but does not verify file integrity."
+        ],
+        "docLinks": [
+          {
+            "title": "Validating CloudTrail log file integrity",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html"
+          }
+        ],
+        "id": "aws-scs-c03-202"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An organization needs to ingest logs from Amazon Security Lake into a third-party streaming analytics tool. The tool requires near real-time access to new records without using scheduled polling. Which configuration is correct?",
+        "options": [
+          "Configure the tool as a query-access subscriber using Lake Formation.",
+          "Configure the tool as a data-access subscriber with SQS notifications.",
+          "Enable cross-region aggregation and have the tool read from the home region.",
+          "Use an S3 bucket policy to allow the tool to list prefixes every minute."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "A data-access subscriber in Security Lake can be configured with SQS notifications, allowing the consumer to receive notifications for new objects and ingest them immediately without polling.",
+        "distractor_rationales": [
+          "Query-access is for SQL-based analysis, not for streaming raw log ingestion.",
+          "",
+          "Cross-region aggregation is for findings, not raw log records, and does not eliminate polling.",
+          "Listing prefixes is a form of polling and is inefficient at scale."
+        ],
+        "docLinks": [
+          {
+            "title": "Subscribing to Amazon Security Lake data",
+            "url": "https://docs.aws.amazon.com/security-lake/latest/userguide/subscriber-data-access.html"
+          }
+        ],
+        "id": "aws-scs-c03-203"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.3 Troubleshoot security monitoring, logging, and alerting solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "GuardDuty is enabled in an organization, but findings are not appearing in Security Hub. What is the most likely cause?",
+        "options": [
+          "GuardDuty findings must be exported to S3 before Security Hub can ingest them.",
+          "The Security Hub service-linked role lacks permission to read GuardDuty findings.",
+          "The GuardDuty integration has not been enabled in Security Hub.",
+          "GuardDuty and Security Hub are deployed in different regions."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Security Hub requires an explicit integration to be enabled to ingest findings from GuardDuty.",
+        "distractor_rationales": [
+          "GuardDuty findings are sent to Security Hub automatically once integrated.",
+          "Service-linked roles are managed by AWS and have the necessary permissions.",
+          "",
+          "While regions matter, the integration setting is the primary configuration step required."
+        ],
+        "docLinks": [
+          {
+            "title": "Integrating AWS Security Hub with Amazon GuardDuty",
+            "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/guardduty-integration.html"
+          }
+        ],
+        "id": "aws-scs-c03-204"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security team wants to detect when an IAM user signs into the console without MFA. Which approach is most efficient?",
+        "options": [
+          "Parse the daily IAM credential report using a Lambda function.",
+          "Use a CloudWatch metric filter on CloudTrail logs to detect 'MFAUsed: No' and trigger an alarm.",
+          "Enable an AWS Config rule for 'iam-user-mfa-enabled'.",
+          "Use GuardDuty to detect 'UnauthorizedAccess:IAMUser/ConsoleLoginSuccess.B'."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudTrail logs contain the 'additionalEventData' field which includes 'MFAUsed'. A metric filter can identify this in real-time.",
+        "distractor_rationales": [
+          "Credential reports are not real-time.",
+          "",
+          "Config rules check for the existence of MFA, not whether it was used during a specific login event.",
+          "GuardDuty detects anomalous behavior, not specific policy violations like missing MFA."
+        ],
+        "docLinks": [
+          {
+            "title": "Monitoring CloudTrail log files with CloudWatch Logs",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+          }
+        ],
+        "id": "aws-scs-c03-205"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.2 Design and implement logging solutions",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "question": "When configuring a CloudTrail trail to use a KMS CMK for encryption, which permission must be granted to the CloudTrail service principal?",
+        "options": [
+          "kms:Encrypt and kms:Decrypt.",
+          "kms:GenerateDataKey* and kms:DescribeKey.",
+          "kms:PutKeyPolicy and kms:Decrypt.",
+          "kms:Decrypt and kms:GenerateDataKey."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudTrail requires 'kms:GenerateDataKey*' to create the data key for log file encryption and 'kms:DescribeKey' to verify the key status.",
+        "distractor_rationales": [
+          "CloudTrail does not need Decrypt permission to write logs.",
+          "",
+          "CloudTrail does not need to modify key policies.",
+          "Decrypt is not required for the write operation."
+        ],
+        "docLinks": [
+          {
+            "title": "Configuring AWS KMS key policies for CloudTrail",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html"
+          }
+        ],
+        "id": "aws-scs-c03-206"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.1 Design and implement monitoring and alerting solutions for an AWS account or organization",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company uses a shared SNS topic for all monitoring notifications, leading to alert fatigue. Which design change best separates operational events from security events?",
+        "options": [
+          "Import all sources into Security Hub and send everything to one queue.",
+          "Disable high-volume CloudWatch alarms.",
+          "Use EventBridge with source/severity filters to route events to different targets.",
+          "Classify all test account events as security incidents."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "EventBridge allows for granular filtering and routing of events based on source, severity, and account, enabling the separation of operational and security alerts.",
+        "distractor_rationales": [
+          "Centralizing everything into one queue does not solve the fatigue issue.",
+          "Disabling alarms reduces visibility.",
+          "",
+          "Misclassifying events creates noise and obscures real threats."
+        ],
+        "docLinks": [
+          {
+            "title": "Amazon EventBridge event patterns",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html"
+          }
+        ],
+        "id": "aws-scs-c03-207"
+      },
+      {
+        "domain_number": 1,
+        "domain": "1. Detection",
+        "subdomain": "1.3 Troubleshoot security monitoring, logging, and alerting solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security team needs to investigate S3 object access. CloudTrail management events are enabled, but they do not show the object-level access. What should the team enable?",
+        "options": [
+          "CloudTrail S3 data events for the specific bucket.",
+          "AWS Config bucket history.",
+          "VPC Flow Logs for the application subnet.",
+          "S3 Storage Lens activity metrics."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "CloudTrail management events only record control-plane actions. S3 data events are required to record object-level API calls like GetObject.",
+        "distractor_rationales": [
+          "",
+          "Config tracks configuration changes, not data access.",
+          "VPC Flow Logs record network traffic, not S3 API calls.",
+          "Storage Lens provides metrics, not audit logs of individual requests."
+        ],
+        "docLinks": [
+          {
+            "title": "Logging data events for trails",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+          }
+        ],
+        "id": "aws-scs-c03-208"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company is designing an automated forensics workflow for EC2 instances. Which service is best suited to trigger this workflow upon a GuardDuty finding?",
+        "options": [
+          "AWS Config.",
+          "Amazon EventBridge.",
+          "AWS Systems Manager State Manager.",
+          "Amazon Inspector."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "EventBridge is the standard service for reacting to AWS service events (like GuardDuty findings) and triggering downstream automation like Lambda or Step Functions.",
+        "distractor_rationales": [
+          "Config is for resource state changes.",
+          "",
+          "State Manager is for configuration management.",
+          "Inspector is for vulnerability scanning."
+        ],
+        "docLinks": [
+          {
+            "title": "Automating response to GuardDuty findings",
+            "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_automated_responses.html"
+          }
+        ],
+        "id": "aws-scs-c03-209"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "During an incident, a security engineer needs to capture forensic artifacts from a single EC2 instance identified by GuardDuty. What is the best next step?",
+        "options": [
+          "Terminate the instance immediately.",
+          "Run the approved automated forensics workflow against the instance.",
+          "Disable all IAM users in the account.",
+          "Create a manual EBS snapshot and wait for approval."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Using an approved, automated forensics workflow ensures consistent and rapid artifact collection without unnecessary manual steps or account-wide disruption.",
+        "distractor_rationales": [
+          "Termination destroys evidence.",
+          "",
+          "Disabling all users is an overreaction that disrupts business.",
+          "Manual snapshots are slower and less consistent than automated workflows."
+        ],
+        "docLinks": [
+          {
+            "title": "Automated Forensics Orchestrator for Amazon EC2",
+            "url": "https://docs.aws.amazon.com/solutions/latest/automated-forensics-orchestrator-for-amazon-ec2/welcome.html"
+          }
+        ],
+        "id": "aws-scs-c03-210"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which AWS service provides a centralized dashboard for managing security incidents and remediation runbooks?",
+        "options": [
+          "AWS Security Hub.",
+          "AWS Systems Manager Incident Manager.",
+          "Amazon GuardDuty.",
+          "AWS Config."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Systems Manager Incident Manager is specifically designed to help teams prepare for, respond to, and recover from incidents.",
+        "distractor_rationales": [
+          "Security Hub is for findings aggregation.",
+          "",
+          "GuardDuty is for threat detection.",
+          "Config is for compliance monitoring."
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Systems Manager Incident Manager?",
+            "url": "https://docs.aws.amazon.com/incident-manager/latest/userguide/what-is-incident-manager.html"
+          }
+        ],
+        "id": "aws-scs-c03-211"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An organization needs to isolate a compromised EC2 instance. Which action is the most effective way to restrict network access while preserving the instance for forensics?",
+        "options": [
+          "Terminate the instance.",
+          "Modify the security group to deny all inbound and outbound traffic.",
+          "Delete the VPC.",
+          "Detach the EBS volume."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Modifying the security group to deny all traffic effectively isolates the instance from the network while keeping the instance and its data intact for forensic analysis.",
+        "distractor_rationales": [
+          "Termination destroys evidence.",
+          "",
+          "Deleting the VPC affects all resources in the VPC.",
+          "Detaching the volume may cause data corruption or loss of volatile memory state."
+        ],
+        "docLinks": [],
+        "id": "aws-scs-c03-212"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "What is the primary purpose of an AWS Incident Response plan?",
+        "options": [
+          "To prevent all security incidents from occurring.",
+          "To provide a structured approach to detect, respond to, and recover from security incidents.",
+          "To automate the patching of all EC2 instances.",
+          "To ensure compliance with external auditors."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "An IR plan provides the framework for handling security incidents effectively and minimizing impact.",
+        "distractor_rationales": [
+          "Prevention is part of security, but IR is about response.",
+          "",
+          "Patching is a preventative control.",
+          "Compliance is a secondary benefit, not the primary purpose."
+        ],
+        "docLinks": [],
+        "id": "aws-scs-c03-213"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.2 Respond to security events",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security team detects a compromised IAM access key. What is the immediate remediation step?",
+        "options": [
+          "Delete the IAM user.",
+          "Deactivate the access key.",
+          "Change the user's password.",
+          "Attach an AdministratorAccess policy to the user to investigate."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Deactivating the compromised access key immediately stops the unauthorized access while allowing for investigation of the user account.",
+        "distractor_rationales": [
+          "Deleting the user may destroy evidence.",
+          "",
+          "Changing the password does not affect access keys.",
+          "Granting more permissions is a security risk."
+        ],
+        "docLinks": [
+          {
+            "title": "Remediating compromised IAM credentials",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#id_credentials_access-keys_remove"
+          }
+        ],
+        "id": "aws-scs-c03-214"
+      },
+      {
+        "domain_number": 2,
+        "domain": "2. Incident Response",
+        "subdomain": "2.1 Design and test an incident response plan",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which AWS service can be used to run automated remediation runbooks in response to security findings?",
+        "options": [
+          "AWS Systems Manager Automation.",
+          "AWS CloudFormation.",
+          "AWS CodePipeline.",
+          "AWS Elastic Beanstalk."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Systems Manager Automation allows you to build and execute runbooks to perform remediation tasks.",
+        "distractor_rationales": [
+          "",
+          "CloudFormation is for infrastructure as code.",
+          "CodePipeline is for CI/CD.",
+          "Elastic Beanstalk is for application deployment."
+        ],
+        "docLinks": [
+          {
+            "title": "AWS Systems Manager Automation",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"
+          }
+        ],
+        "id": "aws-scs-c03-215"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company is experiencing a volumetric DDoS attack on their public-facing application. Which service should be used to mitigate this at the edge?",
+        "options": [
+          "AWS WAF.",
+          "AWS Shield Advanced.",
+          "Amazon GuardDuty.",
+          "AWS Network Firewall."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Shield Advanced provides managed protection against large-scale volumetric DDoS attacks.",
+        "distractor_rationales": [
+          "WAF is for application-layer (Layer 7) attacks.",
+          "",
+          "GuardDuty is for threat detection.",
+          "Network Firewall is for VPC-level traffic filtering."
+        ],
+        "docLinks": [
+          {
+            "title": "AWS Shield Advanced",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+          }
+        ],
+        "id": "aws-scs-c03-216"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.2 Design and troubleshoot security controls for compute workloads",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security engineer needs to ensure that EC2 instances only communicate with authorized endpoints. Which control is most appropriate?",
+        "options": [
+          "Security Groups.",
+          "Network ACLs.",
+          "AWS WAF.",
+          "AWS Shield."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Security Groups act as a virtual firewall for EC2 instances, allowing for granular control over inbound and outbound traffic.",
+        "distractor_rationales": [
+          "",
+          "Network ACLs are subnet-level and less granular.",
+          "WAF is for web applications.",
+          "Shield is for DDoS protection."
+        ],
+        "docLinks": [
+          {
+            "title": "Security groups for your VPC",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html"
+          }
+        ],
+        "id": "aws-scs-c03-217"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.2 Design and troubleshoot security controls for compute workloads",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An organization needs to ensure that all EC2 instances are patched against known vulnerabilities. Which service should be used?",
+        "options": [
+          "AWS Systems Manager Patch Manager.",
+          "AWS Inspector.",
+          "AWS Config.",
+          "AWS Security Hub."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Systems Manager Patch Manager automates the process of patching managed instances.",
+        "distractor_rationales": [
+          "Inspector identifies vulnerabilities but does not patch them.",
+          "",
+          "Config monitors compliance.",
+          "Security Hub aggregates findings."
+        ],
+        "docLinks": [
+          {
+            "title": "AWS Systems Manager Patch Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html"
+          }
+        ],
+        "id": "aws-scs-c03-218"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which service provides a managed firewall for VPCs?",
+        "options": [
+          "AWS WAF.",
+          "AWS Network Firewall.",
+          "Security Groups.",
+          "Network ACLs."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Network Firewall is a managed service that makes it easy to deploy essential network protections for all of your Amazon VPCs.",
+        "distractor_rationales": [
+          "WAF is for web applications.",
+          "",
+          "Security Groups are instance-level.",
+          "Network ACLs are stateless subnet-level controls."
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Network Firewall?",
+            "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+          }
+        ],
+        "id": "aws-scs-c03-219"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.2 Design and troubleshoot security controls for compute workloads",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company wants to ensure that only authorized users can access their EC2 instances via SSH. What is the best approach?",
+        "options": [
+          "Use IAM roles for EC2.",
+          "Use AWS Systems Manager Session Manager.",
+          "Use public SSH keys.",
+          "Use Security Groups to allow all traffic."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Session Manager allows you to manage your instances through an interactive one-click browser-based shell or through the AWS CLI, without needing to open inbound ports or manage SSH keys.",
+        "distractor_rationales": [
+          "IAM roles are for service permissions.",
+          "",
+          "SSH keys are traditional but harder to manage at scale.",
+          "Allowing all traffic is a security risk."
+        ],
+        "docLinks": [
+          {
+            "title": "AWS Systems Manager Session Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+          }
+        ],
+        "id": "aws-scs-c03-220"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "What is the primary benefit of using Amazon CloudFront with AWS WAF?",
+        "options": [
+          "To increase the speed of the application.",
+          "To protect the application from web-based attacks at the edge.",
+          "To reduce the cost of data transfer.",
+          "To manage SSL certificates."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Integrating WAF with CloudFront allows you to block malicious traffic at the edge before it reaches your origin.",
+        "distractor_rationales": [
+          "Speed is a benefit of CloudFront, not WAF.",
+          "",
+          "Cost is not the primary security benefit.",
+          "ACM manages certificates."
+        ],
+        "docLinks": [
+          {
+            "title": "Using AWS WAF with Amazon CloudFront",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/cloudfront-features.html"
+          }
+        ],
+        "id": "aws-scs-c03-221"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.2 Design and troubleshoot security controls for compute workloads",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which feature of EC2 allows you to isolate instances from the network?",
+        "options": [
+          "Security Groups.",
+          "VPC Endpoints.",
+          "IAM Roles.",
+          "Instance Metadata Service."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Security Groups can be configured to deny all traffic, effectively isolating the instance.",
+        "distractor_rationales": [
+          "",
+          "Endpoints are for private connectivity.",
+          "IAM roles are for permissions.",
+          "Metadata service is for instance configuration."
+        ],
+        "docLinks": [
+          {
+            "title": "Security groups for your VPC",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html"
+          }
+        ],
+        "id": "aws-scs-c03-222"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.1 Design, implement, and troubleshoot security controls for network edge services",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company needs to protect their API Gateway from common web exploits. What should they use?",
+        "options": [
+          "AWS Shield.",
+          "AWS WAF.",
+          "AWS Network Firewall.",
+          "Security Groups."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS WAF can be associated with API Gateway to protect against common web exploits like SQL injection and cross-site scripting.",
+        "distractor_rationales": [
+          "Shield is for DDoS.",
+          "",
+          "Network Firewall is for VPC traffic.",
+          "Security Groups are for EC2."
+        ],
+        "docLinks": [
+          {
+            "title": "Using AWS WAF with Amazon API Gateway",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+          }
+        ],
+        "id": "aws-scs-c03-223"
+      },
+      {
+        "domain_number": 3,
+        "domain": "3. Infrastructure Security",
+        "subdomain": "3.2 Design and troubleshoot security controls for compute workloads",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the purpose of the Instance Metadata Service (IMDSv2)?",
+        "options": [
+          "To provide a way for instances to access AWS services securely.",
+          "To store application logs.",
+          "To manage instance patching.",
+          "To provide a secure way for instances to retrieve metadata with session-oriented requests."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "IMDSv2 requires session-oriented requests, which helps mitigate SSRF vulnerabilities.",
+        "distractor_rationales": [
+          "IAM roles are for service access.",
+          "",
+          "Logs are stored in CloudWatch.",
+          "Patching is handled by Systems Manager."
+        ],
+        "docLinks": [
+          {
+            "title": "Configure the instance metadata service",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
+          }
+        ],
+        "id": "aws-scs-c03-224"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company wants to allow developers to access AWS accounts using their existing corporate credentials from an on-premises Active Directory. Which solution provides the most secure and scalable authentication mechanism?",
+        "options": [
+          "Use AWS IAM Identity Center to connect to the corporate Active Directory via AWS Managed Microsoft AD.",
+          "Create individual IAM users for every developer and sync passwords using a custom script.",
+          "Configure cross-account IAM roles and require developers to use long-term access keys.",
+          "Use Amazon Cognito user pools with SAML federation for every AWS account."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS IAM Identity Center (successor to AWS SSO) is the recommended service for centralizing access to AWS accounts using existing corporate identities via directory integration.",
+        "distractor_rationales": [
+          "IAM users are not scalable and increase management overhead.",
+          "Long-term access keys are a security risk and do not leverage corporate identity providers.",
+          "Cognito is designed for customer-facing applications, not for managing AWS account access for employees.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS IAM Identity Center?",
+            "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+          }
+        ],
+        "id": "aws-scs-c03-225"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.2 Design and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An S3 bucket policy denies access to all users except those connecting from a specific VPC endpoint. However, an IAM user with full S3 access is still unable to access the bucket. What is the most likely cause?",
+        "options": [
+          "The IAM user's policy has an explicit Deny that overrides the bucket policy.",
+          "The bucket policy is missing the 'Effect: Allow' statement for the IAM user.",
+          "The IAM user is not using the correct VPC endpoint ID in their request.",
+          "The bucket policy is missing the 'Principal' element for the IAM user."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "In IAM evaluation logic, if a bucket policy does not explicitly allow the user, the request is denied by default, even if the user has full permissions in their own IAM policy.",
+        "distractor_rationales": [
+          "An explicit Deny in an IAM policy would cause a denial, but the question implies the bucket policy is the primary constraint.",
+          "VPC endpoint IDs are not part of the IAM user's request parameters.",
+          "The Principal element is required, but the primary issue is the lack of an Allow statement for the specific condition.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Evaluation logic for IAM policies",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+          }
+        ],
+        "id": "aws-scs-c03-226"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which feature should be enabled on the AWS account root user to provide the highest level of protection against unauthorized access?",
+        "options": [
+          "Multi-Factor Authentication (MFA).",
+          "IAM Access Analyzer.",
+          "AWS CloudTrail logging.",
+          "Service Control Policies (SCPs)."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "MFA adds a layer of security that requires a physical or virtual device to authenticate, which is critical for the highly privileged root user.",
+        "distractor_rationales": [
+          "IAM Access Analyzer identifies unused permissions, not authentication.",
+          "CloudTrail logs activity but does not prevent unauthorized authentication.",
+          "SCPs restrict actions but do not manage authentication for the root user.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Security best practices in IAM",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+          }
+        ],
+        "id": "aws-scs-c03-227"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.2 Design and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security administrator needs to restrict an IAM role so it can only launch EC2 instances in a specific region. Which policy element should be used?",
+        "options": [
+          "Condition element with 'aws:RequestedRegion'.",
+          "Resource element with the region ARN.",
+          "Action element with 'ec2:RunInstances:us-east-1'.",
+          "Principal element with the region restriction."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "The Condition element allows for fine-grained control based on context keys like aws:RequestedRegion.",
+        "distractor_rationales": [
+          "ARNs do not contain region-specific resource constraints in this manner.",
+          "Actions are not scoped by region in the Action element.",
+          "The Principal element defines who is allowed, not where the action occurs.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "IAM policy elements: Condition",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html"
+          }
+        ],
+        "id": "aws-scs-c03-228"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the primary purpose of using IAM Roles for Service Accounts (IRSA) in Amazon EKS?",
+        "options": [
+          "To provide fine-grained IAM permissions to individual pods.",
+          "To manage Kubernetes cluster authentication.",
+          "To encrypt traffic between pods.",
+          "To restrict access to the EKS control plane."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "IRSA allows you to assign an IAM role to a Kubernetes service account, providing pods with specific AWS permissions without using node-level roles.",
+        "distractor_rationales": [
+          "EKS authentication is handled by the AWS IAM Authenticator.",
+          "Encryption is handled by Kubernetes secrets or service meshes.",
+          "Control plane access is managed via EKS cluster roles.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "IAM roles for service accounts",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+          }
+        ],
+        "id": "aws-scs-c03-229"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.2 Design and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An organization uses AWS Organizations. A developer in a member account is unable to create an S3 bucket despite having 'AdministratorAccess'. What is the most likely cause?",
+        "options": [
+          "A Service Control Policy (SCP) in the organization is explicitly denying S3 actions.",
+          "The developer has not enabled MFA.",
+          "The member account has reached the S3 bucket limit.",
+          "The developer is using an IAM user instead of an IAM role."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "SCPs act as a guardrail and can restrict permissions even for administrators in member accounts.",
+        "distractor_rationales": [
+          "MFA is not required for S3 bucket creation.",
+          "Bucket limits are rare and usually result in a specific error, not a general permission denial.",
+          "IAM users and roles are both subject to SCPs.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Service control policies (SCPs)",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "id": "aws-scs-c03-230"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which AWS service allows you to manage temporary security credentials for applications running on-premises?",
+        "options": [
+          "AWS Security Token Service (STS).",
+          "AWS Secrets Manager.",
+          "AWS IAM Identity Center.",
+          "AWS Directory Service."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS STS is the service used to request temporary, limited-privilege credentials for IAM users or federated users.",
+        "distractor_rationales": [
+          "Secrets Manager stores credentials but does not issue temporary ones.",
+          "IAM Identity Center is for SSO access.",
+          "Directory Service manages identities, not temporary credentials.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Security Token Service?",
+            "url": "https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html"
+          }
+        ],
+        "id": "aws-scs-c03-231"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.2 Design and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company needs to share an S3 bucket with a third-party vendor. The vendor has their own AWS account. What is the most secure way to grant access?",
+        "options": [
+          "Create an IAM role in the company's account that the vendor can assume.",
+          "Create an IAM user for the vendor and share the credentials.",
+          "Make the S3 bucket public and restrict access by IP address.",
+          "Use a pre-signed URL for every object."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Cross-account IAM roles are the standard, secure way to grant access to external entities without sharing long-term credentials.",
+        "distractor_rationales": [
+          "Sharing IAM user credentials is a major security violation.",
+          "Public buckets are a security risk.",
+          "Pre-signed URLs are for temporary access, not for ongoing cross-account access.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Providing access to an AWS account",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+          }
+        ],
+        "id": "aws-scs-c03-232"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.1 Design, implement, and troubleshoot authentication strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "What is the maximum duration for a temporary security credential issued by AWS STS?",
+        "options": [
+          "12 hours.",
+          "1 hour.",
+          "24 hours.",
+          "7 days."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "The maximum duration for temporary credentials obtained via AssumeRole is 12 hours (configurable from 15 minutes to 12 hours).",
+        "distractor_rationales": [
+          "1 hour is the default, not the maximum.",
+          "24 hours exceeds the limit.",
+          "7 days is not supported for STS tokens.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Requesting temporary security credentials",
+            "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+          }
+        ],
+        "id": "aws-scs-c03-233"
+      },
+      {
+        "domain_number": 4,
+        "domain": "Identity and Access Management",
+        "subdomain": "4.2 Design and troubleshoot authorization strategies",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "An IAM policy contains a 'Deny' statement for 's3:*' and an 'Allow' statement for 's3:ListBucket'. What is the effective permission?",
+        "options": [
+          "Deny.",
+          "Allow.",
+          "Allow only for ListBucket.",
+          "Indeterminate."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "In IAM policy evaluation, an explicit Deny always overrides any Allow.",
+        "distractor_rationales": [
+          "Allow is overridden by Deny.",
+          "The Deny applies to all S3 actions.",
+          "The result is deterministic.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Policy evaluation logic",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+          }
+        ],
+        "id": "aws-scs-c03-234"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company must ensure that all data stored in Amazon S3 is encrypted at rest. Which method provides the most control over the encryption keys?",
+        "options": [
+          "AWS KMS with Customer Managed Keys (CMK).",
+          "Amazon S3 Managed Keys (SSE-S3).",
+          "AWS KMS with AWS Managed Keys.",
+          "Client-side encryption with no KMS integration."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Customer Managed Keys (CMK) allow the user to manage key rotation, policies, and usage, providing more control than AWS-managed options.",
+        "distractor_rationales": [
+          "SSE-S3 is managed by AWS, offering less control.",
+          "AWS Managed Keys are managed by AWS.",
+          "Client-side encryption without KMS is difficult to manage at scale.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Protecting data using encryption",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html"
+          }
+        ],
+        "id": "aws-scs-c03-235"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.1 Design and implement controls for data in transit",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "question": "Which protocol should be enforced to ensure data in transit is secure when accessing an S3 bucket?",
+        "options": [
+          "HTTPS (TLS).",
+          "HTTP.",
+          "FTP.",
+          "Telnet."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "HTTPS/TLS is the standard for secure data transmission in AWS.",
+        "distractor_rationales": [
+          "HTTP is unencrypted.",
+          "FTP is insecure.",
+          "Telnet is insecure.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Securing data in transit",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+          }
+        ],
+        "id": "aws-scs-c03-236"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.3 Design and implement controls to protect confidential data",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company needs to automatically discover and protect PII in their S3 buckets. Which service is best suited for this?",
+        "options": [
+          "Amazon Macie.",
+          "AWS Config.",
+          "Amazon GuardDuty.",
+          "AWS Security Hub."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Macie uses machine learning to discover and protect sensitive data like PII in S3.",
+        "distractor_rationales": [
+          "AWS Config monitors resource configurations.",
+          "GuardDuty detects threats.",
+          "Security Hub aggregates findings.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is Amazon Macie?",
+            "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+          }
+        ],
+        "id": "aws-scs-c03-237"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.1 Design and implement controls for data in transit",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "A company wants to ensure that all traffic between their VPC and S3 remains on the AWS network. What should they implement?",
+        "options": [
+          "VPC Endpoint for S3.",
+          "NAT Gateway.",
+          "Internet Gateway.",
+          "VPN Connection."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "VPC Endpoints allow private connectivity to S3 without traversing the public internet.",
+        "distractor_rationales": [
+          "NAT Gateways route traffic through the internet.",
+          "Internet Gateways are for public internet access.",
+          "VPNs are for on-premises connectivity.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "VPC endpoints for Amazon S3",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html"
+          }
+        ],
+        "id": "aws-scs-c03-238"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.3 Design and implement controls to protect confidential data",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A developer needs to store database credentials securely. Which service is the most appropriate?",
+        "options": [
+          "AWS Secrets Manager.",
+          "AWS Systems Manager Parameter Store.",
+          "IAM User.",
+          "Environment variables."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Secrets Manager is designed for storing and rotating database credentials.",
+        "distractor_rationales": [
+          "Parameter Store is for configuration, though it can store secrets, Secrets Manager is more specialized.",
+          "IAM users are for identity.",
+          "Environment variables are insecure.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Secrets Manager?",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          }
+        ],
+        "id": "aws-scs-c03-239"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.2 Design and implement controls for data at rest",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the benefit of enabling S3 Block Public Access at the account level?",
+        "options": [
+          "It prevents all buckets in the account from being made public.",
+          "It encrypts all buckets.",
+          "It enables versioning on all buckets.",
+          "It restricts access to specific IAM users."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Account-level Block Public Access provides a centralized guardrail to prevent accidental public exposure of S3 data.",
+        "distractor_rationales": [
+          "It does not handle encryption.",
+          "It does not handle versioning.",
+          "It is not an IAM policy.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Using S3 Block Public Access",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+          }
+        ],
+        "id": "aws-scs-c03-240"
+      },
+      {
+        "domain_number": 5,
+        "domain": "Data Protection",
+        "subdomain": "5.1 Design and implement controls for data in transit",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which AWS service can be used to terminate SSL/TLS connections for an application?",
+        "options": [
+          "AWS Certificate Manager (ACM) with Elastic Load Balancing.",
+          "AWS KMS.",
+          "AWS WAF.",
+          "AWS Shield."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "ACM manages certificates, and ELB uses them to terminate SSL/TLS connections.",
+        "distractor_rationales": [
+          "KMS is for encryption keys.",
+          "WAF is for web application firewalling.",
+          "Shield is for DDoS protection.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "SSL/TLS certificates for your load balancer",
+            "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+          }
+        ],
+        "id": "aws-scs-c03-241"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "6.1 Develop a strategy to centrally deploy and manage AWS accounts",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A company wants to manage multiple AWS accounts centrally. Which service should they use?",
+        "options": [
+          "AWS Organizations.",
+          "AWS IAM.",
+          "AWS Config.",
+          "AWS CloudTrail."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Organizations is the service for centrally managing and governing multiple AWS accounts.",
+        "distractor_rationales": [
+          "IAM is for identity.",
+          "Config is for compliance.",
+          "CloudTrail is for logging.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Organizations?",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+          }
+        ],
+        "id": "aws-scs-c03-242"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "6.2 Implement a secure and consistent deployment strategy for cloud resources",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "What is the primary benefit of using Infrastructure as Code (IaC) for security?",
+        "options": [
+          "Consistent and repeatable security configurations.",
+          "Faster deployment of applications.",
+          "Lower costs for AWS resources.",
+          "Automatic patching of operating systems."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "IaC ensures that security controls are defined in code, making them consistent and auditable across environments.",
+        "distractor_rationales": [
+          "Speed is a benefit, but not the primary security benefit.",
+          "Cost is not the primary security benefit.",
+          "Patching is handled by other services.",
+          ""
+        ],
+        "docLinks": [],
+        "id": "aws-scs-c03-243"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "6.3 Evaluate the compliance of AWS resources",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "question": "A security team needs to continuously monitor for non-compliant resources across all accounts. Which service is best?",
+        "options": [
+          "AWS Config.",
+          "AWS CloudTrail.",
+          "AWS Trusted Advisor.",
+          "AWS Inspector."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Config provides continuous monitoring and recording of resource configurations for compliance.",
+        "distractor_rationales": [
+          "CloudTrail logs events.",
+          "Trusted Advisor provides best practice recommendations.",
+          "Inspector is for vulnerability scanning.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Config?",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+          }
+        ],
+        "id": "aws-scs-c03-244"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "6.2 Implement a secure and consistent deployment strategy for cloud resources",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "question": "A company wants to enforce that all new S3 buckets are encrypted. Which service can enforce this at the organization level?",
+        "options": [
+          "Service Control Policies (SCPs).",
+          "IAM Policies.",
+          "AWS Config Rules.",
+          "AWS CloudTrail."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "SCPs can be used to deny the creation of S3 buckets that do not have encryption enabled.",
+        "distractor_rationales": [
+          "IAM policies are account-specific.",
+          "Config rules detect non-compliance but do not prevent creation.",
+          "CloudTrail is for logging.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "Service control policies",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "id": "aws-scs-c03-245"
+      },
+      {
+        "domain_number": 6,
+        "domain": "Security Foundations and Governance",
+        "subdomain": "6.3 Evaluate the compliance of AWS resources",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "question": "Which service provides a centralized view of security alerts and compliance status across AWS accounts?",
+        "options": [
+          "AWS Security Hub.",
+          "AWS Config.",
+          "Amazon GuardDuty.",
+          "AWS Artifact."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Security Hub aggregates security findings from various AWS services into a single dashboard.",
+        "distractor_rationales": [
+          "Config is for resource configuration.",
+          "GuardDuty is for threat detection.",
+          "Artifact is for compliance reports.",
+          ""
+        ],
+        "docLinks": [
+          {
+            "title": "What is AWS Security Hub?",
+            "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+          }
+        ],
+        "id": "aws-scs-c03-246"
+      }
+    ]
+  },
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "e3ecdd382a15751210f32d79a75fef50e9d65cd62c60bfbc63def7114e793efc"
+  }
+}
