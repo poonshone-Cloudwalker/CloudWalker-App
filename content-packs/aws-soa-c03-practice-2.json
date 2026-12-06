@@ -1,0 +1,1070 @@
+{
+  "format": "cloudwalker-content-pack",
+  "packId": "aws-soa-c03-practice-2",
+  "packVersion": "2026.12.06",
+  "title": "AWS Certified CloudOps Engineer - Associate (SOA-C03) practice pack 2",
+  "publishedAt": "2026-12-06",
+  "minAppSchema": 1,
+  "exams": [],
+  "content": {
+    "questions": [
+      {
+        "id": "aws-soa-c03-201",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudWatch"
+        ],
+        "tags": [
+          "composite-alarms",
+          "and"
+        ],
+        "question": "A team wants to page on-call only when two independent CloudWatch alarms are both in ALARM state at the same time. Which feature provides this?",
+        "options": [
+          "A CloudWatch composite alarm with a rule that ANDs both referenced alarms, and the alert action set on the composite.",
+          "Two metric alarms sharing the same SNS topic.",
+          "An EventBridge rule that forwards each alarm's state change.",
+          "Increasing the evaluation periods on each alarm."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "A composite alarm evaluates the state of other alarms and can require all referenced alarms to be in ALARM before it enters ALARM and sends a single action.",
+        "distractor_rationales": [
+          "",
+          "Sharing an SNS topic still sends two separate pages.",
+          "Forwarding state changes delivers both, with no AND condition.",
+          "Longer evaluation periods delay but still fire two alarms."
+        ],
+        "distractor_summary": "Shared topic sends two pages; forwarding lacks AND; longer periods still fire twice.",
+        "docLinks": [
+          {
+            "title": "Create a composite alarm",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Composite_Alarm.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-202",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.1 Implement metrics, alarms, and filters by using AWS monitoring and logging services.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudWatch Logs"
+        ],
+        "tags": [
+          "logs-insights",
+          "query"
+        ],
+        "question": "Which AWS feature lets a team interactively query CloudWatch Logs to find specific error patterns across log groups?",
+        "options": [
+          "CloudWatch metric filters.",
+          "CloudWatch Logs Insights.",
+          "CloudWatch dashboards.",
+          "VPC Flow Logs."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Logs Insights provides a query language to search and analyze log data across log groups.",
+        "distractor_rationales": [
+          "Metric filters emit metrics, they do not query logs interactively.",
+          "",
+          "Dashboards display metrics, not log queries.",
+          "Flow Logs are a data source, not a query tool."
+        ],
+        "distractor_summary": "Metric filters emit metrics; dashboards show metrics; Flow Logs are data.",
+        "docLinks": [
+          {
+            "title": "Analyzing log data with Logs Insights",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-203",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Config",
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "auto-remediation",
+          "s3"
+        ],
+        "question": "An S3 bucket is occasionally made public by a misconfigured deployment. The team wants to automatically make it private again within minutes. Which approach meets this?",
+        "options": [
+          "Manual daily review of all buckets.",
+          "A CloudTrail trail that records PutBucketPolicy calls.",
+          "An AWS Config rule (s3-bucket-public-read-prohibited) with automatic remediation through an SSM Automation runbook that removes public access.",
+          "Disabling S3 in the account."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "A Config managed rule with auto-remediation invokes an SSM Automation runbook to restore the bucket to private automatically.",
+        "distractor_rationales": [
+          "Manual review is not continuous or automated.",
+          "A trail records the API call but takes no remediation action.",
+          "",
+          "Disabling S3 breaks workloads."
+        ],
+        "distractor_summary": "Manual review is not automated; a trail records only; disabling S3 breaks workloads.",
+        "docLinks": [
+          {
+            "title": "AWS Config remediation",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-204",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.2 Identify and remediate issues by using monitoring and availability metrics.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EC2"
+        ],
+        "tags": [
+          "status-checks",
+          "host"
+        ],
+        "question": "Which EC2 status check indicates a problem with the underlying host that AWS should resolve, often fixed by stopping and starting the instance?",
+        "options": [
+          "The Instance status check.",
+          "The IAM status check.",
+          "A CloudWatch CPU alarm.",
+          "The System status check."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "System status checks monitor the underlying host; a failure may require AWS action or a stop/start to move the instance to a new host.",
+        "distractor_rationales": [
+          "Instance status checks monitor the guest OS and software, not the host.",
+          "There is no IAM status check for EC2.",
+          "A CPU alarm is a metric, not a status check.",
+          ""
+        ],
+        "distractor_summary": "Instance checks monitor the guest; IAM has no status check; CPU is a metric.",
+        "docLinks": [
+          {
+            "title": "EC2 status checks",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-205",
+        "exam_code": "SOA-C03",
+        "domain": "1. Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        "domain_number": 1,
+        "subdomain": "1.3 Implement performance optimization strategies for compute, storage, and database resources.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Compute Optimizer"
+        ],
+        "tags": [
+          "right-sizing",
+          "cost"
+        ],
+        "question": "Which AWS service analyzes resource utilization and recommends right-sized EC2 instance types to reduce cost?",
+        "options": [
+          "AWS Compute Optimizer.",
+          "AWS Trusted Advisor cost checks only.",
+          "Amazon Inspector.",
+          "AWS Cost Explorer budgets."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Compute Optimizer uses ML on utilization to recommend optimal EC2, Auto Scaling, and EBS sizes.",
+        "distractor_rationales": [
+          "",
+          "Trusted Advisor gives general best-practice checks, not right-sizing ML recommendations.",
+          "Inspector scans vulnerabilities, not sizing.",
+          "Cost Explorer shows spend, not sizing recommendations."
+        ],
+        "distractor_summary": "Trusted Advisor gives checks; Inspector scans vulns; Cost Explorer shows spend.",
+        "docLinks": [
+          {
+            "title": "AWS Compute Optimizer",
+            "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-206",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "target-tracking",
+          "scaling"
+        ],
+        "question": "An Auto Scaling group's load varies gradually. The team wants scaling that keeps a CloudWatch metric near a target value and adds or removes capacity smoothly without manual thresholds. Which scaling policy type fits best?",
+        "options": [
+          "Simple scaling policies with fixed step sizes and cooldowns only.",
+          "Target tracking scaling policies, which adjust capacity to keep a metric near a target value.",
+          "Step scaling with large adjustment thresholds.",
+          "Scheduled scaling for every load change."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Target tracking automatically calculates adjustments to keep a metric (e.g., CPU 50%) at the target, smoothing scaling.",
+        "distractor_rationales": [
+          "Simple scaling uses fixed steps and cooldowns and needs manual threshold tuning.",
+          "",
+          "Step scaling still requires thresholds and steps to define.",
+          "Scheduled scaling handles predictable changes, not gradual metric-driven ones."
+        ],
+        "distractor_summary": "Simple and step need manual thresholds; scheduled is for predictable changes.",
+        "docLinks": [
+          {
+            "title": "Target tracking scaling policies",
+            "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-207",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.1 Implement scalability and elasticity.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon SQS",
+          "Amazon EC2 Auto Scaling"
+        ],
+        "tags": [
+          "visibility-timeout",
+          "queue"
+        ],
+        "question": "An SQS-backed worker Auto Scaling group scales on ApproximateNumberOfMessagesVisible, but workers are repeatedly stopped mid-processing and messages are redelivered. Which change fixes the scaling signal and worker safety?",
+        "options": [
+          "Use a short visibility timeout to detect failures faster.",
+          "Scale on NumberOfMessagesSent instead.",
+          "Set a visibility timeout longer than the maximum processing time, and ensure workers delete messages after success, before scaling on the visible backlog.",
+          "Disable CloudWatch metrics for the queue."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "A visibility timeout longer than max processing time prevents redelivery; scaling on the visible backlog after that gives a correct signal.",
+        "distractor_rationales": [
+          "A short visibility timeout causes redelivery and double processing.",
+          "NumberOfMessagesSent counts publishes, not the backlog.",
+          "",
+          "Disabling metrics removes the signal entirely."
+        ],
+        "distractor_summary": "Short timeout causes redelivery; Sent counts publishes; disabling removes the signal.",
+        "docLinks": [
+          {
+            "title": "Amazon SQS visibility timeout",
+            "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-208",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon RDS"
+        ],
+        "tags": [
+          "multi-az",
+          "failover"
+        ],
+        "question": "Which RDS feature provides automatic failover to a synchronous standby in another Availability Zone for high availability?",
+        "options": [
+          "RDS read replicas.",
+          "RDS single-AZ with automated backups.",
+          "Aurora Serverless v1.",
+          "Amazon RDS Multi-AZ deployment."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Multi-AZ maintains a synchronous standby in another AZ and fails over automatically on a failure.",
+        "distractor_rationales": [
+          "Read replicas are asynchronous and for read scaling, not automatic failover HA.",
+          "Single-AZ with backups restores from snapshots, not automatic failover.",
+          "Aurora Serverless is a different engine feature, not Multi-AZ failover for RDS.",
+          ""
+        ],
+        "distractor_summary": "Read replicas scale reads; single-AZ restores from backups; Aurora Serverless is different.",
+        "docLinks": [
+          {
+            "title": "RDS Multi-AZ",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-209",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.2 Implement highly available and resilient environments.",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "failover",
+          "health-check"
+        ],
+        "question": "A team runs a primary site and a standby site. They want DNS to send traffic to the standby only when the primary is unhealthy. Which Route 53 routing policy should they use?",
+        "options": [
+          "Failover routing with a health check on the primary record and the standby as the secondary.",
+          "Weighted routing with equal weights.",
+          "Latency-based routing.",
+          "Simple routing."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Failover routing routes to the primary when its health check passes and falls over to the secondary when it fails.",
+        "distractor_rationales": [
+          "",
+          "Weighted routing splits traffic by weight, it does not fail over on health.",
+          "Latency routing optimizes by latency, not failover.",
+          "Simple routing returns records without health-based failover."
+        ],
+        "distractor_summary": "Weighted splits traffic; latency optimizes latency; simple returns records.",
+        "docLinks": [
+          {
+            "title": "Route 53 failover routing",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-210",
+        "exam_code": "SOA-C03",
+        "domain": "2. Reliability and Business Continuity",
+        "domain_number": 2,
+        "subdomain": "2.3 Implement backup and restore strategies.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "AWS Backup"
+        ],
+        "tags": [
+          "cross-region",
+          "rpo"
+        ],
+        "question": "A team needs backups of an EBS-backed database with an RPO of 1 hour and the ability to restore in another Region after a regional event. Which AWS Backup configuration meets this?",
+        "options": [
+          "Daily EBS snapshots kept only in the source Region.",
+          "A backup plan with a 1-hour schedule that copies backups to a backup vault in a second Region.",
+          "Manual snapshots taken on demand.",
+          "S3 Cross-Region Replication of the EBS volume."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Backup plans can back up on a schedule and copy to a vault in another Region, meeting the RPO and enabling cross-Region restore.",
+        "distractor_rationales": [
+          "Daily source-only snapshots exceed the 1-hour RPO and are not cross-Region.",
+          "",
+          "Manual snapshots are not scheduled or consistent.",
+          "S3 replication does not apply to EBS volumes."
+        ],
+        "distractor_summary": "Daily snapshots miss RPO; manual is unscheduled; S3 replication is not for EBS.",
+        "docLinks": [
+          {
+            "title": "AWS Backup",
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-211",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "drift",
+          "stack"
+        ],
+        "question": "Which CloudFormation feature reports differences between a stack's template and the actual deployed resources?",
+        "options": [
+          "CloudFormation change sets.",
+          "CloudTrail log file validation.",
+          "CloudFormation drift detection.",
+          "AWS Config configuration snapshots."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Drift detection compares the stack's expected configuration with actual resources and reports drift.",
+        "distractor_rationales": [
+          "Change sets preview template changes, they do not report live drift.",
+          "CloudTrail log validation verifies log files, not stacks.",
+          "",
+          "Config snapshots record configuration, not stack drift."
+        ],
+        "distractor_summary": "Change sets preview changes; CloudTrail verifies logs; Config records config.",
+        "docLinks": [
+          {
+            "title": "Detecting unmanaged configuration changes",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-212",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "creation-policy",
+          "cfn-init"
+        ],
+        "question": "A CloudFormation stack creates EC2 instances that run a long install via cfn-init. The stack should not mark the resource CREATE_COMPLETE until the install signals success. Which feature enforces this?",
+        "options": [
+          "A DependsOn on the instance.",
+          "An UpdatePolicy only.",
+          "A DeletionPolicy of Retain.",
+          "A CreationPolicy with a Count and Timeout, combined with cfn-signal from the instance."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A CreationPolicy waits for cfn-signal from the required number of instances before marking the resource complete.",
+        "distractor_rationales": [
+          "DependsOn orders creation but does not wait for an application-level signal.",
+          "An UpdatePolicy governs rolling updates, not initial completion.",
+          "A DeletionPolicy controls retention on deletion, not completion.",
+          ""
+        ],
+        "distractor_summary": "DependsOn orders creation; UpdatePolicy governs updates; DeletionPolicy is for deletion.",
+        "docLinks": [
+          {
+            "title": "CloudFormation CreationPolicy",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-creationpolicy.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-213",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "run-command",
+          "fleet"
+        ],
+        "question": "A CloudOps engineer must run a script on 100 EC2 instances at once without SSH access. Which Systems Manager capability should they use?",
+        "options": [
+          "AWS Systems Manager Run Command.",
+          "SSH to each instance.",
+          "AWS Config rules.",
+          "CloudWatch Logs Insights."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Run Command executes documents across a fleet of managed instances without SSH.",
+        "distractor_rationales": [
+          "",
+          "SSH to 100 instances is not scalable.",
+          "Config rules evaluate configuration, they do not run scripts.",
+          "Logs Insights queries logs, it does not run scripts."
+        ],
+        "distractor_summary": "SSH is not scalable; Config evaluates config; Logs Insights queries logs.",
+        "docLinks": [
+          {
+            "title": "Systems Manager Run Command",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-214",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "state-manager",
+          "desired-state"
+        ],
+        "question": "A team must ensure the latest monitoring agent is always installed on every EC2 instance, re-applying it if it drifts. Which Systems Manager capability maintains this desired state?",
+        "options": [
+          "Run Command as a one-time job.",
+          "AWS Systems Manager State Manager with an association to an SSM document.",
+          "Patch Manager.",
+          "Inventory Manager only."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "State Manager associations apply and maintain a desired configuration, reapplying it on a schedule.",
+        "distractor_rationales": [
+          "Run Command runs once and does not maintain state.",
+          "",
+          "Patch Manager applies patches, not agents.",
+          "Inventory Manager collects data, it does not enforce state."
+        ],
+        "distractor_summary": "Run Command is one-time; Patch Manager patches; Inventory collects data.",
+        "docLinks": [
+          {
+            "title": "Systems Manager State Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-215",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.2 Automate the management of existing resources.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EventBridge"
+        ],
+        "tags": [
+          "scheduled-rule",
+          "cron"
+        ],
+        "question": "A team needs to run a Lambda function that rotates a configuration every night at 02:00 UTC. Which AWS service provides the schedule trigger without managing a server?",
+        "options": [
+          "A CloudWatch Logs metric filter.",
+          "An EC2 user-data script.",
+          "An Amazon EventBridge scheduled rule with a cron expression.",
+          "An S3 lifecycle rule."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "EventBridge scheduled rules invoke targets on a rate or cron schedule without a server.",
+        "distractor_rationales": [
+          "A metric filter emits metrics, it does not schedule.",
+          "User data runs once at launch, not on a schedule.",
+          "",
+          "S3 lifecycle moves objects, it does not run Lambda."
+        ],
+        "distractor_summary": "Metric filter emits metrics; user data runs once; lifecycle moves objects.",
+        "docLinks": [
+          {
+            "title": "EventBridge scheduled rules",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rules.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-216",
+        "exam_code": "SOA-C03",
+        "domain": "3. Deployment, Provisioning, and Automation",
+        "domain_number": 3,
+        "subdomain": "3.1 Provision and maintain cloud resources.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "AWS CloudFormation"
+        ],
+        "tags": [
+          "rollback",
+          "update"
+        ],
+        "question": "A CloudFormation stack update fails partway through replacing an EC2 instance. By default, what does CloudFormation do?",
+        "options": [
+          "It leaves the stack in a half-updated state and waits.",
+          "It deletes the entire stack.",
+          "It continues applying the rest of the changes.",
+          "It rolls back to the last known good state, attempting to undo the changes already made."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "On a stack update failure, CloudFormation rolls back changes to restore the previous state by default.",
+        "distractor_rationales": [
+          "CloudFormation does not leave the stack half-updated by default.",
+          "It does not delete the entire stack on update failure.",
+          "It does not continue applying changes after a failure.",
+          ""
+        ],
+        "distractor_summary": "It does not leave half-updated; it does not delete; it does not continue.",
+        "docLinks": [
+          {
+            "title": "Updating stacks that are running",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-217",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "conformance-pack",
+          "compliance"
+        ],
+        "question": "A CloudOps team must apply a bundle of compliance rules across all accounts and report centrally. Which AWS Config feature should they use?",
+        "options": [
+          "AWS Config conformance packs deployed across the organization.",
+          "Individual managed rules configured per account.",
+          "A CloudTrail organization trail.",
+          "A tag policy."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Conformance packs bundle rules and deploy them across accounts and Regions with centralized reporting.",
+        "distractor_rationales": [
+          "",
+          "Individual rules per account are manual and not bundled.",
+          "A CloudTrail trail logs API calls, not compliance rules.",
+          "A tag policy enforces tags, not compliance rules."
+        ],
+        "distractor_summary": "Per-account rules are manual; CloudTrail logs calls; tag policies enforce tags.",
+        "docLinks": [
+          {
+            "title": "Conformance packs",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-218",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.1 Implement and manage security and compliance tools and policies.",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Secrets Manager",
+          "Amazon RDS"
+        ],
+        "tags": [
+          "rotation",
+          "rds"
+        ],
+        "question": "A team must rotate an RDS database password every 30 days with minimal disruption. Which approach uses a managed rotation function?",
+        "options": [
+          "Store the password in Parameter Store and rotate it manually.",
+          "AWS Secrets Manager with the RDS rotation template and a 30-day rotation schedule.",
+          "Rotate by deleting and recreating the database.",
+          "Disable the database password."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Secrets Manager provides managed rotation templates for RDS that update the secret and the database credential on a schedule.",
+        "distractor_rationales": [
+          "Parameter Store stores the value but does not rotate it.",
+          "",
+          "Recreating the database is destructive and causes downtime.",
+          "Disabling the password breaks access."
+        ],
+        "distractor_summary": "Parameter Store does not rotate; recreating causes downtime; disabling breaks access.",
+        "docLinks": [
+          {
+            "title": "Rotating AWS Secrets Manager secrets",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-219",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EBS",
+          "AWS KMS"
+        ],
+        "tags": [
+          "encryption-default",
+          "ebs"
+        ],
+        "question": "A company wants every new EBS volume in an account to be encrypted automatically. What should they enable?",
+        "options": [
+          "A KMS key policy only.",
+          "A Config rule that flags unencrypted volumes.",
+          "EBS encryption by default for the account and Region.",
+          "An SCP that blocks all volume creation."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "EBS encryption by default encrypts every new volume without per-volume configuration.",
+        "distractor_rationales": [
+          "A key policy alone does not enforce volume encryption.",
+          "A Config rule flags but does not encrypt.",
+          "",
+          "An SCP blocking creation is too broad."
+        ],
+        "distractor_summary": "Key policy alone does not enforce; Config flags only; an SCP is too broad.",
+        "docLinks": [
+          {
+            "title": "Amazon EBS encryption",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-220",
+        "exam_code": "SOA-C03",
+        "domain": "4. Security and Compliance",
+        "domain_number": 4,
+        "subdomain": "4.2 Implement strategies to protect data and infrastructure.",
+        "question_type": "concept",
+        "difficulty": "hard",
+        "services": [
+          "Amazon S3"
+        ],
+        "tags": [
+          "object-lock",
+          "governance-vs-compliance"
+        ],
+        "question": "What is the difference between S3 Object Lock governance mode and compliance mode for retention?",
+        "options": [
+          "Both modes prevent all deletion identically.",
+          "Governance mode is stricter than compliance mode.",
+          "Compliance mode allows bypass by any admin.",
+          "In compliance mode no one, including root, can delete or shorten the retention; in governance mode privileged users with permission can bypass the lock."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Compliance mode enforces retention unconditionally; governance mode lets special-permission users override after a lock confirmation.",
+        "distractor_rationales": [
+          "The two modes differ in who can override; they are not identical.",
+          "Governance is less strict than compliance, not more.",
+          "Compliance mode does not allow admin bypass.",
+          ""
+        ],
+        "distractor_summary": "The modes differ; governance is less strict; compliance disallows bypass.",
+        "docLinks": [
+          {
+            "title": "S3 Object Lock",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-221",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.1 Implement and optimize networking features and connectivity.",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Transit Gateway"
+        ],
+        "tags": [
+          "tgw",
+          "scaling"
+        ],
+        "question": "An organization has 12 VPCs that must all intercommunicate. Which option scales better than full-mesh VPC peering?",
+        "options": [
+          "AWS Transit Gateway connecting all VPCs to a central hub.",
+          "Full-mesh VPC peering between every pair.",
+          "An internet gateway per VPC.",
+          "A public subnet per VPC."
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Transit Gateway connects VPCs to a hub, avoiding the O(n^2) peering connections.",
+        "distractor_rationales": [
+          "",
+          "Full-mesh peering needs 66 connections for 12 VPCs and does not scale.",
+          "Internet gateways expose VPCs, they do not interconnect them.",
+          "Public subnets do not connect VPCs."
+        ],
+        "distractor_summary": "Full-mesh does not scale; IGW exposes VPCs; public subnets do not connect.",
+        "docLinks": [
+          {
+            "title": "AWS Transit Gateway",
+            "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-222",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.1 Implement and optimize networking features and connectivity.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "gateway-endpoint",
+          "s3"
+        ],
+        "question": "Workloads in a private VPC read objects from S3 without traversing the public internet. Which VPC endpoint type supports this at no per-hour charge?",
+        "options": [
+          "An interface VPC endpoint (PrivateLink).",
+          "A gateway VPC endpoint for S3.",
+          "An internet gateway.",
+          "A VPN connection."
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Gateway endpoints route S3 (and DynamoDB) traffic over the AWS network at no per-hour charge.",
+        "distractor_rationales": [
+          "Interface endpoints use PrivateLink ENIs with per-hour charges.",
+          "",
+          "An internet gateway is public egress, not private S3 access.",
+          "A VPN is unnecessary for S3 access."
+        ],
+        "distractor_summary": "Interface endpoints have charges; IGW is public; VPN is unnecessary.",
+        "docLinks": [
+          {
+            "title": "Gateway VPC endpoints",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-223",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.2 Configure domains, DNS services, and content delivery.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "weighted",
+          "canary"
+        ],
+        "question": "A team wants to send 10% of traffic to a new application version and 90% to the old version for a canary release. Which Route 53 routing policy should they use?",
+        "options": [
+          "Latency-based routing.",
+          "Failover routing.",
+          "Weighted routing with weights 10 and 90 on the two records.",
+          "Geolocation routing."
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Weighted routing splits traffic between records by assigned weights.",
+        "distractor_rationales": [
+          "Latency routing optimizes by network latency, not percentage.",
+          "Failover routing switches on health, not weight.",
+          "",
+          "Geolocation routes by user location, not weight."
+        ],
+        "distractor_summary": "Latency optimizes latency; failover switches on health; geolocation routes by location.",
+        "docLinks": [
+          {
+            "title": "Route 53 weighted routing",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-224",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.2 Configure domains, DNS services, and content delivery.",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon CloudFront"
+        ],
+        "tags": [
+          "cache-invalidation",
+          "cdn"
+        ],
+        "question": "After deploying updated content behind CloudFront, users still see the old version. What should the team do to serve the new content immediately?",
+        "options": [
+          "Wait for the cache TTL to expire only.",
+          "Delete the CloudFront distribution.",
+          "Disable caching globally.",
+          "Create a CloudFront cache invalidation for the updated paths."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "A cache invalidation removes cached objects so the next request fetches the new content.",
+        "distractor_rationales": [
+          "Waiting for TTL can take hours and is not immediate.",
+          "Deleting the distribution takes the site offline.",
+          "Disabling caching hurts performance and is unnecessary.",
+          ""
+        ],
+        "distractor_summary": "Waiting is slow; deleting takes the site offline; disabling hurts performance.",
+        "docLinks": [
+          {
+            "title": "CloudFront invalidation",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-soa-c03-225",
+        "exam_code": "SOA-C03",
+        "domain": "5. Networking and Content Delivery",
+        "domain_number": 5,
+        "subdomain": "5.3 Troubleshoot network connectivity issues.",
+        "question_type": "scenario",
+        "difficulty": "hard",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "reachability-analyzer",
+          "troubleshoot"
+        ],
+        "question": "A network engineer must determine why an EC2 instance cannot reach an RDS endpoint across VPC peering. Which AWS tool analyzes the path without sending packets?",
+        "options": [
+          "VPC Flow Logs only.",
+          "A ping from the instance.",
+          "AWS Trusted Advisor.",
+          "VPC Reachability Analyzer, which inspects route tables, NACLs, and security groups to find the blocking component."
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Reachability Analyzer models the network path and identifies the route, NACL, or security group blocking connectivity, without sending packets.",
+        "distractor_rationales": [
+          "Flow Logs show traffic that occurred, they do not model a hypothetical path.",
+          "Ping confirms failure but does not pinpoint the cause.",
+          "Trusted Advisor gives checks, not path analysis.",
+          ""
+        ],
+        "distractor_summary": "Flow Logs show past traffic; ping confirms only; Trusted Advisor gives checks.",
+        "docLinks": [
+          {
+            "title": "VPC Reachability Analyzer",
+            "url": "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+          }
+        ],
+        "examGuideVersion": "SOA-C03 guide retrieved 2026-11-09",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      }
+    ]
+  },
+  "checksum": {
+    "alg": "SHA-256",
+    "value": "07ff5dee2a99739a0aa0845163a9fa81786de4ef5ff91a6c1bb9d07397cc5896"
+  }
+}
