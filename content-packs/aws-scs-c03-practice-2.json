@@ -35,8 +35,8 @@
         "distractor_rationales": [
           "",
           "CloudTrail records API activity but does not score controls.",
-          "Config records configuration state but is not a consolidated posture view.",
-          ""
+          "GuardDuty detects threats but does not aggregate best-practice compliance.",
+          "Config records configuration state but is not a consolidated posture view."
         ],
         "distractor_summary": "All three alternatives are single-purpose; only Security Hub aggregates posture and controls.",
         "docLinks": [
@@ -77,8 +77,8 @@
         "distractor_rationales": [
           "Per-account trails duplicate effort and cost.",
           "",
-          "CloudWatch Logs subscriptions stream logs, they are not a trail.",
-          ""
+          "A single member account trail does not capture other accounts.",
+          "CloudWatch Logs subscriptions stream logs, they are not a trail."
         ],
         "distractor_summary": "Organization trails centralize management-event logging for all accounts.",
         "docLinks": [
@@ -117,10 +117,10 @@
         "correct_index": 2,
         "correct_rationale": "GuardDuty S3 protection analyzes CloudTrail S3 data events; without data events enabled, it has no source data for S3 findings.",
         "distractor_rationales": [
+          "GuardDuty does not need to run only in the management account.",
           "The lack of a VPC is irrelevant to S3 protection.",
-          "S3 findings come from GuardDuty, not Config rules.",
           "",
-          ""
+          "S3 findings come from GuardDuty, not Config rules."
         ],
         "distractor_summary": "S3 protection needs CloudTrail S3 data events as its input source.",
         "docLinks": [
@@ -161,8 +161,8 @@
         "correct_rationale": "An EventBridge rule on GuardDuty findings can invoke Lambda to move the instance to an isolation security group automatically.",
         "distractor_rationales": [
           "Manual response is slow and not automated.",
+          "Config rules run on configuration changes, not real-time findings.",
           "CPU alarms do not indicate compromise.",
-          "",
           ""
         ],
         "distractor_summary": "EventBridge plus Lambda automates containment from GuardDuty findings.",
@@ -202,10 +202,10 @@
         "correct_index": 1,
         "correct_rationale": "Deactivating the compromised key stops the abuse immediately while the team investigates the principal.",
         "distractor_rationales": [
-          "Deleting the user is disruptive before investigation and loses context.",
+          "Waiting lets abuse continue.",
           "",
-          "Rotating a KMS key does not revoke the leaked IAM key.",
-          ""
+          "Deleting the user is disruptive before investigation and loses context.",
+          "Rotating a KMS key does not revoke the leaked IAM key."
         ],
         "distractor_summary": "Disable the active key first, then investigate.",
         "docLinks": [
@@ -246,8 +246,8 @@
         "distractor_rationales": [
           "",
           "Inspector scans for vulnerabilities, it does not correlate findings into an investigation graph.",
-          "Macie discovers sensitive data, it does not map incident scope.",
-          ""
+          "Shield protects against DDoS, not investigation.",
+          "Macie discovers sensitive data, it does not map incident scope."
         ],
         "distractor_summary": "Detective builds an investigation graph from GuardDuty and CloudTrail data.",
         "docLinks": [
@@ -288,9 +288,9 @@
         "correct_rationale": "An AWS WAF web ACL on the CloudFront distribution with the managed SQLi rule group blocks SQL injection at the edge.",
         "distractor_rationales": [
           "Network ACLs do not inspect HTTP payloads at the edge.",
-          "ALB listener rules cannot match SQLi reliably.",
+          "Origin access control protects S3 origins, not SQLi.",
           "",
-          ""
+          "ALB listener rules cannot match SQLi reliably."
         ],
         "distractor_summary": "WAF on CloudFront with managed SQLi rules blocks SQLi at the edge.",
         "docLinks": [
@@ -330,8 +330,8 @@
         "correct_rationale": "Requiring IMDSv2 (and disabling IMDSv1) makes the metadata endpoint require a session token, blocking SSRF credential theft.",
         "distractor_rationales": [
           "IMDSv1 is the vulnerable mode to keep enabled.",
+          "Storing credentials in user data is insecure.",
           "Disabling the role removes needed permissions.",
-          "",
           ""
         ],
         "distractor_summary": "IMDSv2 with token-based access blocks SSRF credential theft.",
@@ -372,9 +372,9 @@
         "correct_rationale": "Interface VPC endpoints (PrivateLink) keep traffic to supported AWS services on the AWS network, off the public internet.",
         "distractor_rationales": [
           "",
+          "A NAT gateway still egresses to the public internet.",
           "An internet gateway exposes the VPC to the internet.",
-          "A VPN is unnecessary for AWS service access.",
-          ""
+          "A VPN is unnecessary for AWS service access."
         ],
         "distractor_summary": "PrivateLink endpoints keep AWS service traffic private.",
         "docLinks": [
@@ -415,8 +415,8 @@
         "distractor_rationales": [
           "A bastion host requires open SSH and key management.",
           "",
-          "Per-VPC VPNs are heavy and unnecessary.",
-          ""
+          "Public SSH exposes the instance.",
+          "Per-VPC VPNs are heavy and unnecessary."
         ],
         "distractor_summary": "Session Manager removes the need for open SSH and bastion keys.",
         "docLinks": [
@@ -456,9 +456,9 @@
         "correct_rationale": "AWS Network Firewall provides stateful inspection with managed rule groups for threats in a VPC.",
         "distractor_rationales": [
           "Security groups are stateful but not a managed threat-inspection service.",
-          "Transit Gateway routes traffic, it does not inspect.",
+          "VPC peering connects networks, it does not inspect.",
           "",
-          ""
+          "Transit Gateway routes traffic, it does not inspect."
         ],
         "distractor_summary": "Network Firewall adds managed, stateful threat inspection to a VPC.",
         "docLinks": [
@@ -498,8 +498,8 @@
         "correct_rationale": "A SAML identity provider in IAM with roles trusting the IdP lets federated users assume roles via AssumeRoleWithSAML, with no IAM users.",
         "distractor_rationales": [
           "IAM users with passwords are exactly what federation avoids.",
+          "Cognito is for application users, not corporate SAML console federation.",
           "Access keys are for API access, not console SSO.",
-          "",
           ""
         ],
         "distractor_summary": "SAML federation maps IdP users to IAM roles without IAM users.",
@@ -541,8 +541,8 @@
         "distractor_rationales": [
           "IAM identity policies grant permissions within an account but do not bound account admins org-wide.",
           "",
-          "CloudWatch alarms monitor metrics, not permissions.",
-          ""
+          "Resource policies apply to a single resource.",
+          "CloudWatch alarms monitor metrics, not permissions."
         ],
         "distractor_summary": "SCPs are the org-wide guardrail that even admins cannot exceed.",
         "docLinks": [
@@ -583,8 +583,8 @@
         "distractor_rationales": [
           "",
           "SCPs bound accounts org-wide, not individual roles created by developers.",
-          "Bucket policies apply to S3, not IAM roles.",
-          ""
+          "An inline admin policy grants permissions, it does not cap them.",
+          "Bucket policies apply to S3, not IAM roles."
         ],
         "distractor_summary": "Permissions boundaries cap what delegated developers can grant.",
         "docLinks": [
@@ -624,9 +624,9 @@
         "correct_rationale": "IAM Access Analyzer analyzes resource-based policies to find resources shared outside the account or zone of trust.",
         "distractor_rationales": [
           "Trusted Advisor gives best-practice checks, not external-access findings.",
-          "Artifact provides compliance reports, not resource sharing analysis.",
+          "Budgets track cost, not sharing.",
           "",
-          ""
+          "Artifact provides compliance reports, not resource sharing analysis."
         ],
         "distractor_summary": "Access Analyzer finds unintended external access to resources.",
         "docLinks": [
@@ -666,8 +666,8 @@
         "correct_rationale": "ABAC uses tags on principals and resources so access is granted when tags match, scaling without per-project policies.",
         "distractor_rationales": [
           "RBAC with one role per project scales poorly as projects grow.",
+          "A wildcard admin policy is unsafe.",
           "SCPs bound accounts, not tag-based access.",
-          "",
           ""
         ],
         "distractor_summary": "ABAC scales permissions by matching principal and resource tags.",
@@ -708,9 +708,9 @@
         "correct_rationale": "AWS Certificate Manager provisions and renews public TLS certificates and integrates with AWS load balancers.",
         "distractor_rationales": [
           "",
+          "Self-signed certificates are not trusted and are not auto-renewed by a managed service.",
           "A third-party CA without integration requires manual import and renewal.",
-          "Secrets Manager stores secrets, it does not provision TLS certificates.",
-          ""
+          "Secrets Manager stores secrets, it does not provision TLS certificates."
         ],
         "distractor_summary": "ACM provisions and renews TLS certificates for AWS load balancers.",
         "docLinks": [
@@ -752,8 +752,8 @@
         "distractor_rationales": [
           "SSE-S3 uses S3-managed keys, so the team cannot control the key policy or rotation.",
           "",
-          "SSE-C requires the customer to provide a key per request and is not a bucket default.",
-          ""
+          "Client-side encryption shifts the burden to applications and does not enforce bucket-level encryption.",
+          "SSE-C requires the customer to provide a key per request and is not a bucket default."
         ],
         "distractor_summary": "SSE-KMS with a customer-managed key gives control over policy and rotation.",
         "docLinks": [
@@ -793,9 +793,9 @@
         "correct_rationale": "AWS Secrets Manager rotates secrets on a schedule using a Lambda rotation function.",
         "distractor_rationales": [
           "Parameter Store stores parameters but does not natively rotate credentials on a schedule.",
-          "Config records configuration, not secret rotation.",
+          "KMS manages keys, not credential rotation.",
           "",
-          ""
+          "Config records configuration, not secret rotation."
         ],
         "distractor_summary": "Secrets Manager schedules and runs secret rotation.",
         "docLinks": [
@@ -834,9 +834,9 @@
         "correct_index": 3,
         "correct_rationale": "EBS encryption by default encrypts every new volume automatically, without per-volume configuration.",
         "distractor_rationales": [
+          "A KMS key policy alone does not enforce volume encryption.",
           "A Config rule flags but does not encrypt.",
           "An SCP blocking creation is too broad.",
-          "",
           ""
         ],
         "distractor_summary": "EBS encryption by default enforces encryption for new volumes.",
@@ -876,10 +876,10 @@
         "correct_index": 1,
         "correct_rationale": "AWS CloudHSM provides single-tenant HSMs validated to FIPS 140-2 Level 3 for key storage.",
         "distractor_rationales": [
-          "Secrets Manager stores secrets, not HSM key material.",
+          "KMS software keys are not single-tenant HSMs.",
           "",
-          "Systems Manager is operations, not key storage.",
-          ""
+          "Secrets Manager stores secrets, not HSM key material.",
+          "Systems Manager is operations, not key storage."
         ],
         "distractor_summary": "CloudHSM gives single-tenant FIPS 140-2 Level 3 HSMs.",
         "docLinks": [
@@ -920,8 +920,8 @@
         "distractor_rationales": [
           "",
           "Organizations provides structure but not the landing zone guardrails out of the box.",
-          "Trusted Advisor gives checks, not a landing zone.",
-          ""
+          "A single shared account has no isolation.",
+          "Trusted Advisor gives checks, not a landing zone."
         ],
         "distractor_summary": "Control Tower provides a governed landing zone with guardrails.",
         "docLinks": [
@@ -961,9 +961,9 @@
         "correct_rationale": "CloudFormation StackSets deploy the same stack across accounts and regions in one operation.",
         "distractor_rationales": [
           "Manual configuration is inconsistent and error-prone.",
-          "A hand-run script is not repeatable or auditable.",
+          "SCPs are policies, not resource deployment.",
           "",
-          ""
+          "A hand-run script is not repeatable or auditable."
         ],
         "distractor_summary": "StackSets deploy resources consistently across accounts and regions.",
         "docLinks": [
@@ -1002,9 +1002,9 @@
         "correct_index": 3,
         "correct_rationale": "AWS Audit Manager continuously assesses AWS usage against a framework and gathers evidence automatically.",
         "distractor_rationales": [
+          "Cloud9 is an IDE, not a compliance tool.",
           "GuardDuty detects threats, not compliance evidence.",
           "Shield protects against DDoS, not compliance.",
-          "",
           ""
         ],
         "distractor_summary": "Audit Manager automates compliance evidence collection.",
@@ -1044,10 +1044,10 @@
         "correct_index": 1,
         "correct_rationale": "AWS Config conformance packs run a bundle of rules across accounts and report compliance centrally.",
         "distractor_rationales": [
-          "A CloudTrail trail logs API calls, it does not evaluate compliance.",
+          "Manual quarterly reviews are not continuous.",
           "",
-          "A security group change is unrelated.",
-          ""
+          "A CloudTrail trail logs API calls, it does not evaluate compliance.",
+          "A security group change is unrelated."
         ],
         "distractor_summary": "Conformance packs provide centralized, continuous compliance checks.",
         "docLinks": [
@@ -3478,29 +3478,29 @@
           "AWS IAM"
         ],
         "tags": [
-          "sourcearn",
-          "confused-deputy"
+          "policy-simulator",
+          "effective-permissions"
         ],
-        "question": "Which condition key best prevents a service from reusing a resource-based permission on an unintended resource (confused deputy)?",
+        "question": "A team must preview the effective permissions of an IAM principal by evaluating all its attached policies before applying changes. Which AWS tool does this?",
         "options": [
-          "aws:SourceArn (with aws:SourceAccount), scoped to the specific resource in the trust or resource policy.",
-          "aws:userid only.",
-          "s3:prefix.",
-          "aws:EpochTime."
+          "The IAM Policy Simulator, which evaluates the combined effect of policies on a principal.",
+          "AWS Config, which records configuration changes.",
+          "CloudTrail, which logs API calls after they happen.",
+          "AWS Trusted Advisor, which gives best-practice checks."
         ],
         "correct_index": 0,
-        "correct_rationale": "aws:SourceArn ties the assumed-role permission to the specific resource that triggered the assume, preventing reuse elsewhere.",
+        "correct_rationale": "The IAM Policy Simulator evaluates the combined effect of policies on a principal before changes are applied.",
         "distractor_rationales": [
           "",
-          "aws:userid alone does not scope to the source resource.",
-          "s3:prefix is an S3 key condition, unrelated.",
-          "aws:EpochTime checks request time, not source."
+          "Config records configuration, it does not evaluate effective permissions.",
+          "CloudTrail logs calls after they happen, it does not preview permissions.",
+          "Trusted Advisor gives best-practice checks, not effective-permissions evaluation."
         ],
-        "distractor_summary": "userid does not scope source; s3:prefix is S3; EpochTime is time.",
+        "distractor_summary": "Config records config; CloudTrail logs after the fact; Trusted Advisor gives checks.",
         "docLinks": [
           {
-            "title": "IAM condition keys",
-            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+            "title": "Testing IAM policies",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing.html"
           }
         ],
         "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
@@ -3601,32 +3601,32 @@
         "question_type": "concept",
         "difficulty": "easy",
         "services": [
-          "AWS Certificate Manager"
+          "AWS Private Certificate Authority"
         ],
         "tags": [
-          "tls",
-          "alb"
+          "private-ca",
+          "mtls"
         ],
-        "question": "A team needs to terminate TLS on an Application Load Balancer. Which AWS service provides the certificates?",
+        "question": "A team needs a private certificate authority to issue internal TLS certificates for mutual TLS between services. Which AWS service should they use?",
         "options": [
-          "AWS Secrets Manager.",
-          "AWS KMS.",
-          "Amazon CloudFront field-level encryption.",
-          "AWS Certificate Manager (ACM)."
+          "AWS Private Certificate Authority (AWS Private CA), which issues private certificates for internal use.",
+          "AWS Certificate Manager, which provisions public TLS certificates for load balancers.",
+          "AWS Secrets Manager, which stores secrets but does not run a certificate authority.",
+          "AWS KMS, which encrypts data but does not issue TLS certificates."
         ],
-        "correct_index": 3,
-        "correct_rationale": "ACM provisions and manages TLS certificates for ALBs and integrates renewal.",
+        "correct_index": 0,
+        "correct_rationale": "AWS Private CA issues private certificates for internal mTLS and integrates with ACM for management.",
         "distractor_rationales": [
-          "Secrets Manager stores secrets, not TLS certs for ALBs.",
-          "KMS manages encryption keys, not TLS certificates.",
-          "Field-level encryption is a CloudFront feature, not ALB TLS.",
-          ""
+          "",
+          "ACM provisions public certificates for load balancers, not a private CA for internal mTLS.",
+          "Secrets Manager stores secrets, it does not run a certificate authority.",
+          "KMS encrypts data, it does not issue TLS certificates."
         ],
-        "distractor_summary": "Secrets Manager stores secrets; KMS manages keys; field-level is CloudFront.",
+        "distractor_summary": "ACM is for public certs; Secrets Manager stores secrets; KMS encrypts data.",
         "docLinks": [
           {
-            "title": "ACM certificates",
-            "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+            "title": "AWS Private Certificate Authority",
+            "url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
           }
         ],
         "examGuideVersion": "SCS-C03 guide retrieved 2026-12-06",
@@ -4224,10 +4224,27 @@
         "reviewStatus": "draft",
         "qtype": "single"
       }
+    ],
+    "exams": [
+      {
+        "code": "SCS-C03",
+        "name": "AWS Certified Security - Specialty",
+        "vendor": "AWS",
+        "tier": "specialty",
+        "id_prefix": "aws-scs-c03",
+        "domain_weights": {
+          "1": 16,
+          "2": 14,
+          "3": 18,
+          "4": 20,
+          "5": 18,
+          "6": 14
+        }
+      }
     ]
   },
   "checksum": {
     "alg": "SHA-256",
-    "value": "f31709b6486759f7adb939ba5983e86bde1c9b48aba1baf5f74a6a2ef19f47bb"
+    "value": "f6f0bcaaa148796640905f20c57dfc33696777bdb38270847d11b691abbf45f8"
   }
 }
