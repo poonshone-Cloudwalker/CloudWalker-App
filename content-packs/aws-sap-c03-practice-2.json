@@ -1,1134 +1,2247 @@
 {
- "format": "cloudwalker-content-pack",
- "packId": "aws-sap-c03-practice-2",
- "packVersion": "2026.12.06",
- "title": "AWS Solutions Architect - Professional (SAP-C03) practice pack 2",
- "publishedAt": "2026-12-06",
- "minAppSchema": 1,
- "checksum": {
-  "alg": "SHA-256",
-  "value": "e9b843d579cfdd449786a2e17fcde3b764e1c83857983a00389b9d2b1d66ef0b"
- },
- "content": {
-  "exams": [
-   {
-    "code": "SAP-C03",
-    "name": "AWS Certified Solutions Architect - Professional",
-    "vendor": "AWS",
-    "tier": "professional",
-    "id_prefix": "aws-sap-c03",
-    "domain_weights": {
-     "1": 25,
-     "2": 25,
-     "3": 15,
-     "4": 15,
-     "5": 20
-    }
-   }
-  ],
-  "questions": [
-   {
-    "id": "aws-sap-c03-201",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "AWS Lambda"
-    ],
-    "tags": [
-     "durable-functions",
-     "workflows",
-     "skill-1-1-4"
-    ],
-    "question": "A team wants a multi-step order workflow written as ordinary code in one Lambda function, able to wait days for a payment callback without paying for idle compute. Which feature fits?",
-    "options": [
-     "Lambda durable functions, which checkpoint steps and suspend during waits",
-     "Lambda provisioned concurrency, which keeps environments warm for days",
-     "Lambda SnapStart, which restores the function from a saved snapshot",
-     "Lambda reserved concurrency, which keeps capacity set aside for the flow"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "Durable functions checkpoint progress, retry steps and suspend during waits without compute charges, for runs of up to one year.",
-    "distractor_rationales": [
-     "",
-     "Provisioned concurrency is billed while idle and doesn't hold workflow state.",
-     "SnapStart speeds startup; it doesn't run long workflows.",
-     "Reserved concurrency limits scaling; it doesn't keep state."
-    ],
-    "distractor_summary": "Long code-first workflow: durable functions.",
-    "docLinks": [
-     {
-      "title": "Lambda durable functions - AWS Lambda",
-      "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-202",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon EventBridge"
-    ],
-    "tags": [
-     "cross-region",
-     "event-routing",
-     "skill-1-1-5"
-    ],
-    "question": "A company wants events from an event bus in one Region delivered to a central event bus in another Region. What can it configure?",
-    "options": [
-     "An SQS queue in each Region that a script copies between them",
-     "A rule whose target is the event bus in the other Region",
-     "An S3 bucket with replication that stores every event file",
-     "A VPC peering connection between the two Regions' VPCs"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "EventBridge can send events between Regions by targeting an event bus in another Region, and can allow or deny events by Region.",
-    "distractor_rationales": [
-     "Copy scripts add code and delay.",
-     "",
-     "S3 replication isn't an event route.",
-     "EventBridge doesn't use VPC peering for this."
-    ],
-    "distractor_summary": "Cross-Region events: target the other bus.",
-    "docLinks": [
-     {
-      "title": "Sending and receiving events between AWS Regions in Amazon EventBridge - Amazon EventBridge",
-      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-region.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-203",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon ECS"
-    ],
-    "tags": [
-     "service-mesh",
-     "service-connect",
-     "skill-1-1-7"
-    ],
-    "question": "ECS services must call each other by short names and get standard traffic metrics, without the team running its own mesh. Which feature provides this?",
-    "options": [
-     "An internal ALB for every service, with a rule per service path",
-     "ECS task placement constraints that keep tasks on one instance",
-     "ECS Service Connect, which adds discovery and a managed proxy",
-     "A Route 53 public hosted zone holding every task's IP address"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "Service Connect builds service discovery and a service mesh into ECS, with a proxy and standardized metrics and logs.",
-    "distractor_rationales": [
-     "ALBs per service add cost and don't give a mesh.",
-     "Placement constraints don't provide discovery.",
-     "",
-     "Public zones expose names and need manual updates."
-    ],
-    "distractor_summary": "ECS discovery plus mesh: Service Connect.",
-    "docLinks": [
-     {
-      "title": "Use Service Connect to connect Amazon ECS services with short names - Amazon Elastic Container Service",
-      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-204",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon EKS"
-    ],
-    "tags": [
-     "autoscaling",
-     "kubernetes",
-     "skill-1-1-9"
-    ],
-    "question": "On Amazon EKS, what is the difference between the Horizontal Pod Autoscaler and Karpenter or Cluster Autoscaler?",
-    "options": [
-     "Both scale the number of nodes; HPA only works on Fargate",
-     "HPA scales node size; Karpenter scales the number of pods",
-     "HPA restarts failed pods; Karpenter restarts failed nodes",
-     "HPA scales pods; Karpenter and Cluster Autoscaler scale nodes"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "HPA changes the number of pods based on metrics such as CPU. Karpenter and Cluster Autoscaler add or remove nodes so pods have room.",
-    "distractor_rationales": [
-     "HPA scales pods, not nodes.",
-     "That reverses their roles.",
-     "Neither is mainly a restart tool.",
-     ""
-    ],
-    "distractor_summary": "HPA: pods. Karpenter/CA: nodes.",
-    "docLinks": [
-     {
-      "title": "Scale pod deployments with Horizontal Pod Autoscaler - Amazon EKS",
-      "url": "https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html"
-     },
-     {
-      "title": "Scale cluster compute with Karpenter and Cluster Autoscaler - Amazon EKS",
-      "url": "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-205",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon EKS",
-     "Elastic Load Balancing"
-    ],
-    "tags": [
-     "ingress",
-     "skill-1-1-10"
-    ],
-    "question": "On EKS, what does the AWS Load Balancer Controller do when a team creates a Kubernetes Ingress resource?",
-    "options": [
-     "It provisions an Application Load Balancer that routes to the pods",
-     "It provisions a NAT gateway so pods can reach the internet",
-     "It provisions a CloudFront distribution in front of the cluster",
-     "It provisions an API Gateway HTTP API for every Ingress path"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "The controller watches Ingress and Service resources and creates matching load balancers; an Ingress gets an ALB.",
-    "distractor_rationales": [
-     "",
-     "NAT gateways aren't created by the controller.",
-     "It doesn't create CloudFront distributions.",
-     "It doesn't create API Gateway APIs."
-    ],
-    "distractor_summary": "Ingress on EKS: ALB from the controller.",
-    "docLinks": [
-     {
-      "title": "Route internet traffic with AWS Load Balancer Controller - Amazon EKS",
-      "url": "https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-206",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon CloudFront",
-     "Lambda@Edge"
-    ],
-    "tags": [
-     "edge-compute",
-     "skill-1-1-11"
-    ],
-    "question": "An edge function must read each request's body and call an external fraud API before forwarding it. Why does this need Lambda@Edge rather than CloudFront Functions?",
-    "options": [
-     "CloudFront Functions run only in the origin's Region, not at the edge",
-     "CloudFront Functions can't read the request body or call any destination",
-     "CloudFront Functions support only Python, not the JavaScript code",
-     "CloudFront Functions can't run on viewer requests to a distribution"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "CloudFront Functions can't access the request body, and their network access is limited to the distribution's origin. Lambda@Edge can do both.",
-    "distractor_rationales": [
-     "CloudFront Functions run at edge locations.",
-     "",
-     "CloudFront Functions use JavaScript.",
-     "Viewer requests are their main use."
-    ],
-    "distractor_summary": "Body access and outside calls: Lambda@Edge.",
-    "docLinks": [
-     {
-      "title": "Differences between CloudFront Functions and Lambda@Edge - Amazon CloudFront",
-      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-207",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.1 Design architectures built for the cloud",
-    "question_type": "scenario",
-    "difficulty": "medium",
-    "services": [
-     "Amazon API Gateway"
-    ],
-    "tags": [
-     "websocket",
-     "skill-1-1-12"
-    ],
-    "question": "A trading app keeps clients connected through an API Gateway WebSocket API. The backend must push a price update to one connected client. How does it do that?",
-    "options": [
-     "It sends the update to the client's IP address over UDP",
-     "It writes to the client's SQS queue, which the browser polls",
-     "It posts to the @connections URL with the connection ID",
-     "It returns the update in the response to the last request"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "Backends send messages to WebSocket clients by posting to the @connections callback URL for that connection ID.",
-    "distractor_rationales": [
-     "API Gateway manages the connection; the backend doesn't reach clients directly.",
-     "Browsers don't poll SQS queues.",
-     "",
-     "Pushes don't wait for a request."
-    ],
-    "distractor_summary": "Push to a WebSocket client: @connections.",
-    "docLinks": [
-     {
-      "title": "Use @connections commands in your backend service - Amazon API Gateway",
-      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-208",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.2 Integrate AI and ML services into architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon Bedrock AgentCore"
-    ],
-    "tags": [
-     "agents",
-     "tools",
-     "skill-1-2-2"
-    ],
-    "question": "A company wants its AI agents to reach existing APIs and Lambda functions as tools through one secure entry point. Which service is built for this?",
-    "options": [
-     "Amazon Bedrock Guardrails",
-     "Amazon API Gateway usage plans",
-     "Amazon Bedrock Knowledge Bases",
-     "Amazon Bedrock AgentCore Gateway"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "AgentCore Gateway gives agents a single secure entry point to tools, other agents and models, turning APIs and Lambda functions into agent-ready tools.",
-    "distractor_rationales": [
-     "Guardrails filter content.",
-     "Usage plans throttle API clients.",
-     "Knowledge bases retrieve documents.",
-     ""
-    ],
-    "distractor_summary": "Tools for agents: AgentCore Gateway.",
-    "docLinks": [
-     {
-      "title": "Amazon Bedrock AgentCore Gateway - Amazon Bedrock AgentCore",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-209",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.2 Integrate AI and ML services into architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon Bedrock"
-    ],
-    "tags": [
-     "rag",
-     "knowledge-bases",
-     "skill-1-2-4"
-    ],
-    "question": "During ingestion into an Amazon Bedrock knowledge base, what happens to source documents?",
-    "options": [
-     "They are split into chunks, embedded and written to a vector index",
-     "They are copied whole into the model's weights by fine-tuning",
-     "They are compressed and stored in Glacier for later retrieval",
-     "They are turned into SQL tables with one row for each sentence"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "Documents are split into chunks, converted to embeddings and written to a vector index, mapped back to the source.",
-    "distractor_rationales": [
-     "",
-     "Knowledge bases don't change model weights.",
-     "Glacier isn't part of ingestion.",
-     "Text isn't turned into SQL rows."
-    ],
-    "distractor_summary": "Ingestion: chunk, embed, index.",
-    "docLinks": [
-     {
-      "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-210",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.2 Integrate AI and ML services into architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon SageMaker AI"
-    ],
-    "tags": [
-     "inference",
-     "skill-1-2-3"
-    ],
-    "question": "A model must score a 2 TB dataset once a week, and nothing needs real-time predictions. Which SageMaker AI option avoids paying for a persistent endpoint?",
-    "options": [
-     "A real-time endpoint that runs all week",
-     "Batch transform, run when each job is due",
-     "A multi-model endpoint with one model",
-     "A serverless endpoint called per record"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "Batch transform runs inference on whole datasets when no persistent endpoint is needed.",
-    "distractor_rationales": [
-     "A real-time endpoint is billed while idle.",
-     "",
-     "That's still a persistent endpoint.",
-     "Per-record calls suit a different pattern."
-    ],
-    "distractor_summary": "Weekly bulk scoring: batch transform.",
-    "docLinks": [
-     {
-      "title": "Batch transform for inference with Amazon SageMaker AI - Amazon SageMaker AI",
-      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-211",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.2 Integrate AI and ML services into architectures",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon Bedrock"
-    ],
-    "tags": [
-     "rag",
-     "hybrid-search",
-     "skill-1-2-4"
-    ],
-    "question": "A RAG assistant misses documents when users search for exact part numbers, though semantic matches work well. Which retrieval change helps, where the vector store supports it?",
-    "options": [
-     "Larger chunks, so each part number has more context",
-     "A higher temperature, so the model guesses more often",
-     "Hybrid search, which adds keyword matching to semantic",
-     "A smaller embeddings model, so the index is rebuilt"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "Hybrid search combines semantic and keyword search, which helps exact terms such as part numbers. It is supported for some vector stores.",
-    "distractor_rationales": [
-     "Chunk size doesn't fix exact-match recall.",
-     "Temperature affects generation, not retrieval.",
-     "",
-     "A smaller model doesn't add keyword matching."
-    ],
-    "distractor_summary": "Exact terms in RAG: hybrid search.",
-    "docLinks": [
-     {
-      "title": "Configure and customize queries and response generation - Amazon Bedrock",
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-212",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.3 Design hybrid cloud integration patterns",
-    "question_type": "scenario",
-    "difficulty": "medium",
-    "services": [
-     "AWS Direct Connect"
-    ],
-    "tags": [
-     "resiliency",
-     "skill-1-3-1"
-    ],
-    "question": "A bank's critical workloads need the highest resiliency for Direct Connect, so a failure of one device or one location must not cut it off. What should it build?",
-    "options": [
-     "Two connections on one device at a single Direct Connect location",
-     "One connection, with a hosted VPN in the same colocation cage",
-     "One connection per Region, terminating at a single location",
-     "Separate connections on separate devices at two or more locations"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "The maximum resiliency model uses separate connections terminating on separate devices in more than one location.",
-    "distractor_rationales": [
-     "One device and one location are single points of failure.",
-     "One location is still a single point of failure.",
-     "One location is still a single point of failure.",
-     ""
-    ],
-    "distractor_summary": "Maximum DX resiliency: multiple locations and devices.",
-    "docLinks": [
-     {
-      "title": "AWS Direct Connect Resiliency Toolkit - AWS Direct Connect",
-      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-213",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.3 Design hybrid cloud integration patterns",
-    "question_type": "scenario",
-    "difficulty": "easy",
-    "services": [
-     "Amazon MQ"
-    ],
-    "tags": [
-     "legacy-integration",
-     "skill-1-3-3"
-    ],
-    "question": "A legacy app uses Apache ActiveMQ with JMS. The company wants a managed broker in AWS without rewriting messaging code. What fits?",
-    "options": [
-     "Amazon MQ for ActiveMQ, as a managed broker",
-     "Amazon SQS with a JMS wrapper written in-house",
-     "Amazon Kinesis Data Streams with shards",
-     "Amazon SNS with FIFO topics and filters"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "Amazon MQ offers managed ActiveMQ and RabbitMQ brokers, so existing brokers can move without rewriting messaging code.",
-    "distractor_rationales": [
-     "",
-     "That means rewriting and maintaining code.",
-     "Kinesis isn't a JMS broker.",
-     "SNS isn't a JMS broker."
-    ],
-    "distractor_summary": "Managed ActiveMQ: Amazon MQ.",
-    "docLinks": [
-     {
-      "title": "What is Amazon MQ? - Amazon MQ",
-      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-214",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.3 Design hybrid cloud integration patterns",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon Route 53"
-    ],
-    "tags": [
-     "split-horizon-dns",
-     "skill-1-3-4"
-    ],
-    "question": "A company wants app.example.com to resolve to a public IP for internet users and to a private IP for clients inside its VPCs. How is this done in Route 53?",
-    "options": [
-     "A geolocation record that detects which users are inside AWS",
-     "Public and private hosted zones with the same domain name",
-     "A weighted record that sends half the queries to each address",
-     "A single public zone with two A records for the same name"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "Split-view (split-horizon) DNS uses public and private hosted zones with overlapping names; VPC clients get the private answer.",
-    "distractor_rationales": [
-     "Geolocation is by user location, not network.",
-     "",
-     "Weighted records split traffic randomly.",
-     "Two records in one zone go to everyone."
-    ],
-    "distractor_summary": "Different answers inside and out: split-view DNS.",
-    "docLinks": [
-     {
-      "title": "Considerations when working with a private hosted zone - Amazon Route 53",
-      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-215",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.3 Design hybrid cloud integration patterns",
-    "question_type": "scenario",
-    "difficulty": "medium",
-    "services": [
-     "Amazon Route 53"
-    ],
-    "tags": [
-     "hybrid-dns",
-     "skill-1-3-4"
-    ],
-    "question": "EC2 instances in a VPC must resolve names in corp.internal, which only on-premises DNS servers know. What should the architect set up?",
-    "options": [
-     "An inbound Resolver endpoint and a public hosted zone",
-     "A private hosted zone copied from on premises each night",
-     "An outbound Resolver endpoint and a forwarding rule",
-     "A DHCP option set that points to a public DNS service"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "To send queries from VPCs to an on-premises network, create an outbound endpoint and forwarding rules for that domain.",
-    "distractor_rationales": [
-     "Inbound endpoints handle queries coming into AWS.",
-     "Copies go stale and add work.",
-     "",
-     "Public DNS doesn't know internal names."
-    ],
-    "distractor_summary": "VPC to on-prem DNS: outbound endpoint + rule.",
-    "docLinks": [
-     {
-      "title": "Forwarding outbound DNS queries to your network - Amazon Route 53",
-      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-216",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.3 Design hybrid cloud integration patterns",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "AWS Site-to-Site VPN",
-     "AWS Global Accelerator"
-    ],
-    "tags": [
-     "hybrid-connectivity",
-     "skill-1-3-1"
-    ],
-    "question": "Branch offices far from the AWS Region see unstable VPN performance over the public internet. What does an accelerated Site-to-Site VPN change?",
-    "options": [
-     "It replaces the VPN with a dedicated Direct Connect link",
-     "It removes IPsec encryption to cut the processing delay",
-     "It moves the VPC to the Region closest to each branch",
-     "It enters AWS at the nearest edge location via Global Accelerator"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "Accelerated VPN uses Global Accelerator to route traffic from the customer gateway to the nearest AWS edge location and across the AWS network.",
-    "distractor_rationales": [
-     "It's still a VPN, not Direct Connect.",
-     "IPsec stays in place.",
-     "The VPC doesn't move.",
-     ""
-    ],
-    "distractor_summary": "Accelerated VPN: nearest edge, AWS network.",
-    "docLinks": [
-     {
-      "title": "Accelerated Site-to-Site VPN connections - AWS Site-to-Site VPN",
-      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-217",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.4 Design network architectures",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon VPC"
-    ],
-    "tags": [
-     "ipv6",
-     "dual-stack",
-     "skill-1-4-4"
-    ],
-    "question": "During an IPv6 migration, workloads in IPv6-only subnets must still reach IPv4-only services. What makes this possible?",
-    "options": [
-     "NAT64 on a NAT gateway together with DNS64 on Route 53 Resolver",
-     "An egress-only internet gateway, which translates IPv6 to IPv4",
-     "A VPC peering connection between IPv4 and IPv6 VPCs",
-     "An Elastic IP address attached to each IPv6-only instance"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "NAT64 lets IPv6 resources talk to IPv4 resources, with DNS64 on Route 53 Resolver or another DNS64 server.",
-    "distractor_rationales": [
-     "",
-     "Egress-only gateways handle IPv6 outbound, not translation.",
-     "Peering doesn't translate protocols.",
-     "Elastic IPs are IPv4 and don't translate."
-    ],
-    "distractor_summary": "IPv6-only to IPv4: NAT64 + DNS64.",
-    "docLinks": [
-     {
-      "title": "DNS64 and NAT64 - Amazon Virtual Private Cloud",
-      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-218",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.4 Design network architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "AWS PrivateLink",
-     "Amazon VPC"
-    ],
-    "tags": [
-     "multi-vpc",
-     "skill-1-4-1"
-    ],
-    "question": "Why might a team share one internal service through AWS PrivateLink instead of peering the consumer VPCs?",
-    "options": [
-     "PrivateLink joins whole VPCs so that every resource can talk",
-     "PrivateLink exposes only that service, without routing whole VPCs",
-     "PrivateLink sends traffic over the internet with TLS turned on",
-     "PrivateLink needs an internet gateway in each consumer VPC"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "PrivateLink connects consumers to a specific service as if it were in their VPC, with no internet gateway, NAT or route sharing of whole networks.",
-    "distractor_rationales": [
-     "That describes peering, not PrivateLink.",
-     "",
-     "Traffic stays on the AWS network.",
-     "No internet gateway is needed."
-    ],
-    "distractor_summary": "One service, not whole VPCs: PrivateLink.",
-    "docLinks": [
-     {
-      "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
-      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-219",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.4 Design network architectures",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "AWS Network Firewall"
-    ],
-    "tags": [
-     "traffic-inspection",
-     "skill-1-4-3"
-    ],
-    "question": "A team creates an AWS Network Firewall, but traffic isn't being inspected. What step is usually missing?",
-    "options": [
-     "Attaching the firewall policy to each EC2 security group",
-     "Enabling AWS WAF on every subnet that the VPC contains",
-     "Updating VPC route tables to send traffic to firewall endpoints",
-     "Turning on VPC Flow Logs so the firewall can read the traffic"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "Network Firewall inspects traffic only after VPC route tables send it through the firewall endpoints.",
-    "distractor_rationales": [
-     "Firewall policies aren't attached to security groups.",
-     "WAF isn't attached to subnets.",
-     "",
-     "Flow logs record traffic; they don't route it."
-    ],
-    "distractor_summary": "Network Firewall needs route table changes.",
-    "docLinks": [
-     {
-      "title": "How AWS Network Firewall works - AWS Network Firewall",
-      "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/how-it-works.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-220",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.4 Design network architectures",
-    "question_type": "scenario",
-    "difficulty": "easy",
-    "services": [
-     "Amazon Route 53"
-    ],
-    "tags": [
-     "routing-policies",
-     "skill-1-4-5"
-    ],
-    "question": "A multi-Region app must send all users in Europe to its EU Region, whatever latency they see. Which Route 53 policy does this?",
-    "options": [
-     "Latency routing",
-     "Weighted routing",
-     "Failover routing",
-     "Geolocation routing"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "Geolocation routing chooses resources based on where users are, such as sending all European queries to EU endpoints.",
-    "distractor_rationales": [
-     "Latency routing picks the fastest Region.",
-     "Weighted routing splits by percentage.",
-     "Failover routing uses health checks.",
-     ""
-    ],
-    "distractor_summary": "Route by user location: geolocation.",
-    "docLinks": [
-     {
-      "title": "Geolocation routing - Amazon Route 53",
-      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-221",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.4 Design network architectures",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "AWS Global Accelerator"
-    ],
-    "tags": [
-     "traffic-shifting",
-     "skill-1-4-5"
-    ],
-    "question": "An app behind Global Accelerator runs in two Regions. Before maintenance, the team wants to drain traffic from one Region gradually. Which feature fits?",
-    "options": [
-     "Lower the endpoint group's traffic dial for that Region",
-     "Change the accelerator's static IP addresses to new ones",
-     "Delete the listener and create it again after maintenance",
-     "Set the Route 53 record's TTL to one second for that Region"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "A traffic dial sets the percentage of traffic sent to a Region's endpoint group.",
-    "distractor_rationales": [
-     "",
-     "Static IPs stay the same; that's their purpose.",
-     "Deleting the listener drops all traffic.",
-     "DNS TTLs don't control Global Accelerator."
-    ],
-    "distractor_summary": "Drain a Region: traffic dial.",
-    "docLinks": [
-     {
-      "title": "Adjusting traffic flow with traffic dials - AWS Global Accelerator",
-      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-222",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.5 Design data, storage, and database architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "Amazon Athena",
-     "Amazon S3"
-    ],
-    "tags": [
-     "lakehouse",
-     "iceberg",
-     "skill-1-5-1"
-    ],
-    "question": "Why would a data lake team store tables in Apache Iceberg format on S3?",
-    "options": [
-     "Iceberg turns S3 into block storage for EC2 database servers",
-     "Iceberg adds table features such as updates, deletes and time travel",
-     "Iceberg removes the need for a data catalog for the tables",
-     "Iceberg keeps the data only in memory for faster queries"
-    ],
-    "correct_index": 1,
-    "correct_rationale": "Iceberg is an open table format; services such as Athena support reads, writes, deletes, time travel and table evolution on it.",
-    "distractor_rationales": [
-     "S3 stays object storage.",
-     "",
-     "Iceberg tables still use a catalog.",
-     "Data stays in S3."
-    ],
-    "distractor_summary": "Iceberg: table features on S3.",
-    "docLinks": [
-     {
-      "title": "Query Apache Iceberg tables - Amazon Athena",
-      "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html"
-     },
-     {
-      "title": "Using Apache Iceberg on AWS - AWS Prescriptive Guidance",
-      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-223",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.5 Design data, storage, and database architectures",
-    "question_type": "scenario",
-    "difficulty": "easy",
-    "services": [
-     "Amazon AppFlow"
-    ],
-    "tags": [
-     "saas-ingestion",
-     "skill-1-5-2"
-    ],
-    "question": "Analysts need Salesforce records copied into S3 on a schedule, and the company wants no custom integration code. Which service fits?",
-    "options": [
-     "AWS DataSync with an agent placed on premises",
-     "Amazon Kinesis Data Streams with a custom producer",
-     "Amazon AppFlow with Salesforce as the flow's source",
-     "AWS Transfer Family with an SFTP server endpoint"
-    ],
-    "correct_index": 2,
-    "correct_rationale": "Amazon AppFlow moves data between SaaS applications such as Salesforce and AWS services such as S3 and Redshift.",
-    "distractor_rationales": [
-     "DataSync moves file and object storage.",
-     "That needs custom code.",
-     "",
-     "Salesforce doesn't push files over SFTP here."
-    ],
-    "distractor_summary": "SaaS to S3 without code: AppFlow.",
-    "docLinks": [
-     {
-      "title": "What is Amazon AppFlow? - Amazon AppFlow",
-      "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-224",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.5 Design data, storage, and database architectures",
-    "question_type": "concept",
-    "difficulty": "easy",
-    "services": [
-     "AWS Clean Rooms"
-    ],
-    "tags": [
-     "data-sharing",
-     "skill-1-5-7"
-    ],
-    "question": "Two companies want to find shared customers for a joint campaign, but neither may see the other's raw data. Which service fits?",
-    "options": [
-     "AWS Data Exchange",
-     "Amazon S3 Access Points",
-     "AWS Lake Formation",
-     "AWS Clean Rooms"
-    ],
-    "correct_index": 3,
-    "correct_rationale": "Clean Rooms lets parties analyze combined datasets without revealing the underlying data to each other.",
-    "distractor_rationales": [
-     "Data Exchange shares or sells datasets outright.",
-     "Access points expose the data itself.",
-     "Lake Formation grants access to the data.",
-     ""
-    ],
-    "distractor_summary": "Joint analysis, no raw sharing: Clean Rooms.",
-    "docLinks": [
-     {
-      "title": "What is AWS Clean Rooms? - AWS Clean Rooms",
-      "url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   },
-   {
-    "id": "aws-sap-c03-225",
-    "exam": "AWS Certified Solutions Architect - Professional",
-    "exam_code": "SAP-C03",
-    "domain": "1. Architecture Design and Implementation Built for the Cloud",
-    "domain_number": 1,
-    "subdomain": "1.5 Design data, storage, and database architectures",
-    "question_type": "concept",
-    "difficulty": "medium",
-    "services": [
-     "Amazon DynamoDB",
-     "Amazon Aurora"
-    ],
-    "tags": [
-     "multi-region",
-     "skill-1-5-4"
-    ],
-    "question": "An app must accept writes in three Regions at the same time with fast local writes. Which comparison guides the choice?",
-    "options": [
-     "DynamoDB global tables are multi-active; Aurora Global Database has one primary",
-     "Aurora Global Database is multi-active; DynamoDB global tables are read-only",
-     "Both accept local writes in every Region with no extra configuration",
-     "Neither can replicate between Regions without a custom pipeline"
-    ],
-    "correct_index": 0,
-    "correct_rationale": "Global tables are multi-active with local reads and writes in each Region. Aurora Global Database has a primary cluster and read-only secondaries (with optional write forwarding).",
-    "distractor_rationales": [
-     "",
-     "That reverses them.",
-     "Aurora secondaries are read-only.",
-     "Both replicate between Regions."
-    ],
-    "distractor_summary": "Multi-Region writes: DynamoDB global tables.",
-    "docLinks": [
-     {
-      "title": "Global tables - multi-active, multi-Region replication - Amazon DynamoDB",
-      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
-     },
-     {
-      "title": "Using Amazon Aurora Global Database - Amazon Aurora",
-      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
-     }
-    ],
-    "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
-    "origin": "generated-practice",
-    "reviewStatus": "draft",
-    "qtype": "single"
-   }
-  ]
- }
+  "format": "cloudwalker-content-pack",
+  "packId": "aws-sap-c03-practice-2",
+  "packVersion": "2026.12.06",
+  "title": "AWS Solutions Architect - Professional (SAP-C03) practice pack 2",
+  "publishedAt": "2026-12-06",
+  "minAppSchema": 1,
+  "checksum": {
+    "alg": "SHA-256",
+    "value": "6076b21a251ea3e700caebc499a2ca236e01a3ed0b1d422a00740c02348a1e55"
+  },
+  "content": {
+    "exams": [
+      {
+        "code": "SAP-C03",
+        "name": "AWS Certified Solutions Architect - Professional",
+        "vendor": "AWS",
+        "tier": "professional",
+        "id_prefix": "aws-sap-c03",
+        "domain_weights": {
+          "1": 25,
+          "2": 25,
+          "3": 15,
+          "4": 15,
+          "5": 20
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "aws-sap-c03-201",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Lambda"
+        ],
+        "tags": [
+          "durable-functions",
+          "workflows",
+          "skill-1-1-4"
+        ],
+        "question": "A team wants a multi-step order workflow written as ordinary code in one Lambda function, able to wait days for a payment callback without paying for idle compute. Which feature fits?",
+        "options": [
+          "Lambda durable functions, which checkpoint steps and suspend during waits",
+          "Lambda provisioned concurrency, which keeps environments warm for days",
+          "Lambda SnapStart, which restores the function from a saved snapshot",
+          "Lambda reserved concurrency, which keeps capacity set aside for the flow"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Durable functions checkpoint progress, retry steps and suspend during waits without compute charges, for runs of up to one year.",
+        "distractor_rationales": [
+          "",
+          "Provisioned concurrency is billed while idle and doesn't hold workflow state.",
+          "SnapStart speeds startup; it doesn't run long workflows.",
+          "Reserved concurrency limits scaling; it doesn't keep state."
+        ],
+        "distractor_summary": "Long code-first workflow: durable functions.",
+        "docLinks": [
+          {
+            "title": "Lambda durable functions - AWS Lambda",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-202",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EventBridge"
+        ],
+        "tags": [
+          "cross-region",
+          "event-routing",
+          "skill-1-1-5"
+        ],
+        "question": "A company wants events from an event bus in one Region delivered to a central event bus in another Region. What can it configure?",
+        "options": [
+          "An SQS queue in each Region that a script copies between them",
+          "A rule whose target is the event bus in the other Region",
+          "An S3 bucket with replication that stores every event file",
+          "A VPC peering connection between the two Regions' VPCs"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "EventBridge can send events between Regions by targeting an event bus in another Region, and can allow or deny events by Region.",
+        "distractor_rationales": [
+          "Copy scripts add code and delay.",
+          "",
+          "S3 replication isn't an event route.",
+          "EventBridge doesn't use VPC peering for this."
+        ],
+        "distractor_summary": "Cross-Region events: target the other bus.",
+        "docLinks": [
+          {
+            "title": "Sending and receiving events between AWS Regions in Amazon EventBridge - Amazon EventBridge",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-region.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-203",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon ECS"
+        ],
+        "tags": [
+          "service-mesh",
+          "service-connect",
+          "skill-1-1-7"
+        ],
+        "question": "ECS services must call each other by short names and get standard traffic metrics, without the team running its own mesh. Which feature provides this?",
+        "options": [
+          "An internal ALB for every service, with a rule per service path",
+          "ECS task placement constraints that keep tasks on one instance",
+          "ECS Service Connect, which adds discovery and a managed proxy",
+          "A Route 53 public hosted zone holding every task's IP address"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Service Connect builds service discovery and a service mesh into ECS, with a proxy and standardized metrics and logs.",
+        "distractor_rationales": [
+          "ALBs per service add cost and don't give a mesh.",
+          "Placement constraints don't provide discovery.",
+          "",
+          "Public zones expose names and need manual updates."
+        ],
+        "distractor_summary": "ECS discovery plus mesh: Service Connect.",
+        "docLinks": [
+          {
+            "title": "Use Service Connect to connect Amazon ECS services with short names - Amazon Elastic Container Service",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-204",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon EKS"
+        ],
+        "tags": [
+          "autoscaling",
+          "kubernetes",
+          "skill-1-1-9"
+        ],
+        "question": "On Amazon EKS, what is the difference between the Horizontal Pod Autoscaler and Karpenter or Cluster Autoscaler?",
+        "options": [
+          "Both scale the number of nodes; HPA only works on Fargate",
+          "HPA scales node size; Karpenter scales the number of pods",
+          "HPA restarts failed pods; Karpenter restarts failed nodes",
+          "HPA scales pods; Karpenter and Cluster Autoscaler scale nodes"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "HPA changes the number of pods based on metrics such as CPU. Karpenter and Cluster Autoscaler add or remove nodes so pods have room.",
+        "distractor_rationales": [
+          "HPA scales pods, not nodes.",
+          "That reverses their roles.",
+          "Neither is mainly a restart tool.",
+          ""
+        ],
+        "distractor_summary": "HPA: pods. Karpenter/CA: nodes.",
+        "docLinks": [
+          {
+            "title": "Scale pod deployments with Horizontal Pod Autoscaler - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html"
+          },
+          {
+            "title": "Scale cluster compute with Karpenter and Cluster Autoscaler - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-205",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EKS",
+          "Elastic Load Balancing"
+        ],
+        "tags": [
+          "ingress",
+          "skill-1-1-10"
+        ],
+        "question": "On EKS, what does the AWS Load Balancer Controller do when a team creates a Kubernetes Ingress resource?",
+        "options": [
+          "It provisions an Application Load Balancer that routes to the pods",
+          "It provisions a NAT gateway so pods can reach the internet",
+          "It provisions a CloudFront distribution in front of the cluster",
+          "It provisions an API Gateway HTTP API for every Ingress path"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "The controller watches Ingress and Service resources and creates matching load balancers; an Ingress gets an ALB.",
+        "distractor_rationales": [
+          "",
+          "NAT gateways aren't created by the controller.",
+          "It doesn't create CloudFront distributions.",
+          "It doesn't create API Gateway APIs."
+        ],
+        "distractor_summary": "Ingress on EKS: ALB from the controller.",
+        "docLinks": [
+          {
+            "title": "Route internet traffic with AWS Load Balancer Controller - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-206",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon CloudFront",
+          "Lambda@Edge"
+        ],
+        "tags": [
+          "edge-compute",
+          "skill-1-1-11"
+        ],
+        "question": "An edge function must read each request's body and call an external fraud API before forwarding it. Why does this need Lambda@Edge rather than CloudFront Functions?",
+        "options": [
+          "CloudFront Functions run only in the origin's Region, not at the edge",
+          "CloudFront Functions can't read the request body or call any destination",
+          "CloudFront Functions support only Python, not the JavaScript code",
+          "CloudFront Functions can't run on viewer requests to a distribution"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "CloudFront Functions can't access the request body, and their network access is limited to the distribution's origin. Lambda@Edge can do both.",
+        "distractor_rationales": [
+          "CloudFront Functions run at edge locations.",
+          "",
+          "CloudFront Functions use JavaScript.",
+          "Viewer requests are their main use."
+        ],
+        "distractor_summary": "Body access and outside calls: Lambda@Edge.",
+        "docLinks": [
+          {
+            "title": "Differences between CloudFront Functions and Lambda@Edge - Amazon CloudFront",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-207",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.1 Design architectures built for the cloud",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon API Gateway"
+        ],
+        "tags": [
+          "websocket",
+          "skill-1-1-12"
+        ],
+        "question": "A trading app keeps clients connected through an API Gateway WebSocket API. The backend must push a price update to one connected client. How does it do that?",
+        "options": [
+          "It sends the update to the client's IP address over UDP",
+          "It writes to the client's SQS queue, which the browser polls",
+          "It posts to the @connections URL with the connection ID",
+          "It returns the update in the response to the last request"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Backends send messages to WebSocket clients by posting to the @connections callback URL for that connection ID.",
+        "distractor_rationales": [
+          "API Gateway manages the connection; the backend doesn't reach clients directly.",
+          "Browsers don't poll SQS queues.",
+          "",
+          "Pushes don't wait for a request."
+        ],
+        "distractor_summary": "Push to a WebSocket client: @connections.",
+        "docLinks": [
+          {
+            "title": "Use @connections commands in your backend service - Amazon API Gateway",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-208",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.2 Integrate AI and ML services into architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Bedrock AgentCore"
+        ],
+        "tags": [
+          "agents",
+          "tools",
+          "skill-1-2-2"
+        ],
+        "question": "A company wants its AI agents to reach existing APIs and Lambda functions as tools through one secure entry point. Which service is built for this?",
+        "options": [
+          "Amazon Bedrock Guardrails",
+          "Amazon API Gateway usage plans",
+          "Amazon Bedrock Knowledge Bases",
+          "Amazon Bedrock AgentCore Gateway"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "AgentCore Gateway gives agents a single secure entry point to tools, other agents and models, turning APIs and Lambda functions into agent-ready tools.",
+        "distractor_rationales": [
+          "Guardrails filter content.",
+          "Usage plans throttle API clients.",
+          "Knowledge bases retrieve documents.",
+          ""
+        ],
+        "distractor_summary": "Tools for agents: AgentCore Gateway.",
+        "docLinks": [
+          {
+            "title": "Amazon Bedrock AgentCore Gateway - Amazon Bedrock AgentCore",
+            "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-209",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.2 Integrate AI and ML services into architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "rag",
+          "knowledge-bases",
+          "skill-1-2-4"
+        ],
+        "question": "During ingestion into an Amazon Bedrock knowledge base, what happens to source documents?",
+        "options": [
+          "They are split into chunks, embedded and written to a vector index",
+          "They are copied whole into the model's weights by fine-tuning",
+          "They are compressed and stored in Glacier for later retrieval",
+          "They are turned into SQL tables with one row for each sentence"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Documents are split into chunks, converted to embeddings and written to a vector index, mapped back to the source.",
+        "distractor_rationales": [
+          "",
+          "Knowledge bases don't change model weights.",
+          "Glacier isn't part of ingestion.",
+          "Text isn't turned into SQL rows."
+        ],
+        "distractor_summary": "Ingestion: chunk, embed, index.",
+        "docLinks": [
+          {
+            "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-210",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.2 Integrate AI and ML services into architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon SageMaker AI"
+        ],
+        "tags": [
+          "inference",
+          "skill-1-2-3"
+        ],
+        "question": "A model must score a 2 TB dataset once a week, and nothing needs real-time predictions. Which SageMaker AI option avoids paying for a persistent endpoint?",
+        "options": [
+          "A real-time endpoint that runs all week",
+          "Batch transform, run when each job is due",
+          "A multi-model endpoint with one model",
+          "A serverless endpoint called per record"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Batch transform runs inference on whole datasets when no persistent endpoint is needed.",
+        "distractor_rationales": [
+          "A real-time endpoint is billed while idle.",
+          "",
+          "That's still a persistent endpoint.",
+          "Per-record calls suit a different pattern."
+        ],
+        "distractor_summary": "Weekly bulk scoring: batch transform.",
+        "docLinks": [
+          {
+            "title": "Batch transform for inference with Amazon SageMaker AI - Amazon SageMaker AI",
+            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-211",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.2 Integrate AI and ML services into architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "rag",
+          "hybrid-search",
+          "skill-1-2-4"
+        ],
+        "question": "A RAG assistant misses documents when users search for exact part numbers, though semantic matches work well. Which retrieval change helps, where the vector store supports it?",
+        "options": [
+          "Larger chunks, so each part number has more context",
+          "A higher temperature, so the model guesses more often",
+          "Hybrid search, which adds keyword matching to semantic",
+          "A smaller embeddings model, so the index is rebuilt"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Hybrid search combines semantic and keyword search, which helps exact terms such as part numbers. It is supported for some vector stores.",
+        "distractor_rationales": [
+          "Chunk size doesn't fix exact-match recall.",
+          "Temperature affects generation, not retrieval.",
+          "",
+          "A smaller model doesn't add keyword matching."
+        ],
+        "distractor_summary": "Exact terms in RAG: hybrid search.",
+        "docLinks": [
+          {
+            "title": "Configure and customize queries and response generation - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-212",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.3 Design hybrid cloud integration patterns",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Direct Connect"
+        ],
+        "tags": [
+          "resiliency",
+          "skill-1-3-1"
+        ],
+        "question": "A bank's critical workloads need the highest resiliency for Direct Connect, so a failure of one device or one location must not cut it off. What should it build?",
+        "options": [
+          "Two connections on one device at a single Direct Connect location",
+          "One connection, with a hosted VPN in the same colocation cage",
+          "One connection per Region, terminating at a single location",
+          "Separate connections on separate devices at two or more locations"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "The maximum resiliency model uses separate connections terminating on separate devices in more than one location.",
+        "distractor_rationales": [
+          "One device and one location are single points of failure.",
+          "One location is still a single point of failure.",
+          "One location is still a single point of failure.",
+          ""
+        ],
+        "distractor_summary": "Maximum DX resiliency: multiple locations and devices.",
+        "docLinks": [
+          {
+            "title": "AWS Direct Connect Resiliency Toolkit - AWS Direct Connect",
+            "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-213",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.3 Design hybrid cloud integration patterns",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "Amazon MQ"
+        ],
+        "tags": [
+          "legacy-integration",
+          "skill-1-3-3"
+        ],
+        "question": "A legacy app uses Apache ActiveMQ with JMS. The company wants a managed broker in AWS without rewriting messaging code. What fits?",
+        "options": [
+          "Amazon MQ for ActiveMQ, as a managed broker",
+          "Amazon SQS with a JMS wrapper written in-house",
+          "Amazon Kinesis Data Streams with shards",
+          "Amazon SNS with FIFO topics and filters"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon MQ offers managed ActiveMQ and RabbitMQ brokers, so existing brokers can move without rewriting messaging code.",
+        "distractor_rationales": [
+          "",
+          "That means rewriting and maintaining code.",
+          "Kinesis isn't a JMS broker.",
+          "SNS isn't a JMS broker."
+        ],
+        "distractor_summary": "Managed ActiveMQ: Amazon MQ.",
+        "docLinks": [
+          {
+            "title": "What is Amazon MQ? - Amazon MQ",
+            "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-214",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.3 Design hybrid cloud integration patterns",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "split-horizon-dns",
+          "skill-1-3-4"
+        ],
+        "question": "A company wants app.example.com to resolve to a public IP for internet users and to a private IP for clients inside its VPCs. How is this done in Route 53?",
+        "options": [
+          "A geolocation record that detects which users are inside AWS",
+          "Public and private hosted zones with the same domain name",
+          "A weighted record that sends half the queries to each address",
+          "A single public zone with two A records for the same name"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Split-view (split-horizon) DNS uses public and private hosted zones with overlapping names; VPC clients get the private answer.",
+        "distractor_rationales": [
+          "Geolocation is by user location, not network.",
+          "",
+          "Weighted records split traffic randomly.",
+          "Two records in one zone go to everyone."
+        ],
+        "distractor_summary": "Different answers inside and out: split-view DNS.",
+        "docLinks": [
+          {
+            "title": "Considerations when working with a private hosted zone - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-215",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.3 Design hybrid cloud integration patterns",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "hybrid-dns",
+          "skill-1-3-4"
+        ],
+        "question": "EC2 instances in a VPC must resolve names in corp.internal, which only on-premises DNS servers know. What should the architect set up?",
+        "options": [
+          "An inbound Resolver endpoint and a public hosted zone",
+          "A private hosted zone copied from on premises each night",
+          "An outbound Resolver endpoint and a forwarding rule",
+          "A DHCP option set that points to a public DNS service"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "To send queries from VPCs to an on-premises network, create an outbound endpoint and forwarding rules for that domain.",
+        "distractor_rationales": [
+          "Inbound endpoints handle queries coming into AWS.",
+          "Copies go stale and add work.",
+          "",
+          "Public DNS doesn't know internal names."
+        ],
+        "distractor_summary": "VPC to on-prem DNS: outbound endpoint + rule.",
+        "docLinks": [
+          {
+            "title": "Forwarding outbound DNS queries to your network - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-216",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.3 Design hybrid cloud integration patterns",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Site-to-Site VPN",
+          "AWS Global Accelerator"
+        ],
+        "tags": [
+          "hybrid-connectivity",
+          "skill-1-3-1"
+        ],
+        "question": "Branch offices far from the AWS Region see unstable VPN performance over the public internet. What does an accelerated Site-to-Site VPN change?",
+        "options": [
+          "It replaces the VPN with a dedicated Direct Connect link",
+          "It removes IPsec encryption to cut the processing delay",
+          "It moves the VPC to the Region closest to each branch",
+          "It enters AWS at the nearest edge location via Global Accelerator"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Accelerated VPN uses Global Accelerator to route traffic from the customer gateway to the nearest AWS edge location and across the AWS network.",
+        "distractor_rationales": [
+          "It's still a VPN, not Direct Connect.",
+          "IPsec stays in place.",
+          "The VPC doesn't move.",
+          ""
+        ],
+        "distractor_summary": "Accelerated VPN: nearest edge, AWS network.",
+        "docLinks": [
+          {
+            "title": "Accelerated Site-to-Site VPN connections - AWS Site-to-Site VPN",
+            "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-217",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.4 Design network architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon VPC"
+        ],
+        "tags": [
+          "ipv6",
+          "dual-stack",
+          "skill-1-4-4"
+        ],
+        "question": "During an IPv6 migration, workloads in IPv6-only subnets must still reach IPv4-only services. What makes this possible?",
+        "options": [
+          "NAT64 on a NAT gateway together with DNS64 on Route 53 Resolver",
+          "An egress-only internet gateway, which translates IPv6 to IPv4",
+          "A VPC peering connection between IPv4 and IPv6 VPCs",
+          "An Elastic IP address attached to each IPv6-only instance"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "NAT64 lets IPv6 resources talk to IPv4 resources, with DNS64 on Route 53 Resolver or another DNS64 server.",
+        "distractor_rationales": [
+          "",
+          "Egress-only gateways handle IPv6 outbound, not translation.",
+          "Peering doesn't translate protocols.",
+          "Elastic IPs are IPv4 and don't translate."
+        ],
+        "distractor_summary": "IPv6-only to IPv4: NAT64 + DNS64.",
+        "docLinks": [
+          {
+            "title": "DNS64 and NAT64 - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-218",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.4 Design network architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS PrivateLink",
+          "Amazon VPC"
+        ],
+        "tags": [
+          "multi-vpc",
+          "skill-1-4-1"
+        ],
+        "question": "Why might a team share one internal service through AWS PrivateLink instead of peering the consumer VPCs?",
+        "options": [
+          "PrivateLink joins whole VPCs so that every resource can talk",
+          "PrivateLink exposes only that service, without routing whole VPCs",
+          "PrivateLink sends traffic over the internet with TLS turned on",
+          "PrivateLink needs an internet gateway in each consumer VPC"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "PrivateLink connects consumers to a specific service as if it were in their VPC, with no internet gateway, NAT or route sharing of whole networks.",
+        "distractor_rationales": [
+          "That describes peering, not PrivateLink.",
+          "",
+          "Traffic stays on the AWS network.",
+          "No internet gateway is needed."
+        ],
+        "distractor_summary": "One service, not whole VPCs: PrivateLink.",
+        "docLinks": [
+          {
+            "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-219",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.4 Design network architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Network Firewall"
+        ],
+        "tags": [
+          "traffic-inspection",
+          "skill-1-4-3"
+        ],
+        "question": "A team creates an AWS Network Firewall, but traffic isn't being inspected. What step is usually missing?",
+        "options": [
+          "Attaching the firewall policy to each EC2 security group",
+          "Enabling AWS WAF on every subnet that the VPC contains",
+          "Updating VPC route tables to send traffic to firewall endpoints",
+          "Turning on VPC Flow Logs so the firewall can read the traffic"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Network Firewall inspects traffic only after VPC route tables send it through the firewall endpoints.",
+        "distractor_rationales": [
+          "Firewall policies aren't attached to security groups.",
+          "WAF isn't attached to subnets.",
+          "",
+          "Flow logs record traffic; they don't route it."
+        ],
+        "distractor_summary": "Network Firewall needs route table changes.",
+        "docLinks": [
+          {
+            "title": "How AWS Network Firewall works - AWS Network Firewall",
+            "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/how-it-works.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-220",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.4 Design network architectures",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Route 53"
+        ],
+        "tags": [
+          "routing-policies",
+          "skill-1-4-5"
+        ],
+        "question": "A multi-Region app must send all users in Europe to its EU Region, whatever latency they see. Which Route 53 policy does this?",
+        "options": [
+          "Latency routing",
+          "Weighted routing",
+          "Failover routing",
+          "Geolocation routing"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Geolocation routing chooses resources based on where users are, such as sending all European queries to EU endpoints.",
+        "distractor_rationales": [
+          "Latency routing picks the fastest Region.",
+          "Weighted routing splits by percentage.",
+          "Failover routing uses health checks.",
+          ""
+        ],
+        "distractor_summary": "Route by user location: geolocation.",
+        "docLinks": [
+          {
+            "title": "Geolocation routing - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-221",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.4 Design network architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Global Accelerator"
+        ],
+        "tags": [
+          "traffic-shifting",
+          "skill-1-4-5"
+        ],
+        "question": "An app behind Global Accelerator runs in two Regions. Before maintenance, the team wants to drain traffic from one Region gradually. Which feature fits?",
+        "options": [
+          "Lower the endpoint group's traffic dial for that Region",
+          "Change the accelerator's static IP addresses to new ones",
+          "Delete the listener and create it again after maintenance",
+          "Set the Route 53 record's TTL to one second for that Region"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "A traffic dial sets the percentage of traffic sent to a Region's endpoint group.",
+        "distractor_rationales": [
+          "",
+          "Static IPs stay the same; that's their purpose.",
+          "Deleting the listener drops all traffic.",
+          "DNS TTLs don't control Global Accelerator."
+        ],
+        "distractor_summary": "Drain a Region: traffic dial.",
+        "docLinks": [
+          {
+            "title": "Adjusting traffic flow with traffic dials - AWS Global Accelerator",
+            "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-222",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.5 Design data, storage, and database architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Athena",
+          "Amazon S3"
+        ],
+        "tags": [
+          "lakehouse",
+          "iceberg",
+          "skill-1-5-1"
+        ],
+        "question": "Why would a data lake team store tables in Apache Iceberg format on S3?",
+        "options": [
+          "Iceberg turns S3 into block storage for EC2 database servers",
+          "Iceberg adds table features such as updates, deletes and time travel",
+          "Iceberg removes the need for a data catalog for the tables",
+          "Iceberg keeps the data only in memory for faster queries"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Iceberg is an open table format; services such as Athena support reads, writes, deletes, time travel and table evolution on it.",
+        "distractor_rationales": [
+          "S3 stays object storage.",
+          "",
+          "Iceberg tables still use a catalog.",
+          "Data stays in S3."
+        ],
+        "distractor_summary": "Iceberg: table features on S3.",
+        "docLinks": [
+          {
+            "title": "Query Apache Iceberg tables - Amazon Athena",
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html"
+          },
+          {
+            "title": "Using Apache Iceberg on AWS - AWS Prescriptive Guidance",
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-223",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.5 Design data, storage, and database architectures",
+        "question_type": "scenario",
+        "difficulty": "easy",
+        "services": [
+          "Amazon AppFlow"
+        ],
+        "tags": [
+          "saas-ingestion",
+          "skill-1-5-2"
+        ],
+        "question": "Analysts need Salesforce records copied into S3 on a schedule, and the company wants no custom integration code. Which service fits?",
+        "options": [
+          "AWS DataSync with an agent placed on premises",
+          "Amazon Kinesis Data Streams with a custom producer",
+          "Amazon AppFlow with Salesforce as the flow's source",
+          "AWS Transfer Family with an SFTP server endpoint"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Amazon AppFlow moves data between SaaS applications such as Salesforce and AWS services such as S3 and Redshift.",
+        "distractor_rationales": [
+          "DataSync moves file and object storage.",
+          "That needs custom code.",
+          "",
+          "Salesforce doesn't push files over SFTP here."
+        ],
+        "distractor_summary": "SaaS to S3 without code: AppFlow.",
+        "docLinks": [
+          {
+            "title": "What is Amazon AppFlow? - Amazon AppFlow",
+            "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-224",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.5 Design data, storage, and database architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Clean Rooms"
+        ],
+        "tags": [
+          "data-sharing",
+          "skill-1-5-7"
+        ],
+        "question": "Two companies want to find shared customers for a joint campaign, but neither may see the other's raw data. Which service fits?",
+        "options": [
+          "AWS Data Exchange",
+          "Amazon S3 Access Points",
+          "AWS Lake Formation",
+          "AWS Clean Rooms"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Clean Rooms lets parties analyze combined datasets without revealing the underlying data to each other.",
+        "distractor_rationales": [
+          "Data Exchange shares or sells datasets outright.",
+          "Access points expose the data itself.",
+          "Lake Formation grants access to the data.",
+          ""
+        ],
+        "distractor_summary": "Joint analysis, no raw sharing: Clean Rooms.",
+        "docLinks": [
+          {
+            "title": "What is AWS Clean Rooms? - AWS Clean Rooms",
+            "url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-225",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "1. Architecture Design and Implementation Built for the Cloud",
+        "domain_number": 1,
+        "subdomain": "1.5 Design data, storage, and database architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon DynamoDB",
+          "Amazon Aurora"
+        ],
+        "tags": [
+          "multi-region",
+          "skill-1-5-4"
+        ],
+        "question": "An app must accept writes in three Regions at the same time with fast local writes. Which comparison guides the choice?",
+        "options": [
+          "DynamoDB global tables are multi-active; Aurora Global Database has one primary",
+          "Aurora Global Database is multi-active; DynamoDB global tables are read-only",
+          "Both accept local writes in every Region with no extra configuration",
+          "Neither can replicate between Regions without a custom pipeline"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Global tables are multi-active with local reads and writes in each Region. Aurora Global Database has a primary cluster and read-only secondaries (with optional write forwarding).",
+        "distractor_rationales": [
+          "",
+          "That reverses them.",
+          "Aurora secondaries are read-only.",
+          "Both replicate between Regions."
+        ],
+        "distractor_summary": "Multi-Region writes: DynamoDB global tables.",
+        "docLinks": [
+          {
+            "title": "Global tables - multi-active, multi-Region replication - Amazon DynamoDB",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+          },
+          {
+            "title": "Using Amazon Aurora Global Database - Amazon Aurora",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-226",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM Identity Center"
+        ],
+        "tags": [
+          "scim",
+          "provisioning",
+          "skill-2-1-1"
+        ],
+        "question": "An identity provider must keep user and group records in sync with IAM Identity Center automatically. Which standard does IAM Identity Center use to receive those updates from the IdP?",
+        "options": [
+          "SCIM v2.0, the System for Cross-domain Identity Management",
+          "SAML 2.0, used for federation and single sign-on",
+          "OAuth 2.0, used to authorize API access",
+          "LDAP, used for directory bind operations"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "IAM Identity Center supports automatic provisioning of users and groups from an IdP using the SCIM v2.0 protocol.",
+        "distractor_rationales": [
+          "",
+          "SAML 2.0 carries federation assertions, not provisioning records.",
+          "OAuth 2.0 authorizes API access, not identity provisioning.",
+          "LDAP is a directory protocol; provisioning uses SCIM, not LDAP bind."
+        ],
+        "distractor_summary": "SCIM v2.0 syncs users and groups from the IdP.",
+        "docLinks": [
+          {
+            "title": "Provision users and groups from an external identity provider using SCIM - AWS IAM Identity Center",
+            "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-227",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon EKS",
+          "AWS IAM"
+        ],
+        "tags": [
+          "eks-pod-identity",
+          "iam-trust",
+          "skill-2-1-2"
+        ],
+        "question": "A team wants an EKS pod to use AWS credentials without managing an OIDC provider or its thumbprints. Which EKS feature grants pods short-lived IAM permissions natively, and what principal must the target role trust?",
+        "options": [
+          "IRSA, with the cluster OIDC provider as the principal",
+          "EKS Pod Identity, trusting the service pods.eks.amazonaws.com",
+          "A node instance profile shared by every pod on the node",
+          "Long-lived access keys injected from Secrets Manager"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "EKS Pod Identity is the native way to give pods IAM permissions; the target role's trust policy grants sts:AssumeRole and sts:TagSession to the principal pods.eks.amazonaws.com.",
+        "distractor_rationales": [
+          "IRSA works but needs an OIDC provider and thumbprint management.",
+          "",
+          "A node instance profile is shared by all pods on the node.",
+          "Static access keys are the long-lived secret the design removes."
+        ],
+        "distractor_summary": "EKS Pod Identity trusts pods.eks.amazonaws.com.",
+        "docLinks": [
+          {
+            "title": "Learn how EKS Pod Identity grants pods access to AWS services - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-228",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS IAM",
+          "AWS STS"
+        ],
+        "tags": [
+          "session-policies",
+          "least-privilege",
+          "skill-2-1-3"
+        ],
+        "question": "A security tool assumes an IAM role to inspect resources. The team wants to scope that one session to read-only S3 in a single bucket, without changing the role's standing permissions. Which mechanism does this, and what is its effect?",
+        "options": [
+          "A permissions boundary attached to the role for every session",
+          "An SCP on the account denying S3 actions outside the bucket",
+          "A session policy passed in AssumeRole, intersected with the role policies",
+          "A bucket policy granting the role access for that session only"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Session policies are passed when assuming a role; they limit a session's permissions but never grant them, so the effective permissions are the intersection of the identity-based policies and the session policy.",
+        "distractor_rationales": [
+          "A permissions boundary affects every session of the role, not just one.",
+          "An SCP applies account-wide to all principals, not a single session.",
+          "",
+          "A bucket policy grants access; it cannot narrow a session below the principal's standing permissions."
+        ],
+        "distractor_summary": "Session policies narrow one session; they do not grant.",
+        "docLinks": [
+          {
+            "title": "Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-229",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM Access Analyzer"
+        ],
+        "tags": [
+          "access-analyzer",
+          "external-access",
+          "skill-2-1-4"
+        ],
+        "question": "A security team must find resources, such as S3 buckets or KMS keys, whose resource-based policies allow principals outside the organization. Which IAM Access Analyzer capability should the solutions architect enable?",
+        "options": [
+          "Unused access analysis to find idle IAM permissions",
+          "A network analyzer for VPC reachability",
+          "Automated Lambda remediation for every finding",
+          "External access analysis to find resources shared outside the zone of trust"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "IAM Access Analyzer external access analysis reviews resource-based policies to find resources shared with external principals outside the organization's zone of trust.",
+        "distractor_rationales": [
+          "Unused access analysis finds idle IAM permissions, not external resource grants.",
+          "The network analyzer checks VPC reachability, not resource-based policies.",
+          "Automated remediation is not an Access Analyzer analyzer type.",
+          ""
+        ],
+        "distractor_summary": "Access Analyzer external access finds cross-organization grants.",
+        "docLinks": [
+          {
+            "title": "Using AWS Identity and Access Management Access Analyzer - AWS Identity and Access Management",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-230",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Cognito"
+        ],
+        "tags": [
+          "cognito-user-pools",
+          "app-authentication",
+          "skill-2-1-2"
+        ],
+        "question": "A web application needs a managed user directory with sign-up, sign-in, and multi-factor authentication for its end users, plus OAuth 2.0 token issuance. Which Amazon Cognito component provides this?",
+        "options": [
+          "Amazon Cognito user pools, for the directory and authentication",
+          "Amazon Cognito identity pools, for AWS credential federation",
+          "AWS IAM Identity Center, for workforce single sign-on",
+          "Amazon Verified Permissions, for policy authorization"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Cognito user pools provide a managed user directory with sign-up, sign-in, MFA, and OAuth 2.0/OIDC token issuance for application end users.",
+        "distractor_rationales": [
+          "",
+          "Identity pools federate AWS credentials for resource access, not an end-user directory and sign-in flow.",
+          "Identity Center is for workforce access to AWS accounts, not application end users.",
+          "Verified Permissions authorizes with Cedar policies; it is not a user directory or authentication service."
+        ],
+        "distractor_summary": "Cognito user pools handle app-user directory, sign-in, and tokens.",
+        "docLinks": [
+          {
+            "title": "Authenticating users with Amazon Cognito user pools - Amazon Cognito",
+            "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-231",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.1 Design identity security architectures",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS IAM Identity Center"
+        ],
+        "tags": [
+          "federation",
+          "saml",
+          "skill-2-1-1"
+        ],
+        "question": "Which protocols does IAM Identity Center support for federating workforce identities from an external identity provider?",
+        "options": [
+          "OAuth 2.0 as the only federation protocol",
+          "SAML 2.0 for federation, plus SCIM for provisioning",
+          "Kerberos as the only constrained delegation option",
+          "RADIUS and TACACS+ for network access"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "IAM Identity Center provides one point of federation using SAML 2.0 and supports SCIM v2.0 to automatically provision users and groups from an IdP.",
+        "distractor_rationales": [
+          "OAuth 2.0 alone is not the Identity Center federation model.",
+          "",
+          "Kerberos is not an Identity Center federation protocol.",
+          "RADIUS and TACACS+ are network access protocols, not Identity Center federation."
+        ],
+        "distractor_summary": "Identity Center federates with SAML 2.0 and provisions with SCIM.",
+        "docLinks": [
+          {
+            "title": "What is IAM Identity Center? - AWS IAM Identity Center",
+            "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-232",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.2 Design solutions to implement encryption and key management strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS KMS"
+        ],
+        "tags": [
+          "kms",
+          "key-rotation",
+          "skill-2-2-1"
+        ],
+        "question": "A team must rotate the customer managed KMS key that protects application data with minimal effort and no application changes. Which AWS KMS capability meets this?",
+        "options": [
+          "Delete the key yearly and re-encrypt all objects by hand",
+          "Switch to AWS managed keys that the app re-references",
+          "Enable automatic key rotation on the customer managed key",
+          "Create a grant that changes the key ARN each quarter"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS KMS supports automatic rotation of key material for customer managed keys, rotating on a schedule without changing the key ARN or application configuration.",
+        "distractor_rationales": [
+          "Deleting and recreating the key changes the key ARN and needs re-encryption.",
+          "Switching to AWS managed keys changes the key, not a rotation.",
+          "",
+          "A grant delegates key use; it does not rotate key material."
+        ],
+        "distractor_summary": "Enable automatic rotation; the ARN stays the same.",
+        "docLinks": [
+          {
+            "title": "Rotate AWS KMS keys - AWS Key Management Service",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-233",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.2 Design solutions to implement encryption and key management strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS KMS"
+        ],
+        "tags": [
+          "post-quantum",
+          "tls",
+          "ml-kem",
+          "skill-2-2-4"
+        ],
+        "question": "A long-lived confidentiality workload calls AWS KMS and wants to protect API traffic against future harvest-now, decrypt-later attacks by quantum computers. Which option should the solutions architect recommend for the TLS connection to KMS?",
+        "options": [
+          "Use only RSA-4096 KMS keys for the encryption",
+          "Pin the strongest classic cipher and disable forward secrecy",
+          "Wrap KMS calls in a VPN tunnel using AES-256",
+          "Enable the hybrid post-quantum TLS key exchange with ML-KEM"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "AWS KMS supports a hybrid post-quantum key exchange for TLS that combines ECDH with ML-KEM (FIPS 203), helping protect data in transit against future quantum attacks.",
+        "distractor_rationales": [
+          "RSA key size does not protect the TLS key exchange from a future quantum computer.",
+          "A classic cipher suite is exactly what harvest-now attacks target later.",
+          "A VPN tunnel still uses classic TLS and adds no post-quantum protection.",
+          ""
+        ],
+        "distractor_summary": "Use KMS hybrid post-quantum TLS (ECDH + ML-KEM).",
+        "docLinks": [
+          {
+            "title": "Using hybrid post-quantum TLS with AWS KMS - AWS Key Management Service",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-234",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.2 Design solutions to implement encryption and key management strategies",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS KMS"
+        ],
+        "tags": [
+          "post-quantum",
+          "ml-dsa",
+          "signing",
+          "skill-2-2-4"
+        ],
+        "question": "An organization needs quantum-resistant digital signatures for long-term integrity of signed artifacts and wants to use AWS KMS. Which post-quantum algorithm and standard does AWS KMS support for signing?",
+        "options": [
+          "RSA-PSS signatures with 4096-bit keys",
+          "ECDSA signatures on the NIST P-521 curve",
+          "ML-DSA, following NIST FIPS 204 key specs",
+          "SHA-256 HMAC with a symmetric KMS key"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS KMS supports Module-Lattice Digital Signature Algorithm (ML-DSA) for post-quantum signatures, following FIPS 204, with the ML_DSA_44, ML_DSA_65, and ML_DSA_87 key specs.",
+        "distractor_rationales": [
+          "RSA is classical and vulnerable to a large quantum computer.",
+          "ECDSA is classical elliptic-curve cryptography, not post-quantum.",
+          "",
+          "HMAC is symmetric authentication, not a public-key signature."
+        ],
+        "distractor_summary": "ML-DSA (FIPS 204) gives post-quantum signatures in KMS.",
+        "docLinks": [
+          {
+            "title": "Post-quantum keys in AWS KMS - AWS Key Management Service",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-235",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.2 Design solutions to implement encryption and key management strategies",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Private CA",
+          "AWS Certificate Manager"
+        ],
+        "tags": [
+          "private-ca",
+          "tls",
+          "skill-2-2-2"
+        ],
+        "question": "A company runs internal microservices that must use private TLS certificates issued from the company's own PKI, with centralized management and renewal. Which AWS service should the solutions architect use?",
+        "options": [
+          "ACM public certificates for public domain names",
+          "AWS Private CA to issue private internal certificates",
+          "Self-signed certificates generated on each instance",
+          "Third-party public certificates imported into ACM yearly"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Private CA is a managed private certificate authority for issuing and managing private TLS certificates for internal workloads, with ACM handling renewal for issued certificates.",
+        "distractor_rationales": [
+          "ACM public certificates are for public domains, not a private PKI.",
+          "",
+          "Self-signed certificates lack a trusted CA chain and centralized management.",
+          "Importing public certificates yearly is manual and is not a private PKI."
+        ],
+        "distractor_summary": "Private CA issues internal TLS certificates.",
+        "docLinks": [
+          {
+            "title": "What is AWS Private CA? - AWS Private Certificate Authority",
+            "url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-236",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.2 Design solutions to implement encryption and key management strategies",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS CloudHSM"
+        ],
+        "tags": [
+          "cloudhsm",
+          "fips",
+          "skill-2-2-3"
+        ],
+        "question": "A regulated workload requires keys generated and used in a single-tenant HSM that the customer manages, with FIPS-validated hardware. Which AWS service provides this?",
+        "options": [
+          "AWS KMS with a customer managed key",
+          "AWS Secrets Manager for secret storage",
+          "AWS CloudHSM as a managed single-tenant HSM",
+          "AWS Certificate Manager Private CA for certs"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS CloudHSM provides a managed hardware security module in single-tenant form that the customer manages, for keys that must live in dedicated FIPS-validated hardware.",
+        "distractor_rationales": [
+          "KMS keys are managed by AWS in shared HSMs.",
+          "Secrets Manager stores secrets, not keys in dedicated HSM hardware.",
+          "",
+          "Private CA issues certificates, not a customer-managed HSM."
+        ],
+        "distractor_summary": "CloudHSM = dedicated, customer-managed HSM.",
+        "docLinks": [
+          {
+            "title": "What is AWS CloudHSM? - AWS CloudHSM",
+            "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-237",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.3 Design multi-account governance and compliance solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Inspector",
+          "AWS Systems Manager"
+        ],
+        "tags": [
+          "inspector",
+          "vulnerability-scanning",
+          "skill-2-3-6"
+        ],
+        "question": "A company needs automated vulnerability scanning of its EC2 instances and Amazon ECR images, with findings routed for remediation. Which AWS service meets this need?",
+        "options": [
+          "Amazon Inspector, which scans EC2 hosts and ECR images automatically",
+          "AWS Shield Advanced for network-layer DDoS protection",
+          "AWS WAF with managed rule groups on each application",
+          "Manual open-source scanners run on each host on a schedule"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Inspector is an automated vulnerability management service that scans Amazon EC2 instances and container images in Amazon ECR for software vulnerabilities and network exposure.",
+        "distractor_rationales": [
+          "",
+          "Shield Advanced protects against DDoS, not host or image vulnerabilities.",
+          "WAF inspects web requests, not hosts or images for vulnerabilities.",
+          "Manual scanners are not continuous or managed and add operational burden."
+        ],
+        "distractor_summary": "Inspector scans EC2 and ECR automatically.",
+        "docLinks": [
+          {
+            "title": "What is Amazon Inspector? - Amazon Inspector",
+            "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-238",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.3 Design multi-account governance and compliance solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations",
+          "AWS IAM"
+        ],
+        "tags": [
+          "scp",
+          "guardrails",
+          "skill-2-3-4"
+        ],
+        "question": "A security team wants to ensure that no IAM user or role in any member account can disable encryption on new S3 buckets. Which AWS Organizations policy should they attach at the root, and what is its effect?",
+        "options": [
+          "An RCP on the root that denies the action for resources",
+          "An SCP on the root that denies the action for member principals",
+          "A tag policy that requires an encryption tag on buckets",
+          "A permissions boundary applied to every role in the org"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "SCPs limit the permissions of IAM users and roles in member accounts, acting as guardrails; an SCP denying the action at the root enforces it across accounts.",
+        "distractor_rationales": [
+          "RCPs restrict external principals accessing resources, not the internal principals performing the action.",
+          "",
+          "Tag policies enforce tags, not permission guardrails on actions.",
+          "A permissions boundary is per-identity and not centrally enforced across the org."
+        ],
+        "distractor_summary": "SCPs set internal guardrails on member-account principals.",
+        "docLinks": [
+          {
+            "title": "Service control policies (SCPs) - AWS Organizations",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-239",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.3 Design multi-account governance and compliance solutions",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Security Hub",
+          "AWS Config"
+        ],
+        "tags": [
+          "securityhub",
+          "cspm",
+          "skill-2-3-5"
+        ],
+        "question": "A security team manages many AWS accounts and wants one console that continuously evaluates resources against best practices and aggregates findings from services such as Inspector and Config, scored by severity. Which AWS service should they use?",
+        "options": [
+          "AWS CloudTrail for API activity logging only",
+          "Amazon CloudWatch Logs with cross-account subscriptions",
+          "AWS Security Hub for continuous security posture checks",
+          "AWS Trusted Advisor for cost and best-practice checks"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "AWS Security Hub provides a comprehensive view of security alerts and security posture across accounts, aggregating findings and running automated compliance checks scored by severity.",
+        "distractor_rationales": [
+          "CloudTrail records API activity, not a security posture dashboard.",
+          "CloudWatch Logs moves logs; it does not score security findings.",
+          "",
+          "Trusted Advisor covers cost and limits checks, not security posture aggregation."
+        ],
+        "distractor_summary": "Security Hub aggregates security findings and posture checks.",
+        "docLinks": [
+          {
+            "title": "What is AWS Security Hub? - AWS Security Hub",
+            "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-240",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.3 Design multi-account governance and compliance solutions",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Control Tower",
+          "AWS Organizations"
+        ],
+        "tags": [
+          "control-tower",
+          "landing-zone",
+          "skill-2-3-1"
+        ],
+        "question": "Which AWS service provides a landing zone with guardrails and automated account provisioning for a multi-account environment?",
+        "options": [
+          "AWS Organizations alone, with hand-built SCPs",
+          "AWS Config aggregation deployed across accounts",
+          "AWS CloudFormation StackSets to deploy VPCs",
+          "AWS Control Tower for landing zone and guardrails"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "AWS Control Tower provides a landing zone that manages multiple accounts with guardrails and automated account provisioning (Account Factory).",
+        "distractor_rationales": [
+          "Organizations is a component; Control Tower builds the full landing zone on top of it.",
+          "Config aggregation records configuration; it is not a landing zone.",
+          "StackSets deploy resources; they do not provide guardrails or a landing zone.",
+          ""
+        ],
+        "distractor_summary": "Control Tower = landing zone + guardrails.",
+        "docLinks": [
+          {
+            "title": "What Is AWS Control Tower? - AWS Control Tower",
+            "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-241",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.3 Design multi-account governance and compliance solutions",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Security Lake",
+          "AWS CloudTrail"
+        ],
+        "tags": [
+          "security-lake",
+          "centralized-logging",
+          "skill-2-3-2"
+        ],
+        "question": "A company must collect security telemetry and logs from across its AWS accounts and Regions into a single data lake, normalized for analysis. Which AWS service is designed to aggregate this data in a standard format?",
+        "options": [
+          "Amazon Security Lake, normalizing data to the OCSF format",
+          "Amazon CloudWatch Logs with cross-account subscriptions",
+          "AWS CloudTrail organization trails written to one S3 bucket",
+          "Amazon S3 access logs copied nightly between accounts"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "Amazon Security Lake automatically centralizes security data from AWS services and sources across accounts and Regions into a data lake, normalized to the OCSF format.",
+        "distractor_rationales": [
+          "",
+          "CloudWatch Logs subscriptions move logs but do not normalize multi-source security data into a lake.",
+          "CloudTrail records API activity only; it is one input, not a multi-source lake.",
+          "Nightly S3 log copies are manual, partial, and not normalized."
+        ],
+        "distractor_summary": "Security Lake centralizes security data (OCSF).",
+        "docLinks": [
+          {
+            "title": "What is Amazon Security Lake? - Amazon Security Lake",
+            "url": "https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-242",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.4 Design architectures to meet compliance requirements",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Artifact"
+        ],
+        "tags": [
+          "artifact",
+          "compliance",
+          "skill-2-4-5"
+        ],
+        "question": "An auditor asks for AWS third-party compliance reports such as SOC, ISO, and PCI to support the company's own compliance evidence. Where can the company download these reports?",
+        "options": [
+          "AWS Artifact Public, open to anyone without an account",
+          "AWS Marketplace in its compliance catalog",
+          "AWS Support, by opening a business case",
+          "AWS Artifact in the console for eligible accounts"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "AWS Artifact is a service that provides on-demand access to AWS security and compliance reports such as SOC, ISO, and PCI reports.",
+        "distractor_rationales": [
+          "AWS Artifact reports require an AWS account; they are not a public catalog.",
+          "AWS Marketplace sells software and data, not AWS compliance attestations.",
+          "Support cases are not how compliance reports are delivered.",
+          ""
+        ],
+        "distractor_summary": "Download SOC, ISO, and PCI reports from AWS Artifact.",
+        "docLinks": [
+          {
+            "title": "What is AWS Artifact? - AWS Artifact",
+            "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-243",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.4 Design architectures to meet compliance requirements",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Organizations",
+          "AWS KMS",
+          "Amazon S3"
+        ],
+        "tags": [
+          "data-sovereignty",
+          "residency",
+          "skill-2-4-2"
+        ],
+        "question": "A regulated EU customer must keep certain data within a chosen AWS Region and prevent it from being replicated or accessed from outside that Region. Which approach should the solutions architect take?",
+        "options": [
+          "Mirror the data with S3 Cross-Region Replication",
+          "Rely on IAM policies alone to restrict cross-Region access",
+          "Pin to one Region and block cross-Region with RCPs and SCPs",
+          "Store the data in DynamoDB global tables for local reads"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "For data sovereignty, deploy to a specific Region and use guardrails (RCPs and SCPs) plus service configuration to prevent cross-Region replication or access, aligning with the AWS Digital Sovereignty Lens guidance.",
+        "distractor_rationales": [
+          "Cross-Region Replication copies data to another Region, violating residency.",
+          "IAM alone is not a verified residency control and can be misconfigured.",
+          "",
+          "Global tables replicate data across Regions, breaking residency."
+        ],
+        "distractor_summary": "Pin to one Region; block cross-Region with guardrails.",
+        "docLinks": [
+          {
+            "title": "Digital Sovereignty Lens",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-244",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.4 Design architectures to meet compliance requirements",
+        "question_type": "concept",
+        "difficulty": "medium",
+        "services": [
+          "AWS Well-Architected Framework"
+        ],
+        "tags": [
+          "threat-modeling",
+          "risk-assessment",
+          "skill-2-4-6"
+        ],
+        "question": "A solutions architect is designing a new workload and must identify and prioritize potential threats and mitigations early in the design. Which practice does the AWS Well-Architected Security pillar recommend for this?",
+        "options": [
+          "Wait for penetration testing once in production",
+          "Review threats only after the workload is deployed",
+          "Rely on the shared responsibility model alone",
+          "Threat model during design to find and prioritize risks"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "The AWS Well-Architected Security pillar recommends identifying and prioritizing risks, including through threat modeling early in design, to choose appropriate mitigations.",
+        "distractor_rationales": [
+          "Penetration testing is later validation, not early design-time risk identification.",
+          "Post-deployment review is too late to shape the architecture against threats.",
+          "The shared responsibility model defines division of duties, not a risk method.",
+          ""
+        ],
+        "distractor_summary": "Threat model early in design.",
+        "docLinks": [
+          {
+            "title": "Security - AWS Well-Architected Framework",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-245",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.4 Design architectures to meet compliance requirements",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Config"
+        ],
+        "tags": [
+          "config",
+          "audit",
+          "skill-2-4-1"
+        ],
+        "question": "A team needs a continuous audit trail of how AWS resources are configured and the ability to detect configuration changes over time across accounts. Which AWS service provides this?",
+        "options": [
+          "AWS Config, recording configurations and changes",
+          "AWS CloudTrail, recording API calls only",
+          "Amazon CloudWatch Logs, storing application logs",
+          "AWS Trusted Advisor, showing cost checks"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Config records the configuration of AWS resources and lets you assess, audit, and evaluate configurations and changes for compliance.",
+        "distractor_rationales": [
+          "",
+          "CloudTrail records API activity, not ongoing resource configuration state.",
+          "CloudWatch Logs stores logs; it does not model resource configuration state.",
+          "Trusted Advisor provides best-practice checks, not a configuration audit trail."
+        ],
+        "distractor_summary": "Config records configuration changes for audit.",
+        "docLinks": [
+          {
+            "title": "What Is AWS Config? - AWS Config",
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-246",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.4 Design architectures to meet compliance requirements",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "AWS Audit Manager"
+        ],
+        "tags": [
+          "audit-manager",
+          "compliance-evidence",
+          "skill-2-4-5"
+        ],
+        "question": "A company must collect evidence of its AWS control compliance on a recurring schedule for an upcoming audit, mapping AWS usage to compliance frameworks. Which AWS service should the solutions architect use?",
+        "options": [
+          "AWS Artifact, to download AWS third-party audit reports",
+          "AWS Audit Manager, to continuously collect compliance evidence",
+          "AWS Trusted Advisor, to show best-practice and cost checks",
+          "AWS CloudTrail, to record API activity only"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "AWS Audit Manager continuously assesses and collects evidence of AWS usage and maps it to compliance controls and frameworks on a schedule to support audits.",
+        "distractor_rationales": [
+          "Artifact provides AWS's own compliance reports, not the company's control evidence collection.",
+          "",
+          "Trusted Advisor shows best-practice checks, not mapped compliance evidence for audits.",
+          "CloudTrail records API activity; it is an input, not an evidence-collection and mapping service."
+        ],
+        "distractor_summary": "Audit Manager collects and maps compliance evidence on a schedule.",
+        "docLinks": [
+          {
+            "title": "What is AWS Audit Manager? - AWS Audit Manager",
+            "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-247",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.5 Design security and responsible AI controls",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "guardrails",
+          "content-filtering",
+          "skill-2-5-1"
+        ],
+        "question": "Which Amazon Bedrock feature lets a team block harmful content and define topics that the model must refuse in a generative AI application?",
+        "options": [
+          "Amazon Bedrock Knowledge Bases for grounding",
+          "Amazon Bedrock Agents for tool orchestration",
+          "Amazon Bedrock Guardrails for content policies",
+          "Amazon Bedrock Provisioned Throughput for capacity"
+        ],
+        "correct_index": 2,
+        "correct_rationale": "Amazon Bedrock Guardrails lets you detect and filter harmful content and deny specific topics in generative AI applications.",
+        "distractor_rationales": [
+          "Knowledge Bases ground answers in data; they do not filter harmful content.",
+          "Agents orchestrate tools and workflows; they do not apply content filters.",
+          "",
+          "Provisioned Throughput reserves model capacity; it does not filter content."
+        ],
+        "distractor_summary": "Guardrails detect and filter harmful content.",
+        "docLinks": [
+          {
+            "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-248",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.5 Design security and responsible AI controls",
+        "question_type": "scenario",
+        "difficulty": "medium",
+        "services": [
+          "Amazon Bedrock AgentCore",
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "agentcore-identity",
+          "agentic-ai",
+          "skill-2-5-2"
+        ],
+        "question": "An agentic AI application on Amazon Bedrock must call third-party APIs on behalf of users without embedding long-lived OAuth tokens in the agent. Which Amazon Bedrock AgentCore capability should the solutions architect use?",
+        "options": [
+          "Store tokens in an S3 bucket the agent reads at runtime",
+          "Embed each user's refresh token in the agent prompt",
+          "Hard-code service API keys in the Lambda function layer",
+          "AgentCore Identity with a workload identity and token vault"
+        ],
+        "correct_index": 3,
+        "correct_rationale": "Amazon Bedrock AgentCore Identity gives agents a workload identity and manages OAuth tokens in a token vault, so the agent can access external services on behalf of users without embedded long-lived credentials.",
+        "distractor_rationales": [
+          "S3 token storage is unmanaged and long-lived.",
+          "Tokens in prompts can leak to model outputs and logs.",
+          "Hard-coded keys are long-lived secrets.",
+          ""
+        ],
+        "distractor_summary": "AgentCore Identity holds agent OAuth tokens in a vault.",
+        "docLinks": [
+          {
+            "title": "Using the AgentCore Identity console - Amazon Bedrock AgentCore",
+            "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-how-to.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-249",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.5 Design security and responsible AI controls",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "AWS Step Functions"
+        ],
+        "tags": [
+          "step-functions",
+          "human-oversight",
+          "skill-2-5-3"
+        ],
+        "question": "A generative AI workflow must pause for a human to approve an action before the workflow proceeds. Which AWS service should the solutions architect use to orchestrate this approval step?",
+        "options": [
+          "AWS Step Functions, pausing for an approval callback",
+          "Amazon EventBridge scheduled rules polling for approval",
+          "An AWS Lambda function that sleeps until a reviewer responds",
+          "An Amazon SQS visibility timeout to hold the action"
+        ],
+        "correct_index": 0,
+        "correct_rationale": "AWS Step Functions can pause a workflow and wait for an external callback, such as a human approval, before continuing, supporting human-in-the-loop oversight.",
+        "distractor_rationales": [
+          "",
+          "EventBridge schedules run on time, not on a human callback.",
+          "A Lambda function that sleeps is an anti-pattern and wastes compute.",
+          "An SQS visibility timeout retries messages; it is not an approval gate."
+        ],
+        "distractor_summary": "Step Functions can pause for a human approval callback.",
+        "docLinks": [
+          {
+            "title": "What is Step Functions? - AWS Step Functions",
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      },
+      {
+        "id": "aws-sap-c03-250",
+        "exam": "AWS Certified Solutions Architect - Professional",
+        "exam_code": "SAP-C03",
+        "domain": "2. Security, Compliance, and Governance",
+        "domain_number": 2,
+        "subdomain": "2.5 Design security and responsible AI controls",
+        "question_type": "concept",
+        "difficulty": "easy",
+        "services": [
+          "Amazon Bedrock"
+        ],
+        "tags": [
+          "guardrails",
+          "responsible-ai",
+          "skill-2-5-1"
+        ],
+        "question": "Amazon Bedrock Guardrails can apply its content policies to which parts of a generative AI conversation?",
+        "options": [
+          "Only the user's prompt before it reaches the model",
+          "Only the model's final response after generation",
+          "Only the knowledge base retrieval results",
+          "Both the user prompt and the model response"
+        ],
+        "correct_index": 1,
+        "correct_rationale": "Amazon Bedrock Guardrails evaluate both user prompts and model responses, applying content filters, denied topics, and other policies to each side of the interaction.",
+        "distractor_rationales": [
+          "Guardrails are not limited to the prompt only.",
+          "Guardrails are not limited to the response only.",
+          "Guardrails are broader than knowledge base retrieval alone.",
+          ""
+        ],
+        "distractor_summary": "Guardrails filter both prompts and responses.",
+        "docLinks": [
+          {
+            "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          }
+        ],
+        "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
+        "origin": "generated-practice",
+        "reviewStatus": "draft",
+        "qtype": "single"
+      }
+    ]
+  }
 }
