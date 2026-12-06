@@ -89,7 +89,7 @@ Follow `content-src/question-bank/base44-prompt.md`, which is already on `main`.
 |---|---|---|---|---|---|---|
 | SCS-C03 | `aws-scs-c03-practice-2.json` | `aws-scs-c03-practice-2` | `aws-scs-c03-201`–`300` | copy from `aws-scs-c03-practice.json` | 48 / 42 / 54 / 60 / 54 / 42 | 44 concept / 56 scenario; 45 easy / 55 medium / 0 hard; A 23, B 27, C 23, D 27 |
 | SOA-C03 | `aws-soa-c03-practice-2.json` | `aws-soa-c03-practice-2` | `aws-soa-c03-201`–`300` | copy from `aws-soa-c03-practice.json` | 66 / 66 / 66 / 48 / 54 | 72 concept / 28 scenario; 35 easy / 40 medium / 25 hard; 25 at each letter |
-| AZ-305 | `azure-az305-practice.json` | `azure-az305-practice` | `azure-az305-201`–`300` | `[]` (built into the app) | 83 / 68 / 52 / 97 | 73 concept / 27 scenario; difficulty: ask me (proposed 50 easy / 50 medium / 0 hard); A 26, B 25, C 25, D 24 |
+| AZ-305 | `azure-az305-practice.json` | `azure-az305-practice` | `azure-az305-201`–`300` | `[]` (built into the app) | 83 / 68 / 52 / 97 | 73 concept / 27 scenario; 45 easy / 45 medium / 10 hard (confirmed); A 26, B 25, C 25, D 24 |
 
 Each pack must:
 - use `"format": "cloudwalker-content-pack"` and include `packVersion`, `title`, `publishedAt`, `minAppSchema: 1` and `checksum: {"alg": "SHA-256", "value": ...}`

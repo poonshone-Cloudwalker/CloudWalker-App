@@ -163,7 +163,7 @@ For each exam, before you write questions:
 
 - **Mix of the 100 new questions:**
   - 73 concept / 27 scenario, which brings the exam to 75 / 225.
-  - Proposed difficulty: 50 easy / 50 medium / **0 hard**. 198 of the existing 200 are hard, so 25/50/25 can't be reached; confirm this split with me.
+  - Difficulty: 45 easy / 45 medium / **10 hard** (confirmed by the owner; 198 of the existing 200 are already hard).
   - Correct answers: A 26, B 25, C 25, D 24, which brings each letter to 75.
 - **Subdomain labels.** Use these exactly:
   - 1.1 Design solutions for logging and monitoring
