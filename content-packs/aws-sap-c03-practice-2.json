@@ -1,13 +1,13 @@
 {
   "format": "cloudwalker-content-pack",
   "packId": "aws-sap-c03-practice-2",
-  "packVersion": "2026.12.06",
+  "packVersion": "2026.12.06.1",
   "title": "AWS Solutions Architect - Professional (SAP-C03) practice pack 2",
   "publishedAt": "2026-12-06",
   "minAppSchema": 1,
   "checksum": {
     "alg": "SHA-256",
-    "value": "80547e4e7de9b14f5a8559c766868939b76227bad9225d516b5d7f05d8e11fad"
+    "value": "a97267fb4ad1157038ce15a2d665ef4d469f1593c4570eb037b03ed5aa1c7b90"
   },
   "content": {
     "exams": [
@@ -34,37 +34,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.1 Design architectures built for the cloud",
-        "question_type": "scenario",
+        "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon EventBridge",
           "AWS Lambda"
         ],
         "tags": [
-          "eventbridge-scheduler",
-          "scheduling",
-          "skill-1-1-1"
+          "durable-functions",
+          "workflows",
+          "skill-1-1-4"
         ],
-        "question": "A team runs a Lambda function that must invoke a payment reconciliation job exactly once at a specific date next quarter and also run a daily cleanup at 9:00 AM, without maintaining a cron server or writing cron inside Lambda. Which AWS service should they use to schedule both the one-time and recurring invocations?",
+        "question": "A team wants a multi-step order workflow written as ordinary code in one Lambda function, able to wait days for a payment callback without paying for idle compute. Which feature fits?",
         "options": [
-          "AWS Lambda event source mapping with a cron expression",
-          "Amazon EventBridge Scheduler, with one-time and recurring schedules",
-          "Amazon EventBridge global event bus with a scheduled rule",
-          "AWS Systems Manager State Manager on a fixed schedule"
+          "Lambda durable functions, which checkpoint steps and suspend during waits",
+          "Lambda provisioned concurrency, which keeps environments warm for days",
+          "Lambda SnapStart, which restores the function from a saved snapshot",
+          "Lambda reserved concurrency, which keeps capacity set aside for the flow"
         ],
-        "correct_index": 1,
-        "correct_rationale": "Amazon EventBridge Scheduler supports one-time and recurring schedules that invoke targets like Lambda without a cron server, at minute-level precision.",
+        "correct_index": 0,
+        "correct_rationale": "Durable functions checkpoint progress, retry steps and suspend during waits without compute charges, for runs of up to one year.",
         "distractor_rationales": [
-          "Lambda event source mappings do not schedule one-time future runs.",
           "",
-          "Event bus rules are recurring or cron only and do not support one-time schedules.",
-          "State Manager enforces configuration state, not one-time application invocations."
+          "Provisioned concurrency is billed while idle and doesn't hold workflow state.",
+          "SnapStart speeds startup; it doesn't run long workflows.",
+          "Reserved concurrency limits scaling; it doesn't keep state."
         ],
-        "distractor_summary": "EventBridge Scheduler runs one-time and recurring schedules.",
+        "distractor_summary": "Long code-first workflow: durable functions.",
         "docLinks": [
           {
-            "title": "What is Amazon EventBridge Scheduler? - EventBridge Scheduler",
-            "url": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
+            "title": "Lambda durable functions - AWS Lambda",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -79,38 +78,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.1 Design architectures built for the cloud",
-        "question_type": "scenario",
-        "difficulty": "medium",
+        "question_type": "concept",
+        "difficulty": "easy",
         "services": [
-          "Amazon Kinesis",
-          "AWS Glue",
-          "Amazon Athena"
+          "Amazon EventBridge"
         ],
         "tags": [
-          "serverless-pipeline",
-          "analytics",
-          "skill-1-1-3"
+          "cross-region",
+          "event-routing",
+          "skill-1-1-5"
         ],
-        "question": "A retail company captures clickstream events and wants a serverless pipeline that ingests the stream, transforms it in batches, and lets analysts run ad-hoc SQL on the results without managing servers. Which combination of AWS services should the solutions architect use?",
+        "question": "A company wants events from an event bus in one Region delivered to a central event bus in another Region. What can it configure?",
         "options": [
-          "Amazon MSK, Amazon EMR, and Amazon Redshift",
-          "AWS DataSync, AWS Glue, and Amazon RDS",
-          "Amazon Kinesis Data Firehose, AWS Lambda, and Amazon DynamoDB",
-          "Amazon Kinesis Data Streams, AWS Glue, and Amazon Athena"
+          "An SQS queue in each Region that a script copies between them",
+          "A rule whose target is the event bus in the other Region",
+          "An S3 bucket with replication that stores every event file",
+          "A VPC peering connection between the two Regions' VPCs"
         ],
-        "correct_index": 3,
-        "correct_rationale": "Kinesis Data Streams ingests the stream, AWS Glue transforms it, and Amazon Athena runs serverless SQL on the results.",
+        "correct_index": 1,
+        "correct_rationale": "EventBridge can send events between Regions by targeting an event bus in another Region, and can allow or deny events by Region.",
         "distractor_rationales": [
-          "MSK with EMR and Redshift requires managing clusters.",
-          "DataSync is for file migration, not stream analytics.",
-          "Firehose with Lambda and DynamoDB is not ad-hoc analytics SQL.",
-          ""
+          "Copy scripts add code and delay.",
+          "",
+          "S3 replication isn't an event route.",
+          "EventBridge doesn't use VPC peering for this."
         ],
-        "distractor_summary": "A serverless pipeline: Kinesis Data Streams, Glue, Athena.",
+        "distractor_summary": "Cross-Region events: target the other bus.",
         "docLinks": [
           {
-            "title": "What is Amazon Athena? - Amazon Athena",
-            "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+            "title": "Sending and receiving events between AWS Regions in Amazon EventBridge - Amazon EventBridge",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-region.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -126,36 +123,35 @@
         "domain_number": 1,
         "subdomain": "1.1 Design architectures built for the cloud",
         "question_type": "concept",
-        "difficulty": "easy",
+        "difficulty": "medium",
         "services": [
-          "Amazon ElastiCache",
           "Amazon ECS"
         ],
         "tags": [
-          "stateless",
-          "session-store",
-          "skill-1-1-2"
+          "service-mesh",
+          "service-connect",
+          "skill-1-1-7"
         ],
-        "question": "A team is moving a stateful web application to auto-scaling containers and wants to remove session state from the instances so any instance can serve any request. Which AWS service should they use to externalize the session store?",
+        "question": "ECS services must call each other by short names and get standard traffic metrics, without the team running its own mesh. Which feature provides this?",
         "options": [
-          "Amazon S3, for object session blobs",
-          "AWS Secrets Manager, for session credentials",
-          "Amazon ElastiCache (Redis) for a shared session store",
-          "Amazon EBS, for a per-instance session volume"
+          "An internal ALB for every service, with a rule per service path",
+          "ECS task placement constraints that keep tasks on one instance",
+          "ECS Service Connect, which adds discovery and a managed proxy",
+          "A Route 53 public hosted zone holding every task's IP address"
         ],
         "correct_index": 2,
-        "correct_rationale": "Amazon ElastiCache for Redis provides a fast in-memory session store shared across instances, enabling stateless, auto-scaling compute.",
+        "correct_rationale": "Service Connect builds service discovery and a service mesh into ECS, with a proxy and standardized metrics and logs.",
         "distractor_rationales": [
-          "S3 is too slow for per-request session reads.",
-          "Secrets Manager is for secrets, not session data.",
+          "ALBs per service add cost and don't give a mesh.",
+          "Placement constraints don't provide discovery.",
           "",
-          "EBS is per-instance and cannot be shared across instances."
+          "Public zones expose names and need manual updates."
         ],
-        "distractor_summary": "ElastiCache for Redis externalizes sessions for stateless scaling.",
+        "distractor_summary": "ECS discovery plus mesh: Service Connect.",
         "docLinks": [
           {
-            "title": "What is Amazon ElastiCache? - Amazon ElastiCache",
-            "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+            "title": "Use Service Connect to connect Amazon ECS services with short names - Amazon Elastic Container Service",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -173,33 +169,37 @@
         "question_type": "concept",
         "difficulty": "easy",
         "services": [
-          "Amazon ECR"
+          "Amazon EKS"
         ],
         "tags": [
-          "lifecycle-policy",
-          "scan-on-push",
-          "skill-1-1-8"
+          "autoscaling",
+          "kubernetes",
+          "skill-1-1-9"
         ],
-        "question": "A team wants to keep only the most recent container images in Amazon ECR and automatically remove old, untagged images, while scanning all pushed images for vulnerabilities. Which two ECR features should they configure?",
+        "question": "On Amazon EKS, what is the difference between the Horizontal Pod Autoscaler and Karpenter or Cluster Autoscaler?",
         "options": [
-          "Lifecycle policies and image scan-on-push",
-          "Image tags and repository policies",
-          "Cross-Region replication and IAM policies",
-          "KMS encryption and S3 lifecycle rules"
+          "Both scale the number of nodes; HPA only works on Fargate",
+          "HPA scales node size; Karpenter scales the number of pods",
+          "HPA restarts failed pods; Karpenter restarts failed nodes",
+          "HPA scales pods; Karpenter and Cluster Autoscaler scale nodes"
         ],
-        "correct_index": 0,
-        "correct_rationale": "ECR lifecycle policies retire old or untagged images, and scan-on-push scans each image for vulnerabilities at push time.",
+        "correct_index": 3,
+        "correct_rationale": "HPA changes the number of pods based on metrics such as CPU. Karpenter and Cluster Autoscaler add or remove nodes so pods have room.",
         "distractor_rationales": [
-          "",
-          "Tags and repository policies do not clean up old images.",
-          "Replication copies images but does not clean or scan them.",
-          "KMS encrypts images but does not remove old ones or scan them."
+          "HPA scales pods, not nodes.",
+          "That reverses their roles.",
+          "Neither is mainly a restart tool.",
+          ""
         ],
-        "distractor_summary": "Use ECR lifecycle policies plus scan-on-push.",
+        "distractor_summary": "HPA: pods. Karpenter/CA: nodes.",
         "docLinks": [
           {
-            "title": "Examples of lifecycle policies in Amazon ECR - Amazon ECR",
-            "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle_policy_examples.html"
+            "title": "Scale pod deployments with Horizontal Pod Autoscaler - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html"
+          },
+          {
+            "title": "Scale cluster compute with Karpenter and Cluster Autoscaler - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -214,36 +214,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.1 Design architectures built for the cloud",
-        "question_type": "scenario",
+        "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon ECS"
+          "Amazon EKS",
+          "Elastic Load Balancing"
         ],
         "tags": [
-          "service-connect",
-          "service-mesh",
-          "skill-1-1-7"
+          "ingress",
+          "skill-1-1-10"
         ],
-        "question": "An ECS service runs in a VPC and the team wants clients to discover and connect to it by a short, stable name with built-in traffic visibility, without a separate service registry or load balancer per consumer. Which ECS feature should they use?",
+        "question": "On EKS, what does the AWS Load Balancer Controller do when a team creates a Kubernetes Ingress resource?",
         "options": [
-          "Amazon ECS Service Connect for service discovery and connectivity",
-          "ECS tasks with public IPs and a Route 53 alias",
-          "An Application Load Balancer in front of every service",
-          "AWS Cloud Map with custom health checks only"
+          "It provisions an Application Load Balancer that routes to the pods",
+          "It provisions a NAT gateway so pods can reach the internet",
+          "It provisions a CloudFront distribution in front of the cluster",
+          "It provisions an API Gateway HTTP API for every Ingress path"
         ],
         "correct_index": 0,
-        "correct_rationale": "Amazon ECS Service Connect provides service discovery, connectivity, and observability for ECS services using short names.",
+        "correct_rationale": "The controller watches Ingress and Service resources and creates matching load balancers; an Ingress gets an ALB.",
         "distractor_rationales": [
           "",
-          "Public IPs with a Route 53 alias is not a private service mesh.",
-          "An ALB per service adds overhead and is not service discovery.",
-          "Cloud Map gives discovery without the built-in connectivity and observability."
+          "NAT gateways aren't created by the controller.",
+          "It doesn't create CloudFront distributions.",
+          "It doesn't create API Gateway APIs."
         ],
-        "distractor_summary": "ECS Service Connect gives named discovery and visibility.",
+        "distractor_summary": "Ingress on EKS: ALB from the controller.",
         "docLinks": [
           {
-            "title": "Use Service Connect to connect Amazon ECS services with short names - Amazon Elastic Container Service",
-            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html"
+            "title": "Route internet traffic with AWS Load Balancer Controller - Amazon EKS",
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -258,36 +258,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.1 Design architectures built for the cloud",
-        "question_type": "scenario",
+        "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon API Gateway"
+          "Amazon CloudFront",
+          "Lambda@Edge"
         ],
         "tags": [
-          "websocket",
-          "real-time",
-          "skill-1-1-12"
+          "edge-compute",
+          "skill-1-1-11"
         ],
-        "question": "A mobile chat app needs a persistent two-way connection so the server can push new messages to clients instantly, not on a poll. Which AWS service should the solutions architect use to implement this real-time channel?",
+        "question": "An edge function must read each request's body and call an external fraud API before forwarding it. Why does this need Lambda@Edge rather than CloudFront Functions?",
         "options": [
-          "Amazon API Gateway REST API with long polling",
-          "Amazon API Gateway WebSocket API for bidirectional push",
-          "Amazon SNS with email subscriptions per device",
-          "Amazon CloudFront with Lambda@Edge for push"
+          "CloudFront Functions run only in the origin's Region, not at the edge",
+          "CloudFront Functions can't read the request body or call any destination",
+          "CloudFront Functions support only Python, not the JavaScript code",
+          "CloudFront Functions can't run on viewer requests to a distribution"
         ],
         "correct_index": 1,
-        "correct_rationale": "Amazon API Gateway WebSocket APIs support bidirectional, persistent real-time communication for push to clients.",
+        "correct_rationale": "CloudFront Functions can't access the request body, and their network access is limited to the distribution's origin. Lambda@Edge can do both.",
         "distractor_rationales": [
-          "REST long polling is not true push.",
+          "CloudFront Functions run at edge locations.",
           "",
-          "SNS email is not a real-time chat channel.",
-          "CloudFront with Lambda@Edge is not a persistent connection."
+          "CloudFront Functions use JavaScript.",
+          "Viewer requests are their main use."
         ],
-        "distractor_summary": "API Gateway WebSocket APIs give bidirectional push.",
+        "distractor_summary": "Body access and outside calls: Lambda@Edge.",
         "docLinks": [
           {
-            "title": "API Gateway WebSocket APIs - Amazon API Gateway",
-            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api.html"
+            "title": "Differences between CloudFront Functions and Lambda@Edge - Amazon CloudFront",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -301,38 +301,36 @@
         "exam_code": "SAP-C03",
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
-        "subdomain": "1.2 Integrate AI and ML services into architectures",
+        "subdomain": "1.1 Design architectures built for the cloud",
         "question_type": "scenario",
-        "difficulty": "hard",
+        "difficulty": "medium",
         "services": [
-          "Amazon Bedrock",
-          "Amazon Bedrock Agents"
+          "Amazon API Gateway"
         ],
         "tags": [
-          "bedrock-agents",
-          "orchestration",
-          "skill-1-2-2"
+          "websocket",
+          "skill-1-1-12"
         ],
-        "question": "A company wants a generative AI assistant that can break a user request into steps, look up information in a knowledge base, and call external APIs to take actions, all orchestrated by AWS. Which Amazon Bedrock capability should they use?",
+        "question": "A trading app keeps clients connected through an API Gateway WebSocket API. The backend must push a price update to one connected client. How does it do that?",
         "options": [
-          "Amazon Bedrock Knowledge Bases alone, for retrieval",
-          "Amazon Bedrock inference profiles for model access",
-          "Amazon Bedrock Agents with action groups and knowledge bases",
-          "Amazon Bedrock Guardrails for content filtering"
+          "It sends the update to the client's IP address over UDP",
+          "It writes to the client's SQS queue, which the browser polls",
+          "It posts to the @connections URL with the connection ID",
+          "It returns the update in the response to the last request"
         ],
         "correct_index": 2,
-        "correct_rationale": "Amazon Bedrock Agents orchestrate multi-step tasks, use Knowledge Bases for retrieval, and call external APIs through action groups.",
+        "correct_rationale": "Backends send messages to WebSocket clients by posting to the @connections callback URL for that connection ID.",
         "distractor_rationales": [
-          "Knowledge Bases alone only retrieve, they do not orchestrate.",
-          "Inference profiles manage model invocation, not task orchestration.",
+          "API Gateway manages the connection; the backend doesn't reach clients directly.",
+          "Browsers don't poll SQS queues.",
           "",
-          "Guardrails filter content but do not orchestrate steps or tools."
+          "Pushes don't wait for a request."
         ],
-        "distractor_summary": "Bedrock Agents orchestrate steps, retrieval, and tool calls.",
+        "distractor_summary": "Push to a WebSocket client: @connections.",
         "docLinks": [
           {
-            "title": "Automate tasks in your application using AI agents - Amazon Bedrock",
-            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+            "title": "Use @connections commands in your backend service - Amazon API Gateway",
+            "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -347,36 +345,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.2 Integrate AI and ML services into architectures",
-        "question_type": "scenario",
-        "difficulty": "medium",
+        "question_type": "concept",
+        "difficulty": "easy",
         "services": [
-          "Amazon SageMaker AI"
+          "Amazon Bedrock AgentCore"
         ],
         "tags": [
-          "real-time-inference",
-          "low-latency",
-          "skill-1-2-3"
+          "agents",
+          "tools",
+          "skill-1-2-2"
         ],
-        "question": "A retail app needs single-digit-millisecond latency ML predictions for fraud scoring on every checkout, with the model loaded and ready. Which SageMaker AI hosting option should the solutions architect use?",
+        "question": "A company wants its AI agents to reach existing APIs and Lambda functions as tools through one secure entry point. Which service is built for this?",
         "options": [
-          "SageMaker batch transform for offline scoring",
-          "SageMaker asynchronous inference for large payloads",
-          "SageMaker real-time endpoints with a persistent instance",
-          "SageMaker serverless inference for sporadic traffic"
+          "Amazon Bedrock Guardrails",
+          "Amazon API Gateway usage plans",
+          "Amazon Bedrock Knowledge Bases",
+          "Amazon Bedrock AgentCore Gateway"
         ],
-        "correct_index": 2,
-        "correct_rationale": "SageMaker real-time endpoints keep a persistent instance warm for low-latency, synchronous predictions.",
+        "correct_index": 3,
+        "correct_rationale": "AgentCore Gateway gives agents a single secure entry point to tools, other agents and models, turning APIs and Lambda functions into agent-ready tools.",
         "distractor_rationales": [
-          "Batch transform is for offline scoring, not real time.",
-          "Asynchronous inference is for large or slow payloads, not low latency.",
-          "",
-          "Serverless inference has cold starts and is for sporadic traffic."
+          "Guardrails filter content.",
+          "Usage plans throttle API clients.",
+          "Knowledge bases retrieve documents.",
+          ""
         ],
-        "distractor_summary": "Real-time endpoints serve low-latency predictions.",
+        "distractor_summary": "Tools for agents: AgentCore Gateway.",
         "docLinks": [
           {
-            "title": "Real-time inference - Amazon SageMaker AI",
-            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html"
+            "title": "Amazon Bedrock AgentCore Gateway - Amazon Bedrock AgentCore",
+            "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -391,36 +389,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.2 Integrate AI and ML services into architectures",
-        "question_type": "scenario",
-        "difficulty": "medium",
+        "question_type": "concept",
+        "difficulty": "easy",
         "services": [
-          "Amazon SageMaker AI"
+          "Amazon Bedrock"
         ],
         "tags": [
-          "batch-transform",
-          "batch-inference",
-          "skill-1-2-3"
+          "rag",
+          "knowledge-bases",
+          "skill-1-2-4"
         ],
-        "question": "A bank runs a credit-risk model on one million loan applications each night with no real-time requirement, and wants to score all records without keeping an endpoint running between runs. Which SageMaker AI inference option should they use?",
+        "question": "During ingestion into an Amazon Bedrock knowledge base, what happens to source documents?",
         "options": [
-          "A real-time endpoint called once per application",
-          "SageMaker batch transform, which provisions compute per run",
-          "An asynchronous inference endpoint with a queue",
-          "Serverless inference invoked for each record"
+          "They are split into chunks, embedded and written to a vector index",
+          "They are copied whole into the model's weights by fine-tuning",
+          "They are compressed and stored in Glacier for later retrieval",
+          "They are turned into SQL tables with one row for each sentence"
         ],
-        "correct_index": 1,
-        "correct_rationale": "SageMaker batch transform runs inference on a batch dataset, provisioning compute for the job and releasing it after, with no persistent endpoint.",
+        "correct_index": 0,
+        "correct_rationale": "Documents are split into chunks, converted to embeddings and written to a vector index, mapped back to the source.",
         "distractor_rationales": [
-          "A real-time endpoint stays running and is wasteful for nightly batch.",
           "",
-          "Asynchronous inference is for large individual payloads, not bulk scoring.",
-          "Serverless inference is for sporadic small invocations, not bulk jobs."
+          "Knowledge bases don't change model weights.",
+          "Glacier isn't part of ingestion.",
+          "Text isn't turned into SQL rows."
         ],
-        "distractor_summary": "Batch transform scores bulk data without a warm endpoint.",
+        "distractor_summary": "Ingestion: chunk, embed, index.",
         "docLinks": [
           {
-            "title": "Batch transform for inference with Amazon SageMaker AI - Amazon SageMaker AI",
-            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+            "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -436,35 +434,34 @@
         "domain_number": 1,
         "subdomain": "1.2 Integrate AI and ML services into architectures",
         "question_type": "concept",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "services": [
-          "Amazon Bedrock"
+          "Amazon SageMaker AI"
         ],
         "tags": [
-          "inference-profiles",
-          "model-access",
-          "skill-1-2-1"
+          "inference",
+          "skill-1-2-3"
         ],
-        "question": "A company uses Amazon Bedrock across many applications and wants a single reusable configuration that controls which foundation models can be invoked, with quotas and tracking applied consistently. Which Bedrock feature should they use?",
+        "question": "A model must score a 2 TB dataset once a week, and nothing needs real-time predictions. Which SageMaker AI option avoids paying for a persistent endpoint?",
         "options": [
-          "Bedrock Agents to centralize model calls",
-          "Bedrock Knowledge Bases to wrap model access",
-          "Bedrock Guardrails to limit model output",
-          "Bedrock inference profiles for model invocation"
+          "A real-time endpoint that runs all week",
+          "Batch transform, run when each job is due",
+          "A multi-model endpoint with one model",
+          "A serverless endpoint called per record"
         ],
-        "correct_index": 3,
-        "correct_rationale": "Bedrock inference profiles are a reusable resource that applications invoke to route to models, track usage, and apply quotas consistently.",
+        "correct_index": 1,
+        "correct_rationale": "Batch transform runs inference on whole datasets when no persistent endpoint is needed.",
         "distractor_rationales": [
-          "Agents orchestrate tasks, they do not govern model invocation.",
-          "Knowledge Bases are for retrieval, not invocation governance.",
-          "Guardrails filter content, not model access.",
-          ""
+          "A real-time endpoint is billed while idle.",
+          "",
+          "That's still a persistent endpoint.",
+          "Per-record calls suit a different pattern."
         ],
-        "distractor_summary": "Inference profiles govern and track model invocation.",
+        "distractor_summary": "Weekly bulk scoring: batch transform.",
         "docLinks": [
           {
-            "title": "Set up a model invocation resource using inference profiles - Amazon Bedrock",
-            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html"
+            "title": "Batch transform for inference with Amazon SageMaker AI - Amazon SageMaker AI",
+            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -479,37 +476,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.2 Integrate AI and ML services into architectures",
-        "question_type": "scenario",
+        "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon SageMaker AI",
-          "Application Auto Scaling"
+          "Amazon Bedrock"
         ],
         "tags": [
-          "auto-scaling",
-          "real-time-endpoint",
-          "skill-1-2-3"
+          "rag",
+          "hybrid-search",
+          "skill-1-2-4"
         ],
-        "question": "A SageMaker AI real-time endpoint serves a forecasting model whose request rate swings sharply during business hours and is quiet at night. The team wants the endpoint to add instances for the peak and remove them after, automatically. What should they configure?",
+        "question": "A RAG assistant misses documents when users search for exact part numbers, though semantic matches work well. Which retrieval change helps, where the vector store supports it?",
         "options": [
-          "Application Auto Scaling with target tracking for the endpoint",
-          "A larger static instance type chosen for peak load",
-          "SageMaker batch transform on a nightly schedule",
-          "Provisioned concurrency, which is a Lambda concept"
+          "Larger chunks, so each part number has more context",
+          "A higher temperature, so the model guesses more often",
+          "Hybrid search, which adds keyword matching to semantic",
+          "A smaller embeddings model, so the index is rebuilt"
         ],
-        "correct_index": 0,
-        "correct_rationale": "SageMaker real-time endpoints support Application Auto Scaling with target tracking to scale instance count with demand.",
+        "correct_index": 2,
+        "correct_rationale": "Hybrid search combines semantic and keyword search, which helps exact terms such as part numbers. It is supported for some vector stores.",
         "distractor_rationales": [
+          "Chunk size doesn't fix exact-match recall.",
+          "Temperature affects generation, not retrieval.",
           "",
-          "A static peak-sized instance wastes money at night.",
-          "Batch transform is offline, not for live traffic.",
-          "Provisioned concurrency applies to Lambda, not SageMaker endpoints."
+          "A smaller model doesn't add keyword matching."
         ],
-        "distractor_summary": "Auto-scale the endpoint with target tracking.",
+        "distractor_summary": "Exact terms in RAG: hybrid search.",
         "docLinks": [
           {
-            "title": "Automatic scaling of Amazon SageMaker AI models - Amazon SageMaker AI",
-            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling.html"
+            "title": "Configure and customize queries and response generation - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -530,30 +526,29 @@
           "AWS Direct Connect"
         ],
         "tags": [
-          "resilience",
-          "redundancy",
+          "resiliency",
           "skill-1-3-1"
         ],
-        "question": "A company has a single AWS Direct Connect connection to its data center and must improve resiliency so a single port or device failure does not cut off private connectivity. Which approach should the solutions architect take?",
+        "question": "A bank's critical workloads need the highest resiliency for Direct Connect, so a failure of one device or one location must not cut it off. What should it build?",
         "options": [
-          "Add a second VPC peering connection as backup",
-          "Use a Site-to-Site VPN over the same Direct Connect link",
-          "Add a second Direct Connect at a different location, plus a backup",
-          "Increase the bandwidth of the existing Direct Connect connection"
+          "Two connections on one device at a single Direct Connect location",
+          "One connection, with a hosted VPN in the same colocation cage",
+          "One connection per Region, terminating at a single location",
+          "Separate connections on separate devices at two or more locations"
         ],
-        "correct_index": 2,
-        "correct_rationale": "For resilience, AWS recommends redundant Direct Connect connections at diverse locations, with a VPN backup for failover.",
+        "correct_index": 3,
+        "correct_rationale": "The maximum resiliency model uses separate connections terminating on separate devices in more than one location.",
         "distractor_rationales": [
-          "VPC peering connects VPCs, not the data center.",
-          "A VPN over the same link shares the single point of failure.",
-          "",
-          "More bandwidth does not add redundancy."
+          "One device and one location are single points of failure.",
+          "One location is still a single point of failure.",
+          "One location is still a single point of failure.",
+          ""
         ],
-        "distractor_summary": "Redundant Direct Connect plus a VPN backup.",
+        "distractor_summary": "Maximum DX resiliency: multiple locations and devices.",
         "docLinks": [
           {
-            "title": "What is AWS Direct Connect? - AWS Direct Connect",
-            "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+            "title": "AWS Direct Connect Resiliency Toolkit - AWS Direct Connect",
+            "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -569,36 +564,34 @@
         "domain_number": 1,
         "subdomain": "1.3 Design hybrid cloud integration patterns",
         "question_type": "scenario",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "services": [
-          "AWS DataSync",
-          "Amazon S3"
+          "Amazon MQ"
         ],
         "tags": [
-          "datasync",
-          "hybrid-migration",
-          "skill-1-3-2"
+          "legacy-integration",
+          "skill-1-3-3"
         ],
-        "question": "A company needs to move 50 TB of file data from an on-premises NFS server to Amazon S3 on a recurring schedule for analytics, with bandwidth throttling to protect business hours and no custom scripts. Which AWS service should they use?",
+        "question": "A legacy app uses Apache ActiveMQ with JMS. The company wants a managed broker in AWS without rewriting messaging code. What fits?",
         "options": [
-          "AWS DataSync, with a scheduled task and bandwidth throttling",
-          "AWS Storage Gateway volume gateway with snapshots",
-          "AWS Transfer Family with an SFTP client",
-          "Amazon S3 Transfer Acceleration from the NFS server"
+          "Amazon MQ for ActiveMQ, as a managed broker",
+          "Amazon SQS with a JMS wrapper written in-house",
+          "Amazon Kinesis Data Streams with shards",
+          "Amazon SNS with FIFO topics and filters"
         ],
         "correct_index": 0,
-        "correct_rationale": "AWS DataSync automates data transfer between on-premises storage and AWS with scheduling and bandwidth throttling.",
+        "correct_rationale": "Amazon MQ offers managed ActiveMQ and RabbitMQ brokers, so existing brokers can move without rewriting messaging code.",
         "distractor_rationales": [
           "",
-          "Volume gateway is for block storage to EBS, not S3 migration.",
-          "Transfer Family serves SFTP users, not scheduled migration.",
-          "Transfer Acceleration speeds uploads but is not a scheduled migration tool."
+          "That means rewriting and maintaining code.",
+          "Kinesis isn't a JMS broker.",
+          "SNS isn't a JMS broker."
         ],
-        "distractor_summary": "DataSync schedules and throttles the migration.",
+        "distractor_summary": "Managed ActiveMQ: Amazon MQ.",
         "docLinks": [
           {
-            "title": "What is AWS DataSync? - AWS DataSync",
-            "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+            "title": "What is Amazon MQ? - Amazon MQ",
+            "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -616,34 +609,32 @@
         "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon MQ"
+          "Amazon Route 53"
         ],
         "tags": [
-          "amazon-mq",
-          "jms",
-          "legacy-modernization",
-          "skill-1-3-3"
+          "split-horizon-dns",
+          "skill-1-3-4"
         ],
-        "question": "A company is modernizing a legacy Java application that uses the JMS API with an on-premises message broker. The team wants a managed message broker in AWS that keeps the existing JMS code with minimal changes. Which AWS service should they use?",
+        "question": "A company wants app.example.com to resolve to a public IP for internet users and to a private IP for clients inside its VPCs. How is this done in Route 53?",
         "options": [
-          "Amazon Kinesis Data Streams with a custom JMS client",
-          "Amazon SQS with a JMS wrapper library",
-          "Amazon SNS with HTTP subscriptions",
-          "Amazon MQ, a managed ActiveMQ broker for JMS"
+          "A geolocation record that detects which users are inside AWS",
+          "Public and private hosted zones with the same domain name",
+          "A weighted record that sends half the queries to each address",
+          "A single public zone with two A records for the same name"
         ],
-        "correct_index": 3,
-        "correct_rationale": "Amazon MQ is a managed message broker for ActiveMQ (and RabbitMQ) that supports JMS with minimal code changes.",
+        "correct_index": 1,
+        "correct_rationale": "Split-view (split-horizon) DNS uses public and private hosted zones with overlapping names; VPC clients get the private answer.",
         "distractor_rationales": [
-          "Kinesis is not a JMS broker and needs a custom client.",
-          "SQS is not a JMS broker and needs a wrapper.",
-          "SNS is pub-sub, not a JMS queue broker.",
-          ""
+          "Geolocation is by user location, not network.",
+          "",
+          "Weighted records split traffic randomly.",
+          "Two records in one zone go to everyone."
         ],
-        "distractor_summary": "Amazon MQ provides a managed JMS-compatible broker.",
+        "distractor_summary": "Different answers inside and out: split-view DNS.",
         "docLinks": [
           {
-            "title": "What is Amazon MQ? - Amazon MQ",
-            "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+            "title": "Considerations when working with a private hosted zone - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -664,30 +655,29 @@
           "Amazon Route 53"
         ],
         "tags": [
-          "split-horizon",
-          "private-hosted-zone",
+          "hybrid-dns",
           "skill-1-3-4"
         ],
-        "question": "A company serves a web app from AWS and wants the same domain name to resolve to a public IP for internet users and a private IP for VPC resources. Which Route 53 configuration should they use?",
+        "question": "EC2 instances in a VPC must resolve names in corp.internal, which only on-premises DNS servers know. What should the architect set up?",
         "options": [
-          "A single public hosted zone only, with weighted records",
-          "A public hosted zone and a private hosted zone for the same domain",
-          "A Route 53 Resolver inbound endpoint only",
-          "Two public hosted zones in different accounts"
+          "An inbound Resolver endpoint and a public hosted zone",
+          "A private hosted zone copied from on premises each night",
+          "An outbound Resolver endpoint and a forwarding rule",
+          "A DHCP option set that points to a public DNS service"
         ],
-        "correct_index": 1,
-        "correct_rationale": "Split-horizon DNS uses a public hosted zone for internet users and a private hosted zone for the same domain inside VPCs.",
+        "correct_index": 2,
+        "correct_rationale": "To send queries from VPCs to an on-premises network, create an outbound endpoint and forwarding rules for that domain.",
         "distractor_rationales": [
-          "A single public zone cannot return private answers inside the VPC.",
+          "Inbound endpoints handle queries coming into AWS.",
+          "Copies go stale and add work.",
           "",
-          "A Resolver endpoint forwards queries but does not define split answers.",
-          "Two public zones do not serve private answers inside the VPC."
+          "Public DNS doesn't know internal names."
         ],
-        "distractor_summary": "Split-horizon uses public and private hosted zones.",
+        "distractor_summary": "VPC to on-prem DNS: outbound endpoint + rule.",
         "docLinks": [
           {
-            "title": "Working with private hosted zones - Amazon Route 53",
-            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+            "title": "Forwarding outbound DNS queries to your network - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -702,37 +692,36 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.3 Design hybrid cloud integration patterns",
-        "question_type": "scenario",
-        "difficulty": "easy",
+        "question_type": "concept",
+        "difficulty": "medium",
         "services": [
-          "AWS Local Zones",
-          "Amazon EC2"
+          "AWS Site-to-Site VPN",
+          "AWS Global Accelerator"
         ],
         "tags": [
-          "local-zones",
-          "low-latency",
-          "skill-1-3-5"
+          "hybrid-connectivity",
+          "skill-1-3-1"
         ],
-        "question": "A media company runs its workload in a Region but has users in a city far from any Region who need single-digit-millisecond latency for a real-time editing tool that runs on EC2, without running a separate data center there. Which AWS option should they use?",
+        "question": "Branch offices far from the AWS Region see unstable VPN performance over the public internet. What does an accelerated Site-to-Site VPN change?",
         "options": [
-          "Amazon CloudFront with Lambda@Edge for the tool",
-          "A second Region closer to the city",
-          "AWS Outposts in the city office",
-          "An AWS Local Zone in that city, extending the Region"
+          "It replaces the VPN with a dedicated Direct Connect link",
+          "It removes IPsec encryption to cut the processing delay",
+          "It moves the VPC to the Region closest to each branch",
+          "It enters AWS at the nearest edge location via Global Accelerator"
         ],
         "correct_index": 3,
-        "correct_rationale": "AWS Local Zones place compute and storage in large metro areas close to users, extending the parent Region for low-latency EC2 workloads.",
+        "correct_rationale": "Accelerated VPN uses Global Accelerator to route traffic from the customer gateway to the nearest AWS edge location and across the AWS network.",
         "distractor_rationales": [
-          "CloudFront with Lambda@Edge serves content, not an EC2 app.",
-          "A second Region is not city-local and adds cost.",
-          "Outposts is for on-premises, not a city edge.",
+          "It's still a VPN, not Direct Connect.",
+          "IPsec stays in place.",
+          "The VPC doesn't move.",
           ""
         ],
-        "distractor_summary": "Local Zones extend the Region into the city for low latency.",
+        "distractor_summary": "Accelerated VPN: nearest edge, AWS network.",
         "docLinks": [
           {
-            "title": "What is AWS Local Zones? - AWS Local Zones",
-            "url": "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html"
+            "title": "Accelerated Site-to-Site VPN connections - AWS Site-to-Site VPN",
+            "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -750,34 +739,33 @@
         "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "AWS Transit Gateway",
           "Amazon VPC"
         ],
         "tags": [
-          "transit-gateway",
-          "vpc-peering",
-          "skill-1-4-1"
+          "ipv6",
+          "dual-stack",
+          "skill-1-4-4"
         ],
-        "question": "A company has 40 VPCs that must each reach a shared services VPC, and the network team wants to avoid managing a separate peering connection for every pair of VPCs as the number grows. Which AWS service should they use?",
+        "question": "During an IPv6 migration, workloads in IPv6-only subnets must still reach IPv4-only services. What makes this possible?",
         "options": [
-          "AWS Transit Gateway to attach all VPCs once",
-          "Full mesh VPC peering between every pair",
-          "AWS PrivateLink endpoint services for each VPC",
-          "A VPN over the public internet for each pair"
+          "NAT64 on a NAT gateway together with DNS64 on Route 53 Resolver",
+          "An egress-only internet gateway, which translates IPv6 to IPv4",
+          "A VPC peering connection between IPv4 and IPv6 VPCs",
+          "An Elastic IP address attached to each IPv6-only instance"
         ],
         "correct_index": 0,
-        "correct_rationale": "AWS Transit Gateway attaches each VPC once and routes between them centrally, avoiding full-mesh peering that does not scale.",
+        "correct_rationale": "NAT64 lets IPv6 resources talk to IPv4 resources, with DNS64 on Route 53 Resolver or another DNS64 server.",
         "distractor_rationales": [
           "",
-          "Full-mesh peering has N times N connections and no transitive routing.",
-          "PrivateLink exposes a service, it is not a mesh connectivity solution.",
-          "A VPN over the internet is not private or scalable."
+          "Egress-only gateways handle IPv6 outbound, not translation.",
+          "Peering doesn't translate protocols.",
+          "Elastic IPs are IPv4 and don't translate."
         ],
-        "distractor_summary": "Transit Gateway connects many VPCs without full-mesh peering.",
+        "distractor_summary": "IPv6-only to IPv4: NAT64 + DNS64.",
         "docLinks": [
           {
-            "title": "What is a transit gateway? - Amazon VPC",
-            "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+            "title": "DNS64 and NAT64 - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -793,35 +781,35 @@
         "domain_number": 1,
         "subdomain": "1.4 Design network architectures",
         "question_type": "concept",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "services": [
-          "Amazon VPC IPAM"
+          "AWS PrivateLink",
+          "Amazon VPC"
         ],
         "tags": [
-          "ipam",
-          "cidr-management",
-          "skill-1-4-2"
+          "multi-vpc",
+          "skill-1-4-1"
         ],
-        "question": "An organization with many VPCs across multiple accounts and Regions keeps running out of, and overlapping, CIDR blocks. They want a managed way to plan, assign, and monitor IP addresses centrally. Which AWS service should they use?",
+        "question": "Why might a team share one internal service through AWS PrivateLink instead of peering the consumer VPCs?",
         "options": [
-          "AWS Organizations with tag policies for CIDR labels",
-          "Amazon VPC IP Address Manager (IPAM) for centralized allocation",
-          "AWS Config rules to detect overlapping CIDRs",
-          "Route 53 Resolver for IP address lookups"
+          "PrivateLink joins whole VPCs so that every resource can talk",
+          "PrivateLink exposes only that service, without routing whole VPCs",
+          "PrivateLink sends traffic over the internet with TLS turned on",
+          "PrivateLink needs an internet gateway in each consumer VPC"
         ],
         "correct_index": 1,
-        "correct_rationale": "Amazon VPC IPAM lets you plan, allocate, and monitor CIDRs across accounts and Regions centrally, avoiding overlap and exhaustion.",
+        "correct_rationale": "PrivateLink connects consumers to a specific service as if it were in their VPC, with no internet gateway, NAT or route sharing of whole networks.",
         "distractor_rationales": [
-          "Tag policies label resources, they do not allocate CIDRs.",
+          "That describes peering, not PrivateLink.",
           "",
-          "Config detects overlap but does not allocate addresses.",
-          "Route 53 resolves DNS names, not IP allocation."
+          "Traffic stays on the AWS network.",
+          "No internet gateway is needed."
         ],
-        "distractor_summary": "IPAM centralizes CIDR planning and allocation.",
+        "distractor_summary": "One service, not whole VPCs: PrivateLink.",
         "docLinks": [
           {
-            "title": "Amazon VPC IPAM - Amazon VPC",
-            "url": "https://docs.aws.amazon.com/vpc/latest/ipam/welcome.html"
+            "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -836,37 +824,35 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.4 Design network architectures",
-        "question_type": "scenario",
-        "difficulty": "hard",
+        "question_type": "concept",
+        "difficulty": "medium",
         "services": [
-          "AWS Network Firewall",
-          "AWS Transit Gateway"
+          "AWS Network Firewall"
         ],
         "tags": [
-          "network-firewall",
-          "inspection",
+          "traffic-inspection",
           "skill-1-4-3"
         ],
-        "question": "A security team must inspect all east-west traffic between VPCs attached to a transit gateway and block known threat signatures at the network layer, with centralized rule management. Which AWS service should they use?",
+        "question": "A team creates an AWS Network Firewall, but traffic isn't being inspected. What step is usually missing?",
         "options": [
-          "AWS WAF attached to the transit gateway",
-          "Security groups and network ACLs only",
-          "AWS Network Firewall with Gateway Load Balancer integration",
-          "Amazon GuardDuty threat detection with Lambda remediation"
+          "Attaching the firewall policy to each EC2 security group",
+          "Enabling AWS WAF on every subnet that the VPC contains",
+          "Updating VPC route tables to send traffic to firewall endpoints",
+          "Turning on VPC Flow Logs so the firewall can read the traffic"
         ],
         "correct_index": 2,
-        "correct_rationale": "AWS Network Firewall provides stateful inspection and managed rule groups for VPC traffic and can be deployed at the edge with a Gateway Load Balancer for centralized inspection.",
+        "correct_rationale": "Network Firewall inspects traffic only after VPC route tables send it through the firewall endpoints.",
         "distractor_rationales": [
-          "WAF is layer 7 for web apps, not VPC transit traffic.",
-          "Security groups and NACLs do basic filtering without threat signatures.",
+          "Firewall policies aren't attached to security groups.",
+          "WAF isn't attached to subnets.",
           "",
-          "GuardDuty detects threats but does not block them inline."
+          "Flow logs record traffic; they don't route it."
         ],
-        "distractor_summary": "Network Firewall inspects and blocks VPC traffic inline.",
+        "distractor_summary": "Network Firewall needs route table changes.",
         "docLinks": [
           {
-            "title": "What is AWS Network Firewall? - AWS Network Firewall",
-            "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+            "title": "How AWS Network Firewall works - AWS Network Firewall",
+            "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/how-it-works.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -881,36 +867,35 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.4 Design network architectures",
-        "question_type": "concept",
+        "question_type": "scenario",
         "difficulty": "easy",
         "services": [
-          "Amazon VPC"
+          "Amazon Route 53"
         ],
         "tags": [
-          "ipv6",
-          "dual-stack",
-          "skill-1-4-4"
+          "routing-policies",
+          "skill-1-4-5"
         ],
-        "question": "A company needs to support IPv6 in a VPC because it is exhausting its private IPv4 space, while keeping all existing IPv4 connectivity working during the migration. Which AWS approach should they use?",
+        "question": "A multi-Region app must send all users in Europe to its EU Region, whatever latency they see. Which Route 53 policy does this?",
         "options": [
-          "Replace all IPv4 addresses with IPv6 only",
-          "Create a new IPv6-only VPC and migrate everything at once",
-          "Assign public IPv4 addresses to every resource",
-          "Enable IPv6 on the VPC for a dual-stack configuration"
+          "Latency routing",
+          "Weighted routing",
+          "Failover routing",
+          "Geolocation routing"
         ],
         "correct_index": 3,
-        "correct_rationale": "Enabling IPv6 on a VPC adds IPv6 alongside IPv4 in a dual-stack configuration, so existing IPv4 connectivity keeps working during migration.",
+        "correct_rationale": "Geolocation routing chooses resources based on where users are, such as sending all European queries to EU endpoints.",
         "distractor_rationales": [
-          "IPv6-only breaks existing IPv4 clients.",
-          "Migrating everything at once is risky and disruptive.",
-          "More IPv4 addresses do not solve exhaustion.",
+          "Latency routing picks the fastest Region.",
+          "Weighted routing splits by percentage.",
+          "Failover routing uses health checks.",
           ""
         ],
-        "distractor_summary": "Dual-stack adds IPv6 alongside IPv4 with no disruption.",
+        "distractor_summary": "Route by user location: geolocation.",
         "docLinks": [
           {
-            "title": "IP addressing for your VPCs and subnets - Amazon Virtual Private Cloud",
-            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html"
+            "title": "Geolocation routing - Amazon Route 53",
+            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -925,37 +910,35 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.4 Design network architectures",
-        "question_type": "scenario",
+        "question_type": "concept",
         "difficulty": "medium",
         "services": [
-          "Amazon Route 53",
           "AWS Global Accelerator"
         ],
         "tags": [
-          "routing-policies",
-          "latency-routing",
+          "traffic-shifting",
           "skill-1-4-5"
         ],
-        "question": "A global app runs in three Regions. Users must be routed to the Region that gives them the lowest latency, and if that Region is unhealthy, traffic must fail over to another. Which Route 53 routing policies should the solutions architect combine?",
+        "question": "An app behind Global Accelerator runs in two Regions. Before maintenance, the team wants to drain traffic from one Region gradually. Which feature fits?",
         "options": [
-          "Simple routing with one record per Region",
-          "Weighted routing with equal weights across Regions",
-          "Latency routing with health checks and failover",
-          "Geoproximity routing with bias values"
+          "Lower the endpoint group's traffic dial for that Region",
+          "Change the accelerator's static IP addresses to new ones",
+          "Delete the listener and create it again after maintenance",
+          "Set the Route 53 record's TTL to one second for that Region"
         ],
-        "correct_index": 2,
-        "correct_rationale": "Latency routing sends users to the lowest-latency Region, and failover routing with health checks sends traffic to a standby if the primary is unhealthy.",
+        "correct_index": 0,
+        "correct_rationale": "A traffic dial sets the percentage of traffic sent to a Region's endpoint group.",
         "distractor_rationales": [
-          "Simple routing has no health-based failover.",
-          "Weighted routing splits traffic without considering latency.",
           "",
-          "Geoproximity uses bias, not health-based failover."
+          "Static IPs stay the same; that's their purpose.",
+          "Deleting the listener drops all traffic.",
+          "DNS TTLs don't control Global Accelerator."
         ],
-        "distractor_summary": "Latency routing plus failover with health checks.",
+        "distractor_summary": "Drain a Region: traffic dial.",
         "docLinks": [
           {
-            "title": "Choosing a routing policy - Amazon Route 53",
-            "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+            "title": "Adjusting traffic flow with traffic dials - AWS Global Accelerator",
+            "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -970,39 +953,41 @@
         "domain": "1. Architecture Design and Implementation Built for the Cloud",
         "domain_number": 1,
         "subdomain": "1.5 Design data, storage, and database architectures",
-        "question_type": "scenario",
-        "difficulty": "hard",
+        "question_type": "concept",
+        "difficulty": "easy",
         "services": [
-          "Amazon S3",
-          "AWS Lake Formation",
-          "Apache Iceberg"
+          "Amazon Athena",
+          "Amazon S3"
         ],
         "tags": [
-          "data-lake",
-          "lake-formation",
+          "lakehouse",
           "iceberg",
           "skill-1-5-1"
         ],
-        "question": "A company wants to build a data lake on Amazon S3 with fine-grained access control over tables, ACID transactions on large datasets, and the ability to query the data with multiple engines. Which combination should the solutions architect use?",
+        "question": "Why would a data lake team store tables in Apache Iceberg format on S3?",
         "options": [
-          "S3 storage, Lake Formation governance, and Apache Iceberg tables",
-          "Amazon EBS volumes with a self-managed Hadoop cluster",
-          "Amazon RDS for the data lake with row-level security",
-          "Amazon DynamoDB with global tables for the lake"
+          "Iceberg turns S3 into block storage for EC2 database servers",
+          "Iceberg adds table features such as updates, deletes and time travel",
+          "Iceberg removes the need for a data catalog for the tables",
+          "Iceberg keeps the data only in memory for faster queries"
         ],
-        "correct_index": 0,
-        "correct_rationale": "S3 is the storage, Lake Formation provides fine-grained access control, and Apache Iceberg gives an ACID table format queryable by Athena, Redshift, and EMR.",
+        "correct_index": 1,
+        "correct_rationale": "Iceberg is an open table format; services such as Athena support reads, writes, deletes, time travel and table evolution on it.",
         "distractor_rationales": [
+          "S3 stays object storage.",
           "",
-          "EBS with Hadoop is not a managed data lake.",
-          "RDS is an OLTP database, not a data lake.",
-          "DynamoDB is a NoSQL database, not a data lake."
+          "Iceberg tables still use a catalog.",
+          "Data stays in S3."
         ],
-        "distractor_summary": "S3 plus Lake Formation plus Iceberg for an ACID lake.",
+        "distractor_summary": "Iceberg: table features on S3.",
         "docLinks": [
           {
-            "title": "What is AWS Lake Formation? - AWS Lake Formation",
-            "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+            "title": "Query Apache Iceberg tables - Amazon Athena",
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html"
+          },
+          {
+            "title": "Using Apache Iceberg on AWS - AWS Prescriptive Guidance",
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -1018,36 +1003,34 @@
         "domain_number": 1,
         "subdomain": "1.5 Design data, storage, and database architectures",
         "question_type": "scenario",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "services": [
-          "Amazon MSK"
+          "Amazon AppFlow"
         ],
         "tags": [
-          "msk",
-          "kafka",
-          "streaming",
+          "saas-ingestion",
           "skill-1-5-2"
         ],
-        "question": "A streaming app needs a managed Apache Kafka cluster so multiple consumers can read event streams with Kafka-compatible APIs, without the team patching or managing the Kafka brokers. Which AWS service should they use?",
+        "question": "Analysts need Salesforce records copied into S3 on a schedule, and the company wants no custom integration code. Which service fits?",
         "options": [
-          "Amazon Kinesis Data Streams with a Kafka client shim",
-          "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
-          "Amazon SQS FIFO with consumer groups",
-          "Amazon SNS with Kafka topic subscriptions"
+          "AWS DataSync with an agent placed on premises",
+          "Amazon Kinesis Data Streams with a custom producer",
+          "Amazon AppFlow with Salesforce as the flow's source",
+          "AWS Transfer Family with an SFTP server endpoint"
         ],
-        "correct_index": 1,
-        "correct_rationale": "Amazon MSK is a managed service for Apache Kafka that handles broker provisioning and management while exposing native Kafka APIs.",
+        "correct_index": 2,
+        "correct_rationale": "Amazon AppFlow moves data between SaaS applications such as Salesforce and AWS services such as S3 and Redshift.",
         "distractor_rationales": [
-          "Kinesis is not Kafka-native and needs a shim.",
+          "DataSync moves file and object storage.",
+          "That needs custom code.",
           "",
-          "SQS is not Kafka and has no Kafka APIs.",
-          "SNS is pub-sub, not a Kafka broker."
+          "Salesforce doesn't push files over SFTP here."
         ],
-        "distractor_summary": "Amazon MSK provides managed, Kafka-native brokers.",
+        "distractor_summary": "SaaS to S3 without code: AppFlow.",
         "docLinks": [
           {
-            "title": "Welcome to the Amazon MSK Developer Guide - Amazon Managed Streaming for Apache Kafka",
-            "url": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+            "title": "What is Amazon AppFlow? - Amazon AppFlow",
+            "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -1065,34 +1048,32 @@
         "question_type": "concept",
         "difficulty": "easy",
         "services": [
-          "Amazon Redshift"
+          "AWS Clean Rooms"
         ],
         "tags": [
-          "redshift",
-          "columnar",
-          "analytics",
-          "skill-1-5-3"
+          "data-sharing",
+          "skill-1-5-7"
         ],
-        "question": "A company runs complex aggregations and joins over petabytes of historical sales data for business reports. Which AWS database service is purpose-built for this analytical workload?",
+        "question": "Two companies want to find shared customers for a joint campaign, but neither may see the other's raw data. Which service fits?",
         "options": [
-          "Amazon DynamoDB for fast key lookups",
-          "Amazon RDS for PostgreSQL for transactional consistency",
-          "Amazon ElastiCache for in-memory queries",
-          "Amazon Redshift, a columnar data warehouse for analytics"
+          "AWS Data Exchange",
+          "Amazon S3 Access Points",
+          "AWS Lake Formation",
+          "AWS Clean Rooms"
         ],
         "correct_index": 3,
-        "correct_rationale": "Amazon Redshift is a petabyte-scale columnar data warehouse built for analytical queries and reporting.",
+        "correct_rationale": "Clean Rooms lets parties analyze combined datasets without revealing the underlying data to each other.",
         "distractor_rationales": [
-          "DynamoDB is for fast key-value lookups, not analytics.",
-          "RDS is for transactional (OLTP) workloads, not petabyte analytics.",
-          "ElastiCache is a cache, not an analytics database.",
+          "Data Exchange shares or sells datasets outright.",
+          "Access points expose the data itself.",
+          "Lake Formation grants access to the data.",
           ""
         ],
-        "distractor_summary": "Redshift is a columnar warehouse for analytics.",
+        "distractor_summary": "Joint analysis, no raw sharing: Clean Rooms.",
         "docLinks": [
           {
-            "title": "Introduction to Amazon Redshift - Amazon Redshift",
-            "url": "https://docs.aws.amazon.com/redshift/latest/dg/welcome.html"
+            "title": "What is AWS Clean Rooms? - AWS Clean Rooms",
+            "url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -1108,35 +1089,39 @@
         "domain_number": 1,
         "subdomain": "1.5 Design data, storage, and database architectures",
         "question_type": "concept",
-        "difficulty": "easy",
+        "difficulty": "medium",
         "services": [
-          "Amazon S3"
+          "Amazon DynamoDB",
+          "Amazon Aurora"
         ],
         "tags": [
-          "intelligent-tiering",
-          "storage-classes",
-          "skill-1-5-5"
+          "multi-region",
+          "skill-1-5-4"
         ],
-        "question": "A company stores log objects that are read frequently for 30 days, then rarely. They want to minimize storage cost without manually moving objects. Which S3 feature should they use?",
+        "question": "An app must accept writes in three Regions at the same time with fast local writes. Which comparison guides the choice?",
         "options": [
-          "S3 Intelligent-Tiering, which auto-moves objects by tier",
-          "S3 Standard for all objects, with a yearly delete",
-          "S3 Glacier Deep Archive for all log objects",
-          "S3 One Zone-IA for all objects from day one"
+          "DynamoDB global tables are multi-active; Aurora Global Database has one primary",
+          "Aurora Global Database is multi-active; DynamoDB global tables are read-only",
+          "Both accept local writes in every Region with no extra configuration",
+          "Neither can replicate between Regions without a custom pipeline"
         ],
         "correct_index": 0,
-        "correct_rationale": "S3 Intelligent-Tiering automatically moves objects between access tiers based on usage, optimizing cost without manual effort or retrieval fees.",
+        "correct_rationale": "Global tables are multi-active with local reads and writes in each Region. Aurora Global Database has a primary cluster and read-only secondaries (with optional write forwarding).",
         "distractor_rationales": [
           "",
-          "Standard is costlier for data that goes cold.",
-          "Glacier Deep Archive has long retrieval times for recent logs.",
-          "One Zone-IA has no high availability and is not access-pattern-aware."
+          "That reverses them.",
+          "Aurora secondaries are read-only.",
+          "Both replicate between Regions."
         ],
-        "distractor_summary": "Intelligent-Tiering auto-moves objects by access pattern.",
+        "distractor_summary": "Multi-Region writes: DynamoDB global tables.",
         "docLinks": [
           {
-            "title": "Understanding and managing Amazon S3 storage classes - Amazon Simple Storage Service",
-            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+            "title": "Global tables - multi-active, multi-Region replication - Amazon DynamoDB",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+          },
+          {
+            "title": "Using Amazon Aurora Global Database - Amazon Aurora",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
           }
         ],
         "examGuideVersion": "AWS Certified Solutions Architect - Professional (SAP-C03) exam guide, docs.aws.amazon.com (read 2026-12-06)",
@@ -2237,7 +2222,7 @@
           "Only the knowledge base retrieval results",
           "Both the user prompt and the model response"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "correct_rationale": "Amazon Bedrock Guardrails evaluate both user prompts and model responses, applying content filters, denied topics, and other policies to each side of the interaction.",
         "distractor_rationales": [
           "Guardrails are not limited to the prompt only.",
@@ -2595,7 +2580,7 @@
         "correct_index": 3,
         "correct_rationale": "VPC peering has no per-GB data processing fee, while Transit Gateway charges a data processing fee per GB processed, traded for centralized, scalable routing.",
         "distractor_rationales": [
-          "",
+          "VPC peering does not charge a per-GB data processing fee; that per-GB charge applies to Transit Gateway, not to peering.",
           "Transit Gateway does charge per GB, so it is not always cheaper.",
           "Neither charges a flat monthly fee.",
           ""
@@ -4470,5 +4455,6 @@
         "qtype": "single"
       }
     ]
-  }
+  },
+  "exams": []
 }

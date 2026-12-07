@@ -1,0 +1,410 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "builtin-key-and-rationale-fixes",
+ "packVersion": "2026.12.7",
+ "title": "Answer-key and rationale fixes (11 questions)",
+ "publishedAt": "2026-12-06",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "a4fa45eb56c07778ed10359a65ce6eede2b0dfbf4acfd0498900b24e38d9222c"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "aws-aib-126",
+    "source_id": "AIB-126",
+    "exam_code": "AIB-C01",
+    "domain": "3. AI Governance and Responsible AI Leadership",
+    "subdomain": "3.3 Regulatory and compliance considerations",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A multinational's legal team distinguishes \"data residency\" from \"data sovereignty\" when planning an AI deployment. Which statement is correct?",
+    "options": [
+     "They mean the same thing in the plans of a multinational company",
+     "Residency is about which country's laws apply; sovereignty is about where data is stored in practice.",
+     "Residency is about where data is stored; sovereignty is about which country's laws govern it",
+     "Neither concept applies to AI workloads of a multinational company"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Residency is about physical location, for example choosing an AWS Region.",
+    "distractor_summary": "Sovereignty is about legal jurisdiction over the data. Both shape where and how AI workloads can run. Saying residency is about law and sovereignty about location reverses the definitions, and both concepts apply fully to AI.",
+    "section": 51,
+    "difficulty_source": "provided",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Responsible ai (aws.amazon.com)",
+      "url": "https://aws.amazon.com/ai/responsible-ai/"
+     },
+     {
+      "title": "Responsible ai (aws.amazon.com)",
+      "url": "https://aws.amazon.com/ai/responsible-ai/"
+     }
+    ]
+   },
+   {
+    "id": "aws-aib-134",
+    "source_id": "AIB-134",
+    "exam_code": "AIB-C01",
+    "domain": "3. AI Governance and Responsible AI Leadership",
+    "subdomain": "3.4 AI risk management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "An airline's website chatbot invents a bereavement-fare refund policy. A tribunal later rules that the airline must honor what its chatbot told the customer. Which combination of controls best reduces this risk?",
+    "options": [
+     "A higher temperature, for a more natural conversation with the customers",
+     "Grounding answers in approved policy documents, with citations and human escalation",
+     "Removing the chatbot's access to all of the company documents it uses",
+     "Telling customers that the answers of the chatbot are probably right"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Hallucinations create legal and financial liability.",
+    "distractor_summary": "Layered controls address both the cause and the impact: grounding, citations, guardrails such as contextual grounding checks, and human escalation. Higher temperature increases fabrication, removing document access makes it worse, and a vague disclaimer won't shield the company from liability.",
+    "section": 51,
+    "difficulty_source": "provided",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Responsible ai (aws.amazon.com)",
+      "url": "https://aws.amazon.com/ai/responsible-ai/"
+     },
+     {
+      "title": "Responsible ai (aws.amazon.com)",
+      "url": "https://aws.amazon.com/ai/responsible-ai/"
+     }
+    ]
+   },
+   {
+    "id": "aws-aib-176",
+    "source_id": "AIB-176",
+    "exam_code": "AIB-C01",
+    "domain": "4. Business Readiness, Leadership, and AI Transformation",
+    "subdomain": "4.3 Change management and workforce readiness",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A bank's customer-service agents will keep their roles but need to learn to work with an AI assistant. Some data-entry roles will largely disappear, and those employees will be trained for new roles as AI quality reviewers. Which terms describe these two workforce actions?",
+    "options": [
+     "Reskilling for the agents; upskilling for the data-entry staff",
+     "Upskilling for the agents; reskilling for the data-entry staff",
+     "Offboarding for both groups",
+     "Outsourcing for both groups"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Upskilling builds new skills for an existing role, such as agents working with AI.",
+    "distractor_summary": "Reskilling prepares people for a different role, such as data-entry staff moving to AI quality review. Assigning reskilling to the agents and upskilling to the data-entry staff reverses the terms, and offboarding and outsourcing aren't what's described.",
+    "section": 53,
+    "difficulty_source": "provided",
+    "reviewStatus": "needs-review",
+    "origin": "reserve"
+   },
+   {
+    "id": "aws-dva-c03-300",
+    "exam": "AWS Certified Developer - Associate (DVA-C03)",
+    "exam_code": "DVA-C03",
+    "domain": "4. Troubleshooting and Optimization",
+    "domain_number": 4,
+    "subdomain": "4.3 Optimize applications by using AWS services and features",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Amazon CloudWatch",
+     "AWS Lambda"
+    ],
+    "tags": [
+     "lambda-insights",
+     "skill-4-3-5"
+    ],
+    "question": "A developer needs CPU, memory, disk and network data for each Lambda function to find a bottleneck. Which feature provides it?",
+    "options": [
+     "CloudWatch Lambda Insights",
+     "AWS X-Ray service map",
+     "AWS Trusted Advisor checks",
+     "AWS CloudTrail Lake queries"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Lambda Insights collects system-level metrics such as CPU time, memory, disk and network for Lambda functions.",
+    "distractor_rationales": [
+     "X-Ray shows request paths, not system metrics.",
+     "Trusted Advisor checks account settings.",
+     "",
+     "CloudTrail records API calls."
+    ],
+    "distractor_summary": "System metrics per function: Lambda Insights.",
+    "docLinks": [
+     {
+      "title": "Amazon CloudWatch Lambda Insights - Amazon CloudWatch",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html"
+     }
+    ],
+    "examGuideVersion": "AWS Certified Developer - Associate (DVA-C03) exam guide, docs.aws.amazon.com (read 2026-12-03)",
+    "origin": "generated-practice",
+    "reviewStatus": "draft",
+    "qtype": "single"
+   },
+   {
+    "id": "azure-az305-028",
+    "source_id": "AZ-028",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Key Vault",
+     "App Service",
+     "Managed HSM"
+    ],
+    "tags": [
+     "networking",
+     "security"
+    ],
+    "question": "A payment processor needs to store cryptographic keys in a single-tenant, FIPS 140 Level 3–validated HSM service managed by Azure, with full control over its security domain. Keys must be accessible only from private networks and protected against accidental or malicious permanent deletion. What should the architect recommend?",
+    "options": [
+     "Use a Key Vault Standard tier vault and allow public network access to it from any network.",
+     "Store the keys as secrets inside the App Service application settings for the payment app.",
+     "Use Managed HSM with private endpoints, soft delete and purge protection.",
+     "Use storage account encryption with Microsoft-managed keys for all of the payment data at rest."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Managed HSM provides single-tenant, FIPS 140 Level 3–validated HSMs with customer control of the security domain, and private endpoints plus soft delete and purge protection secure access and prevent permanent deletion.",
+    "distractor_summary": "Standard Key Vault uses software protection, app settings aren't a key store, and Microsoft-managed keys don't provide customer control.",
+    "section": 17,
+    "difficulty_source": "inferred",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "About Azure Key Vault",
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview"
+     },
+     {
+      "title": "App Service overview",
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/overview"
+     }
+    ]
+   },
+   {
+    "id": "azure-az305-030",
+    "source_id": "AZ-030",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Management groups"
+    ],
+    "tags": [
+     "governance",
+     "devops",
+     "risk-compliance"
+    ],
+    "question": "A European company requires all resources to be deployed only in West Europe and North Europe across all subscriptions. One resource group in a specific subscription must be allowed to deploy to East US for six months for a pilot. What should the architect recommend?",
+    "options": [
+     "Assign the policy to each subscription separately and skip the pilot subscription entirely.",
+     "Assign Allowed locations at the top management group with a time-limited pilot exemption.",
+     "Use RBAC deny assignments to block the other regions for all of the subscriptions in the company.",
+     "Grant the pilot team the Owner role so that they can bypass the policy when they deploy."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Assigning at the management group covers all current and future subscriptions, and a time-bound exemption scoped to the resource group permits the pilot.",
+    "distractor_summary": "Excluding a whole subscription is broader than needed, Owner doesn't bypass Deny policies, and custom deny assignments aren't a supported way to restrict regions.",
+    "section": 18,
+    "difficulty_source": "inferred",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Azure management groups documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/"
+     }
+    ]
+   },
+   {
+    "id": "azure-az305-034",
+    "source_id": "AZ-034",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "security",
+     "databases",
+     "risk-compliance",
+     "cryptography"
+    ],
+    "question": "A policy requires encryption with customer-managed keys for all SQL databases. One legacy application can't support CMEK until a vendor upgrade in four months, and the security team has approved a documented compensating control. The team wants the exception visible and time-limited. What should the architect recommend?",
+    "options": [
+     "Remove the policy assignment until the legacy application has been upgraded to support the keys.",
+     "Disable policy evaluation for the whole subscription that hosts the legacy database and its app.",
+     "Change the policy effect to Disabled so that it no longer applies to anyone at all.",
+     "Create a policy exemption scoped to the legacy database with a Waiver category, a justification and an expiry date."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Policy exemptions provide scoped, documented, time-bound exceptions while keeping the policy active elsewhere.",
+    "distractor_summary": "Removing or disabling the policy affects all resources, and evaluation can't be selectively disabled for a subscription in a controlled way.",
+    "section": 18,
+    "difficulty_source": "inferred",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Framework (learn.microsoft.com)",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/"
+     },
+     {
+      "title": "Govern (learn.microsoft.com)",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/"
+     }
+    ]
+   },
+   {
+    "id": "gcp-ace-076",
+    "source_id": "ACE-076",
+    "exam_code": "ACE",
+    "domain": "3. Deploying and Implementing a Cloud Solution",
+    "subdomain": "3.1 Deploying Compute Engine resources",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "high-availability",
+     "risk-compliance"
+    ],
+    "question": "An engineer must create a VM named `api-01` in `us-central1-a` using an `e2-standard-4` machine type and the latest Debian 12 image. Security policy requires that the VM have no external IP address. Which command should the engineer run?",
+    "options": [
+     "`gcloud compute instances create api-01 --zone=us-central1-a --machine-type=e2-standard-4 --image=debian-12 --no-address`",
+     "`gcloud compute instances create api-01 --zone=us-central1-a --machine-type=e2-standard-4 --image-family=debian-12 --image-project=debian-cloud --no-address`",
+     "`gcloud compute instances create api-01 --region=us-central1 --machine-type=e2-standard-4 --image-family=debian-12 --image-project=debian-cloud --no-address` overall.",
+     "`gcloud compute instances create api-01 --zone=us-central1-a --image-family=debian-12 --image-project=debian-cloud --network-tier=STANDARD --no-address` overall."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Using `--image-family` with `--image-project` selects the latest image in the family, and `--no-address` prevents an external IP.",
+    "distractor_summary": "The `--image=debian-12` form names an image that doesn't exist (a family needs `--image-family` with `--image-project`), `--region` isn't valid because VMs are zonal, and the last command omits `--machine-type`, so the VM would not be e2-standard-4.",
+    "section": 7,
+    "difficulty_source": "inferred",
+    "origin": "reserve",
+    "reviewStatus": "needs-review"
+   },
+   {
+    "id": "gcp-cdl-122",
+    "source_id": "CDL-122",
+    "exam_code": "CDL",
+    "domain": "6. Scaling with Google Cloud Operations",
+    "subdomain": "6.1 Recognize how Google Cloud supports controlling cloud costs",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Committed use discounts",
+     "Spot VMs"
+    ],
+    "tags": [
+     "cost-optimization"
+    ],
+    "question": "A company has three workloads: a steady production application that runs all year, a nightly data-processing job that can be interrupted and restarted, and several test VMs that run for most of each month but whose future is uncertain. Which pricing approach best matches each workload?",
+    "options": [
+     "Committed use for the steady app, Spot for the interruptible job, on-demand for the tests.",
+     "Spot VMs for all three of the workloads, to get the lowest price.",
+     "Committed use discounts for all three of the workloads, for the same term.",
+     "On-demand for the steady app, committed use for the nightly job, Spot for tests in the project."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Commitments fit predictable long-term use, Spot VMs fit fault-tolerant work that can be interrupted, and sustained use discounts reward eligible VMs that run for much of the month without any commitment.",
+    "distractor_summary": "Spot for everything risks interrupting production, committing to uncertain test VMs can waste money, and putting on-demand on the steady app and commitments on the interruptible job reverses the fits.",
+    "section": 39,
+    "difficulty_source": "provided",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Committed use discounts (CUDs) for Compute Engine",
+      "url": "https://docs.cloud.google.com/compute/docs/instances/committed-use-discounts-overview"
+     }
+    ]
+   },
+   {
+    "id": "gcp-cdl-123",
+    "source_id": "CDL-123",
+    "exam_code": "CDL",
+    "domain": "6. Scaling with Google Cloud Operations",
+    "subdomain": "6.1 Recognize how Google Cloud supports controlling cloud costs",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Billing"
+    ],
+    "tags": [
+     "cost-optimization",
+     "observability"
+    ],
+    "question": "A finance team set a Cloud Billing budget of $10,000 for a development project with an alert at 100%. Spending reached $14,000 anyway, because a script created far more virtual machines than intended. The team assumed the budget would stop the spending. What should they understand?",
+    "options": [
+     "Budgets automatically shut down all of the resources at 100% in the project as a result across the setup.",
+     "Budgets only alert and don't cap spending; quotas limit how many resources a project can use.",
+     "Quotas send the cost alerts, while budgets limit the number of VMs as a result across the setup.",
+     "Neither budgets nor quotas can help to control the cloud usage in that case for the team at that point."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Budgets track spending and notify people (and can trigger automation), but on their own they don't stop resources, while quotas put a hard ceiling on resource consumption.",
+    "distractor_summary": "Budgets don't shut resources down automatically, saying quotas send alerts while budgets limit VMs reverses the roles, and both tools do help control usage.",
+    "section": 39,
+    "difficulty_source": "provided",
+    "origin": "reserve",
+    "reviewStatus": "needs-review",
+    "docLinks": [
+     {
+      "title": "Manage spend cap budgets",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps"
+     },
+     {
+      "title": "Create, edit, or delete budgets and budget alerts",
+      "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets"
+     }
+    ]
+   },
+   {
+    "id": "gcp-pcne-089",
+    "source_id": "PCNE-089",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "networking",
+     "risk-compliance"
+    ],
+    "question": "A PCI workload's VMs must not send traffic to the internet, but they must reach internal services in `10.0.0.0/8` and Google APIs via `private.googleapis.com`. The engineer wants a firewall-based control. Which set of egress rules meets the requirement?",
+    "options": [
+     "Deny egress `0.0.0.0/0` at 65000; allow egress to `10.0.0.0/8` and `199.36.153.8/30` at 1000.",
+     "Allow egress to `10.0.0.0/8` at 65000; deny egress `0.0.0.0/0` at 1000 for the workload overall.",
+     "Deny egress `0.0.0.0/0` at 1000; allow egress to `10.0.0.0/8` and `199.36.153.8/30` at 65000 overall.",
+     "Rely on the implied egress deny rule and add allow rules for `10.0.0.0/8` only."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Lower priority numbers are evaluated first, so the specific allow rules at priority 1000 permit internal and API traffic before the broad deny at 65000 blocks everything else.",
+    "distractor_summary": "The choices that give the deny rule a lower priority number than the allows evaluate the deny first and block required traffic, and the implied egress rule is allow, not deny.",
+    "section": 1,
+    "difficulty_source": "inferred",
+    "origin": "reserve",
+    "reviewStatus": "needs-review"
+   }
+  ],
+  "lessons": [],
+  "labs": [],
+  "examProfiles": []
+ }
+}

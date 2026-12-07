@@ -1,0 +1,2632 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "azure-az305-practice-2",
+ "packVersion": "2026.12.8",
+ "title": "Microsoft Azure Solutions Architect Expert (AZ-305) practice pack 2",
+ "publishedAt": "2026-12-06",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "dceed6f634e763c2d79e0ba328c6875ea3c9ce48164ecbfb3d5150843c61a947"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "azure-az305-201",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Log Analytics",
+     "Azure Monitor"
+    ],
+    "tags": [],
+    "question": "A team wants to run Kusto (KQL) queries across the logs from its virtual machines and PaaS services in one place. Which resource should the architect set up?",
+    "options": [
+     "An Azure Storage account that holds the raw log files in blob containers.",
+     "An Azure Event Hubs namespace that keeps the logs for one day only.",
+     "A Log Analytics workspace that receives the logs through diagnostic settings and agents.",
+     "An Azure Service Bus topic that routes the logs to a subscription."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A Log Analytics workspace stores Azure Monitor Logs and is queried with KQL. Diagnostic settings and the Azure Monitor Agent send data to it.",
+    "distractor_summary": "Storage accounts and Event Hubs only hold or stream the data, and Service Bus is a messaging service, so none of them offers KQL queries.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-202",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Monitor"
+    ],
+    "tags": [],
+    "question": "An operations team must be notified when the average CPU of a virtual machine stays above 90 percent for five minutes. What should the architect configure?",
+    "options": [
+     "An Azure Policy assignment that audits the size of the virtual machine.",
+     "A resource lock on the virtual machine with the ReadOnly lock type.",
+     "A Cost Management budget that sends a message when spending rises.",
+     "An Azure Monitor metric alert rule that triggers an action group."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Metric alert rules evaluate platform metrics such as CPU over a time window and call an action group to notify people or run automation.",
+    "distractor_summary": "Policy audits configuration, locks block changes, and budgets track cost, so none of them watches CPU usage.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-203",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Application Insights"
+    ],
+    "tags": [],
+    "question": "A company needs request tracing, dependency maps and failure analysis for a customer-facing web application. Which service fits best?",
+    "options": [
+     "Azure Network Watcher, with packet capture on the web servers.",
+     "Application Insights, using a workspace-based resource.",
+     "Microsoft Defender for Cloud, with the regulatory compliance view.",
+     "Azure Advisor, with its cost recommendations for the web app."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Application Insights is the application performance monitoring feature of Azure Monitor. It provides distributed tracing, an application map and failure analysis.",
+    "distractor_summary": "Network Watcher diagnoses network paths, Defender for Cloud covers security posture, and Advisor gives general recommendations rather than request traces.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-204",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Monitor",
+     "Log Analytics"
+    ],
+    "tags": [],
+    "question": "A company has 40 subscriptions and wants every subscription's activity log in one central Log Analytics workspace. What is the most manageable approach?",
+    "options": [
+     "Create a subscription-level diagnostic setting for each subscription, with Azure Policy to deploy it.",
+     "Export each activity log by hand to a CSV file every week and upload it.",
+     "Create a separate workspace in every subscription and query each one on its own.",
+     "Enable the activity log for resource groups only and skip the subscriptions."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The activity log is a subscription-level log that a diagnostic setting can send to a workspace. A DeployIfNotExists policy applies the setting to all subscriptions.",
+    "distractor_summary": "Manual exports do not scale, separate workspaces defeat central querying, and resource groups do not have their own activity log setting.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-205",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Monitor",
+     "Storage"
+    ],
+    "tags": [],
+    "question": "Compliance requires that resource logs be kept for seven years at the lowest cost. The logs are almost never queried. What should the architect do?",
+    "options": [
+     "Keep all the logs in the interactive retention tier of a workspace for seven years.",
+     "Send the logs to Event Hubs and set its retention to seven years.",
+     "Route the logs with a diagnostic setting to a storage account and use lifecycle rules to move them to Archive.",
+     "Store the logs in Application Insights and raise its daily cap."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Storage accounts are the cheapest long-term destination for logs, and a lifecycle policy can move old blobs to the Archive access tier.",
+    "distractor_summary": "Long interactive retention is expensive, Event Hubs is built for short-term streaming, and Application Insights is not an archive.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-206",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Monitor",
+     "Event Hubs"
+    ],
+    "tags": [],
+    "question": "A security team uses a third-party SIEM outside Azure and needs a near real-time feed of Azure resource logs. Which destination should the diagnostic setting use?",
+    "options": [
+     "A Log Analytics workspace that the SIEM team queries through the portal.",
+     "A storage account that the SIEM team copies from once each month.",
+     "An Azure Service Bus queue that holds one message for each log.",
+     "An Azure Event Hubs namespace that the SIEM connector reads from."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Diagnostic settings can stream to Event Hubs, which is the standard way to feed external SIEM and analytics tools.",
+    "distractor_summary": "A workspace is for KQL inside Azure, the storage option is not near real-time, and diagnostic settings cannot target a Service Bus queue.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-207",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Watcher"
+    ],
+    "tags": [],
+    "question": "A team needs to monitor latency and reachability between an on-premises site and Azure virtual machines over time. Which feature should they use?",
+    "options": [
+     "Azure Policy compliance scans on the virtual network.",
+     "A storage account diagnostic setting on the VPN gateway.",
+     "The Azure Advisor performance score for the subscription.",
+     "Connection Monitor in Azure Network Watcher."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Connection Monitor tests connectivity, latency and packet loss between sources and destinations, including on-premises endpoints, and records the results.",
+    "distractor_summary": "Policy checks configuration, storage diagnostics store logs, and the Advisor score is a general rating rather than a connectivity test.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-208",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Monitor Agent",
+     "VM insights"
+    ],
+    "tags": [],
+    "question": "A company is onboarding new Windows and Linux VMs to collect performance data and a dependency map. Which agent should the architect choose?",
+    "options": [
+     "The legacy Log Analytics agent, installed on each VM by hand.",
+     "Azure Monitor Agent, configured with data collection rules.",
+     "The Azure Diagnostics extension, with a storage account target.",
+     "A custom script that copies the performance counters to a file share."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Azure Monitor Agent replaces the older agents, uses data collection rules, and supports VM insights, including the dependency map.",
+    "distractor_summary": "The Log Analytics agent has been retired, the diagnostics extension is also being replaced, and a script gives no managed collection.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-209",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Monitor"
+    ],
+    "tags": [],
+    "question": "Alerts flood the operations team during a planned maintenance window. The team wants them silenced for that period without editing each alert rule. What should the architect use?",
+    "options": [
+     "A resource lock on every alert rule for the length of the window.",
+     "A deletion of the action groups before the window starts.",
+     "Alert processing rules that suppress notifications during the window.",
+     "A Cost Management budget set to zero for the window."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Alert processing rules can suppress or change actions for a scope and a schedule, with no change to the alert rules themselves.",
+    "distractor_summary": "Locks do not stop alerts firing, deleting action groups loses the setup, and budgets are unrelated to alerting on resources.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-210",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Workbooks"
+    ],
+    "tags": [],
+    "question": "Stakeholders want an interactive report that combines KQL charts, metrics and text, and can be shared in the portal. Which feature should the architect pick?",
+    "options": [
+     "Azure Policy initiatives with compliance charts.",
+     "Azure Resource Graph with a saved query only.",
+     "Azure Advisor with its recommendation digest.",
+     "Azure Monitor Workbooks."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Workbooks provide flexible, shareable reports that combine logs, metrics and text in one canvas.",
+    "distractor_summary": "Policy initiatives show compliance, a saved Resource Graph query has no report canvas, and Advisor lists recommendations.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-211",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Log Analytics"
+    ],
+    "tags": [],
+    "question": "A company runs workspaces in three subscriptions. A central team needs one query that correlates sign-in logs from one workspace with VM logs from another, without copying data. What should the team use?",
+    "options": [
+     "An export of all tables to one storage account, queried with SQL.",
+     "A new workspace that receives a nightly copy of both data sets.",
+     "Separate dashboards that show each workspace next to the other.",
+     "A cross-workspace query that uses the workspace() function, with access to each workspace."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "KQL supports cross-workspace queries with workspace(), so data stays where it is while the query joins it, provided the user can read each workspace.",
+    "distractor_summary": "Copying data adds cost and delay, and side-by-side dashboards cannot correlate records in a single query.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-212",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Microsoft Entra ID",
+     "PIM"
+    ],
+    "tags": [],
+    "question": "Administrators should hold privileged roles only when needed, with approval and a time limit. Which feature should the architect enable?",
+    "options": [
+     "Microsoft Entra Privileged Identity Management with eligible role assignments.",
+     "Permanent Owner assignments for each administrator on the subscription.",
+     "A shared admin account with a long password stored in a vault.",
+     "A guest user that every administrator signs in with."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "PIM provides just-in-time activation for roles, with approval, time limits and audit history, which reduces standing privilege.",
+    "distractor_summary": "Permanent roles and shared accounts keep privilege active all the time and weaken accountability.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-213",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Managed identities",
+     "Key Vault"
+    ],
+    "tags": [],
+    "question": "An application on a virtual machine must read secrets from Azure Key Vault without any stored credentials. What should the architect use?",
+    "options": [
+     "A system-assigned managed identity with a Key Vault access role.",
+     "A service principal secret stored in the application's config file.",
+     "A storage account key kept in an environment variable.",
+     "A shared user account whose password is rotated once a year."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Managed identities give Azure resources an identity in Microsoft Entra ID, and the app gets tokens without handling any secret.",
+    "distractor_summary": "Each of the other choices stores or shares a secret, which is what the requirement rules out.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-214",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Managed identities"
+    ],
+    "tags": [],
+    "question": "Twenty virtual machines in different resource groups must share the same permissions to one storage account. Which identity design is simplest to maintain?",
+    "options": [
+     "A system-assigned identity on each machine, with 20 role assignments.",
+     "A single service principal secret copied to every machine.",
+     "A local administrator account on each machine.",
+     "One user-assigned managed identity attached to all twenty machines."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A user-assigned managed identity is a standalone resource that several machines can share, so permissions are granted once.",
+    "distractor_summary": "System-assigned identities need a role assignment per machine, and copied secrets or local accounts add risk and effort.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-215",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Microsoft Entra ID",
+     "B2B"
+    ],
+    "tags": [],
+    "question": "A company wants partner employees to open an internal app with their own corporate sign-ins, with no new passwords for the company to manage. What should the architect use?",
+    "options": [
+     "New member accounts in the company's tenant for every partner employee.",
+     "Microsoft Entra B2B collaboration, which invites partners as guest users.",
+     "A shared guest account that all partner staff use together.",
+     "A public page with no sign-in and an IP address allow list."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "B2B collaboration lets partners authenticate with their own identity provider while the company controls access to its resources.",
+    "distractor_summary": "Creating member accounts means managing credentials, a shared account removes accountability, and an IP list is not identity-based.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-216",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Microsoft Entra External ID"
+    ],
+    "tags": [],
+    "question": "An online retailer wants shoppers to create accounts and sign in with email or social identities, in a customer-facing app. Which service should the architect choose?",
+    "options": [
+     "Microsoft Entra External ID for customers.",
+     "Microsoft Entra Domain Services in the retailer's virtual network.",
+     "Microsoft Entra Connect with password hash sync from on-premises.",
+     "Azure Bastion with the Standard tier for shoppers."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Entra External ID provides customer identity and access management, including sign-up flows and social providers.",
+    "distractor_summary": "Domain Services and Connect serve workforce and directory needs, and Bastion is for secure VM administration.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-217",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Conditional Access",
+     "Entra ID Protection"
+    ],
+    "tags": [],
+    "question": "A company wants MFA only when a sign-in is assessed as medium or high risk, so that low-risk sign-ins are not interrupted. What should the architect configure?",
+    "options": [
+     "A policy that requires MFA at every sign-in for all users, always.",
+     "Security defaults, with no further configuration, for the tenant.",
+     "A network location rule that trusts all sign-ins from the internet.",
+     "A Conditional Access policy that uses sign-in risk from Microsoft Entra ID Protection."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Risk-based Conditional Access evaluates sign-in risk in real time and can require MFA only at the chosen risk levels. It needs Entra ID P2 licensing.",
+    "distractor_summary": "Always-on MFA and security defaults are not risk-based, and trusting the internet removes protection.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-218",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Entra ID Governance"
+    ],
+    "tags": [],
+    "question": "Auditors require that guest users' access to company groups be confirmed by their sponsors every quarter, and removed automatically when not confirmed. What should the architect use?",
+    "options": [
+     "A resource lock on the groups that guests belong to.",
+     "A tag on each guest account that records the review date.",
+     "Microsoft Entra access reviews, with auto-apply of the results.",
+     "An Azure Policy that audits the guest user count monthly."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Access reviews schedule recurring attestation of access and can remove access automatically when it is not approved.",
+    "distractor_summary": "Locks and tags do not change access, and Policy audits do not remove guests.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-219",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.2 Design authentication and authorization solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure RBAC"
+    ],
+    "tags": [],
+    "question": "A help-desk team must be able to restart virtual machines but not create, delete or resize them. What is the best approach?",
+    "options": [
+     "The Owner role on the subscription for the help-desk group.",
+     "The Contributor role on the subscription for the help-desk group.",
+     "The Reader role plus a shared password for the virtual machines.",
+     "A custom Azure role that allows only the restart action, assigned at the resource group."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A custom role can list exactly the permitted operations, so the team gets the minimum needed, scoped to the group.",
+    "distractor_summary": "Owner and Contributor allow far more than restarts, and Reader cannot restart machines.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-220",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Policy"
+    ],
+    "tags": [],
+    "question": "A company wants every new resource group to carry a CostCenter tag, and wants deployments without it to be blocked. What should the architect use?",
+    "options": [
+     "A resource lock of the CanNotDelete type on each resource group.",
+     "An Azure Policy with the Deny effect that requires the tag.",
+     "An Azure Monitor alert that fires when a group has no tag.",
+     "A Cost Management budget scoped to the subscription."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Azure Policy can evaluate requests at deployment time, and the Deny effect blocks resources that do not meet the rule.",
+    "distractor_summary": "Locks, alerts and budgets do not block non-compliant deployments.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-221",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Policy"
+    ],
+    "tags": [],
+    "question": "Resources keep being created without diagnostic settings. The company wants them added automatically to existing and new resources. Which policy effect fits?",
+    "options": [
+     "Audit, which only reports resources without the setting.",
+     "DeployIfNotExists, with a remediation task for existing resources.",
+     "Deny, which blocks resources that lack the setting.",
+     "Disabled, which switches the policy off in the scope."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "DeployIfNotExists deploys the missing configuration, and remediation tasks apply it to resources that already exist.",
+    "distractor_summary": "Audit only reports, Deny blocks without fixing, and Disabled does nothing.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-222",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Resource locks"
+    ],
+    "tags": [],
+    "question": "A production resource group holds critical resources. The company wants to prevent accidental deletion while still allowing changes. Which lock type fits?",
+    "options": [
+     "A CanNotDelete lock on the resource group.",
+     "A ReadOnly lock on the resource group.",
+     "A Deny assignment created by hand in the group.",
+     "A tag named Protected on each resource."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A CanNotDelete lock lets authorized users read and modify resources but not delete them.",
+    "distractor_summary": "ReadOnly blocks changes as well, deny assignments are not created by hand, and tags do not enforce anything.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-223",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cost Management"
+    ],
+    "tags": [],
+    "question": "Finance wants an email when a project's spending reaches 80 percent of its monthly limit, and an automated action at 100 percent. What should the architect set up?",
+    "options": [
+     "A Cost Management budget with alert thresholds and action groups.",
+     "An Azure Policy that denies resources above a price threshold.",
+     "A resource lock with a monthly expiry on the subscription.",
+     "A Log Analytics query that is run by hand each week."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Budgets track actual or forecast spend against a limit and can notify people or trigger automation through action groups at set thresholds.",
+    "distractor_summary": "Policy cannot see running cost, locks do not expire monthly, and manual queries do not alert.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-224",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Management groups"
+    ],
+    "tags": [],
+    "question": "A company has 50 subscriptions and needs the same policies and role assignments across all of them, including those added later. What should the architect use?",
+    "options": [
+     "Individual assignments in each subscription, repeated by hand.",
+     "A management group hierarchy, with policies and roles assigned at the top group.",
+     "A resource group in each subscription with the same name.",
+     "A shared storage account that holds a list of the rules."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Assignments at a management group are inherited by all child subscriptions, including future ones.",
+    "distractor_summary": "Per-subscription assignments are error-prone, and names or lists enforce nothing.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-225",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Defender for Cloud"
+    ],
+    "tags": [],
+    "question": "An auditor asks for a view of how Azure resources measure against PCI DSS requirements. Which feature gives this?",
+    "options": [
+     "Azure Advisor cost recommendations for the subscription.",
+     "The Azure Service Health history for the region.",
+     "The regulatory compliance dashboard in Microsoft Defender for Cloud.",
+     "An Azure Monitor workbook that lists the VM sizes."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Defender for Cloud maps assessments to standards such as PCI DSS and shows compliance status per control.",
+    "distractor_summary": "Advisor cost advice, Service Health history and VM size lists are not mapped to compliance controls.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-226",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Advisor"
+    ],
+    "tags": [],
+    "question": "A cloud team wants recommendations on idle resources, rightsizing and reliability across its subscriptions. Which service should it use?",
+    "options": [
+     "Azure Bastion.",
+     "Azure Lighthouse.",
+     "Azure Arc.",
+     "Azure Advisor."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Advisor analyzes configuration and usage and gives recommendations across cost, security, reliability, operational excellence and performance.",
+    "distractor_summary": "Bastion gives secure VM access, Lighthouse delegates management, and Arc extends management to other environments.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-227",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.3 Design governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Policy",
+     "Initiatives"
+    ],
+    "tags": [],
+    "question": "A company must apply 25 related policy definitions as one package, track a single compliance figure, and assign it once. What should the architect use?",
+    "options": [
+     "25 separate assignments, each tracked on its own.",
+     "A custom role that bundles the 25 rules.",
+     "A management lock that applies the 25 rules.",
+     "A policy initiative that groups the definitions."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An initiative groups policy definitions so they can be assigned together and reported as one compliance result.",
+    "distractor_summary": "Separate assignments are harder to manage, and roles and locks do not hold policy rules.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-228",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure SQL Managed Instance"
+    ],
+    "tags": [],
+    "question": "A company is moving a SQL Server app that uses SQL Agent jobs and cross-database queries, and wants a managed service with minimal code change. Which target fits best?",
+    "options": [
+     "Azure SQL Managed Instance.",
+     "Azure SQL Database as a single database.",
+     "Azure Cosmos DB for NoSQL.",
+     "Azure Database for MySQL flexible server."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Managed Instance offers near-full SQL Server compatibility, including SQL Agent and cross-database queries, as a managed service.",
+    "distractor_summary": "A single database lacks instance-level features, and Cosmos DB and MySQL are different engines that need rework.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-229",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure SQL Database"
+    ],
+    "tags": [],
+    "question": "A development database is used a few hours a day and idle most of the time. The company wants it to pause when idle and bill compute per second when active. What should the architect choose?",
+    "options": [
+     "Azure SQL Database in the provisioned tier with reserved capacity.",
+     "Azure SQL Database in the serverless compute tier with auto-pause.",
+     "SQL Server on a virtual machine that runs all day.",
+     "Azure SQL Managed Instance with the Business Critical tier."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The serverless tier scales compute with load, bills per second, and can pause when the database is idle.",
+    "distractor_summary": "Provisioned, VM-based and Managed Instance options bill for compute while idle.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-230",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure SQL Database"
+    ],
+    "tags": [],
+    "question": "A reporting workload slows the transactional queries on a Business Critical database. The reports can read slightly delayed data. What is the simplest fix?",
+    "options": [
+     "Double the vCores on the primary and leave the connections as they are.",
+     "Copy the database to a storage account every hour for the reports.",
+     "Move the reporting tables into a separate resource group.",
+     "Send the reporting connections to the readable secondary replica using read scale-out."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Business Critical databases include a readable secondary replica, and read scale-out lets read-only workloads use it at no extra cost.",
+    "distractor_summary": "Scaling the primary costs more and leaves the contention, and copies or resource groups do not offload reads.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-231",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Database for PostgreSQL"
+    ],
+    "tags": [],
+    "question": "A team has an open-source PostgreSQL application and wants a managed service with zone-redundant high availability. Which service fits?",
+    "options": [
+     "Azure SQL Managed Instance.",
+     "Azure Table storage.",
+     "Azure Cache for Redis.",
+     "Azure Database for PostgreSQL flexible server."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Flexible server is the managed PostgreSQL offering and supports zone-redundant high availability.",
+    "distractor_summary": "Managed Instance is SQL Server, and Table storage and Redis are not PostgreSQL.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-232",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure SQL Database Hyperscale"
+    ],
+    "tags": [],
+    "question": "A single database is expected to grow to 80 TB and needs fast backups and quick scale-out of read replicas. Which tier should the architect choose?",
+    "options": [
+     "The General Purpose tier with the maximum storage size.",
+     "The Hyperscale service tier of Azure SQL Database.",
+     "The Basic tier with an elastic pool.",
+     "The DTU Standard tier with geo-redundant backup."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Hyperscale supports very large databases, uses snapshot-based backups and allows named and HA replicas for read scale-out.",
+    "distractor_summary": "General Purpose, Basic and Standard tiers have much lower size limits and slower backup and restore at that scale.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-233",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Elastic pools"
+    ],
+    "tags": [],
+    "question": "A SaaS vendor runs 2,000 small customer databases whose busy times differ. The vendor wants to share compute and control cost. What should the architect use?",
+    "options": [
+     "One serverless database for each customer, with no pooling.",
+     "A virtual machine for each customer with SQL Server.",
+     "An Azure SQL Database elastic pool.",
+     "A Cosmos DB account for each customer, with its own throughput."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Elastic pools share a set of resources among many databases whose usage peaks at different times, which lowers the total cost.",
+    "distractor_summary": "Separate databases, VMs or accounts each reserve their own resources and cost more at this scale.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-234",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.1 Relational data",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Always Encrypted"
+    ],
+    "tags": [],
+    "question": "A bank must ensure that database administrators cannot read card numbers in a SQL database, even with full admin rights. What should the architect enable?",
+    "options": [
+     "Transparent data encryption with a service-managed key.",
+     "Always Encrypted, with keys kept in Azure Key Vault outside the database engine.",
+     "Dynamic data masking on the card number column.",
+     "A firewall rule that limits access to the administrators' IP addresses."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Always Encrypted encrypts data on the client side so the database engine never sees plaintext or the keys.",
+    "distractor_summary": "TDE protects files at rest, masking only hides values in results, and firewall rules do not restrict what administrators can read.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-235",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Blob Storage"
+    ],
+    "tags": [],
+    "question": "A company stores backup files that are read once a year. It wants the lowest storage cost and can accept hours of retrieval time. Which access tier fits?",
+    "options": [
+     "The Hot access tier of Azure Blob Storage.",
+     "Premium block blob storage in a zonal account.",
+     "The Archive access tier of Azure Blob Storage.",
+     "Azure Files with the transaction optimized tier."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Archive has the lowest storage price, with retrieval that can take hours, which suits rarely accessed data.",
+    "distractor_summary": "Hot and Premium have higher storage prices, and Azure Files is a file share service rather than a cold archive.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-236",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Cosmos DB"
+    ],
+    "tags": [],
+    "question": "A global game needs single-digit-millisecond reads and writes in four regions, with each region accepting writes. What should the architect choose?",
+    "options": [
+     "Azure SQL Database with active geo-replication.",
+     "Azure Blob Storage with RA-GRS replication.",
+     "Azure Database for MySQL with read replicas.",
+     "Azure Cosmos DB with multi-region writes enabled."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cosmos DB supports multi-region writes with low latency and turnkey global distribution.",
+    "distractor_summary": "The other services allow writes in only one region at a time.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-237",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Cosmos DB"
+    ],
+    "tags": [],
+    "question": "A shopping app needs users to always read their own writes within a session while keeping good performance. Which Cosmos DB consistency level fits?",
+    "options": [
+     "Session consistency.",
+     "Eventual consistency.",
+     "Strong consistency across all regions.",
+     "Consistent prefix with no session token."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Session consistency guarantees read-your-writes and monotonic reads within a session, at lower cost than strong consistency.",
+    "distractor_summary": "Eventual gives no read-your-writes guarantee, and strong adds latency and limits multi-region writes.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-238",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Data Lake Storage Gen2"
+    ],
+    "tags": [],
+    "question": "A data team wants a store for big data analytics with folder-level access control and fast directory operations. Which option fits?",
+    "options": [
+     "A storage account with the flat namespace and no extra setting.",
+     "A storage account with the hierarchical namespace enabled (Data Lake Storage Gen2).",
+     "An Azure Files share with the premium tier.",
+     "A Cosmos DB container with analytical store off."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The hierarchical namespace adds real directories and POSIX-style access control lists, which suit analytics engines.",
+    "distractor_summary": "A flat namespace simulates folders, and Files and Cosmos DB are not built for lake-style analytics.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-239",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Files"
+    ],
+    "tags": [],
+    "question": "A company lifts and shifts an app that uses an SMB file share, and wants users to access it with their Active Directory identities. What should the architect use?",
+    "options": [
+     "Blob Storage containers with public read access.",
+     "Azure Files with identity-based authentication over SMB.",
+     "A Service Bus queue that holds the files.",
+     "A managed disk attached to one virtual machine."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Azure Files offers SMB shares, and identity-based authentication lets users sign in with their directory identities and NTFS permissions.",
+    "distractor_summary": "Public blobs lack identity control, Service Bus is not a file store, and a managed disk is not a shared SMB share.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-240",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Blob lifecycle management"
+    ],
+    "tags": [],
+    "question": "Blobs should move to Cool after 30 days and be deleted after 365 days, automatically. What should the architect configure?",
+    "options": [
+     "A resource lock with a timer on the container.",
+     "A scheduled script that runs from a laptop.",
+     "A lifecycle management policy on the storage account.",
+     "A Cost Management budget on the container."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Lifecycle management rules transition blobs between tiers and delete them based on age.",
+    "distractor_summary": "Locks, laptop scripts and budgets do not manage blob age automatically.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-241",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.2 Semi-structured and unstructured data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Immutable storage"
+    ],
+    "tags": [],
+    "question": "A regulator requires that records be stored in a write-once, read-many form for six years. Which feature should the architect enable?",
+    "options": [
+     "Blob soft delete with a 14-day window.",
+     "Immutable blob storage with a time-based retention policy.",
+     "A Hot access tier with versioning enabled.",
+     "A SAS token that expires after six years."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Time-based retention policies make blobs WORM, so they cannot be changed or deleted until the period ends.",
+    "distractor_summary": "Soft delete and versioning can be overridden, and an expiring token does not make data immutable.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-242",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Data Factory"
+    ],
+    "tags": [],
+    "question": "A company needs to copy and transform data from on-premises and cloud sources on a schedule, using a code-free designer. Which service fits?",
+    "options": [
+     "Azure Service Bus.",
+     "Azure Front Door.",
+     "Azure Bastion.",
+     "Azure Data Factory."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Data Factory provides managed data integration with pipelines, connectors and a visual designer.",
+    "distractor_summary": "Service Bus moves messages, Front Door routes web traffic, and Bastion gives VM access.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-243",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Stream Analytics"
+    ],
+    "tags": [],
+    "question": "A company wants to run SQL-like queries over a live stream of sensor events and write results to a dashboard within seconds. What should the architect use?",
+    "options": [
+     "Azure Data Box.",
+     "Azure Site Recovery.",
+     "Azure Migrate.",
+     "Azure Stream Analytics."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Stream Analytics processes streaming data with SQL-like queries and outputs results in near real time.",
+    "distractor_summary": "Data Box, Site Recovery and Migrate are for transfer, disaster recovery and migration.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-244",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Event Hubs"
+    ],
+    "tags": [],
+    "question": "Millions of telemetry events per second from devices must be ingested and read by several consumers. Which service fits best?",
+    "options": [
+     "Azure Queue Storage.",
+     "Azure Event Hubs.",
+     "Azure Notification Hubs.",
+     "Azure Relay."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Event Hubs is a big data streaming platform built for very high-throughput ingestion with consumer groups.",
+    "distractor_summary": "Queue Storage and Relay do not match this throughput and fan-out, and Notification Hubs sends push messages.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-245",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Databricks"
+    ],
+    "tags": [],
+    "question": "A data science team needs Apache Spark clusters with collaborative notebooks for large-scale machine learning. Which service should the architect pick?",
+    "options": [
+     "Azure Databricks.",
+     "Azure SQL Managed Instance.",
+     "Azure Logic Apps.",
+     "Azure API Management."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Azure Databricks is a managed Apache Spark platform with notebooks and ML tooling.",
+    "distractor_summary": "Managed Instance, Logic Apps and API Management are not Spark platforms.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-246",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Synapse Analytics"
+    ],
+    "tags": [],
+    "question": "A company needs a petabyte-scale data warehouse with massively parallel SQL queries over structured data. Which choice fits?",
+    "options": [
+     "A dedicated SQL pool in Azure Synapse Analytics.",
+     "Azure Table storage with partition keys.",
+     "A single Azure SQL Database in the Basic tier.",
+     "Azure Cache for Redis with persistence."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A dedicated SQL pool is a massively parallel processing warehouse for large structured data sets.",
+    "distractor_summary": "Table storage, a Basic database and Redis are not designed for large-scale analytical queries.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-247",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Service Bus"
+    ],
+    "tags": [],
+    "question": "Two applications need reliable messaging with ordered delivery, dead-letter handling and transactions. Which service fits?",
+    "options": [
+     "Azure Event Grid system topics.",
+     "Azure Queue Storage with no sessions.",
+     "Azure Service Bus queues or topics.",
+     "Azure Notification Hubs namespaces."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Service Bus provides enterprise messaging with sessions for ordering, dead-letter queues and transactions.",
+    "distractor_summary": "Event Grid is for event routing, Queue Storage lacks ordering and transactions, and Notification Hubs sends pushes.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-248",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Event Grid"
+    ],
+    "tags": [],
+    "question": "A function should run each time a blob is created in a storage account, with no polling. Which service routes this event?",
+    "options": [
+     "Azure Load Balancer.",
+     "Azure ExpressRoute.",
+     "Azure Event Grid.",
+     "Azure DDoS Protection."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Event Grid delivers events such as blob creation to handlers like Azure Functions in a push model.",
+    "distractor_summary": "The other services handle traffic distribution, private connectivity and attack protection.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-249",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Microsoft Purview"
+    ],
+    "tags": [],
+    "question": "A company needs a catalog that scans its data sources, classifies sensitive data and shows data lineage. Which service should it use?",
+    "options": [
+     "Azure Monitor.",
+     "Azure Traffic Manager.",
+     "Microsoft Purview.",
+     "Azure Policy."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Purview provides data governance, with scanning, classification, a catalog and lineage across sources.",
+    "distractor_summary": "Monitor, Traffic Manager and Policy do not scan or catalog data.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-250",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "2. Design Data Storage Solutions",
+    "domain_number": 2,
+    "subdomain": "2.3 Data integration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Data Factory"
+    ],
+    "tags": [],
+    "question": "A Data Factory pipeline must copy data from a SQL Server inside a company's private network, which has no inbound internet access. What should the architect add?",
+    "options": [
+     "An Azure integration runtime in a public region.",
+     "A self-hosted integration runtime installed inside the private network.",
+     "A public IP address on the SQL Server host.",
+     "A Traffic Manager profile that points at the server."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A self-hosted integration runtime connects outbound to Data Factory and reaches private data stores, so no inbound ports are needed.",
+    "distractor_summary": "An Azure runtime cannot reach private sources, and exposing the server publicly or via DNS routing adds risk without solving connectivity.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-251",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.1 Backup and recovery",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Backup"
+    ],
+    "tags": [],
+    "question": "A company needs scheduled, policy-based backups of its Azure virtual machines with restore points kept for 30 days. Which service fits?",
+    "options": [
+     "Azure Site Recovery with a recovery plan only.",
+     "A blob lifecycle policy on the VM's storage account.",
+     "Azure Backup, with a Recovery Services vault and a backup policy.",
+     "Azure Monitor with a metric alert on the disk."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Azure Backup uses vaults and policies to take and retain VM backups on a schedule.",
+    "distractor_summary": "Site Recovery replicates for failover, and lifecycle rules and alerts do not create VM backups.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-252",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.1 Backup and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Backup",
+     "Resource Guard"
+    ],
+    "tags": [],
+    "question": "A company fears that ransomware or a rogue administrator could delete its backups. What should the architect enable on the vault?",
+    "options": [
+     "Soft delete, an immutable vault and multi-user authorization with a Resource Guard.",
+     "Locally redundant storage and a longer retention period.",
+     "A tag on the vault that says do not delete.",
+     "A budget alert on the vault's monthly cost."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Soft delete, immutability and multi-user authorization together stop backups from being removed or shortened by one compromised account.",
+    "distractor_summary": "More retention or redundancy does not block deletion, and tags and budgets enforce nothing.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-253",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.1 Backup and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Backup"
+    ],
+    "tags": [],
+    "question": "Block blob data in a storage account must be recoverable to an earlier point in time after accidental overwrite, without keeping a separate copy. What should the architect choose?",
+    "options": [
+     "Operational backup for blobs, which uses point-in-time restore.",
+     "A manual copy of all blobs to a second account each night.",
+     "A Hot access tier setting on the container.",
+     "A shared access signature with a long expiry."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Operational backup for blobs provides point-in-time restore using the blob change feed and versioning, with no extra data copy.",
+    "distractor_summary": "Manual copies are laborious, and access tiers or SAS tokens do not restore earlier versions.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-254",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.1 Backup and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure SQL Database"
+    ],
+    "tags": [],
+    "question": "Regulations require weekly full backups of an Azure SQL database to be kept for seven years. Which feature should the architect configure?",
+    "options": [
+     "The default point-in-time restore retention, set to maximum.",
+     "A read replica kept in another region.",
+     "Long-term retention (LTR) policies on the database.",
+     "Transparent data encryption with a customer key."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "LTR keeps full backups for up to ten years, while point-in-time restore covers only up to 35 days.",
+    "distractor_summary": "Default retention is limited to 35 days, and replicas and TDE do not retain old backups.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-255",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.1 Backup and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Backup"
+    ],
+    "tags": [],
+    "question": "If a region is lost, backups must be restorable in the paired region. What should the architect configure on the Recovery Services vault?",
+    "options": [
+     "Locally redundant storage with a longer retention period.",
+     "Geo-redundant storage with Cross Region Restore enabled.",
+     "Zone-redundant storage with soft delete disabled.",
+     "A second vault in the same region with the same policy."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "GRS vaults replicate backups to the paired region, and Cross Region Restore lets you restore there on demand.",
+    "distractor_summary": "LRS, ZRS and a second same-region vault do not place backup data in another region.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-256",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.2 Disaster recovery",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Site Recovery"
+    ],
+    "tags": [],
+    "question": "A company wants to replicate Azure VMs to another region and fail over during an outage. Which service fits?",
+    "options": [
+     "Azure Site Recovery.",
+     "Azure Policy.",
+     "Azure Advisor.",
+     "Azure Bastion."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Site Recovery replicates VMs to a secondary region and orchestrates failover and failback.",
+    "distractor_summary": "Policy, Advisor and Bastion do not replicate workloads.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-257",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.2 Disaster recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure SQL Database",
+     "Failover groups"
+    ],
+    "tags": [],
+    "question": "An app needs automatic failover of its Azure SQL databases to another region, with no connection string change after failover. What should the architect use?",
+    "options": [
+     "An auto-failover group with the read-write listener endpoint.",
+     "Manual geo-restore from a long-term backup.",
+     "A copy of the database made once a day.",
+     "A virtual network peering between the two regions."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Failover groups replicate databases and provide listener endpoints that always point to the current primary.",
+    "distractor_summary": "Geo-restore and daily copies are slower and manual, and peering does not replicate data.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-258",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.2 Disaster recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Site Recovery"
+    ],
+    "tags": [],
+    "question": "A team wants to test its disaster recovery plan without affecting production or the replication. What should it run?",
+    "options": [
+     "A full failover, followed by a failback the same day.",
+     "A delete of the replicated items, then a new setup.",
+     "A test failover into an isolated virtual network.",
+     "A change of the replication policy to hourly snapshots."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A test failover creates VMs from a recovery point in an isolated network and leaves production and replication untouched.",
+    "distractor_summary": "A real failover disrupts production, and the other actions break or change replication.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-259",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.2 Disaster recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Storage redundancy"
+    ],
+    "tags": [],
+    "question": "A storage account must stay readable if the primary region is unavailable, and the data should also survive the loss of a datacenter in the primary region. Which redundancy fits?",
+    "options": [
+     "Locally redundant storage (LRS).",
+     "Zone-redundant storage (ZRS) only.",
+     "Geo-redundant storage (GRS) with no read access.",
+     "Read-access geo-zone-redundant storage (RA-GZRS)."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "RA-GZRS keeps three zone copies in the primary region, replicates to a secondary region and allows reads from it.",
+    "distractor_summary": "LRS and ZRS do not cover a regional outage, and plain GRS does not allow reads from the secondary.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-260",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.2 Disaster recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Site Recovery"
+    ],
+    "tags": [],
+    "question": "A three-tier application must fail over with the database first, then the app tier, then the web tier. What should the architect create?",
+    "options": [
+     "Three separate failovers run by hand without any order.",
+     "A single backup policy for the three tiers.",
+     "A load balancer rule that favors the database.",
+     "A recovery plan that groups the VMs and orders them."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Recovery plans sequence failover of groups of machines and can include scripts and manual steps.",
+    "distractor_summary": "Manual failovers are error-prone, and backup policies and load balancer rules do not order recovery.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-261",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Availability zones"
+    ],
+    "tags": [],
+    "question": "A company wants its VMs to survive the loss of one datacenter in a region. What should it use?",
+    "options": [
+     "A single VM with a premium disk in one zone.",
+     "Availability zones, with VMs spread across at least two zones.",
+     "A tag that marks the VMs as critical.",
+     "A larger VM size in the same datacenter."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Zones are physically separate datacenters in a region, so spreading VMs across them protects against one datacenter failing.",
+    "distractor_summary": "A single VM, a tag or a larger size do not add redundancy.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-262",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Availability sets"
+    ],
+    "tags": [],
+    "question": "A workload runs in a region that does not support availability zones. The VMs must survive planned maintenance and rack failures. What should the architect use?",
+    "options": [
+     "A single VM with accelerated networking turned on.",
+     "An availability set with fault domains and update domains.",
+     "A proximity placement group that holds all the VMs.",
+     "A resource lock on each VM in the group."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Availability sets spread VMs across fault and update domains so one hardware failure or update does not take them all.",
+    "distractor_summary": "Accelerated networking, proximity groups and locks do not provide redundancy.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-263",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Front Door"
+    ],
+    "tags": [],
+    "question": "A global web app needs HTTP load balancing across two regions, automatic failover, caching and a web application firewall. Which service fits?",
+    "options": [
+     "Azure Load Balancer Standard.",
+     "Azure Front Door with WAF.",
+     "Azure Traffic Manager with TCP probes.",
+     "Azure Virtual WAN."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Front Door provides global layer 7 load balancing, caching, health-based failover and WAF.",
+    "distractor_summary": "Load Balancer is regional layer 4, Traffic Manager is DNS only and has no caching or WAF, and Virtual WAN is for network transit.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-264",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Traffic Manager"
+    ],
+    "tags": [],
+    "question": "A global app uses a non-HTTP protocol and needs DNS-based routing to the nearest healthy region. Which service fits?",
+    "options": [
+     "Azure Application Gateway.",
+     "Azure Front Door Standard.",
+     "Azure Firewall Premium.",
+     "Azure Traffic Manager with performance routing."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Traffic Manager routes DNS answers by method, such as performance, and works with any protocol since it operates at the DNS layer.",
+    "distractor_summary": "Application Gateway and Front Door are for HTTP, and Azure Firewall filters traffic rather than routing users.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-265",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Load Balancer"
+    ],
+    "tags": [],
+    "question": "A TCP service in one region must keep running if a zone fails and needs layer 4 balancing. What should the architect deploy?",
+    "options": [
+     "A Basic Load Balancer with a single zone.",
+     "An Application Gateway with one instance.",
+     "A Traffic Manager profile with one endpoint.",
+     "A Standard Load Balancer with a zone-redundant frontend."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A zone-redundant Standard Load Balancer survives the loss of a zone and balances layer 4 traffic.",
+    "distractor_summary": "Basic is not zone-redundant, and a single instance or endpoint is a single point of failure.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-266",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "SLA"
+    ],
+    "tags": [],
+    "question": "An app uses two services in series. One has a 99.95 percent SLA and the other has 99.95 percent. What is the approximate composite SLA?",
+    "options": [
+     "About 99.95 percent.",
+     "About 99.90 percent.",
+     "About 99.99 percent.",
+     "About 100 percent."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "For services in series the SLAs multiply: 0.9995 x 0.9995 is about 0.9990, which is 99.90 percent.",
+    "distractor_summary": "The composite is lower than either service, so the higher values are wrong.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-267",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Application Gateway"
+    ],
+    "tags": [],
+    "question": "A regional web app needs layer 7 routing, TLS termination and automatic zone redundancy. Which resource fits?",
+    "options": [
+     "Basic Load Balancer in one zone.",
+     "Azure Bastion in one zone.",
+     "VPN Gateway in the Basic tier.",
+     "Application Gateway v2, deployed across availability zones."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Application Gateway v2 supports autoscaling and zone redundancy with layer 7 features such as TLS termination.",
+    "distractor_summary": "Load Balancer is layer 4, and Bastion and a Basic VPN Gateway serve other purposes.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-268",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "3. Design Business Continuity Solutions",
+    "domain_number": 3,
+    "subdomain": "3.3 High availability",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Storage"
+    ],
+    "tags": [],
+    "question": "A storage account holds data for an app in one region. The company needs the data to stay available if one zone fails, at a lower cost than geo-replication. Which redundancy option fits?",
+    "options": [
+     "Locally redundant storage (LRS).",
+     "Archive access tier on the account.",
+     "A shared access signature with a long expiry.",
+     "Zone-redundant storage (ZRS)."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "ZRS copies data synchronously across three availability zones in the region, so it survives a zone failure.",
+    "distractor_summary": "LRS keeps all copies in one datacenter, and access tiers and SAS tokens do not affect redundancy.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-269",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Container Apps"
+    ],
+    "tags": [],
+    "question": "A team wants to run containerized microservices with automatic scaling to zero and no Kubernetes management. Which service fits?",
+    "options": [
+     "Azure Kubernetes Service with a self-managed control plane.",
+     "A virtual machine scale set running Docker by hand.",
+     "Azure Container Apps.",
+     "Azure Batch with a dedicated pool."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Container Apps is a serverless container platform with built-in scaling, including scale to zero, and no cluster to manage.",
+    "distractor_summary": "AKS and VMs require cluster or host management, and Batch is for job scheduling.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-270",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "AKS"
+    ],
+    "tags": [],
+    "question": "A platform team needs full control of Kubernetes configuration, custom operators and node pools with GPUs. Which service should it choose?",
+    "options": [
+     "Azure App Service on a Basic plan.",
+     "Azure Kubernetes Service.",
+     "Azure Functions on the Consumption plan.",
+     "Azure Container Instances for each pod."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "AKS provides managed Kubernetes with control over node pools, operators and workloads, including GPU nodes.",
+    "distractor_summary": "App Service, Functions and Container Instances do not expose Kubernetes configuration.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-271",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Functions"
+    ],
+    "tags": [],
+    "question": "A small piece of code should run when a message arrives, scale automatically and cost nothing when idle. What should the architect use?",
+    "options": [
+     "Azure Functions on a consumption-based plan.",
+     "A dedicated virtual machine with a scheduled task.",
+     "An AKS cluster with three always-on nodes.",
+     "A Dedicated Host with reserved capacity."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Functions run event-driven code and scale with demand, and consumption-based plans charge only for executions.",
+    "distractor_summary": "VMs, AKS nodes and Dedicated Hosts cost money while idle.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-272",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Batch"
+    ],
+    "tags": [],
+    "question": "A research team runs thousands of independent compute jobs and wants a managed service that schedules them across a pool of VMs. Which service fits?",
+    "options": [
+     "Azure Batch.",
+     "Azure Logic Apps.",
+     "Azure API Management.",
+     "Azure Event Grid."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Batch creates and manages pools of compute nodes and schedules large parallel jobs.",
+    "distractor_summary": "Logic Apps, API Management and Event Grid do not schedule compute jobs.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-273",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Spot VMs"
+    ],
+    "tags": [],
+    "question": "A rendering job can be interrupted and restarted. The company wants the lowest compute price. Which option fits?",
+    "options": [
+     "Azure Spot virtual machines.",
+     "Reserved instances with a three-year term.",
+     "Dedicated Hosts with auto-replace.",
+     "Pay-as-you-go VMs in the Premium series."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Spot VMs use spare capacity at deep discounts and can be evicted, so they suit interruptible jobs.",
+    "distractor_summary": "Reservations, hosts and standard pay-as-you-go VMs cost more and are not meant for interruptible work.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-274",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Virtual Machines"
+    ],
+    "tags": [],
+    "question": "A legacy app depends on a specific OS version and a Windows service, and cannot be changed. Which compute choice fits?",
+    "options": [
+     "Azure Functions on the Flex Consumption plan.",
+     "Azure Container Apps with a new base image.",
+     "Azure virtual machines, with the same OS version.",
+     "Azure App Service with the built-in runtime."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "IaaS VMs give full control of the OS and installed services, so unchanged apps can run as they are.",
+    "distractor_summary": "The other choices need code or packaging changes.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-275",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure App Service"
+    ],
+    "tags": [],
+    "question": "A team wants a managed web app platform with deployment slots for staging and swap. Which service and tier fit?",
+    "options": [
+     "Azure App Service in the Free tier.",
+     "Azure App Service in the Standard tier or higher.",
+     "Azure Batch with a low-priority pool.",
+     "Azure Container Instances in one region."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Deployment slots are available from the Standard tier, allowing staging and zero-downtime swaps.",
+    "distractor_summary": "The Free tier has no slots, and Batch and Container Instances are not web app platforms with slots.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-276",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.1 Design compute solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Virtual Machine Scale Sets"
+    ],
+    "tags": [],
+    "question": "A web tier on VMs must add instances when CPU exceeds 70 percent and remove them when load falls. What should the architect use?",
+    "options": [
+     "A single large VM with a resource lock.",
+     "A fixed set of five VMs behind a load balancer.",
+     "A virtual machine scale set with autoscale rules.",
+     "A VM with a daily restart schedule."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Scale sets manage a group of identical VMs, and autoscale rules adjust the instance count by metric.",
+    "distractor_summary": "A single VM, a fixed set or restarts do not scale with load.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-277",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Service Bus",
+     "Storage Queue"
+    ],
+    "tags": [],
+    "question": "A web front end should hand work to a back-end processor so that traffic spikes do not overwhelm it. What pattern should the architect apply?",
+    "options": [
+     "Direct synchronous calls with no buffer.",
+     "A larger database for the back end only.",
+     "Queue-based load leveling, with a queue between the two parts.",
+     "A static route that bypasses the processor."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A queue buffers requests so the processor handles them at its own pace and spikes are smoothed.",
+    "distractor_summary": "Direct calls pass spikes on, and the other choices do not decouple the parts.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-278",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Cache for Redis"
+    ],
+    "tags": [],
+    "question": "A read-heavy app repeats the same database queries and the database is slow under load. What is the most direct improvement?",
+    "options": [
+     "Add a second identical database for writes only.",
+     "Add Azure Cache for Redis and use the cache-aside pattern.",
+     "Increase the log retention of the database.",
+     "Move the app to a different resource group."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cache-aside keeps hot data in memory, so repeated reads skip the database.",
+    "distractor_summary": "A second write database does not reduce reads, and retention or resource groups have no effect on query load.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-279",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "API Management"
+    ],
+    "tags": [],
+    "question": "A company exposes internal APIs to partners and needs throttling, versioning, key-based access and a developer portal. Which service fits?",
+    "options": [
+     "Azure API Management.",
+     "Azure Traffic Manager.",
+     "Azure Bastion.",
+     "Azure Site Recovery."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "API Management provides a gateway with policies for rate limits, versions and subscriptions, plus a developer portal.",
+    "distractor_summary": "Traffic Manager routes DNS, Bastion gives VM access, and Site Recovery handles disaster recovery.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-280",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Key Vault"
+    ],
+    "tags": [],
+    "question": "An app needs database connection strings, and the security team wants them out of source code and rotated without redeploying. What should the architect use?",
+    "options": [
+     "App settings committed to the source repository.",
+     "A text file on the web server's disk.",
+     "A tag on the resource group with the value.",
+     "Azure Key Vault, read by the app through a managed identity."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Key Vault stores secrets centrally with access control and versioning, and a managed identity removes stored credentials.",
+    "distractor_summary": "The other options keep secrets in plain text or in places that are widely readable.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-281",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Logic Apps"
+    ],
+    "tags": [],
+    "question": "A business process must connect a SaaS app, an email system and a database using prebuilt connectors, with little code. Which service fits?",
+    "options": [
+     "Azure Batch.",
+     "Azure Virtual WAN.",
+     "Azure Logic Apps.",
+     "Azure Firewall."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Logic Apps offers a visual workflow designer with hundreds of connectors for integrating services.",
+    "distractor_summary": "Batch, Virtual WAN and Firewall do not provide connector-based workflows.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-282",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Durable Functions"
+    ],
+    "tags": [],
+    "question": "A workflow must call several functions in order, wait for human approval for days, and keep its state. Which option fits?",
+    "options": [
+     "A plain HTTP-triggered function with a global variable.",
+     "A virtual machine with a cron job.",
+     "Durable Functions with an orchestrator function.",
+     "A static website with a timer."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Durable Functions run stateful, long-running orchestrations in code, with checkpoints and durable timers.",
+    "distractor_summary": "A plain function loses state between runs, and VMs or static sites do not manage workflow state.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-283",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Front Door",
+     "CDN"
+    ],
+    "tags": [],
+    "question": "A site serves large static images to users worldwide and latency is high. What should the architect add?",
+    "options": [
+     "A larger virtual machine in the origin region.",
+     "A second database in the origin region.",
+     "A VPN gateway in the origin region.",
+     "A content delivery network, such as Azure Front Door with caching."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A CDN caches static content near users, which cuts latency and load on the origin.",
+    "distractor_summary": "Scaling the origin or adding a database or VPN does not bring content closer to users.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-284",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.2 Design an application architecture",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Resilience"
+    ],
+    "tags": [],
+    "question": "A client calls a service that occasionally fails for a few seconds. The architect wants to avoid overloading it during these failures. Which approach fits?",
+    "options": [
+     "Retry with exponential backoff, plus a circuit breaker.",
+     "Retry immediately in a tight loop, until it succeeds.",
+     "Remove all timeouts on the client's calls.",
+     "Send every request twice, to be safe."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Backoff spaces out retries, and a circuit breaker stops calls to a failing service so it can recover.",
+    "distractor_summary": "Tight loops, no timeouts and duplicate requests all add load while the service is unwell.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-285",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Private Link"
+    ],
+    "tags": [],
+    "question": "A company wants an app in a virtual network to reach Azure SQL Database over a private IP address, not the public endpoint. What should it use?",
+    "options": [
+     "A private endpoint for the SQL server.",
+     "A public IP address with an NSG rule.",
+     "A service tag on a route table entry.",
+     "A Traffic Manager profile for the server."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A private endpoint gives the service a private IP in the virtual network through Private Link.",
+    "distractor_summary": "A public IP uses the public path, and routes and DNS routing do not make the service private.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-286",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Firewall",
+     "Hub-and-spoke"
+    ],
+    "tags": [],
+    "question": "A company uses a hub-and-spoke network and wants all spoke internet traffic inspected centrally. What should the architect do?",
+    "options": [
+     "Place an NSG on each spoke with an allow-all rule.",
+     "Peer the spokes and remove all route tables.",
+     "Deploy Azure Firewall in the hub and use user-defined routes in the spokes.",
+     "Add a public IP to each VM in the spokes."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A central firewall with user-defined routes sends spoke traffic through it for inspection.",
+    "distractor_summary": "Allow-all rules, no routes or public IPs do not provide central inspection.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-287",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "ExpressRoute"
+    ],
+    "tags": [],
+    "question": "A company needs private, predictable-latency connectivity from its datacenter to Azure that does not use the public internet. Which service fits?",
+    "options": [
+     "A site-to-site VPN over the internet.",
+     "Azure ExpressRoute.",
+     "A point-to-site VPN from each laptop.",
+     "Azure Bastion."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "ExpressRoute provides a private connection through a connectivity provider, with more reliable latency than internet VPNs.",
+    "distractor_summary": "VPNs travel over the internet, and Bastion is for VM administration.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-288",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPN Gateway"
+    ],
+    "tags": [],
+    "question": "A small office needs an encrypted connection to an Azure virtual network over its existing internet link, at low cost. What should it use?",
+    "options": [
+     "A site-to-site VPN with a VPN gateway.",
+     "A dedicated ExpressRoute circuit with a provider.",
+     "A Dedicated Host in the virtual network.",
+     "An Azure DDoS Protection plan."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A site-to-site VPN encrypts traffic over the internet and costs less than a dedicated circuit.",
+    "distractor_summary": "ExpressRoute costs more, and Dedicated Hosts and DDoS plans do not connect networks.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-289",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "NSG"
+    ],
+    "tags": [],
+    "question": "The architect needs to allow only HTTPS into a subnet and block other inbound ports. Which resource filters this traffic?",
+    "options": [
+     "A resource lock on the subnet.",
+     "An Azure Policy with the Audit effect.",
+     "A Cost Management budget on the subnet.",
+     "A network security group associated with the subnet."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "NSGs hold allow and deny rules by IP, port and protocol and can be associated with subnets or interfaces.",
+    "distractor_summary": "Locks, audit policies and budgets do not filter packets.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-290",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.3 Design network solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Virtual WAN"
+    ],
+    "tags": [],
+    "question": "A company has 60 branch offices and wants automated any-to-any connectivity to Azure with managed routing. Which service fits?",
+    "options": [
+     "Sixty separate virtual networks with manual peering.",
+     "Azure Virtual WAN.",
+     "Azure Bastion in each branch.",
+     "A storage account with a private endpoint."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Virtual WAN offers hub-based transit with automated branch connectivity and routing at scale.",
+    "distractor_summary": "Manual peerings do not scale, and Bastion and storage do not connect branches.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-291",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Migrate"
+    ],
+    "tags": [],
+    "question": "Before migrating 300 on-premises VMs, a company wants an inventory, readiness checks and cost estimates. Which tool fits?",
+    "options": [
+     "Azure Advisor.",
+     "Azure Policy.",
+     "Azure Migrate discovery and assessment.",
+     "Azure Monitor."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Azure Migrate discovers servers, assesses readiness and estimates Azure cost and sizing.",
+    "distractor_summary": "Advisor, Policy and Monitor work on existing Azure resources.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-292",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Database Migration Service"
+    ],
+    "tags": [],
+    "question": "A company must move a SQL Server database to Azure SQL with minimal downtime. Which approach fits?",
+    "options": [
+     "A manual export, followed by an import after hours.",
+     "A copy of the data files on a USB drive.",
+     "Azure Database Migration Service in online mode.",
+     "A rebuild of the database from the application code."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Online migration keeps the target in sync with the source until cutover, so downtime is short.",
+    "distractor_summary": "Manual exports, drives and rebuilds mean long downtime or high effort.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-293",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Azure Data Box"
+    ],
+    "tags": [],
+    "question": "A company has 500 TB to move to Azure and a slow internet link that would take months. What should it use?",
+    "options": [
+     "An AzCopy job over the existing link.",
+     "A Traffic Manager profile.",
+     "Azure Data Box shipped to the datacenter.",
+     "A VPN gateway with a bigger SKU."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Data Box is a physical appliance that moves large volumes offline, then uploads them in an Azure datacenter.",
+    "distractor_summary": "AzCopy and a VPN still use the slow link, and Traffic Manager does not move data.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-294",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Migrate"
+    ],
+    "tags": [],
+    "question": "A company wants to move .NET web apps from on-premises IIS to a managed platform with few changes. Which target fits?",
+    "options": [
+     "Azure App Service, using the Azure Migrate web app assessment and migration tools.",
+     "Azure Batch with custom nodes.",
+     "Azure Synapse Analytics.",
+     "Azure Data Box Gateway."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "App Service hosts .NET web apps as PaaS, and Azure Migrate tools assess and migrate them.",
+    "distractor_summary": "Batch, Synapse and Data Box Gateway are not web hosting platforms.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-295",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Storage Mover"
+    ],
+    "tags": [],
+    "question": "A company needs to move file shares from on-premises NAS to Azure Files, and keep the migration managed and repeatable. Which service fits?",
+    "options": [
+     "Azure Storage Mover.",
+     "Azure Load Balancer.",
+     "Azure Front Door.",
+     "Azure Cache for Redis."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Storage Mover is a managed migration service for moving files to Azure Storage, with jobs that can be run repeatedly.",
+    "distractor_summary": "Load balancing, global routing and caching do not migrate files.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-296",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure VMware Solution"
+    ],
+    "tags": [],
+    "question": "A company runs VMware vSphere on-premises and must exit its datacenter in six months with no changes to the VMs. Which target fits?",
+    "options": [
+     "Azure VMware Solution.",
+     "Azure Container Apps, with new images.",
+     "Azure Functions, with rewritten code.",
+     "Azure SQL Database, with new schemas."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Azure VMware Solution runs VMware workloads on Azure bare metal, so VMs move with no rework.",
+    "distractor_summary": "The other options require repackaging, rewriting or redesigning.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-297",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure Migrate"
+    ],
+    "tags": [],
+    "question": "A company needs to replicate VMware VMs to Azure without installing agents on each VM. What should it use?",
+    "options": [
+     "A manual disk copy for each VM.",
+     "An Azure Backup policy for each VM.",
+     "Azure Migrate server migration with agentless replication.",
+     "A Traffic Manager profile for each VM."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Agentless replication for VMware uses the Azure Migrate appliance to replicate VMs with no per-VM agent.",
+    "distractor_summary": "Manual copies and backups are not migration tools, and Traffic Manager does not copy data.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-298",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Landing zones"
+    ],
+    "tags": [],
+    "question": "Before migrating, a company wants a prepared environment with networking, identity, policy and management designed for scale. What should it use?",
+    "options": [
+     "Azure landing zones, from the Cloud Adoption Framework.",
+     "A single resource group with all workloads.",
+     "A storage account that holds the migration plan.",
+     "A budget alert on a new subscription."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Landing zones provide a scalable, governed environment with networking, identity, policy and management in place.",
+    "distractor_summary": "One resource group, a storage account or a budget do not prepare a governed environment.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-299",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Azure File Sync"
+    ],
+    "tags": [],
+    "question": "Branch offices need local, fast access to files that are stored centrally in Azure Files, with cloud tiering of cold data. Which service fits?",
+    "options": [
+     "A VPN gateway with a bigger SKU.",
+     "Azure File Sync on Windows Server at each branch.",
+     "Blob storage with the Cool tier.",
+     "Azure Bastion in each office."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "File Sync caches Azure Files on local Windows servers and tiers cold files to the cloud.",
+    "distractor_summary": "VPN sizing, Cool blobs and Bastion do not give local cached file access.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "azure-az305-300",
+    "exam": "Microsoft Azure Solutions Architect Expert",
+    "exam_code": "AZ-305",
+    "domain": "4. Design Infrastructure Solutions",
+    "domain_number": 4,
+    "subdomain": "4.4 Design migrations",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Migration strategy"
+    ],
+    "tags": [],
+    "question": "A company moves its database to a managed Azure service without changing the application's logic, only its connection string. Which strategy is this?",
+    "options": [
+     "Rehost.",
+     "Rebuild.",
+     "Retire.",
+     "Replatform."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Replatform moves to a managed service with small adjustments, no redesign. Rehost keeps the same VM, rebuild rewrites, and retire removes the workload.",
+    "distractor_summary": "Rehost means unchanged VMs, rebuild means a rewrite, and retire means turning the workload off.",
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   }
+  ]
+ }
+}
