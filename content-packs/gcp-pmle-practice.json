@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-pmle-practice",
- "packVersion": "2026.11.30",
+ "packVersion": "2026.12.08",
  "title": "Google Cloud Professional Machine Learning Engineer (PMLE) practice pack",
  "publishedAt": "2026-11-28",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "6e5f742ef40703d16c597321187acfa5ba572882fd2a26a8b0b865b2c783a8da"
+  "value": "49d60fdbdd25175440416d1dbe2c851e2af921571391ad5001e4129fe6cd1336"
  },
  "content": {
   "exams": [
@@ -162,7 +162,7 @@
      "Train a custom image classifier from scratch.",
      "Use a time-series forecasting model.",
      "Type each invoice into a database by hand.",
-     "The Document AI API, an industry-specific API for document extraction."
+     "The Document AI API for document extraction."
     ],
     "correct_index": 3,
     "correct_rationale": "Document AI is a pre-built API for extracting structured data from documents, which the guide lists among industry-specific APIs. It avoids custom training.",
@@ -198,7 +198,7 @@
     ],
     "question": "A Gemini-based chat feature has high cost and slow responses because every request sends a long, mostly unchanged prompt and uses the largest model. Quality for simple questions would be acceptable on a smaller model. What best reduces cost and latency?",
     "options": [
-     "Use a smaller model for simple requests, shorten and reuse prompt content, and keep the larger model for hard cases.",
+     "Use a smaller model for simple requests.",
      "Always send even longer prompts.",
      "Remove all safety checks.",
      "Switch to the largest model for every request."
@@ -238,7 +238,7 @@
     "question": "A team must preprocess several terabytes of event data that already sit in BigQuery, using mostly joins and aggregations. Which tool is the simplest fit?",
     "options": [
      "A hand-run spreadsheet.",
-     "BigQuery SQL.",
+     "BigQuery SQL queries.",
      "A custom cluster built from scratch.",
      "In-memory Python on a single notebook."
     ],
@@ -276,7 +276,7 @@
     "options": [
      "A desktop script run by hand.",
      "Cloud Storage alone.",
-     "Dataflow.",
+     "Dataflow pipelines.",
      "A single notebook with a loop."
     ],
     "correct_index": 2,
@@ -314,7 +314,7 @@
      "More copies of each team's code.",
      "A larger training dataset.",
      "A new chart in each dashboard.",
-     "A feature store to define, consolidate, and serve shared features consistently."
+     "A feature store for shared features."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists creating and consolidating features in the Feature Store. A shared definition reduces duplication and keeps training and serving logic consistent.",
@@ -348,7 +348,7 @@
     ],
     "question": "A training dataset contains customer names and email addresses that the model does not need. What is the best practice before training?",
     "options": [
-     "Remove or de-identify the sensitive fields before training.",
+     "Remove or de-identify the sensitive fields.",
      "Train as is and hope nothing leaks.",
      "Duplicate the dataset to many projects.",
      "Publish the dataset for transparency."
@@ -387,7 +387,7 @@
     "question": "Data scientists prototype in notebooks that touch sensitive data. The security team wants managed environments with access control rather than personal laptops. Which fits?",
     "options": [
      "Personal laptops with local copies of the data.",
-     "Managed notebooks such as Workbench or Colab Enterprise with controlled access.",
+     "Managed notebooks such as Workbench or Colab Enterprise.",
      "Public notebook sites.",
      "Email attachments of data samples."
     ],
@@ -426,7 +426,7 @@
     "options": [
      "Deleting old models.",
      "Memory of the team members.",
-     "Experiment tracking and ML Metadata to record runs, artifacts, versions, and lineage.",
+     "Experiment tracking and ML Metadata.",
      "A shared document updated rarely."
     ],
     "correct_index": 2,
@@ -538,7 +538,7 @@
     "question": "A bank must explain to regulators which factors drove each loan decision. Accuracy requirements are moderate. Which modeling approach should the team prefer?",
     "options": [
      "Whichever model is newest.",
-     "An inherently interpretable model, such as linear or boosted trees with explanations.",
+     "An inherently interpretable model, such as linear or boosted trees.",
      "The deepest neural network available with no explanations.",
      "A random guess with a review team."
     ],
@@ -615,7 +615,7 @@
      "Always, before trying anything else.",
      "Only after deleting the prompts.",
      "Never, under any circumstances.",
-     "Only if prompting and grounding cannot reach the required quality, since tuning adds cost and maintenance."
+     "Only if prompting and grounding fall short."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide asks you to decide when tuning is warranted. If lighter approaches already meet the need, tuning adds cost and upkeep without clear benefit.",
@@ -649,7 +649,7 @@
     ],
     "question": "A custom training job fails after hours with an out-of-memory error. The batch size is large. What is a sensible first step?",
     "options": [
-     "Reduce the batch size or use a machine with more memory, then retry.",
+     "Reduce the batch size or use more memory.",
      "Delete the training data.",
      "Ignore the error and rerun unchanged.",
      "Switch off logging."
@@ -688,7 +688,7 @@
     "question": "A team trains a very large deep learning model that takes weeks on a single accelerator. Which approach shortens training?",
     "options": [
      "A slower single CPU.",
-     "Distributed training across multiple GPUs or TPUs using data or model parallelism.",
+     "Distributed training across GPUs or TPUs.",
      "Training with less data and no changes.",
      "Running the job on a laptop."
     ],
@@ -767,7 +767,7 @@
      "Edge deployment on user devices.",
      "Manual scoring of each record.",
      "Online inference with an always-on low-latency endpoint.",
-     "Batch inference."
+     "Batch inference jobs."
     ],
     "correct_index": 3,
     "correct_rationale": "Large scheduled scoring without latency needs suits batch inference, which the guide distinguishes from online inference.",
@@ -802,7 +802,7 @@
     ],
     "question": "A team has a new model version that looks better offline. They want to limit risk in production and compare it with the current version using live traffic. What should they do?",
     "options": [
-     "Roll it out with a canary or A/B test, sending a small share of traffic to the new version.",
+     "Roll it out with a canary or A/B test.",
      "Delete the old version first.",
      "Replace the old model for all users at once.",
      "Skip testing since offline results were good."
@@ -840,7 +840,7 @@
     "question": "A team trained an XGBoost model and a PyTorch model and needs to serve both. One needs custom preprocessing code that prebuilt servers do not support. What fits?",
     "options": [
      "Email predictions manually.",
-     "Use prebuilt containers where they fit and a custom container for the model that needs custom code.",
+     "Use prebuilt containers where they fit and a custom container where needed.",
      "Serve only the model with prebuilt support and drop the other.",
      "Rewrite both models in a spreadsheet."
     ],
@@ -878,7 +878,7 @@
     "options": [
      "A folder called final_v2_new.",
      "Verbal agreements.",
-     "A model registry to organize and version models and their deployments.",
+     "A model registry to version models.",
      "Weekly backups of laptops."
     ],
     "correct_index": 2,
@@ -918,7 +918,7 @@
      "Run predictions once a month.",
      "Send requests by email.",
      "Recompute every feature from raw data on each request.",
-     "Serve features from a feature store with low-latency access and scale the endpoint to match throughput."
+     "Serve features from a feature store with low-latency access."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists managing and serving features with the Feature Store and scaling serving for throughput. Precomputed low-latency features keep responses fast.",
@@ -991,7 +991,7 @@
     "question": "A model performs well in training but poorly in production because preprocessing code was rewritten differently for serving. What practice prevents this?",
     "options": [
      "Rewrite the preprocessing by hand for each environment.",
-     "Keep preprocessing consistent by sharing the same transformation logic in training and serving.",
+     "Keep preprocessing consistent by sharing the same logic.",
      "Skip preprocessing at serving time.",
      "Ignore the mismatch."
     ],
@@ -1031,7 +1031,7 @@
     "options": [
      "Run steps from memory.",
      "Use a shared text file of instructions.",
-     "Build an ML pipeline in a pipeline service with defined, tracked steps.",
+     "Build an ML pipeline with tracked steps.",
      "Run notebook cells manually each time."
     ],
     "correct_index": 2,
@@ -1069,7 +1069,7 @@
      "More epochs.",
      "Removing evaluation.",
      "A bigger training machine.",
-     "A data validation step that checks the data before training."
+     "A data validation step."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists validating data and models in pipelines. A validation gate stops bad data from reaching training.",
@@ -1104,7 +1104,7 @@
     ],
     "question": "A model's accuracy slowly declines as customer behavior changes. The team wants a defined rule for when to retrain. What should they set?",
     "options": [
-     "A retraining policy, for example triggered by a schedule or by a monitored drift or accuracy threshold.",
+     "A retraining policy on schedule or drift.",
      "Retrain every minute regardless of cost.",
      "Retrain only when someone remembers.",
      "Never retrain."
@@ -1143,7 +1143,7 @@
     "question": "A team wants model code changes to be tested and deployed automatically, with retraining as part of the same flow. Which practice fits?",
     "options": [
      "Copying files to production by hand.",
-     "CI/CD/CT pipelines, for example with Cloud Build.",
+     "CI/CD/CT pipelines, such as with Cloud Build.",
      "Skipping tests to move faster.",
      "Emailing code to the operations team."
     ],
@@ -1182,7 +1182,7 @@
     "options": [
      "More users.",
      "Nothing; foundation models are always safe.",
-     "Screening of prompts and responses with tools such as safety filters and Model Armor.",
+     "Screen prompts and responses with safety filters.",
      "A longer greeting message."
     ],
     "correct_index": 2,
@@ -1221,7 +1221,7 @@
      "Hide the results.",
      "Remove the review.",
      "Ignore the gap because overall accuracy is high.",
-     "Monitor and investigate for bias, fix the cause, and keep monitoring."
+     "Monitor and investigate for bias, and fix the cause."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists applying responsible AI practices, including bias monitoring. Overall accuracy can hide group-level harm, so the gap needs investigation.",
@@ -1255,7 +1255,7 @@
     ],
     "question": "A stakeholder asks why a model rejected a particular application and wants the contributing factors. Which capability should the team use?",
     "options": [
-     "Model explainability features, such as feature attributions.",
+     "Model explainability features.",
      "A random explanation.",
      "Deleting the prediction.",
      "Increasing the model size."
@@ -1370,7 +1370,7 @@
      "A new logo.",
      "Nothing; customers will report issues.",
      "A yearly manual review.",
-     "Model Monitoring for continuous evaluation, with alerts on skew and drift."
+     "Model Monitoring for continuous evaluation."
     ],
     "correct_index": 3,
     "correct_rationale": "Model Monitoring watches production models for skew and drift and can alert before users notice. The guide lists configuring it for continuous evaluation.",

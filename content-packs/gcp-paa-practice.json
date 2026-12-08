@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-paa-practice",
- "packVersion": "2026.11.29",
+ "packVersion": "2026.12.08",
  "title": "Google Cloud Professional Agentic Architect (PAA) practice pack",
  "publishedAt": "2026-11-28",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "a83b94e1911e8bb3747cbf89781968fe71e2941771558eda396fbcbb66aa0a88"
+  "value": "612a556823b4a5439dd80789a7531232323251de731c15b7394df2c8d112a56c"
  },
  "content": {
   "exams": [
@@ -46,7 +46,7 @@
     ],
     "question": "A support team wants a conversational agent with clear stages: verify the customer, look up the order, then offer a refund or replacement. The conversation must move between stages based on what the customer says, and a timeout or unexpected input must be handled gracefully. The team has no developers available. Which approach fits best?",
     "options": [
-     "Build a state-based workflow with pages, transition routes, and event handlers in a low-code tool such as Workflow Builder or CX Agent Studio.",
+     "Build a state-based workflow with pages, transition routes, and event handlers in a low-code tool.",
      "Write one long system prompt and hope the model follows the stages in order.",
      "Build a custom agent in code with an open-source library and host it on a self-managed cluster.",
      "Fine-tune a model on past support transcripts so it learns the stages."
@@ -86,7 +86,7 @@
     "question": "An agent built in a low-code console labels incoming messages as billing, technical, or sales. Its labels are correct but the output format changes from reply to reply, which breaks the downstream system. The builder wants to fix this without writing code. What should the builder do?",
     "options": [
      "Add a second agent to reformat the first agent's replies every time.",
-     "Add a few worked input and output examples (few-shot) to the system instructions or prompt template that show the exact format.",
+     "Add few-shot examples to the prompt that show the exact output format.",
      "Remove the system instructions so the model is not over-constrained.",
      "Switch to a larger model and keep the instructions as they are."
     ],
@@ -166,7 +166,7 @@
      "Paste all the policy text into the agent's system prompt.",
      "Train a new foundation model from scratch on the documents.",
      "Publish the documents on a public website so the agent can read them.",
-     "Connect the agent to the document source through Gemini Enterprise and Agent Search so it queries the data securely."
+     "Connect the agent to the documents through Gemini Enterprise and Agent Search."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide describes configuring agents to connect to and query enterprise proprietary data securely, for example through Gemini Enterprise and Agent Search. This keeps the data in its source and lets access controls apply.",
@@ -201,7 +201,7 @@
     ],
     "question": "A training team has product demo videos, recorded support calls, and diagrams. They want their agent to use this content as well as their written manuals. Which approach meets the need?",
     "options": [
-     "Ingest and process the video, audio, and image content into the agentic workflow with multimodal handling, alongside the text.",
+     "Ingest the video, audio, and image content with multimodal handling, alongside text.",
      "Ignore non-text files because agents can only read text.",
      "Ask staff to retype everything into documents before using the agent.",
      "Store the files in the agent's system prompt as raw bytes."
@@ -241,7 +241,7 @@
     "question": "A development team wants its coding agent to read tickets from the internal tracker and follow the team's coding conventions when it writes changes. What should the team configure?",
     "options": [
      "A separate human reviewer for every keystroke.",
-     "An MCP server for the ticketing system, a custom skill that encodes the conventions, and access to the tools the agent needs.",
+     "An MCP server for ticketing and a custom skill for the conventions.",
      "A new programming language that the agent already knows.",
      "A bigger context window and nothing else."
     ],
@@ -282,7 +282,7 @@
     "options": [
      "Anywhere, as long as the prompt says to be careful.",
      "Directly on a production server so it sees real conditions.",
-     "In a secure sandbox such as GKE, Cloud Workstations, or Antigravity, with limited access.",
+     "Run it in a secure sandbox like GKE or Antigravity, with limited access.",
      "On a developer laptop that holds production credentials."
     ],
     "correct_index": 2,
@@ -321,7 +321,7 @@
      "Let the agent merge directly to the main branch to save time.",
      "Disable tests because they slow the agent down.",
      "Ask the agent to explain the change and accept the explanation as proof.",
-     "Have the agent propose the changes, run the tests, and send the changes to a person for review before merge."
+     "Have the agent propose changes, run tests, and send them to a person for review."
     ],
     "correct_index": 3,
     "correct_rationale": "Using agents for refactoring, runtime optimization, and vulnerability patching is in scope, and a sound practice keeps tests and human review around the change. The agent speeds up the work without becoming the only control.",
@@ -356,7 +356,7 @@
     ],
     "question": "An enterprise wants every developer's coding agent to follow the same security rules and to run a lint check automatically after each file edit. Which customizations match these needs?",
     "options": [
-     "Rules for the standing instructions and hooks for the automatic check after edits.",
+     "Rules for instructions and hooks for the check.",
      "Subagents only, since they replace rules.",
      "A larger model for each developer.",
      "A plugin that renames the agent."
@@ -394,7 +394,7 @@
     "question": "A large change needs separate focus areas: one specialist reviews security, another writes tests, and another updates documentation. The main coding agent should delegate to each. What should be created?",
     "options": [
      "One huge prompt covering every role.",
-     "Subagents, each with its own role and instructions.",
+     "Subagents, each with its own role.",
      "A new cloud project for each role.",
      "A spreadsheet that lists the roles."
     ],
@@ -433,7 +433,7 @@
     "options": [
      "A separate repository with no connection to the agent.",
      "A one-time chat message that each person pastes in.",
-     "A custom skill, optionally packaged as a plugin, that holds the release procedure.",
+     "A custom skill that holds the release procedure.",
      "A hardcoded change to the agent's model weights."
     ],
     "correct_index": 2,
@@ -508,7 +508,7 @@
     ],
     "question": "A team connects a coding agent to a database MCP server so it can inspect schemas while it writes code. A reviewer worries about accidental data changes. What is the best design?",
     "options": [
-     "Give the MCP server a read-only, least-privilege credential scoped to what the agent needs.",
+     "Give the MCP server a read-only, least-privilege credential.",
      "Give the MCP server an administrator account so nothing is ever blocked.",
      "Share a developer's personal credentials with the agent.",
      "Let the agent create its own credentials as needed."
@@ -548,7 +548,7 @@
     "question": "An agent classifies millions of short support tickets a day into a few fixed categories. Cost and latency matter, and the data must stay in a tightly controlled environment. Complex reasoning is rarely needed. Which model choice should the architect evaluate first?",
     "options": [
      "Use no model and write rules for every possible ticket.",
-     "Evaluate a smaller model suited to the narrow task, including self-hosted options, and keep a larger LLM for complex cases.",
+     "Evaluate a smaller model for the narrow task.",
      "Always use the largest proprietary model, since bigger is safest.",
      "Skip evaluation and choose by brand."
     ],
@@ -625,7 +625,7 @@
      "Increase the model's output length.",
      "Store preferences in the system prompt for all users.",
      "Clear all history after each message.",
-     "Configure long-term memory, such as Agent Platform Memory Bank, instead of relying on a single session's history."
+     "Configure long-term memory, such as a Memory Bank."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists configuring sessions and memory, with Agent Platform Memory Bank as an example. Managed sessions hold the state of one conversation, while a memory capability persists information across conversations.",
@@ -661,7 +661,7 @@
     ],
     "question": "An agent invents details about the company's internal product specifications. The specifications change monthly and are stored in documents. What is the best fix?",
     "options": [
-     "Add a retrieval-augmented generation (RAG) pipeline so the agent retrieves current spec passages and answers from them.",
+     "Add a RAG pipeline that retrieves current spec passages.",
      "Retrain the base model every month.",
      "Tell the model never to be wrong.",
      "Raise the temperature so answers are more creative."
@@ -701,7 +701,7 @@
     "question": "A RAG agent returns several loosely related passages, and the best passage is often not at the top, so answers are vague. Recall is fine. What should the architect add?",
     "options": [
      "A smaller embedding dimension to speed up search.",
-     "A reranking step that reorders the retrieved passages by relevance to the question before they reach the model.",
+     "A reranking step that reorders passages by relevance.",
      "More unrelated documents to widen the search.",
      "A rule that deletes all long passages."
     ],
@@ -779,7 +779,7 @@
      "Allow anonymous access to the resources.",
      "Run it as the developer who built it.",
      "Run the agent with a broad shared administrator account.",
-     "Give the agent its own identity (Agent Identity) with only the permissions it needs."
+     "Give the agent its own Agent Identity."
     ],
     "correct_index": 3,
     "correct_rationale": "Configuring agent permissions with Agent Identity gives the agent its own principal, so access can be limited to what it needs and actions can be attributed to it.",
@@ -815,7 +815,7 @@
     ],
     "question": "An agent must call a third-party SaaS tool and an internal inventory API. The team wants a standard, reusable way to expose these as tools that other agents can also use. What should they use?",
     "options": [
-     "Expose the capabilities through MCP servers, using Google Cloud MCP servers and Agent Registry where suitable.",
+     "Expose the capabilities through MCP servers.",
      "Give the agent a person's browser session.",
      "Hardcode each API call inside the prompt text.",
      "Copy API responses into a spreadsheet by hand."
@@ -894,7 +894,7 @@
     "options": [
      "Sequential agents, one document after another.",
      "A single agent with no delegation.",
-     "Parallel agents, one per document, running at the same time.",
+     "Parallel agents, one per document, running at once.",
      "A manual process using email."
     ],
     "correct_index": 2,
@@ -970,7 +970,7 @@
     ],
     "question": "Several teams have built agents, and nobody can tell which ones exist, who owns them, or which are approved for use. Which capability addresses discovery and governance of agents?",
     "options": [
-     "Agent Registry, to register and discover agents and support governance.",
+     "Agent Registry, to register and discover agents.",
      "Disabling all agent deployment.",
      "A shared spreadsheet that is updated occasionally.",
      "Cloud Storage lifecycle rules."
@@ -1011,7 +1011,7 @@
     "question": "An agent needs to look up customer orders in a managed database. The team wants to avoid giving the agent a raw database credential with broad rights. What is the better design?",
     "options": [
      "Give the agent the database administrator password.",
-     "Build a custom integration layer, such as an MCP server, that exposes only the specific order lookups the agent needs.",
+     "Build a custom MCP server that exposes only the order lookups.",
      "Export the whole database into the prompt.",
      "Disable authentication on the database for the agent."
     ],
@@ -1050,7 +1050,7 @@
     "options": [
      "A list of competitor agents.",
      "A larger production budget.",
-     "A test set of prompts with expected outcomes, including golden data and edge cases.",
+     "A test set of prompts with outcomes.",
      "A slide deck describing the agent."
     ],
     "correct_index": 2,
@@ -1090,7 +1090,7 @@
      "Review a few conversations by hand each quarter.",
      "Stop changing prompts forever.",
      "Ask users to report problems when they see them.",
-     "Create a continuous evaluation pipeline that scores the agent's tool execution against defined success criteria whenever it changes."
+     "Create a continuous evaluation pipeline for tool execution."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists continuous evaluation pipelines that assess an agent's tool execution against established success criteria. Running them on each change catches regressions like wrong tool calls before release.",
@@ -1163,7 +1163,7 @@
     "question": "A company wants to judge whether its agent's answers follow a specific brand voice and escalation policy. Generic quality metrics do not capture this. What evaluation approach fits?",
     "options": [
      "Rely only on response length.",
-     "Build a custom autorater that scores answers against the company's own criteria.",
+     "Build a custom autorater for the company criteria.",
      "Evaluate only latency.",
      "Skip evaluation because the criteria are subjective."
     ],
@@ -1280,7 +1280,7 @@
     ],
     "question": "In production, some requests never finish. Traces show the agent calling the same search tool repeatedly with almost identical queries. What problem is this, and what is a good first response?",
     "options": [
-     "A reasoning loop; add a step limit or stop condition and refine the tool description and instructions so the agent knows when it has enough.",
+     "A reasoning loop; add a step limit.",
      "A network outage; buy more bandwidth.",
      "A billing error; close the account.",
      "Data drift; delete the logs."
@@ -1320,7 +1320,7 @@
     "question": "Users complain that an agent is slow. The agent reasons, calls several tools, and then answers. The team does not know which step is responsible. What should they use?",
     "options": [
      "Guesswork about which tool is slowest.",
-     "Tracing, such as Cloud Trace, to see time spent in each model and tool call.",
+     "Tracing, such as Cloud Trace, to see time per call.",
      "Ask the agent to describe its own latency.",
      "Randomly replace the model."
     ],
@@ -1361,7 +1361,7 @@
     "options": [
      "Assume the agent will stay accurate forever.",
      "Turn off logging to reduce cost.",
-     "Continuously evaluate samples of production interactions against quality criteria, and monitor logs and traces for errors and hallucinations.",
+     "Continuously evaluate interactions against criteria.",
      "Wait until the annual audit."
     ],
     "correct_index": 2,
@@ -1401,7 +1401,7 @@
      "A single administrator token for all users.",
      "No authentication, since the agent is internal.",
      "A shared password stored in the prompt.",
-     "OAuth 2.0 delegated authorization for the agent-to-tool API calls."
+     "OAuth 2.0 delegated authorization for the agent API calls."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists authentication and secure tool execution, with OAuth 2.0 for agent-to-tool API calls as an example. OAuth lets a user grant scoped access without sharing credentials.",
@@ -1436,7 +1436,7 @@
     ],
     "question": "A security team wants an organization-level guardrail that limits which resources agent identities can ever access, even if a project owner grants broader permissions by mistake. What should they configure?",
     "options": [
-     "Principal Access Boundary (PAB) policies using Agent Identity.",
+     "Principal Access Boundary policies.",
      "Larger machine types for agents.",
      "A banner on the agent's chat window.",
      "A longer password policy for human users."
@@ -1514,7 +1514,7 @@
     "options": [
      "A longer model name.",
      "A faster internet connection.",
-     "Model Armor and other guardrails around prompts and responses.",
+     "Model Armor and guardrails for prompts.",
      "More agents answering the same question."
     ],
     "correct_index": 2,
@@ -1553,7 +1553,7 @@
      "A longer system prompt with no checks.",
      "Removing logging.",
      "Increased model temperature.",
-     "Human-in-the-loop (HITL) approval for high-impact actions."
+     "HITL approval for high-impact actions."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists human-in-the-loop as a safety control. Requiring a person to approve high-impact actions limits the harm an agent can cause by mistake or manipulation.",
@@ -1589,7 +1589,7 @@
     ],
     "question": "A manager's agent answers questions from company data. An employee asks it for salary data they are not allowed to see, and the agent returns it because the agent's own account has broad access. What design change prevents this?",
     "options": [
-     "Configure secure data access with identity propagation so the agent acts with the requesting user's permissions.",
+     "Configure identity propagation for the agent.",
      "Give the agent an even broader account.",
      "Hide the question in a log.",
      "Tell users not to ask."
