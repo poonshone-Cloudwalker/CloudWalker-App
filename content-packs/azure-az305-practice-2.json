@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "azure-az305-practice-2",
- "packVersion": "2026.12.8",
+ "packVersion": "2026.12.08.1",
  "title": "Microsoft Azure Solutions Architect Expert (AZ-305) practice pack 2",
  "publishedAt": "2026-12-06",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "dceed6f634e763c2d79e0ba328c6875ea3c9ce48164ecbfb3d5150843c61a947"
+  "value": "aefd503de0fc9d1150c433a98e621112b346d0d76ef2757a4ae53c387329c00b"
  },
  "content": {
   "exams": [],
@@ -1770,25 +1770,26 @@
     "id": "azure-az305-268",
     "exam": "Microsoft Azure Solutions Architect Expert",
     "exam_code": "AZ-305",
-    "domain": "3. Design Business Continuity Solutions",
-    "domain_number": 3,
-    "subdomain": "3.3 High availability",
+    "domain": "1. Design Identity, Governance, and Monitoring Solutions",
+    "domain_number": 1,
+    "subdomain": "1.1 Design solutions for logging and monitoring",
     "question_type": "scenario",
     "difficulty": "medium",
     "services": [
-     "Azure Storage"
+     "Application Insights",
+     "Azure Monitor"
     ],
     "tags": [],
-    "question": "A storage account holds data for an app in one region. The company needs the data to stay available if one zone fails, at a lower cost than geo-replication. Which redundancy option fits?",
+    "question": "A company's public web app serves customers in multiple regions. Operations must be notified within five minutes if the app's login page becomes unreachable from more than one test location. Which feature should the architect configure?",
     "options": [
-     "Locally redundant storage (LRS).",
-     "Archive access tier on the account.",
-     "A shared access signature with a long expiry.",
-     "Zone-redundant storage (ZRS)."
+     "A Log Analytics scheduled query that scans IIS access logs for HTTP 200 responses from the web servers, with an alert.",
+     "An Azure Front Door health probe that polls the backend origin, with an alert on origin health status.",
+     "An Application Insights availability test that checks the page from multiple regions, with an alert on availability.",
+     "A Network Watcher connection monitor that checks TCP port 443 to the app load balancer, with an alert."
     ],
-    "correct_index": 3,
-    "correct_rationale": "ZRS copies data synchronously across three availability zones in the region, so it survives a zone failure.",
-    "distractor_summary": "LRS keeps all copies in one datacenter, and access tiers and SAS tokens do not affect redundancy.",
+    "correct_index": 2,
+    "correct_rationale": "Application Insights availability (URL ping) tests probe the endpoint from multiple Azure regions and fire an alert on the availability metric when enough locations fail, meeting the five-minute notification requirement.",
+    "distractor_summary": "IIS log scans only catch the app's own responses, Front Door probes check the origin rather than external reachability, and Network Watcher tests TCP connectivity rather than the HTTP page.",
     "origin": "generated-practice",
     "reviewStatus": "draft"
    },
