@@ -1,7 +1,7 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-soa-c03-practice-2",
- "packVersion": "2026.12.08",
+ "packVersion": "2026.12.10",
  "title": "AWS Certified CloudOps Engineer - Associate (SOA-C03) practice pack 2",
  "publishedAt": "2026-12-06",
  "minAppSchema": 1,
@@ -26,8 +26,8 @@
     "question": "A team wants to page on-call only when two independent CloudWatch alarms are both in ALARM state at the same time. Which feature provides this?",
     "options": [
      "A CloudWatch composite alarm with a rule that ANDs both referenced alarms, and the alert action set on the composite.",
-     "Two metric alarms sharing the same SNS topic.",
-     "An EventBridge rule that forwards each alarm's state change — Forwarding state changes delivers both, with no AND condition.",
+     "Two metric alarms sharing the same SNS topic, with the on-call tool set to page only when both messages arrive within a few minutes.",
+     "An EventBridge rule that forwards each alarm's state change.",
      "Increasing the evaluation periods on each alarm."
     ],
     "correct_index": 0,
@@ -111,7 +111,7 @@
     "question": "An S3 bucket is occasionally made public by a misconfigured deployment. The team wants to automatically make it private again within minutes. Which approach meets this?",
     "options": [
      "Manual daily review of all buckets.",
-     "A CloudTrail trail that records PutBucketPolicy calls — A trail records the API call but takes no remediation action.",
+     "A CloudTrail trail that records PutBucketPolicy calls and sends an alert to the team so that an engineer can make the bucket private again by hand within the hour.",
      "An AWS Config rule (s3-bucket-public-read-prohibited) with automatic remediation through an SSM Automation runbook that removes public access.",
      "Disabling S3 in the account."
     ],
@@ -236,7 +236,7 @@
     ],
     "question": "An Auto Scaling group's load varies gradually. The team wants scaling that keeps a CloudWatch metric near a target value and adds or removes capacity smoothly without manual thresholds. Which scaling policy type fits best?",
     "options": [
-     "Simple scaling policies with fixed step sizes and cooldowns only — Simple scaling uses fixed steps and cooldowns and needs manual threshold tuning.",
+     "Simple scaling policies with fixed step sizes and cooldowns only, adjusted by hand as the load changes during the day.",
      "Target tracking scaling policies, which adjust capacity to keep a metric near a target value.",
      "Step scaling with large adjustment thresholds.",
      "Scheduled scaling for every load change."
@@ -279,7 +279,7 @@
     ],
     "question": "An SQS-backed worker Auto Scaling group scales on ApproximateNumberOfMessagesVisible, but workers are repeatedly stopped mid-processing and messages are redelivered. Which change fixes the scaling signal and worker safety?",
     "options": [
-     "Use a short visibility timeout to detect failures faster — A short visibility timeout causes redelivery and double processing.",
+     "Use a short visibility timeout so that failed workers are detected faster and their messages are redelivered to another worker sooner, and scale on the number of messages in flight instead.",
      "Scale on NumberOfMessagesSent instead.",
      "Set a visibility timeout longer than the maximum processing time, and ensure workers delete messages after success, before scaling on the visible backlog.",
      "Disable CloudWatch metrics for the queue."
@@ -364,7 +364,7 @@
     "question": "A team runs a primary site and a standby site. They want DNS to send traffic to the standby only when the primary is unhealthy. Which Route 53 routing policy should they use?",
     "options": [
      "Failover routing with a health check on the primary record and the standby as the secondary.",
-     "Weighted routing with equal weights — Weighted routing splits traffic by weight, it does not fail over on health.",
+     "Weighted routing with equal weights on both records and a health check that removes the primary from the answer.",
      "Latency-based routing.",
      "Simple routing."
     ],
@@ -405,7 +405,7 @@
     ],
     "question": "A team needs backups of an EBS-backed database with an RPO of 1 hour and the ability to restore in another Region after a regional event. Which AWS Backup configuration meets this?",
     "options": [
-     "Daily EBS snapshots kept only in the source Region — Daily source-only snapshots exceed the 1-hour RPO and are not cross-Region.",
+     "Daily EBS snapshots kept only in the source Region, with a lifecycle rule that retains them for thirty days.",
      "A backup plan with a 1-hour schedule that copies backups to a backup vault in a second Region.",
      "Manual snapshots taken on demand.",
      "S3 Cross-Region Replication of the EBS volume."
@@ -489,7 +489,7 @@
     ],
     "question": "A CloudFormation stack creates EC2 instances that run a long install via cfn-init. The stack should not mark the resource CREATE_COMPLETE until the install signals success. Which feature enforces this?",
     "options": [
-     "A DependsOn on the instance — DependsOn orders creation but does not wait for an application-level signal.",
+     "A DependsOn attribute on the instance that waits for the install script to finish before the next resource is created.",
      "An UpdatePolicy only.",
      "A DeletionPolicy of Retain.",
      "A CreationPolicy with a Count and Timeout, combined with cfn-signal from the instance."
@@ -531,7 +531,7 @@
     "question": "A CloudOps engineer must run a script on 100 EC2 instances at once without SSH access. Which Systems Manager capability should they use?",
     "options": [
      "Systems Manager Run Command.",
-     "SSH to each instance.",
+     "SSH to each instance in turn from a bastion host and run the script by hand.",
      "AWS Config rules.",
      "CloudWatch Logs Insights."
     ],
@@ -573,7 +573,7 @@
     ],
     "question": "A team must ensure the latest monitoring agent is always installed on every EC2 instance, re-applying it if it drifts. Which Systems Manager capability maintains this desired state?",
     "options": [
-     "Run Command as a one-time job — Run Command runs once and does not maintain state.",
+     "Run Command as a one-time job that installs the agent on each instance and is run again by hand when needed.",
      "AWS Systems Manager State Manager with an association to an SSM document.",
      "Patch Manager.",
      "Inventory Manager only."
@@ -615,7 +615,7 @@
     ],
     "question": "A team needs to run a Lambda function that rotates a configuration every night at 02:00 UTC. Which AWS service provides the schedule trigger without managing a server?",
     "options": [
-     "A CloudWatch Logs metric filter — A metric filter emits metrics, it does not schedule.",
+     "A CloudWatch Logs metric filter on the function's log group that starts the function at 02:00 UTC each night.",
      "An EC2 user-data script.",
      "An Amazon EventBridge scheduled rule with a cron expression.",
      "An S3 lifecycle rule."
@@ -657,7 +657,7 @@
     ],
     "question": "A CloudFormation stack update fails partway through replacing an EC2 instance. By default, what does CloudFormation do?",
     "options": [
-     "It leaves the stack in a half-updated state and waits — CloudFormation does not leave the stack half-updated by default.",
+     "It leaves the stack in a half-updated state and waits for an administrator to fix the instance and resume the update.",
      "It deletes the entire stack.",
      "It continues applying the rest of the changes.",
      "It rolls back to the last known good state, attempting to undo the changes already made."
@@ -700,7 +700,7 @@
     "question": "A CloudOps team must apply a bundle of compliance rules across all accounts and report centrally. Which AWS Config feature should they use?",
     "options": [
      "AWS Config conformance packs across the organization.",
-     "Individual managed rules configured per account.",
+     "Individual managed rules configured separately in each account and reviewed one account at a time.",
      "A CloudTrail organization trail.",
      "A tag policy."
     ],
@@ -742,7 +742,7 @@
     ],
     "question": "A team must rotate an RDS database password every 30 days with minimal disruption. Which approach uses a managed rotation function?",
     "options": [
-     "Store the password in Parameter Store and rotate it manually — Parameter Store stores the value but does not rotate it.",
+     "Store the password in Parameter Store and rotate it manually each month with a script that updates the database user.",
      "AWS Secrets Manager with the RDS rotation template and a 30-day rotation schedule.",
      "Rotate by deleting and recreating the database.",
      "Disable the database password."
@@ -786,7 +786,7 @@
     "question": "A company wants every new EBS volume in an account to be encrypted automatically. What should they enable?",
     "options": [
      "A KMS key policy only.",
-     "A Config rule that flags unencrypted volumes.",
+     "A Config rule that flags unencrypted volumes and lists them for the owners to fix by hand each week.",
      "EBS encryption by default for the account and Region.",
      "An SCP that blocks all volume creation."
     ],
@@ -828,7 +828,7 @@
     "question": "What is the difference between S3 Object Lock governance mode and compliance mode for retention?",
     "options": [
      "Both modes prevent all deletion identically.",
-     "Governance mode is stricter than compliance mode — Governance is less strict than compliance, not more, so it does not meet the stated requirement.",
+     "Governance mode is stricter than compliance mode, because not even the root user can delete objects or shorten the retention period on any object while it is set.",
      "Compliance mode allows bypass by any admin.",
      "In compliance mode no one, including root, can delete or shorten the retention; in governance mode privileged users with permission can bypass the lock."
     ],
@@ -870,7 +870,7 @@
     "question": "An organization has 12 VPCs that must all intercommunicate. Which option scales better than full-mesh VPC peering?",
     "options": [
      "AWS Transit Gateway connecting all VPCs to a central hub.",
-     "Full-mesh VPC peering between every pair — Full-mesh peering needs 66 connections for 12 VPCs and does not scale.",
+     "Full-mesh VPC peering between every pair, which scales well because each peering connection is transitive across the VPCs.",
      "An internet gateway per VPC.",
      "A public subnet per VPC."
     ],
@@ -953,7 +953,7 @@
     ],
     "question": "A team wants to send 10% of traffic to a new application version and 90% to the old version for a canary release. Which Route 53 routing policy should they use?",
     "options": [
-     "Latency-based routing — Latency routing optimizes by network latency, not percentage.",
+     "Latency-based routing with a 10 percent preference for the Region that hosts the new version of the application.",
      "Failover routing.",
      "Weighted routing with weights 10 and 90 on the two records.",
      "Geolocation routing."
@@ -995,7 +995,7 @@
     ],
     "question": "After deploying updated content behind CloudFront, users still see the old version. What should the team do to serve the new content immediately?",
     "options": [
-     "Wait for the cache TTL to expire only — Waiting for TTL can take hours and is not immediate.",
+     "Wait for the cache TTL to expire only, since CloudFront refreshes every edge location automatically after the deployment.",
      "Delete the CloudFront distribution.",
      "Disable caching globally.",
      "Create a CloudFront cache invalidation for the updated paths."
@@ -1037,8 +1037,8 @@
     ],
     "question": "A network engineer must determine why an EC2 instance cannot reach an RDS endpoint across VPC peering. Which AWS tool analyzes the path without sending packets?",
     "options": [
-     "VPC Flow Logs only.",
-     "A ping from the instance — Ping confirms failure but does not pinpoint the cause, so it does not meet the stated requirement.",
+     "VPC Flow Logs only, reviewed after the team has sent test traffic from the instance to the database endpoint repeatedly.",
+     "A ping from the instance.",
      "AWS Trusted Advisor.",
      "VPC Reachability Analyzer, which inspects route tables, NACLs, and security groups to find the blocking component."
     ],
@@ -1080,7 +1080,7 @@
     "question": "A team must alarm on the ratio of errors to total requests for an API. Which CloudWatch feature combines two metrics into one alarm expression?",
     "options": [
      "CloudWatch metric math, which divides one metric by another in a single alarm expression.",
-     "A composite alarm referencing two alarms — A composite alarm combines alarm states, not metric values.",
+     "A composite alarm that references two alarms, one on the error count and one on the total request count for the API.",
      "Two separate alarms.",
      "A CloudWatch Logs metric filter."
     ],
@@ -1123,7 +1123,7 @@
     "options": [
      "A static threshold alarm.",
      "CloudWatch anomaly detection.",
-     "A composite alarm.",
+     "A composite alarm that learns the expected band for several metrics at once.",
      "A metric filter."
     ],
     "correct_index": 1,
@@ -1164,7 +1164,7 @@
     ],
     "question": "A CloudOps team in a central account must receive CloudWatch alarms from 50 member accounts. Which setup shares the alarms and routes actions to the central account?",
     "options": [
-     "Create an alarm in each account with no sharing — Per-account alarms with no sharing leave the central team blind.",
+     "Create an alarm in each account with no sharing, and have each account owner forward the alarm emails to the central CloudOps mailbox.",
      "Use only local dashboards in each account.",
      "Enable cross-account CloudWatch sharing and forward alarm actions via an EventBridge bus in the central account.",
      "Disable alarms in member accounts."
@@ -1291,10 +1291,10 @@
     ],
     "question": "A database volume needs 64,000 IOPS with sub-millisecond latency and dedicated performance. Which EBS volume type and configuration meets this?",
     "options": [
-     "A gp3 volume at its baseline throughput — gp3 baseline (3,000 IOPS) shares throughput and must be provisioned to scale.",
+     "A gp3 volume at its baseline throughput.",
      "An io2 Block Express volume provisioned to 64,000 IOPS, which provides dedicated performance and higher IOPS than gp3.",
      "A standard (magnetic) volume.",
-     "A gp2 volume sized to reach 64,000 IOPS."
+     "A gp2 volume sized to 16 TiB so that it reaches its maximum burst IOPS, which gives dedicated performance and sub-millisecond latency for the database."
     ],
     "correct_index": 1,
     "correct_rationale": "io2 Block Express supports up to 256,000 IOPS with dedicated performance and high durability for demanding workloads.",
@@ -1377,7 +1377,7 @@
     "options": [
      "Set the cooldown to zero for faster scaling.",
      "Remove the warm-up period.",
-     "Scale only on a single fixed threshold with no cooldown — No cooldown with a single threshold oscillates capacity.",
+     "Scale on a single fixed threshold with no cooldown, so that capacity is added immediately each time the metric crosses it.",
      "Increase the cooldown and use step scaling with appropriately sized steps and an instance warm-up period."
     ],
     "correct_index": 3,
@@ -1418,7 +1418,7 @@
     "question": "A company needs disaster recovery for an Aurora database with an RTO under 1 minute and low RPO across Regions. Which Aurora feature meets this?",
     "options": [
      "Amazon Aurora Global Database, which replicates storage across Regions with typically subsecond latency and supports fast promotion.",
-     "Aurora read replicas in the same Region only — Same-Region read replicas do not provide cross-Region DR, so it does not meet the stated requirement.",
+     "Aurora read replicas in the same Region only, which replicate storage with low latency and can be promoted by hand after a failure of the primary.",
      "Daily snapshots copied to another Region.",
      "RDS Multi-AZ within one Region."
     ],
@@ -1502,7 +1502,7 @@
     "question": "A team must back up an EC2 instance's full configuration including OS and software for quick restoration of identical instances. Which artifact should they create?",
     "options": [
      "An EBS snapshot of one volume only.",
-     "A CloudFormation template of the instance.",
+     "A CloudFormation template of the instance, which rebuilds its configuration but not the installed software or data.",
      "An Amazon Machine Image (AMI) from the instance.",
      "A Systems Manager inventory."
     ],
@@ -1543,7 +1543,7 @@
     ],
     "question": "A team must restore an RDS database to a specific point in time 2 hours ago after a bad migration. Which feature makes this possible, and what is required?",
     "options": [
-     "Restore from a manual snapshot taken after the migration — A post-migration snapshot reflects the bad state.",
+     "Restore from a manual snapshot taken after the migration, which captures the database state that existed once the bad change was applied.",
      "Delete and recreate the database.",
      "Reboot the instance.",
      "Restore to point in time using automated backups, which must be enabled, creating a new DB instance; the original is unchanged."
@@ -1631,7 +1631,7 @@
      "A CreationPolicy only.",
      "A CloudFormation custom resource backed by a Lambda function that handles Create, Update, and Delete.",
      "A DependsOn attribute.",
-     "A DeletionPolicy of Snapshot, which only saves a snapshot when the resource is deleted."
+     "A DeletionPolicy of Snapshot, which saves a snapshot of the resource when it is deleted and cannot call Lambda functions."
     ],
     "correct_index": 1,
     "correct_rationale": "Custom resources let a template invoke Lambda (or SNS) to provision unsupported resources and return data to the stack.",
@@ -1670,7 +1670,7 @@
     ],
     "question": "A team must apply approved OS patches to a fleet on a schedule, with a defined baseline of approved patches. Which Systems Manager capability should they use?",
     "options": [
-     "Run Command as a one-time job — Run Command runs ad hoc, it does not enforce baselines on a schedule.",
+     "Run Command as a one-time job that installs the approved patches on each instance when an engineer starts it.",
      "Inventory Manager.",
      "AWS Systems Manager Patch Manager with a patch baseline and a maintenance window.",
      "Session Manager."
@@ -1712,8 +1712,8 @@
     ],
     "question": "A team must store a non-secret application configuration value that several EC2 instances read at startup. Which AWS service is the most cost-effective fit?",
     "options": [
-     "AWS Secrets Manager.",
-     "Amazon S3 with public access — A public S3 bucket exposes the value.",
+     "AWS Secrets Manager with automatic rotation turned on, and a resource policy that lets each instance read the value.",
+     "Amazon S3 with public access.",
      "AWS KMS.",
      "AWS Systems Manager Parameter Store with a standard parameter."
     ],
@@ -1757,7 +1757,7 @@
     "options": [
      "EventBridge rules in each account forwarding compliance events to a central EventBridge bus, which invokes SSM Automation runbooks executed in the target accounts via an automation assume role.",
      "SSH to each instance from the central account.",
-     "A single Lambda in the central account with an admin role in every account — A single central Lambda admin in every account is over-broad and unsafe, so it does not meet the stated requirement.",
+     "A single Lambda function in the central account with an administrator role in every member account that loops through the accounts on a schedule, assumes the role, and patches each noncompliant instance directly through the SSM API, with no event routing at all.",
      "Manual monthly patching."
     ],
     "correct_index": 0,
@@ -1797,7 +1797,7 @@
     ],
     "question": "A security team must view Security Hub findings from all member accounts in one administrator account. Which configuration enables this?",
     "options": [
-     "Enable Security Hub only in the administrator account — The administrator alone sees only its own findings, so it does not meet the stated requirement.",
+     "Enable Security Hub only in the administrator account, which then reads the findings of the member accounts directly, without any invitation or aggregation setting.",
      "Designate the central account as the Security Hub administrator and invite member accounts, with the aggregator enabled across Regions.",
      "Use CloudTrail alone.",
      "Copy findings to an S3 bucket manually."
@@ -1881,10 +1881,10 @@
     ],
     "question": "A customer-managed KMS key must rotate its backing material automatically. Which statement is correct?",
     "options": [
-     "Customer-managed keys cannot be rotated.",
+     "Customer-managed keys cannot be rotated, so a new key must be created each year, every application must be changed to use it, and the old key must then be deleted.",
      "AWS managed keys cannot be rotated at all.",
      "Rotating a key re-encrypts all existing data.",
-     "Customer-managed keys support automatic key rotation."
+     "Customer-managed keys support automatic annual key rotation, which must be enabled; AWS managed keys rotate on an AWS schedule."
     ],
     "correct_index": 3,
     "correct_rationale": "Customer-managed CMKs support automatic annual rotation that must be enabled; rotation changes backing key material but does not re-encrypt old data.",
@@ -1924,8 +1924,8 @@
     ],
     "question": "Account B must read S3 objects in account A that are encrypted with a customer-managed KMS key in account A. What must be configured for decryption to succeed?",
     "options": [
-     "The key policy grants B kms:Decrypt and the bucket s3:GetObject.",
-     "Only the bucket policy; KMS is irrelevant.",
+     "The key policy in account A must grant account B's principals kms:Decrypt, and the bucket policy must grant B's principals s3:GetObject.",
+     "Only the bucket policy needs to grant account B's principals s3:GetObject, because KMS permissions are checked automatically for the bucket's owner account.",
      "Only the key policy; the bucket can stay private to A.",
      "Share the key ARN but not the key policy."
     ],
@@ -1966,7 +1966,7 @@
     ],
     "question": "After creating a VPC peering connection, instances in one VPC cannot resolve the private DNS names of instances in the peer VPC. Which setting must be enabled?",
     "options": [
-     "Enable a public hosted zone — A public hosted zone is for public names, not private peering DNS.",
+     "Enable a public hosted zone for the VPC so that the private names of the peer instances can be resolved publicly.",
      "Enable DNS resolution for the peering connection on both VPCs, and accept the peering.",
      "Add an internet gateway.",
      "Disable route tables."
@@ -2009,7 +2009,7 @@
     "question": "Instances in a private subnet must reach the internet for updates without exposing public IPs. What should the team use?",
     "options": [
      "An Elastic IP on each private instance.",
-     "An internet gateway on the private subnet — An internet gateway on a private subnet contradicts the design.",
+     "An internet gateway on the private subnet, with a route that sends outbound traffic through it for software updates.",
      "A NAT Gateway in a public subnet with a route from the private subnet.",
      "A VPC peering connection."
     ],
@@ -2093,7 +2093,7 @@
     "question": "An EC2 instance in VPC A cannot reach an instance in VPC B across an active peering connection. The instance's route table has no route for VPC B's CIDR. What is the cause and fix?",
     "options": [
      "The peering is inactive; recreate it.",
-     "DNS resolution is disabled; it is unrelated to routing — DNS affects name resolution, not this routing failure.",
+     "DNS resolution is disabled on the peering connection, which stops the instances from finding each other and also removes the need for a route.",
      "The security group is the only issue.",
      "The route table is missing a route to VPC B's CIDR via the peering connection; add the peering route to the relevant route table."
     ],
@@ -2135,7 +2135,7 @@
     "question": "A team needs a single dashboard showing metrics from several accounts. Which CloudWatch feature enables this?",
     "options": [
      "CloudWatch cross-account dashboards, enabled by sharing accounts with a monitoring account.",
-     "A dashboard per account only — Per-account dashboards cannot show cross-account data.",
+     "A separate CloudWatch dashboard in each account, which the team opens one after another to compare the metrics.",
      "A CloudTrail trail.",
      "A metric filter."
     ],
@@ -2345,7 +2345,7 @@
     ],
     "question": "A read-heavy database is saturating the primary instance. Which approach scales read capacity without changing the primary?",
     "options": [
-     "Increase the primary instance size only — Upsizing the primary is a one-time fix, not scaling.",
+     "Increase the primary instance size only, which adds CPU and memory but leaves all reads on the same instance.",
      "Add Amazon RDS read replicas and route read traffic to them.",
      "Enable Multi-AZ.",
      "Take more snapshots."
@@ -2389,7 +2389,7 @@
     "question": "An ECS service must scale Fargate tasks to keep average CPU near 60%. Which Application Auto Scaling configuration meets this?",
     "options": [
      "Manual scaling on a schedule.",
-     "A step policy with no metric, which cannot track a target value automatically.",
+     "A step scaling policy with no CloudWatch metric attached, which adds tasks on a fixed schedule rather than tracking CPU.",
      "A target tracking scaling policy on the ECS service targeting Average CPUUtilization at 60%.",
      "An ALB connection limit."
     ],
@@ -2475,7 +2475,7 @@
     "options": [
      "The health check interval, threshold, and path, ensuring the target responds reliably within the timeout.",
      "The deregistration delay.",
-     "The idle timeout of the ALB — The idle timeout is for connections, not health checks.",
+     "The idle timeout of the ALB, which closes connections that have been inactive and so marks the targets as unhealthy.",
      "The listener protocol."
     ],
     "correct_index": 0,
@@ -2518,7 +2518,7 @@
     "options": [
      "An ALB in one Region spanning both.",
      "Route 53 health checks on each ALB endpoint with a failover routing policy, primary to the main Region and secondary to the standby.",
-     "A Network Load Balancer cross-Region — An NLB cannot span Regions either, so it does not meet the stated requirement.",
+     "A Network Load Balancer that spans both Regions, with a single set of health checks and one DNS name for all of the users across the two Regions.",
      "Simple routing with one record."
     ],
     "correct_index": 1,
@@ -2558,7 +2558,7 @@
     ],
     "question": "A team must back up EC2, RDS, and EFS resources under one central policy with cross-account reporting. Which service centralizes this?",
     "options": [
-     "Individual EBS snapshots per resource — Per-resource snapshots are manual and not centralized.",
+     "Individual EBS snapshots per resource, scheduled with Data Lifecycle Manager and copied to a central account by script.",
      "AMIs only.",
      "AWS Backup with backup plans and an organization backup policy.",
      "CloudTrail."
@@ -2643,7 +2643,7 @@
     "question": "Before deploying a CloudFormation template, a team wants to catch policy violations such as public S3 buckets in CI. Which tool checks templates against rules?",
     "options": [
      "cfn-lint or AWS CloudFormation Guard to validate templates against policy rules.",
-     "CloudFormation drift detection — Drift detection runs after deployment.",
+     "CloudFormation drift detection, which compares the deployed resources against the template after the stack has been created.",
      "CloudTrail Insights.",
      "AWS Config snapshots."
     ],
@@ -2684,7 +2684,7 @@
     ],
     "question": "A team must deploy stacks to accounts in an organization via CloudFormation StackSets, but the management account should not run the deployments. Which feature enables this securely?",
     "options": [
-     "Run StackSets only from the management account with admin — Using the management account with admin is exactly what the team wants to avoid.",
+     "Run StackSets only from the management account with administrator permissions, because member accounts cannot manage deployments.",
      "CloudFormation StackSets with delegated administration, granting a member account permission to manage stack set deployments.",
      "Use nested stacks.",
      "Disable StackSets."
@@ -2726,10 +2726,10 @@
     ],
     "question": "An EC2 instance does not appear in Systems Manager Fleet Manager or Run Command targets. What must be true for SSM to manage it?",
     "options": [
-     "The instance must have a public IP only.",
+     "The instance must have a public IP address and an open inbound port 22, because SSM reaches instances over the public internet and needs no agent installed on them.",
      "CloudTrail must be enabled.",
      "The instance must run the SSM Agent and have an instance profile with the AmazonSSMManagedInstanceCore policy, plus network access to SSM endpoints.",
-     "The instance must be in a VPC peered to the SSM account — No VPC peering to an SSM account is needed, so it does not meet the stated requirement."
+     "The instance must be in a VPC peered to the SSM account."
     ],
     "correct_index": 2,
     "correct_rationale": "SSM management requires the SSM Agent, an IAM instance profile with SSM permissions, and connectivity to SSM endpoints, directly or via VPC endpoints.",
@@ -2768,7 +2768,7 @@
     ],
     "question": "A team needs a multi-step workflow that patches, restarts, and verifies instances across a fleet, with state between steps. Which Systems Manager capability fits?",
     "options": [
-     "Run Command as a single command — Run Command runs a single document once with no multi-step state.",
+     "Run Command as a single command that runs a script on each instance in the fleet, one step after another with no state.",
      "Patch Manager alone.",
      "Session Manager.",
      "AWS Systems Manager Automation runbooks, which run multi-step workflows with state and approvals."
@@ -2812,7 +2812,7 @@
     "question": "A team deploys an EC2 application with a new version that must replace the old one gradually while shifting traffic and rolling back on failure. Which service supports this?",
     "options": [
      "AWS CodeDeploy with a blue/green or in-place deployment for EC2, with deployment groups and rollback alarms.",
-     "Manually terminating instances — Manual termination is not a controlled rollout, so it does not meet the stated requirement.",
+     "Manually terminating the old instances and launching new ones from the updated AMI during an agreed maintenance window.",
      "An S3 lifecycle rule.",
      "CloudFormation drift detection."
     ],
@@ -2897,7 +2897,7 @@
     "question": "A team wants noncompliant resources remediated automatically when a Config rule finds a violation. Which feature should they enable?",
     "options": [
      "A CloudTrail trail.",
-     "A CloudWatch dashboard, which only displays metrics and does not remediate.",
+     "A CloudWatch dashboard, which displays the metrics of the noncompliant resources and lets the team fix them by hand later.",
      "AWS Config automatic remediation using SSM Automation documents on rule noncompliance.",
      "An IAM password policy."
     ],
@@ -2938,7 +2938,7 @@
     ],
     "question": "An organization wants threat detection across all accounts with minimal setup. Which approach uses the management account to enable GuardDuty everywhere?",
     "options": [
-     "Enable GuardDuty manually in each account — Manual enablement does not cover new accounts and is error-prone.",
+     "Enable GuardDuty manually in each account and ask each owner to send the findings to the management account.",
      "Use CloudTrail only.",
      "Use AWS Config only.",
      "Designate a delegated administrator and enable auto-enable for member accounts in AWS Organizations."
@@ -2981,7 +2981,7 @@
     "question": "A team must protect an S3 bucket from accidental or malicious deletion of objects. Which two features together provide this?",
     "options": [
      "S3 versioning to keep object versions and MFA delete to require a second factor for deleting versions or the bucket.",
-     "Versioning alone without MFA delete — Versioning alone still allows deleting versions without MFA.",
+     "Versioning alone without MFA delete, together with a lifecycle rule that keeps all of the noncurrent versions of every object for ninety days.",
      "A bucket policy only.",
      "S3 lifecycle rules."
     ],
@@ -3022,9 +3022,9 @@
     ],
     "question": "Which IAM feature lets a service perform actions on your behalf without you manually managing the role's permissions, scoped to that service?",
     "options": [
-     "An IAM user with admin access — An IAM user with admin access is over-broad and not service-scoped.",
+     "An IAM user with admin access.",
      "AWS service-linked roles, which are predefined and trusted by a specific service.",
-     "A resource-based policy.",
+     "A resource-based policy attached to the service, which grants it permissions to act in the account without a role.",
      "An IAM group."
     ],
     "correct_index": 1,
@@ -3108,7 +3108,7 @@
     "options": [
      "A single origin.",
      "A Lambda@Edge function.",
-     "A cache behavior with no origin group — A cache behavior needs an origin or group to fail over.",
+     "A cache behavior with no origin group, plus a Route 53 failover record that points the distribution at the secondary bucket.",
      "CloudFront origin groups with a primary and secondary origin and failover criteria."
     ],
     "correct_index": 3,
@@ -3150,7 +3150,7 @@
     "question": "A VPC has two NAT Gateways in different AZs and a transit gateway. Some return traffic arrives from a peered VPC via the transit gateway but egresses through the other AZ's NAT, causing sessions to drop. What causes this and how is it fixed?",
     "options": [
      "DNS misconfiguration.",
-     "The NAT Gateway is down, which would drop all outbound traffic from the AZ rather than cause only specific return flows to fail asymmetrically.",
+     "The NAT Gateway in one Availability Zone is down, which drops all outbound traffic from that zone and also breaks only some return flows from the peered VPC and transit gateway.",
      "Asymmetric routing through different egress paths; the fix is to make route tables send return traffic for those flows through the same path, or use a symmetric design.",
      "An IAM policy issue."
     ],
@@ -3318,7 +3318,7 @@
     ],
     "question": "An auto-remediation Lambda stopped firing after a role was changed. The engineer must identify the cause using AWS logs. Which combination reveals the IAM change and the stopped invocations?",
     "options": [
-     "Only CloudWatch CPU metrics — CPU metrics do not reveal IAM changes or Lambda invocations, so it does not meet the stated requirement.",
+     "Only CloudWatch CPU metrics for the Lambda function and the instances that it manages, reviewed over the previous week and compared with the function's own error rate and duration graphs.",
      "Only VPC Flow Logs.",
      "Only an S3 access log.",
      "CloudTrail management events to find the role policy change, and CloudWatch Logs and EventBridge metrics to confirm the Lambda stopped being invoked."
@@ -3361,7 +3361,7 @@
     "question": "A database is overloaded by repetitive read queries. Which AWS service caches results to reduce DB load?",
     "options": [
      "Amazon ElastiCache (Redis or Memcached).",
-     "Amazon RDS Proxy only — RDS Proxy pools connections, it does not cache query results.",
+     "Amazon RDS Proxy only, which pools connections and caches the results of repeated queries to reduce the load on the database.",
      "AWS Config.",
      "CloudWatch Logs."
     ],
@@ -3402,7 +3402,7 @@
     ],
     "question": "An Auto Scaling group needs the latest launch configuration features, including versioning and multiple instance type support. Which should the team use?",
     "options": [
-     "Launch configurations, which are legacy and cannot be modified — Launch configurations are legacy and cannot be edited after creation.",
+     "Launch configurations, which are the current standard for Auto Scaling and support versions and mixed-instance fleets.",
      "Launch templates, which support versioning, multiple instance types, and mixed-instance fleets.",
      "User data only.",
      "An AMI only."
@@ -3445,7 +3445,7 @@
     ],
     "question": "An ECS cluster mixes on-demand and Spot capacity for cost savings and must rebalance when Spot is reclaimed. Which mechanism handles this automatically?",
     "options": [
-     "Manual termination of Spot instances — Manual termination is not automatic rebalancing, so it does not meet the stated requirement.",
+     "Manual termination of Spot instances and replacement with on-demand instances whenever a reclaim notice appears in the console.",
      "A single on-demand instance.",
      "An ECS capacity provider with managed termination and instance warm-up, attached to an Auto Scaling group with Spot.",
      "A CloudWatch alarm only."
@@ -3487,7 +3487,7 @@
     ],
     "question": "A serverless application opens many short-lived database connections, exhausting the RDS instance. Which feature pools and reuses connections?",
     "options": [
-     "ElastiCache.",
+     "ElastiCache, which caches query results in memory for the application.",
      "A read replica.",
      "Multi-AZ.",
      "Amazon RDS Proxy."
@@ -3571,7 +3571,7 @@
     ],
     "question": "A team uses Aurora and wants to undo a recent change to the database without restoring a snapshot, within seconds. Which feature supports this?",
     "options": [
-     "Restoring from a manual snapshot — A snapshot restore is slower and creates a new cluster.",
+     "Restoring from a manual snapshot, which creates a new cluster with the data as it was when the snapshot was taken.",
      "Aurora Backtrack, which rewinds the cluster to a prior point in time without a restore from snapshot.",
      "Rebooting the writer.",
      "Creating a read replica."
@@ -3782,7 +3782,7 @@
     ],
     "question": "A team must keep a hardened golden AMI updated monthly, scanning it and distributing it to all accounts. Which automated pipeline meets this?",
     "options": [
-     "Manual AMI creation each month — Manual creation is error-prone and not scheduled, so it does not meet the stated requirement.",
+     "Create the AMI by hand each month from a patched instance, scan it with a third-party tool, share it to the other accounts one at a time, and record the AMI IDs in a wiki page.",
      "A single CloudFormation stack.",
      "An SSM Automation runbook that builds an instance from a base AMI, patches it, runs scans, creates a new AMI, and shares it to target accounts on a schedule.",
      "An S3 lifecycle rule."
@@ -3824,7 +3824,7 @@
     ],
     "question": "A CloudOps team wants to prevent any account in the organization from launching instances in unsupported Regions. Which mechanism enforces this org-wide?",
     "options": [
-     "An IAM policy per user — IAM user policies are per-user and not org-wide, so it does not meet the stated requirement.",
+     "An IAM policy attached to every user in each account of the organization that denies ec2:RunInstances in the unsupported Regions.",
      "A bucket policy.",
      "A CloudWatch alarm.",
      "A service control policy (SCP) denying ec2:RunInstances in those Regions via the aws:RequestedRegion condition."
@@ -3867,7 +3867,7 @@
     "question": "A team must enforce minimum password length and rotation for IAM users. Where is this configured?",
     "options": [
      "In the IAM password policy.",
-     "In an S3 bucket policy.",
+     "In an S3 bucket policy on the account's log bucket.",
      "In a CloudTrail trail.",
      "In a Route 53 record."
     ],
@@ -3910,7 +3910,7 @@
     "options": [
      "Copy the secret manually each rotation.",
      "Secrets Manager multi-Region secrets with replica secrets in the secondary Region.",
-     "Store it in Parameter Store in one Region only — A single-Region parameter is not available in the other Region.",
+     "Store it in Parameter Store in one Region only, and have the application in the second Region read it across Regions.",
      "Use an S3 bucket."
     ],
     "correct_index": 1,
@@ -3950,7 +3950,7 @@
     ],
     "question": "An application must encrypt large files locally before uploading. Which KMS operation generates a data key for envelope encryption without sending file contents to KMS?",
     "options": [
-     "Encrypt, which encrypts small data directly — Encrypt is for small data, not large files via envelope encryption.",
+     "Encrypt, which sends the whole file to KMS to be encrypted directly under a CMK and returns the ciphertext for upload.",
      "Decrypt on the file.",
      "GenerateDataKey, which returns a plaintext data key and a copy encrypted under a CMK.",
      "GenerateRandom only."
@@ -3992,7 +3992,7 @@
     ],
     "question": "A team wants to restrict which principals can use a VPC interface endpoint to access a service. Which feature controls access to the endpoint?",
     "options": [
-     "A bucket policy on an S3 bucket — A bucket policy is for S3, not a VPC endpoint.",
+     "A bucket policy on an S3 bucket that names the endpoint and limits which principals may reach the service through it.",
      "An EC2 security group only.",
      "A Route 53 record.",
      "A VPC endpoint policy attached to the endpoint."
@@ -4076,7 +4076,7 @@
     ],
     "question": "On-premises servers must resolve AWS private hosted zone names, and VPC instances must resolve on-premises names. Which feature enables bidirectional DNS resolution?",
     "options": [
-     "A public hosted zone only — A public hosted zone is for public names, not private hybrid DNS.",
+     "A public hosted zone only, with records for the on-premises names that are copied into the VPC every day.",
      "Route 53 Resolver inbound and outbound endpoints with forwarding rules.",
      "An internet gateway.",
      "A VPC peering connection."
@@ -4162,7 +4162,7 @@
     "options": [
      "CloudTrail only.",
      "VPC Flow Logs, which record accepted and rejected traffic.",
-     "AWS Config snapshots — Config snapshots record configuration, not traffic.",
+     "AWS Config snapshots, which record each security group rule and the traffic that it has accepted or rejected.",
      "IAM policies."
     ],
     "correct_index": 1,
@@ -4247,6 +4247,6 @@
  },
  "checksum": {
   "alg": "SHA-256",
-  "value": "c25ff8b0c254a81846aa6fa2a556449089b2dd5ebae44307bd9477759c23864c"
+  "value": "ff25e9719b23be463bafc58b9e4e932ab76ba9e943b5db5947cc7e890430877e"
  }
 }

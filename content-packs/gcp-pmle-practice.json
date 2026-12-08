@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-pmle-practice",
- "packVersion": "2026.12.08",
+ "packVersion": "2026.12.09",
  "title": "Google Cloud Professional Machine Learning Engineer (PMLE) practice pack",
  "publishedAt": "2026-11-28",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "49d60fdbdd25175440416d1dbe2c851e2af921571391ad5001e4129fe6cd1336"
+  "value": "2f5a25bbffae7d2b0a7efd6e107caca4e1d77713a619d0806ed2298322ff2f9c"
  },
  "content": {
   "exams": [
@@ -86,7 +86,7 @@
     "options": [
      "A time-series forecasting model.",
      "A clustering model such as k-means in BigQuery ML.",
-     "A linear regression model predicting revenue.",
+     "A linear regression model that predicts revenue for each customer from their past behavior.",
      "A binary classification model."
     ],
     "correct_index": 1,
@@ -123,7 +123,7 @@
     "question": "A small team has labeled tabular data and needs a good classification model quickly. They lack the expertise to choose architectures or tune hyperparameters. Which approach fits?",
     "options": [
      "Wait until the team can hire a researcher.",
-     "Write a custom distributed training job from scratch.",
+     "Write a custom distributed training job from scratch and tune the hyperparameters with a manual search.",
      "Train a model with AutoML on Gemini Enterprise Agent Platform.",
      "Use only a rule-based script."
     ],
@@ -159,10 +159,10 @@
     ],
     "question": "A finance department receives thousands of invoices as scanned documents and needs vendor, date, and amount extracted automatically. They want to avoid training a model. What should they use?",
     "options": [
-     "Train a custom image classifier from scratch.",
+     "Train a custom image classifier from scratch on the scanned invoices and label each field type yourself.",
      "Use a time-series forecasting model.",
      "Type each invoice into a database by hand.",
-     "The Document AI API for document extraction."
+     "The Document AI API, an industry-specific API for document extraction."
     ],
     "correct_index": 3,
     "correct_rationale": "Document AI is a pre-built API for extracting structured data from documents, which the guide lists among industry-specific APIs. It avoids custom training.",
@@ -198,10 +198,10 @@
     ],
     "question": "A Gemini-based chat feature has high cost and slow responses because every request sends a long, mostly unchanged prompt and uses the largest model. Quality for simple questions would be acceptable on a smaller model. What best reduces cost and latency?",
     "options": [
-     "Use a smaller model for simple requests.",
+     "Use a smaller model for simple requests, shorten and reuse prompt content, and keep the larger model for hard cases.",
      "Always send even longer prompts.",
      "Remove all safety checks.",
-     "Switch to the largest model for every request."
+     "Switch to the largest model for every request and cache the full prompt, since a larger model always answers faster and cheaper."
     ],
     "correct_index": 0,
     "correct_rationale": "The guide includes optimizing Gemini-based apps for cost, latency, and availability. Routing simple work to a smaller model and trimming prompts cuts both, while keeping quality where it matters.",
@@ -311,10 +311,10 @@
     ],
     "question": "Several teams each compute 'customer 30-day spend' in their own way, so models disagree and online predictions use different logic than training. What should the organization introduce?",
     "options": [
-     "More copies of each team's code.",
+     "More copies of each team's own feature code, so that every team can keep computing the spend its preferred way.",
      "A larger training dataset.",
      "A new chart in each dashboard.",
-     "A feature store for shared features."
+     "A feature store to define, consolidate, and serve shared features consistently."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists creating and consolidating features in the Feature Store. A shared definition reduces duplication and keeps training and serving logic consistent.",
@@ -349,7 +349,7 @@
     "question": "A training dataset contains customer names and email addresses that the model does not need. What is the best practice before training?",
     "options": [
      "Remove or de-identify the sensitive fields.",
-     "Train as is and hope nothing leaks.",
+     "Train as is and rely on the model's access controls to stop any private values from leaking.",
      "Duplicate the dataset to many projects.",
      "Publish the dataset for transparency."
     ],
@@ -386,7 +386,7 @@
     ],
     "question": "Data scientists prototype in notebooks that touch sensitive data. The security team wants managed environments with access control rather than personal laptops. Which fits?",
     "options": [
-     "Personal laptops with local copies of the data.",
+     "Personal laptops with local copies of the data, protected by each person's disk encryption and a strong password.",
      "Managed notebooks such as Workbench or Colab Enterprise.",
      "Public notebook sites.",
      "Email attachments of data samples."
@@ -426,8 +426,8 @@
     "options": [
      "Deleting old models.",
      "Memory of the team members.",
-     "Experiment tracking and ML Metadata.",
-     "A shared document updated rarely."
+     "Experiment tracking and ML Metadata to record runs, artifacts, versions, and lineage.",
+     "A shared spreadsheet of model names and dates that each engineer updates by hand after every training run completes."
     ],
     "correct_index": 2,
     "correct_rationale": "The guide lists tracking and comparing artifacts, versions, and lineage with Experiments and ML Metadata. That answers which inputs produced which model.",
@@ -539,7 +539,7 @@
     "options": [
      "Whichever model is newest.",
      "An inherently interpretable model, such as linear or boosted trees.",
-     "The deepest neural network available with no explanations.",
+     "The deepest neural network available, adding explanations afterwards only when a regulator asks for them.",
      "A random guess with a review team."
     ],
     "correct_index": 1,
@@ -612,10 +612,10 @@
     ],
     "question": "A team wants a foundation model to follow their company's specialized terminology. Prompting with examples already gets acceptable results. When is fine-tuning warranted?",
     "options": [
-     "Always, before trying anything else.",
+     "Always, before trying prompting or grounding, because tuned models never need examples and cost less to run than prompted ones.",
      "Only after deleting the prompts.",
      "Never, under any circumstances.",
-     "Only if prompting and grounding fall short."
+     "Only if prompting and grounding cannot reach the required quality, since tuning adds cost and maintenance."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide asks you to decide when tuning is warranted. If lighter approaches already meet the need, tuning adds cost and upkeep without clear benefit.",
@@ -649,9 +649,9 @@
     ],
     "question": "A custom training job fails after hours with an out-of-memory error. The batch size is large. What is a sensible first step?",
     "options": [
-     "Reduce the batch size or use more memory.",
+     "Reduce the batch size or use a machine with more memory, then retry.",
      "Delete the training data.",
-     "Ignore the error and rerun unchanged.",
+     "Ignore the error and rerun the job unchanged, since out-of-memory failures after several hours are usually temporary.",
      "Switch off logging."
     ],
     "correct_index": 0,
@@ -688,8 +688,8 @@
     "question": "A team trains a very large deep learning model that takes weeks on a single accelerator. Which approach shortens training?",
     "options": [
      "A slower single CPU.",
-     "Distributed training across GPUs or TPUs.",
-     "Training with less data and no changes.",
+     "Distributed training across multiple GPUs or TPUs using data or model parallelism.",
+     "Training with a smaller sample of the data and no other changes, so each epoch finishes sooner on the single accelerator.",
      "Running the job on a laptop."
     ],
     "correct_index": 1,
@@ -802,9 +802,9 @@
     ],
     "question": "A team has a new model version that looks better offline. They want to limit risk in production and compare it with the current version using live traffic. What should they do?",
     "options": [
-     "Roll it out with a canary or A/B test.",
+     "Roll it out with a canary or A/B test, sending a small share of traffic to the new version.",
      "Delete the old version first.",
-     "Replace the old model for all users at once.",
+     "Replace the old model for all users at once, then compare its results against the old version using last week's logs.",
      "Skip testing since offline results were good."
     ],
     "correct_index": 0,
@@ -841,7 +841,7 @@
     "options": [
      "Email predictions manually.",
      "Use prebuilt containers where they fit and a custom container where needed.",
-     "Serve only the model with prebuilt support and drop the other.",
+     "Serve only the model that has prebuilt container support and drop the other model from the production plan.",
      "Rewrite both models in a spreadsheet."
     ],
     "correct_index": 1,
@@ -876,9 +876,9 @@
     ],
     "question": "Production incidents show nobody knows which model file is deployed or which earlier version to restore. What should the team adopt?",
     "options": [
-     "A folder called final_v2_new.",
+     "A shared folder called final_v2_new where each engineer places the latest model file and notes the date in the file name.",
      "Verbal agreements.",
-     "A model registry to version models.",
+     "A model registry to organize and version models and their deployments.",
      "Weekly backups of laptops."
     ],
     "correct_index": 2,
@@ -917,8 +917,8 @@
     "options": [
      "Run predictions once a month.",
      "Send requests by email.",
-     "Recompute every feature from raw data on each request.",
-     "Serve features from a feature store with low-latency access."
+     "Recompute every feature from raw data on each request, so that the values are always the freshest possible at prediction time.",
+     "Serve features from a feature store with low-latency access and scale the endpoint to match throughput."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists managing and serving features with the Feature Store and scaling serving for throughput. Precomputed low-latency features keep responses fast.",
@@ -990,8 +990,8 @@
     ],
     "question": "A model performs well in training but poorly in production because preprocessing code was rewritten differently for serving. What practice prevents this?",
     "options": [
-     "Rewrite the preprocessing by hand for each environment.",
-     "Keep preprocessing consistent by sharing the same logic.",
+     "Rewrite the preprocessing by hand for each environment, so that the serving code can be optimized for latency independently.",
+     "Keep preprocessing consistent by sharing the same transformation logic in training and serving.",
      "Skip preprocessing at serving time.",
      "Ignore the mismatch."
     ],
@@ -1030,8 +1030,8 @@
     "question": "A team wants a repeatable, versioned workflow that validates data, trains, evaluates, and registers a model, with each step tracked. Which approach fits?",
     "options": [
      "Run steps from memory.",
-     "Use a shared text file of instructions.",
-     "Build an ML pipeline with tracked steps.",
+     "Use a shared text file of instructions that the team follows step by step and updates after every training run.",
+     "Build an ML pipeline in a pipeline service with defined, tracked steps.",
      "Run notebook cells manually each time."
     ],
     "correct_index": 2,
@@ -1068,8 +1068,8 @@
     "options": [
      "More epochs.",
      "Removing evaluation.",
-     "A bigger training machine.",
-     "A data validation step."
+     "A bigger training machine with more memory, so that the null values are processed faster during the scheduled run.",
+     "A data validation step that checks the data before training."
     ],
     "correct_index": 3,
     "correct_rationale": "The guide lists validating data and models in pipelines. A validation gate stops bad data from reaching training.",
@@ -1104,8 +1104,8 @@
     ],
     "question": "A model's accuracy slowly declines as customer behavior changes. The team wants a defined rule for when to retrain. What should they set?",
     "options": [
-     "A retraining policy on schedule or drift.",
-     "Retrain every minute regardless of cost.",
+     "A retraining policy, for example triggered by a schedule or by a monitored drift or accuracy threshold.",
+     "Retrain every few minutes regardless of cost, so that the model always reflects the most recent customer behavior.",
      "Retrain only when someone remembers.",
      "Never retrain."
     ],
@@ -1142,7 +1142,7 @@
     ],
     "question": "A team wants model code changes to be tested and deployed automatically, with retraining as part of the same flow. Which practice fits?",
     "options": [
-     "Copying files to production by hand.",
+     "Copying the changed files to production by hand after a developer has checked them on a laptop.",
      "CI/CD/CT pipelines, such as with Cloud Build.",
      "Skipping tests to move faster.",
      "Emailing code to the operations team."
@@ -1181,8 +1181,8 @@
     "question": "A customer-facing chatbot built on a foundation model might receive malicious prompts and users might paste sensitive data into it. Which controls should the architect add?",
     "options": [
      "More users.",
-     "Nothing; foundation models are always safe.",
-     "Screen prompts and responses with safety filters.",
+     "Nothing extra; foundation models are always safe and already block malicious prompts and sensitive data on their own.",
+     "Screening of prompts and responses with tools such as safety filters and Model Armor.",
      "A longer greeting message."
     ],
     "correct_index": 2,
@@ -1255,10 +1255,10 @@
     ],
     "question": "A stakeholder asks why a model rejected a particular application and wants the contributing factors. Which capability should the team use?",
     "options": [
-     "Model explainability features.",
+     "Model explainability features, such as feature attributions.",
      "A random explanation.",
      "Deleting the prediction.",
-     "Increasing the model size."
+     "Increasing the model size, so that the model can learn more factors and show them in its output for each application."
     ],
     "correct_index": 0,
     "correct_rationale": "The guide lists using model explainability features. Feature attributions show which inputs contributed to a prediction.",
@@ -1368,9 +1368,9 @@
     "question": "A deployed model has no monitoring, and the team learns it degraded only when customers complained. What should they configure?",
     "options": [
      "A new logo.",
-     "Nothing; customers will report issues.",
+     "Nothing extra; customers will report issues as they occur, and the team can then review the logs for the cause.",
      "A yearly manual review.",
-     "Model Monitoring for continuous evaluation."
+     "Model Monitoring for continuous evaluation, with alerts on skew and drift."
     ],
     "correct_index": 3,
     "correct_rationale": "Model Monitoring watches production models for skew and drift and can alert before users notice. The guide lists configuring it for continuous evaluation.",

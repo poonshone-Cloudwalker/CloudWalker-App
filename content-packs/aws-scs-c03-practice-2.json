@@ -1,7 +1,7 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-scs-c03-practice-2",
- "packVersion": "2026.12.08",
+ "packVersion": "2026.12.10",
  "title": "AWS Certified Security - Specialty (SCS-C03) practice pack 2",
  "publishedAt": "2026-12-06",
  "minAppSchema": 1,
@@ -26,8 +26,8 @@
     "question": "A security team wants a single view of security posture and best-practice control status across many AWS accounts. Which AWS service provides this consolidated view?",
     "options": [
      "AWS Security Hub, which aggregates findings and control compliance.",
-     "AWS CloudTrail, reviewed manually each day.",
-     "Amazon GuardDuty, which detects threats only — GuardDuty detects threats but does not aggregate best-practice compliance.",
+     "AWS CloudTrail, reviewed manually each day by the security team across the console of every account.",
+     "Amazon GuardDuty, which detects threats only.",
      "AWS Config, which records configuration only."
     ],
     "correct_index": 0,
@@ -69,7 +69,7 @@
     "options": [
      "A separate CloudTrail in each member account with the same settings.",
      "An organization trail in the management account that applies to all member accounts.",
-     "A CloudTrail in a single member account and share the log bucket.",
+     "A CloudTrail in a single member account, with the log bucket shared to the other accounts through a bucket policy.",
      "A CloudWatch Logs subscription across all accounts."
     ],
     "correct_index": 1,
@@ -110,7 +110,7 @@
     "question": "GuardDuty is enabled in an account, but it produces no findings for S3 object-level API activity. CloudTrail management events are logged. What is the most likely cause?",
     "options": [
      "GuardDuty must run in the management account only.",
-     "The account has no VPC, so GuardDuty cannot see S3 — The lack of a VPC is irrelevant to S3 protection.",
+     "The account has no VPC, so GuardDuty cannot see any S3 activity from the workload in that account.",
      "GuardDuty S3 protection requires S3 data events in CloudTrail, which are not enabled.",
      "S3 findings require AWS Config rules instead."
     ],
@@ -152,7 +152,7 @@
     ],
     "question": "A team wants to automatically isolate an Amazon EC2 instance when GuardDuty raises a finding for it. Which approach meets this with the least operational overhead?",
     "options": [
-     "Manually move the instance to a quarantine security group after reading the finding — Manual response is slow and not automated.",
+     "Manually move the instance to a quarantine security group after the security team has read the finding and approved the change.",
      "An hourly AWS Config rule that quarantines flagged instances.",
      "A CloudWatch alarm on CPU that stops the instance.",
      "An EventBridge rule on the GuardDuty finding that invokes a Lambda function to swap the instance security group."
@@ -194,7 +194,7 @@
     ],
     "question": "CloudTrail shows an IAM access key used from an unfamiliar IP address. What should the security team do first?",
     "options": [
-     "Wait a day to confirm the IP is still unfamiliar — Waiting lets abuse continue.",
+     "Wait a day to confirm that the IP address is still unfamiliar before changing anything on the access key.",
      "Deactivate the compromised access key and investigate the associated principal.",
      "Delete the IAM user immediately.",
      "Rotate the KMS key the user can access."
@@ -282,7 +282,7 @@
      "A network ACL on the CloudFront edge.",
      "A CloudFront origin access control for SQL.",
      "An AWS WAF web ACL attached to the CloudFront distribution with the managed SQLi rule group.",
-     "An Application Load Balancer listener rule that drops long queries — ALB listener rules cannot match SQLi reliably."
+     "An Application Load Balancer listener rule that drops long queries, which blocks the injection attempts at the edge."
     ],
     "correct_index": 2,
     "correct_rationale": "An AWS WAF web ACL on the CloudFront distribution with the managed SQLi rule group blocks SQL injection at the edge.",
@@ -322,7 +322,7 @@
     "question": "To protect EC2 instance credentials from SSRF attacks that steal IAM role credentials, what should be required on the instances?",
     "options": [
      "Allow all IMDSv1 traffic.",
-     "Store credentials in user data — Storing credentials in user data is insecure.",
+     "Store the credentials in user data so that the application can read them when it starts.",
      "Disable the instance role.",
      "Require the use of IMDSv2 and disable IMDSv1."
     ],
@@ -364,8 +364,8 @@
     "question": "Private workloads in a VPC must call AWS services such as Systems Manager without traversing the public internet. What should the team use?",
     "options": [
      "An interface VPC endpoint (AWS PrivateLink) for the service.",
-     "A NAT gateway to the internet.",
-     "An internet gateway for the service — An internet gateway exposes the VPC to the internet.",
+     "A NAT gateway to the internet, with a route table entry that sends the service traffic to it.",
+     "An internet gateway for the service.",
      "A VPN to AWS."
     ],
     "correct_index": 0,
@@ -489,7 +489,7 @@
     ],
     "question": "Employees federated through a corporate SAML 2.0 IdP need AWS console access without IAM users. What should the team set up?",
     "options": [
-     "An IAM user for each employee with a long-lived password — IAM users with passwords are exactly what federation avoids.",
+     "An IAM user for each employee with a long-lived password, created and kept in sync with the corporate directory.",
      "A Cognito user pool for employees.",
      "An access key for each employee.",
      "An IAM SAML identity provider and roles that trust the IdP, used with AssumeRoleWithSAML."
@@ -657,7 +657,7 @@
     ],
     "question": "A company wants to scale access so that a principal can access resources that share the same project tag, without writing a policy per project. Which strategy should they use?",
     "options": [
-     "Role-based access control with one role per project — RBAC with one role per project scales poorly as projects grow.",
+     "Role-based access control with one role per project, and a separate policy attached to each of those roles.",
      "A wildcard admin policy.",
      "SCPs per project.",
      "Attribute-based access control (ABAC) using matching tags on principals and resources."
@@ -744,7 +744,7 @@
     "options": [
      "SSE-S3 with Amazon S3 managed keys.",
      "SSE-KMS with a customer-managed CMK and enable the bucket default encryption.",
-     "No default encryption; encrypt on the client — Client-side encryption shifts the burden to applications and does not enforce bucket-level encryption.",
+     "No default encryption on the bucket; the applications encrypt each object on the client before uploading it.",
      "SSE-C with a key provided on each request."
     ],
     "correct_index": 1,
@@ -827,7 +827,7 @@
     "question": "A company wants every new EBS volume in an account to be encrypted without choosing encryption per volume. What should they enable?",
     "options": [
      "A KMS key policy only.",
-     "A Config rule that flags unencrypted volumes.",
+     "A Config rule that flags unencrypted volumes and then lists them for the owners to fix by hand each week.",
      "An SCP that blocks all volume creation.",
      "EBS encryption by default for the account and region."
     ],
@@ -1036,8 +1036,8 @@
     ],
     "question": "A team must check all accounts for noncompliant S3 buckets and report compliance centrally. What should they deploy across the Organization?",
     "options": [
-     "Manual reviews each quarter.",
-     "AWS Config conformance packs.",
+     "Manual reviews of each account's S3 buckets every quarter, recorded in a shared spreadsheet and sent to the security team.",
+     "AWS Config conformance packs deployed organization-wide.",
      "A CloudTrail trail only.",
      "A security group change."
     ],
@@ -1204,8 +1204,8 @@
     ],
     "question": "An AWS Config rule is not evaluating new resources in a Region, although the rule exists and the delivery channel is configured. What should the team confirm first?",
     "options": [
-     "That CloudTrail is enabled for data events.",
-     "That the S3 bucket has Requester Pays enabled — Requester Pays on the bucket is unrelated.",
+     "That CloudTrail is enabled for data events in that Region and that its trail delivers to the same bucket as Config.",
+     "That the S3 bucket has Requester Pays enabled.",
      "That IAM Access Analyzer is enabled.",
      "That the AWS Config recorder is enabled and recording the relevant resource types in that Region."
     ],
@@ -1246,7 +1246,7 @@
     ],
     "question": "What is the purpose of a tabletop exercise in an incident response program?",
     "options": [
-     "To deploy production changes that fix a real vulnerability — Tabletop exercises do not deploy production fixes.",
+     "To deploy production changes that fix a real vulnerability once the stakeholders and the on-call team have agreed on the response steps.",
      "To walk through the incident response plan with stakeholders and validate roles and steps without touching live systems.",
      "To delete all logs after an incident.",
      "To perform a penetration test against the account."
@@ -1290,8 +1290,8 @@
     "question": "A team wants to automatically deactivate an IAM access key when GuardDuty reports it was used by an unauthorized EC2 instance. Which pattern meets this?",
     "options": [
      "An EventBridge rule on the GuardDuty finding that invokes a Lambda function which calls iam:UpdateAccessKey to deactivate the key.",
-     "An AWS Config rule that changes the key state.",
-     "A CloudWatch CPU alarm that deactivates the key — CPU alarms do not indicate unauthorized key use, so it does not meet the stated requirement.",
+     "An AWS Config rule that changes the access key state to inactive whenever the key is used from an unexpected instance in the account.",
+     "A CloudWatch CPU alarm that deactivates the key.",
      "Manually reviewing findings each day."
     ],
     "correct_index": 0,
@@ -1375,7 +1375,7 @@
     "options": [
      "Systems Manager Patch Manager.",
      "Systems Manager Session Manager.",
-     "Systems Manager Inventory Manager — Inventory Manager collects metadata, it does not remediate.",
+     "Systems Manager Inventory, which collects software and configuration metadata from the instance and reports it to a central console.",
      "A Systems Manager Automation runbook that changes the instance security group and creates an EBS snapshot."
     ],
     "correct_index": 3,
@@ -1417,7 +1417,7 @@
     "question": "A CloudFront distribution serves an S3 bucket. The team must ensure the bucket content is only reachable through CloudFront, not directly from S3. What should they configure?",
     "options": [
      "CloudFront origin access control (OAC) with a bucket policy that grants the distribution access, and block public access on the bucket.",
-     "An S3 bucket policy that allows Principal '*' with a referer condition — A referer condition is easily spoofed and not a security control.",
+     "An S3 bucket policy that allows Principal '*' with a referer condition that matches the CloudFront distribution's domain name and a long secret header value.",
      "A signed URL for every object distributed to end users.",
      "An Application Load Balancer in front of the bucket."
     ],
@@ -1459,7 +1459,7 @@
     ],
     "question": "A team must scan container images for vulnerabilities when they are pushed to Amazon ECR. Which feature should they enable?",
     "options": [
-     "A Lambda function that pulls images and runs a manual scanner — A custom Lambda scanner is not native and adds operational overhead.",
+     "A Lambda function that pulls the images and runs a manual scanner on each new tag after the push.",
      "Amazon ECR image scanning with enhanced scanning powered by Inspector, on the repository.",
      "AWS Config rules for the ECR repository.",
      "VPC Flow Logs on the repository."
@@ -1504,7 +1504,7 @@
      "Security groups are stateless; network ACLs are stateful.",
      "Both are stateful and apply to a subnet.",
      "Security groups are stateful and apply to an ENI; network ACLs are stateless and apply to a subnet.",
-     "Network ACLs apply to an ENI and security groups apply to a subnet — This reverses what each attaches to."
+     "Network ACLs apply to an ENI and security groups apply to a subnet, and both are stateless in their rule evaluation."
     ],
     "correct_index": 2,
     "correct_rationale": "Security groups are stateful (return traffic allowed automatically) and attach to ENIs; NACLs are stateless and apply to subnets.",
@@ -1544,7 +1544,7 @@
     ],
     "question": "A company routes traffic between VPCs through a transit gateway and wants all east-west traffic inspected centrally. Where should they deploy AWS Network Firewall?",
     "options": [
-     "In every spoke VPC independently, with no central routing — Independent per-VPC firewalls cannot inspect inter-VPC east-west traffic centrally.",
+     "In every spoke VPC independently, with each firewall managing its own rules and no central routing or shared policy through the hub.",
      "On the internet gateway of each spoke VPC only.",
      "On the CloudFront distribution.",
      "In a central inspection VPC attached to the transit gateway, with VPC routes directing traffic through the firewall."
@@ -1586,9 +1586,9 @@
     ],
     "question": "A mobile app authenticates users with Google and grants them temporary AWS credentials to read objects in S3. Which IAM mechanism should they use?",
     "options": [
-     "Long-lived IAM access keys embedded in the app.",
+     "Long-lived IAM access keys embedded in the app and rotated by the developers each time that the app is updated.",
      "AssumeRoleWithWebIdentity with an IAM role that trusts a web identity (OIDC) provider for Google.",
-     "An IAM user created per app user with a password — IAM users per app user is unmanageable and unsafe.",
+     "An IAM user created per app user with a password.",
      "An S3 bucket policy that allows Principal '*'."
     ],
     "correct_index": 1,
@@ -1628,10 +1628,10 @@
     ],
     "question": "A company grants a third party cross-account access to an S3 bucket through a role. To prevent the third party from passing that role to an unintended account, what should they require?",
     "options": [
-     "An external ID condition in the trust policy.",
+     "An external ID condition in the trust policy of the cross-account role.",
      "A wildcard Principal '*' in the trust policy.",
      "An inline admin policy on the role.",
-     "Disabling CloudTrail in the third party's account."
+     "Disabling CloudTrail in the third party's account so that the role cannot be used to create new trails there."
     ],
     "correct_index": 0,
     "correct_rationale": "An external ID in the role trust policy ensures the third party must present it, mitigating the confused-deputy problem in cross-account access.",
@@ -1712,7 +1712,7 @@
     ],
     "question": "A team wants a starting policy that grants only the permissions a service role actually used. Which IAM Access Analyzer feature generates this?",
     "options": [
-     "IAM Access Analyzer unused access analysis, which finds unused permissions only — Unused access analysis finds permissions to remove, it does not generate a full policy.",
+     "IAM Access Analyzer unused access analysis, which finds unused permissions for the role and removes them from the policy automatically.",
      "AWS Config rules, which evaluate configuration compliance.",
      "AWS Trusted Advisor cost checks.",
      "IAM Access Analyzer policy generation, which analyzes CloudTrail logs to build a fine-grained policy based on actual actions used."
@@ -1755,7 +1755,7 @@
     "question": "Which IAM condition key prevents a role from being passed to an unintended downstream service, mitigating the confused-deputy problem?",
     "options": [
      "iam:PassedToService, used in a role or resource policy condition.",
-     "aws:MultiFactorAuthPresent — MFA condition checks authentication, not pass-to-service.",
+     "aws:MultiFactorAuthPresent, used in the trust policy of the role that is passed to the downstream service.",
      "aws:SourceIp.",
      "s3:x-amz-acl."
     ],
@@ -1796,7 +1796,7 @@
     ],
     "question": "An S3 bucket must refuse any request that is not over HTTPS. Which bucket policy condition enforces this?",
     "options": [
-     "A bucket policy that allows Principal '*' over HTTP — Allowing '*' over HTTP is the opposite of enforcement.",
+     "A bucket policy that allows Principal '*' over HTTP so that clients can choose the protocol they prefer.",
      "A deny statement with condition aws:SecureTransport set to false (Bool false).",
      "Enabling S3 Transfer Acceleration.",
      "A CloudFront cache behavior that allows HTTP."
@@ -1842,7 +1842,7 @@
      "Modify the running instance to enable encryption in place.",
      "Enable EBS encryption by default and restart the instance.",
      "Take a snapshot, copy the snapshot with encryption enabled, and restore a new encrypted instance from it, then cut over.",
-     "Add a KMS key policy and the running instance will encrypt automatically — A key policy does not retroactively encrypt a running instance."
+     "Add a KMS key policy for the instance and the running instance will encrypt its storage automatically, without any downtime or restart."
     ],
     "correct_index": 2,
     "correct_rationale": "RDS cannot enable encryption on an existing unencrypted instance; you snapshot, copy-with-encryption, and restore.",
@@ -1883,8 +1883,8 @@
     "options": [
      "Create a new alias each year manually.",
      "Delete and recreate the key each year.",
-     "Store the key material in Secrets Manager.",
-     "Enable automatic key rotation on the CMK."
+     "Store the key material in Secrets Manager and configure a rotation schedule that replaces the key each year automatically.",
+     "Enable automatic key rotation on the customer-managed CMK, which rotates the backing key material annually."
     ],
     "correct_index": 3,
     "correct_rationale": "Customer-managed keys support automatic annual rotation; AWS managed keys rotate on an AWS schedule the customer cannot control.",
@@ -1967,8 +1967,8 @@
     "question": "A security team wants to prevent any account in the Organization from leaving the organization or disabling CloudTrail. Which mechanism should they apply at the org level?",
     "options": [
      "A service control policy (SCP) with Deny on organizations:LeaveOrganization and cloudtrail:StopLogging/DeleteTrail.",
-     "An IAM user policy in each member account.",
-     "A bucket policy on the CloudTrail bucket only — A bucket policy only affects the bucket, not leave-org or trail deletion.",
+     "An IAM user policy in each member account that denies leaving the organization and stopping CloudTrail logging for that account.",
+     "A bucket policy on the CloudTrail bucket only.",
      "A CloudWatch alarm."
     ],
     "correct_index": 0,
@@ -2008,7 +2008,7 @@
     ],
     "question": "Which AWS CloudFormation feature detects configuration drift between a stack and its actual deployed resources?",
     "options": [
-     "CloudFormation StackSets, which deploy across accounts — StackSets deploy, they do not detect drift.",
+     "CloudFormation StackSets, which deploy a stack across accounts and report where the deployed resources differ from the template.",
      "CloudTrail log file integrity validation.",
      "CloudFormation drift detection, which compares the stack template to live resources and reports drift.",
      "AWS Config conformance packs."
@@ -2092,8 +2092,8 @@
     ],
     "question": "A team wants to continuously check all accounts against the CIS AWS Foundations Benchmark and see results in one place. What should they enable?",
     "options": [
-     "AWS Artifact reports downloaded monthly.",
-     "AWS Security Hub with the CIS Benchmark standard.",
+     "AWS Artifact reports downloaded monthly and compared by hand against the CIS benchmark requirements for each account.",
+     "AWS Security Hub with the CIS AWS Foundations Benchmark standard enabled across accounts.",
      "A CloudTrail trail with SNS notifications.",
      "Amazon Inspector network reachability only."
     ],
@@ -2135,8 +2135,8 @@
     "question": "A team must be alerted whenever an S3 bucket becomes publicly readable. Which approach detects this continuously?",
     "options": [
      "An AWS Config managed rule (s3-bucket-public-read-prohibited) that reports noncompliance and can drive a Security Hub or EventBridge alert.",
-     "A one-time CLI check of bucket ACLs.",
-     "A CloudTrail trail that records PutBucketPolicy calls — CloudTrail records the API call but does not evaluate the resulting public state.",
+     "A one-time CLI check of the bucket ACLs that the team runs after each release and records in a shared document that the auditors review each quarter.",
+     "A CloudTrail trail that records PutBucketPolicy calls.",
      "An IAM policy attached to the bucket owner."
     ],
     "correct_index": 0,
@@ -2262,7 +2262,7 @@
     "options": [
      "A single CloudTrail organization trail.",
      "An S3 bucket with a bucket policy.",
-     "Amazon Kinesis Data Firehose with no destination configured — Firehose needs a configured destination, not a bare stream.",
+     "Amazon Kinesis Data Firehose with no destination configured, so that each member account streams the logs to the central account.",
      "CloudWatch Logs destinations with a subscription filter in each member account that delivers to the central account."
     ],
     "correct_index": 3,
@@ -2303,7 +2303,7 @@
     "question": "GuardDuty findings are missing for a workload in a Region the team recently adopted; no detector is listed there. What is the cause?",
     "options": [
      "GuardDuty is not enabled in that Region; a detector must be created there.",
-     "GuardDuty is global and needs no per-Region setup — GuardDuty is regional, not global.",
+     "GuardDuty is global and needs no per-Region setup, so the detector from the first Region covers the new one.",
      "The CloudTrail trail is in the wrong bucket.",
      "IAM is denying GuardDuty."
     ],
@@ -2344,8 +2344,8 @@
     ],
     "question": "A CloudWatch Logs metric filter was added but the alarm never fires, even when the pattern appears in logs. What should the team check?",
     "options": [
-     "That the S3 bucket has versioning enabled.",
-     "That the metric filter pattern matches the log format.",
+     "That the S3 bucket has versioning enabled and that the log group is encrypted with the same KMS key as the alarm topic.",
+     "That the metric filter pattern matches the actual log event format and the metric namespace and name match the alarm.",
      "That the EC2 instance has an Elastic IP.",
      "That Route 53 is using a private hosted zone."
     ],
@@ -2430,7 +2430,7 @@
     "question": "A team must encrypt CloudTrail log files at rest with a customer-managed key. Where should they configure this?",
     "options": [
      "Only on the S3 bucket default encryption.",
-     "Re-encrypt each log object after delivery manually — Re-encrypting after delivery is impractical and not the trail setting.",
+     "Re-encrypt each log object after delivery by running a scheduled job that uses the customer-managed key.",
      "On the IAM user that writes logs.",
      "On the CloudTrail trail, by specifying an SSE-KMS customer-managed key."
     ],
@@ -2471,8 +2471,8 @@
     ],
     "question": "Security Hub findings from member accounts are not appearing in the central administrator account's view. What is the most likely cause?",
     "options": [
-     "The member accounts are not Security Hub members.",
-     "CloudTrail is disabled in the members.",
+     "The member accounts have not been added as Security Hub members, or the service is not enabled in each Region.",
+     "CloudTrail is disabled in the member accounts, so Security Hub cannot read their events or send findings to the administrator.",
      "The management account is not the billing payer.",
      "GuardDuty is not enabled."
     ],
@@ -2513,10 +2513,10 @@
     ],
     "question": "Which sequence of incident response phases is correct?",
     "options": [
-     "Recovery, eradication, containment, detection — Recovery before containment is out of order.",
+     "Recovery, eradication, containment, detection.",
      "Preparation, detection and analysis, containment, eradication, recovery, post-incident activity.",
      "Containment, preparation, recovery, detection.",
-     "Detection, recovery, eradication, preparation."
+     "Detection, recovery, eradication, preparation, containment, and post-incident activity in that order."
     ],
     "correct_index": 1,
     "correct_rationale": "The NIST/AWS IR lifecycle proceeds from preparation through detection, containment, eradication, recovery, and post-incident.",
@@ -2598,7 +2598,7 @@
     "question": "GuardDuty reports UnauthorizedAccess:IAM/InstanceCredentialExfiltration, with the instance role credentials used from an external IP. What should the team do first?",
     "options": [
      "Delete the VPC.",
-     "Restart the instance to rotate the role — Restarting the instance does not revoke active STS credentials immediately.",
+     "Restart the instance to rotate the role credentials and then wait to see whether GuardDuty reports further use of them.",
      "Add more S3 buckets.",
      "Block the external IP at the egress (security group or Network Firewall) and revoke the instance role credentials."
     ],
@@ -2640,8 +2640,8 @@
     ],
     "question": "Amazon Inspector finds a vulnerable package on several EC2 instances. Which remediation applies patches at scale?",
     "options": [
-     "AWS Systems Manager Patch Manager.",
-     "Manually SSH to each instance.",
+     "AWS Systems Manager Patch Manager patching the instances on a maintenance window schedule.",
+     "Manually connecting to each instance over SSH and installing the updated packages one machine at a time.",
      "Delete the instances.",
      "Disable Inspector."
     ],
@@ -2727,7 +2727,7 @@
      "Terminate the instance immediately.",
      "Reboot the instance to clear memory.",
      "Create EBS snapshots of all attached volumes (and memory capture if needed), tag them for forensics, then isolate the instance.",
-     "Detach all EBS volumes and delete the instance — Detaching and deleting destroys evidence, so it does not meet the stated requirement."
+     "Detach all EBS volumes and delete the instance so that the compromised host can no longer be reached by the attacker or by the response team."
     ],
     "correct_index": 2,
     "correct_rationale": "Snapshotting volumes preserves disk evidence before isolation; memory capture may also be needed.",
@@ -2809,9 +2809,9 @@
     "question": "Which statement about AWS Shield Standard is correct?",
     "options": [
      "Shield Standard is enabled by default at no extra cost and protects against most common L3/L4 DDoS attacks.",
-     "Shield Standard requires a subscription fee.",
+     "Shield Standard requires a monthly subscription fee and must be enabled separately in each account and each Region.",
      "Shield Standard includes the DDoS Response Team.",
-     "Shield Standard inspects application-layer requests — Application-layer inspection is WAF, not Shield Standard."
+     "Shield Standard inspects application-layer requests."
     ],
     "correct_index": 0,
     "correct_rationale": "Shield Standard is automatic and free, protecting against most network and transport layer DDoS.",
@@ -2892,8 +2892,8 @@
     ],
     "question": "A public REST API in API Gateway is being abused by high request rates. Which built-in feature limits request rates per client?",
     "options": [
-     "An EC2 security group.",
-     "A network ACL on the API — NACLs apply to subnets, not API Gateway.",
+     "An EC2 security group rule that limits the number of requests per second from each client address range.",
+     "A network ACL on the API.",
      "API Gateway usage plans with API keys and throttling rate limits.",
      "S3 bucket versioning."
     ],
@@ -2935,7 +2935,7 @@
     ],
     "question": "An application running on EC2 needs to read from an S3 bucket. Which secure approach avoids long-lived credentials?",
     "options": [
-     "Embed an IAM access key in the application config — Embedding access keys in config is risky if compromised.",
+     "Embed an IAM access key in the application config file and restrict it to the one S3 bucket that is needed.",
      "Share the root account access key.",
      "Use HTTP basic auth.",
      "Attach an IAM instance profile (role) to the EC2 instance and grant the role access to the bucket."
@@ -2979,7 +2979,7 @@
     "question": "How can a pod in Amazon EKS get AWS permissions scoped to just that service account, without the node role?",
     "options": [
      "IAM Roles for Service Accounts (IRSA), which associates an IAM role with a Kubernetes service account.",
-     "Attach the EKS node IAM role to the pod — The node role is shared by all pods on the node, not scoped.",
+     "Attach the EKS node IAM role to every pod so that each service account inherits the permissions of the node.",
      "Use an access key in a ConfigMap.",
      "Disable IRSA and share the node role."
     ],
@@ -3020,9 +3020,9 @@
     ],
     "question": "A Lambda function must be invokable only by a specific API Gateway REST API. What should the team use?",
     "options": [
-     "An IAM user with admin access.",
+     "An IAM user with administrator access whose access keys are stored in the API Gateway stage variables for the invocation.",
      "A Lambda resource-based policy that grants lambda:InvokeFunction to the API Gateway service principal for that API.",
-     "A bucket policy on the Lambda package — Lambda has no bucket policy, so it does not meet the stated requirement.",
+     "A bucket policy on the Lambda package.",
      "Disabling the function URL."
     ],
     "correct_index": 1,
@@ -3104,7 +3104,7 @@
     ],
     "question": "A team must block a known list of malicious source IP ranges at the subnet boundary. Which control applies?",
     "options": [
-     "A security group, which is stateful and allow-only — Security groups are allow-only and cannot specify deny rules.",
+     "A security group with deny rules for those CIDR ranges, attached to every instance in the subnet.",
      "An IAM policy.",
      "A CloudWatch alarm.",
      "A network ACL with deny rules for those CIDR ranges, evaluated by rule number lowest first."
@@ -3188,8 +3188,8 @@
     ],
     "question": "Why are IAM roles preferred over IAM users for workloads needing AWS access?",
     "options": [
-     "Roles cannot be assumed across accounts.",
-     "Roles provide short-lived credentials via STS.",
+     "Roles cannot be assumed across accounts, so each account needs its own set of long-lived IAM users and access keys.",
+     "Roles provide short-lived temporary credentials via STS, avoiding long-lived access keys.",
      "Users are stateless.",
      "Roles require a password."
     ],
@@ -3272,7 +3272,7 @@
     ],
     "question": "Which best practice reduces the risk of compromised credentials for IAM users and the root account?",
     "options": [
-     "Share root access keys among admins — Sharing root keys is unsafe, so it does not meet the stated requirement.",
+     "Share the root access keys among the administrators so that no one is locked out of the account.",
      "Use one IAM user for the whole team.",
      "Disable CloudTrail to hide activity.",
      "Enable MFA on the root account and all IAM users with console or privileged access."
@@ -3315,7 +3315,7 @@
     "question": "An administrator assumes a role but needs to further restrict the session to read-only for a specific task. How can they scope the session?",
     "options": [
      "Pass a session policy and a permissions boundary when calling AssumeRole, which intersect with the role's policies.",
-     "Add an inline admin policy to the role permanently — Permanently editing the role changes it for everyone.",
+     "Add an inline administrator policy to the role permanently, then remove it again once the specific read-only task is done.",
      "Delete the role's existing policies.",
      "Disable STS."
     ],
@@ -3356,8 +3356,8 @@
     ],
     "question": "An OU has the AWS managed FullAWSAccess SCP removed. What is the effect on member accounts in that OU?",
     "options": [
-     "Nothing changes; FullAWSAccess is decorative.",
-     "All permissions are denied unless an SCP allows them.",
+     "Nothing changes, because FullAWSAccess is only a default marker and member accounts keep all of the permissions that their own IAM policies and roles grant them.",
+     "All permissions in member accounts are denied unless another SCP explicitly allows them, because SCPs are a deny-by-default filter.",
      "Members gain more permissions.",
      "Only the management account is affected."
     ],
@@ -3399,7 +3399,7 @@
     "question": "What distinguishes a resource-based policy from an identity-based policy?",
     "options": [
      "Both are attached to users.",
-     "Resource policies grant API access to EC2 — Resource policies do not grant EC2 API access, so it does not meet the stated requirement.",
+     "Resource-based policies are attached to IAM users and groups and grant them access to resources, while identity-based policies are attached to buckets and other resources.",
      "A resource-based policy is attached to the resource (such as an S3 bucket) and specifies who can access it; an identity-based policy is attached to a principal.",
      "Identity policies are attached to buckets."
     ],
@@ -3441,7 +3441,7 @@
     ],
     "question": "Account A's IAM role must read objects in account B's S3 bucket. What is required for this to work?",
     "options": [
-     "Only the role's identity policy; the bucket policy is irrelevant — The identity policy alone cannot grant cross-account access to another account's bucket.",
+     "Only the role's identity policy needs to allow s3:GetObject; the bucket policy in account B is irrelevant to cross-account access requests.",
      "Only the bucket policy; the role needs no permission.",
      "An SCP denying S3 in account B.",
      "Account B's bucket policy must allow the role in account A, and the role's identity policy must allow s3:GetObject on the bucket."
@@ -3483,7 +3483,7 @@
     ],
     "question": "A team must preview the effective permissions of an IAM principal by evaluating all its attached policies before applying changes. Which AWS tool does this?",
     "options": [
-     "AWS Config, which records configuration changes.",
+     "AWS Config, which records configuration changes and shows the effective permissions of each principal over time.",
      "CloudTrail, which logs API calls after they happen.",
      "AWS Trusted Advisor, which gives best-practice checks.",
      "The IAM Policy Simulator, which evaluates policies on a principal."
@@ -3525,7 +3525,7 @@
     ],
     "question": "A parent OU has an SCP that denies a set of services. A child OU under it has an SCP that permits one of those services. What is the effective result in a member account under the child OU?",
     "options": [
-     "The child OU's allow overrides the parent's deny — A child allow cannot override a parent deny in SCPs.",
+     "The child OU's allow overrides the parent's deny, because the SCP closest to the account takes precedence in the evaluation.",
      "The denied service remains denied, because a Deny at a parent OU cannot be overridden by an Allow SCP at a child OU.",
      "The parent SCP is ignored.",
      "Both SCPs merge additively as plain allows."
@@ -3610,7 +3610,7 @@
     "question": "A team needs a private certificate authority to issue internal TLS certificates for mutual TLS between services. Which AWS service should they use?",
     "options": [
      "AWS Private Certificate Authority (AWS Private CA), which issues private certificates for internal use.",
-     "AWS Certificate Manager, which provisions public TLS certificates for load balancers.",
+     "AWS Certificate Manager, which provisions public TLS certificates for load balancers and CloudFront distributions.",
      "AWS Secrets Manager, which stores secrets but does not run a certificate authority.",
      "AWS KMS, which encrypts data but does not issue TLS certificates."
     ],
@@ -3651,8 +3651,8 @@
     ],
     "question": "A B2B partner must present a client certificate to call an API Gateway endpoint. Which feature enforces mutual TLS?",
     "options": [
-     "API Gateway mutual TLS.",
-     "An API key only.",
+     "API Gateway mutual TLS authentication with a truststore of client CA certificates on a custom domain.",
+     "An API key only, passed in a request header that the partner's client sends with every call to the stage.",
      "A usage plan with throttling.",
      "An IAM policy on the API."
     ],
@@ -3694,7 +3694,7 @@
     ],
     "question": "How can a team enable encryption at rest for a new Amazon EFS file system?",
     "options": [
-     "Encrypt each file manually after mounting.",
+     "Encrypt each file manually after mounting the file system, using a client tool that the team runs on every instance.",
      "Enable encryption of data at rest when creating the file system, using a KMS key.",
      "Enable EFS encryption by editing the mount target after creation.",
      "Use S3 server-side encryption on the file system."
@@ -3737,7 +3737,7 @@
     "question": "A regulated workload requires immutable, write-once-read-many retention of audit logs in S3. Which feature enforces this?",
     "options": [
      "S3 versioning with MFA delete only.",
-     "A bucket policy denying s3:DeleteObject — A bucket policy can be changed by an admin, so it is not immutable.",
+     "A bucket policy that denies s3:DeleteObject for everyone except the administrators of the audit account.",
      "S3 Object Lock with compliance mode for the retention period.",
      "S3 lifecycle transition to Glacier."
     ],
@@ -3779,7 +3779,7 @@
     ],
     "question": "Account B must decrypt objects encrypted with a KMS key in account A. What must account A do?",
     "options": [
-     "Share the key material with account B over email — Sharing key material over email is unsafe and impossible with KMS.",
+     "Share the key material with account B over a secure channel so that its principals can decrypt the objects directly.",
      "Only grant B's IAM role s3:GetObject.",
      "Disable the key policy.",
      "Add account B to the KMS key policy allowing kms:Decrypt, and ensure the bucket policy allows B's principals."
@@ -3863,7 +3863,7 @@
     ],
     "question": "Which S3 feature automatically encrypts every new object uploaded to a bucket without changing application code?",
     "options": [
-     "Client-side encryption per upload — Client-side encryption requires application changes per upload.",
+     "Client-side encryption per upload, which the application code must perform for every object it sends.",
      "S3 bucket default encryption (SSE-S3 or SSE-KMS).",
      "S3 Transfer Acceleration.",
      "S3 lifecycle rules."
@@ -3905,7 +3905,7 @@
     ],
     "question": "A team must let a specific application decrypt with a KMS key without adding it to the key policy permanently. Which KMS feature grants temporary, revocable access?",
     "options": [
-     "Editing the key policy to allow Principal '*' — Allowing '*' in the key policy is over-broad and permanent.",
+     "Editing the key policy to allow Principal '*' for the application's role until the operation has completed.",
      "Deleting the key policy.",
      "A KMS grant to the application's IAM role for the Decrypt operation.",
      "Rotating the key material."
@@ -3947,7 +3947,7 @@
     ],
     "question": "A team has an unencrypted EBS snapshot and needs an encrypted copy. What should they do?",
     "options": [
-     "Modify the snapshot in place to enable encryption — Snapshots cannot be encrypted in place.",
+     "Modify the snapshot in place to enable encryption, then select the KMS key from the snapshot settings.",
      "Delete and recreate the volume.",
      "Attach the snapshot encrypted.",
      "Copy the snapshot with encryption enabled, specifying a KMS key."
@@ -3989,7 +3989,7 @@
     ],
     "question": "A company must enforce consistent tags across all member accounts for cost and security reporting. Which Organizations policy type should they use?",
     "options": [
-     "A service control policy.",
+     "A service control policy that limits which tags can be applied by the member accounts.",
      "An Organizations tag policy.",
      "A CloudTrail trail.",
      "A CloudWatch alarm."
@@ -4031,7 +4031,7 @@
     ],
     "question": "For a secure multi-account design, where should security and log data be separated?",
     "options": [
-     "All in the management account.",
+     "All in the management account, so that the organization's administrators can reach the logs and the tools in one place.",
      "All in one shared workload account, which mixes detective services and immutable logs in one place.",
      "Only in the payer account.",
      "In dedicated accounts: a log archive account for immutable logs and a security tooling account for detective services."
@@ -4073,7 +4073,7 @@
     ],
     "question": "A CI/CD pipeline creates IAM roles for new services. To cap the maximum permissions the pipeline can grant, what should they enforce?",
     "options": [
-     "Give the pipeline an admin role with no limits — An admin pipeline role has no cap, so it does not meet the stated requirement.",
+     "Give the pipeline an administrator role with no limits so that it can create any role that a service needs without delay.",
      "Attach a permissions boundary to every role the pipeline creates and grant the pipeline a scoped IAM role.",
      "Let developers set policies freely.",
      "Disable IAM in the pipeline account."
@@ -4157,7 +4157,7 @@
     ],
     "question": "A compliance officer must collect evidence that controls in a framework are being met across AWS accounts. Which AWS service automates this?",
     "options": [
-     "AWS Artifact reports, which are static documents about AWS — Artifact provides AWS-side compliance reports, not your control evidence.",
+     "AWS Artifact reports, which are static documents about AWS and give the officer evidence for the company's own controls.",
      "Amazon Macie.",
      "AWS Shield.",
      "AWS Audit Manager, by running an assessment against a selected framework that maps controls to evidence sources."
@@ -4201,7 +4201,7 @@
     "options": [
      "AWS Budgets.",
      "Amazon Inspector only.",
-     "AWS Pricing Calculator.",
+     "The AWS Pricing Calculator, which estimates the monthly cost of a workload.",
      "The Well-Architected Tool."
     ],
     "correct_index": 3,
@@ -4245,6 +4245,6 @@
  },
  "checksum": {
   "alg": "SHA-256",
-  "value": "ee780f4ee96914bdba231789e7827eaa6ce3de4f6b5754b4d0bde257790cb234"
+  "value": "7cb1ea1c9b2d685a69aba4868524b25942bfac14ab15f0b7462b58437dd9044c"
  }
 }
