@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-paa-practice-2",
- "packVersion": "2026.11.29",
+ "packVersion": "2026.12.10",
  "title": "Google Cloud Professional Agentic Architect (PAA) practice pack 2",
  "publishedAt": "2026-11-29",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "3d77e908cd0ffb5fde8cbea406d9df49364ad66ceaf044ee3b64090d32b39aaa"
+  "value": "63bd55216cba8100fb4ed66717e51ae1ecff6417d5986a5d9d4fc7a6e1c2a572"
  },
  "content": {
   "exams": [
@@ -137,7 +137,7 @@
      "A separate deployment of the agent that runs in its own region.",
      "One state of the conversation, configured to collect the information relevant to that state.",
      "A web page that the end user is redirected to when the agent needs input.",
-     "A list of training phrases that the agent uses to recognize a single intent."
+     "A list of training phrases that the agent uses to recognize one intent and to route the conversation onward."
     ],
     "correct_index": 1,
     "correct_rationale": "A session can be described as a state machine whose states are represented by pages. Exactly one page is current at a time, and each page is configured to collect the information relevant to its state.",
@@ -182,7 +182,7 @@
      "A condition route set to true on the page so the conversation always moves to the fallback page.",
      "An instruction asking the model to retry the order system until it answers.",
      "An event handler for the built-in webhook error event, with an apology and a transition to the fallback page.",
-     "A hard-coded order status in the page's entry fulfillment so the webhook is no longer needed."
+     "A hard-coded order status in the page's entry fulfillment so the webhook is no longer needed and the call can never fail."
     ],
     "correct_index": 2,
     "correct_rationale": "Built-in events are triggered when a webhook error occurs, so an event handler for that event can respond with an apology and set a transition target to the fallback page only when the call fails.",
@@ -367,7 +367,7 @@
     ],
     "question": "Sales operations wants a workflow that sends each new lead to a regional team based on region and deal budget, and then drafts a personalized intro email. Auditors require the routing decision to be predictable and explainable for every lead. How should the builder design it?",
     "options": [
-     "One Gemini Agent step whose instructions describe the routing table and also draft the email.",
+     "One Gemini Agent step whose instructions describe the routing table and also draft the email, with the model deciding the team.",
      "A chat agent that sales reps ask, lead by lead, which team should take each new opportunity.",
      "Conditional branching on the region and budget values, with a Gemini Agent step used only to draft the email.",
      "A separate workflow per region that reps start manually after deciding where each lead belongs."
@@ -457,7 +457,7 @@
     "question": "A builder added five few-shot examples to a triage agent's prompt template. Every example happened to be a hardware issue, and now the agent labels almost everything as hardware and reuses phrases from the examples. What change best fixes this?",
     "options": [
      "Keep clear written instructions alongside the examples, and use varied examples that share one consistent format.",
-     "Delete the written instructions so that the model learns the task only from the five examples.",
+     "Delete the written instructions so that the model learns the task only from the five examples, which already show the full pattern.",
      "Add many more hardware examples so that the model sees the labeling pattern more clearly.",
      "Remove both the examples and the format specification, and rely on a zero-shot prompt instead."
     ],
@@ -644,7 +644,7 @@
      "Instruct the agent to check each policy condition in turn and state the result before giving its decision.",
      "Add examples that show only the final yes or no answer for several past return requests.",
      "Set the temperature to zero and leave the existing instructions exactly as they are.",
-     "Shorten the instructions to a single sentence so that the model is not confused by detail."
+     "Shorten the instructions to a single sentence so that the model is not confused by the detail of the five separate conditions."
     ],
     "correct_index": 0,
     "correct_rationale": "Chain-of-thought prompting asks the model to work through intermediate steps before answering. Requiring a check of each condition before the decision addresses the missed-condition failure directly.",
@@ -685,7 +685,7 @@
     ],
     "question": "A manager typed \"Create an agent for sales emails\" into Workflow Builder and got a generic agent that drafts bland messages. What is the best next step?",
     "options": [
-     "Give the agent a longer, more descriptive name so that its purpose is clearer to the model.",
+     "Give the agent a longer, more descriptive name so that its purpose is clearer to the model and its drafts become more specific.",
      "Rewrite the prompt with the specific task, limits on tone and length, and a request for clarifying questions.",
      "Upload every past sales email as a knowledge file and leave the original prompt as it is.",
      "Rebuild it as a scheduled workflow, because chat agents are not able to draft emails."
@@ -958,7 +958,7 @@
     ],
     "question": "Pages deleted from an ingested wiki still appear in an agent's search results. The data store currently runs only incremental syncs. What fixes this?",
     "options": [
-     "Run incremental syncs more often so the deletions are picked up sooner.",
+     "Run incremental syncs more often so that deletions are picked up sooner, since each sync checks every page in the wiki.",
      "Turn on the layout parser so deleted pages are detected during parsing.",
      "Reduce the chunk size so that stale chunks age out of the index faster.",
      "Schedule regular full entity syncs, which capture additions, updates, and deletions."
@@ -1003,7 +1003,7 @@
     ],
     "question": "One project holds a Finance app and an HR app. The Confidential Payroll data store should be visible only to the payroll team, so the admin set resource-level bindings on it. An analyst outside payroll can still get payroll answers. The analyst holds the Gemini Enterprise User role at the project level. What should the admin do?",
     "options": [
-     "Add a second resource-level binding on the payroll data store that lists only the payroll team members.",
+     "Add a second resource-level binding on the payroll data store that lists only the payroll team members and not the analyst.",
      "Replace the analyst's project-level predefined role with a custom role, then grant per-app and per-data-store access.",
      "Remove the payroll data store from the HR app and leave the analyst's existing roles unchanged.",
      "Ask the payroll system owner to remove the analyst from groups in the source application."
@@ -1186,7 +1186,7 @@
     "options": [
      "Add an instruction telling the agent to search only the approved templates folder.",
      "Use two Gemini Agent steps: one with the restricted folder for search, one with the full Drive tool for writing.",
-     "Remove the folder from Knowledge and rely on the full Drive tool for both search and writing.",
+     "Remove the folder from Knowledge and rely on the full Drive tool for both search and writing, since a single broad tool covers both needs.",
      "Share the templates folder with all employees so the broad search finds it first."
     ],
     "correct_index": 1,
@@ -1411,7 +1411,7 @@
      "Attach every audio file to the model request each time a manager asks a question.",
      "Ingest the audio files directly into an Agent Search data store with the layout parser.",
      "Use Gemini audio understanding to transcribe and summarize each call, then index the text with call metadata.",
-     "Have analysts listen to the calls and write a weekly summary for the agent's instructions."
+     "Have analysts listen to the calls each week and write a summary of the main problems that is added to the agent's instructions."
     ],
     "correct_index": 2,
     "correct_rationale": "Gemini can take audio in requests for tasks such as transcription and summarization. Processing each call once at ingestion and indexing the text with metadata lets the agent retrieve relevant calls at question time.",
@@ -1456,7 +1456,7 @@
     "question": "A training team has several hundred product demo videos with narration. The agent should answer how-to questions and point users to the right video. Which ingestion design is most practical?",
     "options": [
      "Process each video once with a multimodal Gemini model into indexed descriptions and transcripts linked to the source video.",
-     "Send all of the demo videos to the model with every user question so that it can search through them live.",
+     "Send all of the demo videos to the model with every user question so that it can search through them live and quote the right clip.",
      "Index only the video file names and titles, because models are unable to interpret the content of video.",
      "Run the videos through the digital parser so that their frames are turned into searchable text documents."
     ],
@@ -1501,7 +1501,7 @@
     ],
     "question": "Field technicians attach photos of damaged equipment to service tickets. Operations wants a workflow that classifies the type of damage from each photo and writes the result back to the ticket. Which approach fits?",
     "options": [
-     "Run the photos through the OCR parser and classify the type of damage from the extracted text.",
+     "Run each of the photos through the OCR parser and classify the type of damage from the text that is extracted from them.",
      "Pass each photo to a multimodal Gemini model in an agent step and write its structured result to the ticket.",
      "Require technicians to type a description of the damage on each ticket and ignore the photos.",
      "Store the photos in a data store with the digital parser and search them by their file names."
@@ -1547,7 +1547,7 @@
     ],
     "question": "A knowledge base mixes PDFs with tables and diagrams, DOCX procedures, and recorded audio briefings. Users want one agent that can answer from all of it. Which design fits best?",
     "options": [
-     "Use the layout parser for every file, including audio, so one parser configuration covers the whole corpus.",
+     "Use the layout parser for every file, including the audio recordings, so that one parser configuration covers the whole mixed corpus with no extra steps.",
      "Upload every file to the agent's Knowledge section so the model reads all of it on each turn.",
      "Build one agent per file type and ask users to choose the right agent for each question.",
      "Use the layout parser with table and image annotation for documents, transcribe audio with Gemini, and index both in one data store."
@@ -1778,7 +1778,7 @@
     "options": [
      "It sees each skill's name and description on every turn and reads the full SKILL.md when one looks relevant.",
      "It loads every skill's full instructions into the system prompt at the start of each session.",
-     "It uses a skill only when the user names it with a slash command in the message box.",
+     "It uses a skill only when the user names it with a slash command in the message box, and ignores every skill description.",
      "It runs each skill's scripts once at startup and keeps their output in the context window."
     ],
     "correct_index": 0,
@@ -1914,7 +1914,7 @@
     "options": [
      "Create a Gemini API key in Google AI Studio and give it to Claude Code as its only credential.",
      "Install Claude Code on Cloud Workstations, which routes its usage to the project automatically.",
-     "Give every developer the project Owner role so that Claude Code can call any model in the project.",
+     "Give every developer the project Owner role so that Claude Code can call any model in the project without a request.",
      "Enable the Agent Platform API, request Claude access in Model Garden, and sign in with Google Cloud credentials."
     ],
     "correct_index": 3,
@@ -1959,7 +1959,7 @@
     "question": "A team committed a workspace mcp_config.json that connects to their issue tracker's remote MCP server with one engineer's personal bearer token in the headers. The tracker's MCP server supports OAuth. What should they change?",
     "options": [
      "Switch the server to OAuth sign-in so each user authenticates as themselves, and remove the token from the repository.",
-     "Keep the token, but make the repository private so that only employees can read the configuration file.",
+     "Keep the token, but make the repository private so that only employees can read the configuration file and the token it holds.",
      "Move the token into the project's AGENTS.md file so it is read as a rule instead of a setting.",
      "Keep the token, and use disabledTools to hide the tracker's write tools from other engineers."
     ],
@@ -2005,7 +2005,7 @@
     "options": [
      "Switch the permission preset to Turbo so commands run without prompting.",
      "Allow the registry's domain with a read_url permission so it joins the sandbox's outbound allowlist.",
-     "Add command(*) to the Allow list so that every command can run outside the sandbox.",
+     "Add command(*) to the Allow list so that every command, including the install, can run outside the sandbox without a prompt.",
      "Turn off the sandbox for this project and re-enable it after the install."
     ],
     "correct_index": 1,
@@ -2185,7 +2185,7 @@
     ],
     "question": "A SaaS platform lets each customer's AI agent generate and run code on a shared GKE cluster. A container escape must not reach the node's kernel or other tenants' data. What should the platform team use?",
     "options": [
-     "Standard Pods in a separate namespace for each customer, with resource quotas.",
+     "Standard Pods in a separate namespace for each customer, with resource quotas and network policies between them.",
      "Agent Sandbox on GKE, giving each agent a dedicated Pod isolated by gVisor or microVMs.",
      "Privileged containers so the agent can install any tools that the code needs.",
      "A larger node pool so that one agent's workload cannot starve the others."
@@ -2233,7 +2233,7 @@
     ],
     "question": "In GKE Sandbox, how does gVisor isolate a workload?",
     "options": [
-     "It runs each Pod in a full virtual machine with its own Linux kernel and operating system.",
+     "It runs each Pod in a full virtual machine with its own Linux kernel and operating system, managed by the node.",
      "It encrypts the container's memory so the node cannot read it while the workload runs.",
      "It re-implements most of the Linux kernel API in user space, limiting direct access to the host kernel.",
      "It blocks all outbound network traffic from the Pod so that code cannot leave the node."
@@ -2366,7 +2366,7 @@
     ],
     "question": "After adopting GKE Sandbox for agent-generated code, a team proposes moving all workloads into sandboxes, including their own trusted, first-party API services. What should the architect advise?",
     "options": [
-     "Sandbox everything, because sandboxing improves the performance of trusted services.",
+     "Sandbox everything, because sandboxing improves the performance of trusted services and adds extra isolation at no cost.",
      "Use sandboxes for untrusted or agent-generated code; trusted first-party workloads generally gain little.",
      "Sandbox only the trusted services, because untrusted code is safe in standard Pods.",
      "Avoid sandboxes entirely and rely on network policies for every workload."
@@ -2544,7 +2544,7 @@
     ],
     "question": "A coding agent rewrote a hot code path and says it is now about three times faster. The change touches pricing logic. What should the team require before accepting it?",
     "options": [
-     "Accept the change if the agent's explanation of the optimization sounds correct.",
+     "Accept the change if the agent's explanation of the optimization sounds correct and its own tests report that all of them pass.",
      "Benchmark before and after under the same load, run the full test suite, and review the diff.",
      "Deploy the change to production and watch latency dashboards for a week.",
      "Ask the agent to rewrite the code path in a faster language for a larger gain."
@@ -2626,7 +2626,7 @@
     ],
     "question": "Which Antigravity CLI execution mode approves file edits in the workspace automatically but still asks before running terminal commands?",
     "options": [
-     "default mode",
+     "default mode (pauses for diffs)",
      "plan mode",
      "auto mode",
      "accept-edits mode"
@@ -2749,7 +2749,7 @@
     ],
     "question": "A coding agent refactored a web app's checkout page into new components. Unit tests pass, but the team wants evidence that the page still renders and behaves correctly in a browser. Which Antigravity capability helps?",
     "options": [
-     "The research subagent, which navigates the codebase and summarizes how files are structured.",
+     "The research subagent, which navigates the codebase and summarizes how the files are structured and what the checkout components render.",
      "A rule set to always_on that reminds the agent to keep the checkout page working correctly.",
      "The browser subagent, which opens the page, interacts with it, and captures screenshots and console output.",
      "A PostInvocation hook that prints the model's latest reply to the terminal after each turn."
@@ -2839,7 +2839,7 @@
     "options": [
      "The trigger value must be always_on; unrecognized trigger values are silently discarded.",
      "Rules in .agents/rules/ are only read after the agent is reinstalled.",
-     "Security rules must be placed in a hooks file rather than in a rules file.",
+     "Security rules must be placed in a hooks file rather than in a rules file, because hooks are the only place that enforces constraints.",
      "A rule file needs a matching skill folder of the same name to load."
     ],
     "correct_index": 0,
@@ -3015,7 +3015,7 @@
     "question": "A team defines a custom security-review subagent. It must be able to read and search code but must never edit files or run shell commands, even if a prompt asks it to. How should they define it?",
     "options": [
      "List only read and search tools, such as view_file and grep_search, in the subagent's tools frontmatter.",
-     "State in the subagent's system prompt that it must never edit files or run any commands.",
+     "State in the subagent's system prompt that it must never edit files or run any commands, even when a later prompt asks it to.",
      "Set the subagent's model to the flash tier so it is less likely to attempt any edits.",
      "Set mainAgent to false so the subagent can only run in the background of a session."
     ],
@@ -3102,7 +3102,7 @@
     ],
     "question": "When an Antigravity agent invokes a subagent, what conversation context does the subagent start with?",
     "options": [
-     "The parent's full conversation history, so it already knows everything discussed.",
+     "The parent's full conversation history, so the subagent already knows everything that the user and the parent have discussed.",
      "The most recent ten turns of the parent's conversation history.",
      "A clean slate: it does not inherit the parent's history, so the task prompt must carry what it needs.",
      "Only the parent's tool outputs, without the user's messages."
@@ -3283,7 +3283,7 @@
     "question": "An organization requires a compliance check to run before every agent deployment from any project, including in CI. Teams use agents-cli deploy and should not have to change their commands. What should the platform team provide?",
     "options": [
      "A fork of Agents CLI with the compliance check added into its deploy command.",
-     "A rule in each project's AGENTS.md telling coding agents to run the check first.",
+     "A rule in each project's AGENTS.md telling coding agents to run the compliance check before they call agents-cli deploy.",
      "An agents-cli-extension.yaml that overrides deploy to run the check, then the built-in deploy.",
      "A wiki page that asks developers to run the check manually before each deploy."
     ],
@@ -3417,7 +3417,7 @@
     "options": [
      "agents-cli deploy --no-wait, run by hand from each developer's machine after each merge.",
      "agents-cli infra cicd, which provisions GitHub Actions or Cloud Build pipelines with staging and prod.",
-     "agents-cli playground, with its local URL shared with approvers for sign-off before release.",
+     "agents-cli playground, with its local URL shared with approvers for sign-off before each release is promoted.",
      "agents-cli lint --fix, run on every commit so that only clean code reaches production."
     ],
     "correct_index": 1,
@@ -3882,7 +3882,7 @@
     ],
     "question": "What is the difference between an open weight model and an open source model, as Model Garden documentation describes them?",
     "options": [
-     "Open weight models can only be used through MaaS, while open source models must be self-deployed.",
+     "Open weight models can only be used through MaaS, while open source models must always be self-deployed on infrastructure owned by the customer.",
      "Open weight models are always larger than open source models.",
      "Open source models cannot be tuned, while open weight models can.",
      "Open weight models release their weights, while open source models typically also publish code and training details."
@@ -3928,7 +3928,7 @@
     "question": "A multi-turn ADK agent sends the same long product manual as context on every turn, and input token costs are high. Quality is fine. Which ADK feature targets this cost?",
     "options": [
      "Context caching for the long, stable context through the app's cache configuration.",
-     "A smaller model for every turn, even though quality is currently fine.",
+     "A smaller model for every turn, even though quality is currently fine, so that the long manual costs fewer tokens on each call.",
      "Turning off the session service so that earlier turns are not stored.",
      "A higher temperature so that the model produces shorter answers."
     ],
@@ -3978,7 +3978,7 @@
     "options": [
      "Turn off function calling so the model can only describe actions in text.",
      "Enable Gemini thinking with the thinking configuration so the agent reasons before tool calls.",
-     "Lower the maximum output tokens so the agent's plans become shorter and simpler.",
+     "Lower the maximum output tokens so that the agent's plans become shorter and simpler and it acts on its first idea less often.",
      "Raise the temperature so the agent explores more alternative plans per request."
     ],
     "correct_index": 1,
@@ -4065,7 +4065,7 @@
     "question": "In an ADK multi-agent system, what is an LlmAgent's description field mainly used for?",
     "options": [
      "It is shown to end users as the agent's welcome message.",
-     "It sets the agent's system instructions for each conversation.",
+     "It sets the agent's system instructions for each conversation and tells the model how to answer users.",
      "It names the model that the agent should call by default.",
      "It helps other LLM agents decide whether to route a task to this agent."
     ],
@@ -4156,7 +4156,7 @@
     "options": [
      "An instruction telling the model to call delete_account only for administrators.",
      "A before_tool_callback that checks state and returns an error dictionary for non-admins, skipping the tool.",
-     "An after_tool_callback that undoes the deletion if the user turns out to be a non-admin.",
+     "An after_tool_callback that undoes the deletion afterwards if the user turns out to be a non-administrator in session state.",
      "A separate agent for administrators that is identical except that it has the tool."
     ],
     "correct_index": 1,
@@ -4202,7 +4202,7 @@
      "Tool callbacks are not supported in Python, so ADK disables the tools.",
      "The callback must be registered on the runner, not on the agent.",
      "ADK treats any returned dict, even an empty one, as an override, so the tool is skipped.",
-     "Logging inside a callback blocks the event loop and times out every tool."
+     "Logging inside a callback blocks the event loop for several seconds and so times out every tool that is called afterwards."
     ],
     "correct_index": 2,
     "correct_rationale": "ADK compares the callback's return value against None. An empty dict counts as an override: the tool is skipped and {} becomes the result. The callback should return None to let the tool execute.",
@@ -4379,7 +4379,7 @@
     ],
     "question": "A support agent's sessions often run to a hundred or more turns, and users sometimes paste very large logs. Latency and cost grow as sessions lengthen. Which ADK feature addresses this while keeping recent context?",
     "options": [
-     "Context caching with a long time to live for every session.",
+     "Context caching with a long time to live for every session, so that the whole history is reused without any compaction step.",
      "A rule that the agent ends the session after twenty turns.",
      "Context compaction, using token-based compaction for unpredictable large inputs.",
      "Moving the session history into the agent's system instructions."
@@ -4423,7 +4423,7 @@
     ],
     "question": "How does an ADK agent load a skill's content?",
     "options": [
-     "It loads every file in the skill directory into its context when the agent starts.",
+     "It loads every file in the skill directory into its context when the agent starts, before any trigger is matched.",
      "It requires the user to paste the SKILL.md text into the conversation first.",
      "It reads the skill only after a developer restarts the agent's running process.",
      "It uses the SKILL.md metadata for discovery and loads the instructions when the skill is triggered."
@@ -4520,7 +4520,7 @@
     "options": [
      "State and memory are the same data, stored by the platform under two different names.",
      "State is temporary data for the current conversation; memory is personalized information across sessions.",
-     "State persists across all of a user's sessions, while memory lasts only for a single turn.",
+     "State persists across all of a user's sessions, while memory lasts only for a single turn of the conversation itself.",
      "State stores the model's weights for the agent, while memory stores the conversation itself."
     ],
     "correct_index": 1,
@@ -4651,7 +4651,7 @@
     "question": "A developer updates state by fetching a session from the session service and setting session.state[\"plan\"] = \"premium\" directly. The value is sometimes missing in later turns. What does ADK recommend instead?",
     "options": [
      "Update state through the context passed to a callback or tool, so the change is recorded with an event.",
-     "Fetch the session again after every write to make sure that the value was actually kept.",
+     "Fetch the session again after every write to make sure that the value was actually kept, and write it a second time if not.",
      "Store the value in a global variable that is shared by all sessions in the process.",
      "Write the value into the agent's instructions so that it is present on every single turn."
     ],
@@ -4794,7 +4794,7 @@
      "Stop generating memories and rely on the session history alone for all personalization.",
      "Use add_events_to_memory each turn for recent events, or call add_session_to_memory once at the end.",
      "Call add_session_to_memory twice per turn so that memory consolidation finishes faster.",
-     "Copy the conversation into the agent's instructions so that Memory Bank has less to read."
+     "Copy the whole conversation into the agent's instructions so that Memory Bank has less to read on each turn."
     ],
     "correct_index": 1,
     "correct_rationale": "add_events_to_memory sends a selected subset of events and is recommended for incremental processing, such as after each turn. add_session_to_memory sends all events and should be called once at the end, so the same events are not processed repeatedly.",
@@ -4837,7 +4837,7 @@
     "question": "A fitness coaching agent's Memory Bank stores many trivial facts, while users' injury history, which coaches care about most, is often missing. How should the team change what gets persisted?",
     "options": [
      "Configure memory topics, with few-shot examples, that define injury history as meaningful.",
-     "Call memory generation more often so that more facts of every kind are stored.",
+     "Call memory generation more often so that more facts of every kind are stored, including each user's injury history.",
      "Store every message verbatim as a memory so that nothing is ever left out.",
      "Disable consolidation so that new facts never replace older ones."
     ],
@@ -4929,7 +4929,7 @@
     ],
     "question": "A coding agent runs agents-cli create on a developer's behalf, but the command keeps stopping at prompts the coding agent cannot answer. A colleague who runs it by hand wants to be guided through each choice. How should each run the command?",
     "options": [
-     "Both should use --interactive, so that every missing value is asked for along the way.",
+     "Both should use --interactive, so that every missing value is asked for along the way and the coding agent can type the answers.",
      "Both should run it without flags, because the CLI detects who is calling it.",
      "The coding agent should use --skip-checks, and the colleague should use --debug.",
      "The coding agent should pass the values as flags or use --yes; the colleague should use --interactive."
@@ -5021,7 +5021,7 @@
     "question": "A team scaffolds a production ADK agent with agents-cli create and wants conversation history stored in the platform's managed session service. Which --session-type value fits?",
     "options": [
      "in_memory",
-     "cloud_sql",
+     "cloud_sql (self-managed database)",
      "none",
      "agent_platform_sessions"
     ],
@@ -5252,7 +5252,7 @@
      "It always uses the Compute Engine default service account for new projects.",
      "It requires a service account key file before the project can be created.",
      "It defaults new projects to agent_identity, and a flag can choose service_account instead.",
-     "It runs the agent with the developer's personal credentials in production."
+     "It runs the agent with the developer's personal credentials in production, so that audit logs show the person who deployed it."
     ],
     "correct_index": 2,
     "correct_rationale": "agents-cli create has --cloud-run-identity-default and --agent-runtime-identity-default options with agent_identity or service_account; new projects use agent_identity.",
@@ -5563,7 +5563,7 @@
     "question": "In a RAG app over long policy manuals, retrieved chunks often read like fragments, such as \"must be approved within 5 days\", with no clue which policy section they came from. Which Agent Search chunking option helps?",
     "options": [
      "Include ancestor headings in layout-based chunks so each chunk carries its section context.",
-     "Turn off chunking and return whole documents so that no context is ever lost.",
+     "Turn off chunking and return whole documents so that no context is ever lost, and let the model find the section itself.",
      "Reduce the chunk size to its minimum so each chunk holds a single sentence.",
      "Switch to the digital parser, which keeps every chunk within a single page."
     ],
@@ -5608,7 +5608,7 @@
     "options": [
      "Raise the temperature so the model considers a wider range of possible answers.",
      "Retrieve a larger candidate set, such as the top 10 to 20, then rerank and pass the best few.",
-     "Lower the number retrieved to 1 so that only the most similar chunk is used.",
+     "Lower the number retrieved to 1 so that only the single most similar chunk is used and the model sees no distracting passages.",
      "Add more documents to the corpus so the right chunk ranks higher by chance."
     ],
     "correct_index": 1,
@@ -6016,7 +6016,7 @@
     ],
     "question": "What is the role of the Agent Identity auth manager?",
     "options": [
-     "It trains the agent's model to recognize which users are allowed to chat with it.",
+     "It trains the agent's model to recognize which users are allowed to chat with it and refreshes the model each week.",
      "It replaces IAM by storing every permission inside the agent's code.",
      "It brokers and stores credentials for external tools, for the agent itself or on behalf of a user.",
      "It encrypts the agent's conversation history at rest."
@@ -6113,7 +6113,7 @@
     "question": "Agents running on GKE currently use Workload Identity Federation for GKE. Security worries that a stolen access token could be replayed from outside the Pod. What does Agent Identity for GKE add that addresses this?",
     "options": [
      "Tokens bound to a per-Pod X.509 certificate that need mTLS and fail outside the original Pod.",
-     "Tokens that never expire, so there is no window in which they are refreshed.",
+     "Tokens that never expire, so there is no window in which the tokens must be refreshed or could be replayed by anyone else.",
      "Tokens with custom narrow scopes chosen for each API the agent calls.",
      "Tokens stored in a Kubernetes Secret instead of in the Pod's memory."
     ],
@@ -6159,7 +6159,7 @@
      "It sends a static password with every request.",
      "It uses short-lived certificates and certificate-bound tokens enforced with mTLS and DPoP.",
      "It relies only on the agent's IP address being inside the VPC.",
-     "It shares one token across all agents to reduce the number of credentials."
+     "It shares one token across all of the agents in a project to reduce the number of credentials that must be rotated."
     ],
     "correct_index": 1,
     "correct_rationale": "Agent identities use an auto-rotated, short-lived X.509 certificate, and on the autonomous path they authenticate with certificate-bound tokens enforced by mTLS and Demonstrating Proof of Possession (DPoP). Context-Aware Access enforces this by default.",
@@ -6299,7 +6299,7 @@
     "question": "An analytics agent will use the BigQuery remote MCP server to answer questions from sales data. It must never modify data. Which configuration fits best?",
     "options": [
      "Use execute_sql_readonly and grant MCP Tool User, BigQuery Job User, and BigQuery Data Viewer.",
-     "Use execute_sql and grant BigQuery Admin so that no query ever fails for permissions.",
+     "Use execute_sql and grant BigQuery Admin so that no query ever fails for permissions during the analysis.",
      "Use execute_sql and add an instruction that the agent should only run SELECT queries.",
      "Copy the sales data to Cloud Storage and let the agent read the files instead."
     ],
@@ -6346,7 +6346,7 @@
     "options": [
      "Retry the same query several times until the full result set eventually comes back.",
      "Have the agent aggregate in SQL and return summaries, and use another path for bulk exports.",
-     "Switch to execute_sql, which has no row or time limits on the results it returns.",
+     "Switch to execute_sql, which has no row or time limits on the results it returns, and retry the full export.",
      "Ask users to wait longer, because the tool eventually returns every single row."
     ],
     "correct_index": 1,
@@ -6434,7 +6434,7 @@
     ],
     "question": "An ADK agent connects to a file-system MCP server with McpToolset. The server offers read, write, move, and delete tools, but the agent should only list directories and read files. What should the developer configure?",
     "options": [
-     "Nothing; the model will choose the safe tools by itself.",
+     "Nothing; the model will choose the safe tools by itself, because it sees that the agent only needs to read.",
      "A description on the agent saying it is read-only.",
      "A second MCP server that wraps the first one's tools.",
      "A tool_filter on McpToolset that lists only the two read tools."
@@ -6480,7 +6480,7 @@
     "options": [
      "Use semantic search, which matches intent against descriptions, tool schemas, and skill instructions.",
      "Use prefix search, which matches the first letters of every component's identifier.",
-     "Search the list of registered endpoints, which describes every agent's capabilities.",
+     "Search the list of registered endpoints, which describes every agent's capabilities in full and can be filtered by keyword and owner.",
      "Read every registered agent's source code to see which ones handle refunds."
     ],
     "correct_index": 0,
@@ -6621,7 +6621,7 @@
     "question": "Which statement best describes how MCP and A2A divide responsibilities in an agentic system?",
     "options": [
      "MCP replaces A2A in new systems, so the two should not be combined.",
-     "MCP is for user interfaces, while A2A is for storing memory across sessions.",
+     "MCP is for user interfaces and rendering responses, while A2A is for storing memory across sessions and users.",
      "Both protocols do the same job and differ only in their data format.",
      "MCP connects agents to tools and data; A2A lets independent agents communicate with each other."
     ],
@@ -7044,7 +7044,7 @@
     "question": "A help-desk app has a coordinator agent and two specialists, Billing and Support. Users write free-form messages, and the coordinator should hand each one to the right specialist. What does the ADK coordinator pattern rely on?",
     "options": [
      "Clear descriptions on the specialists, so the coordinator's model can transfer to the right one.",
-     "A fixed sequence that sends every message to Billing first and then to Support.",
+     "A fixed sequence that sends every message to Billing first and then forwards it on to Support, whatever it says.",
      "A parallel run of both specialists on every message, keeping the longer reply.",
      "A regular expression in the coordinator that matches billing keywords only."
     ],
@@ -7223,7 +7223,7 @@
     "question": "Which advantage of ADK graph-based workflows helps cut cost and latency in multi-step agent processes?",
     "options": [
      "They can run chains of functions and tools without invoking a generative AI model.",
-     "They remove the need for any session service anywhere in the application.",
+     "They remove the need for any session service anywhere in the application, since state is kept in the graph itself.",
      "They let one single model call replace all of the tools in the workflow.",
      "They make every step in the workflow run in parallel by default."
     ],
@@ -7265,7 +7265,7 @@
     ],
     "question": "An orchestration must recursively break a research question into subquestions, decide at each level how many to spawn, and loop until confidence is high enough. A static graph is becoming unwieldy. Which ADK approach is designed for this?",
     "options": [
-     "A larger static graph with a node for every possible depth of the recursion.",
+     "A larger static graph with one node for every possible depth of the recursion, built ahead of time by the developer.",
      "A dynamic workflow that orchestrates agents in code with loops, conditionals, and recursion.",
      "A single LlmAgent with a higher maximum output length for its responses.",
      "A Workflow Builder workflow built in the Gemini Enterprise web application."
@@ -7317,7 +7317,7 @@
     "question": "An orchestrator on Agent Runtime, governed by Agent Gateway, tries to hand work to a newly registered remote fraud-check agent. The call is blocked although the fraud agent is up and registered. What is the most likely missing piece?",
     "options": [
      "The fraud agent needs a Memory Bank instance before it can accept calls.",
-     "The orchestrator must be redeployed to Cloud Run before it can call other agents.",
+     "The orchestrator must be redeployed to Cloud Run before it can call other agents through the gateway, because Agent Runtime blocks handoffs.",
      "An explicit IAM policy granting the orchestrator's identity access to the registered fraud agent.",
      "A longer timeout on the orchestrator's model so the handoff has time to finish."
     ],
@@ -7409,7 +7409,7 @@
     "question": "An invoice pipeline always runs the same three steps in the same order: extract fields, validate them, then store the record. Which orchestration approach fits?",
     "options": [
      "A deterministic sequence of steps, such as a graph with fixed edges.",
-     "An LLM coordinator that decides which step to run each time.",
+     "An LLM coordinator that decides which of the three steps to run each time, based on the invoice.",
      "Parallel execution of all three steps at once.",
      "A loop that repeats extraction until the model stops."
     ],
@@ -7453,7 +7453,7 @@
     ],
     "question": "A team's first eval set for a banking agent contains forty polite, well-formed balance questions, and the agent passes every one. In production it struggles. What is the biggest gap in the test set?",
     "options": [
-     "It needs to be rerun more often so the scores become more stable.",
+     "It needs to be rerun more often so the scores become more stable and each run's results can be averaged over several days.",
      "It lacks edge cases such as ambiguous, out-of-scope, and adversarial requests.",
      "It should use a larger model as the agent during evaluation runs.",
      "It should drop the expected answers so the judge is not biased."
@@ -7502,7 +7502,7 @@
     ],
     "question": "In agent evaluation, what is a golden dataset?",
     "options": [
-     "A log of every production conversation, stored without review.",
+     "A log of every production conversation, stored without review, that the team replays to test each new release.",
      "A list of the most expensive prompts, kept to test cost limits.",
      "A curated set of inputs with agreed reference answers or expected tool calls.",
      "The training data that was used to build the underlying model."
@@ -7594,7 +7594,7 @@
     "options": [
      "Write a separate fixed script for every possible order of the agent's questions.",
      "Test only single-turn prompts that include both values at once.",
-     "Disable the agent's ability to ask follow-up questions during evaluation.",
+     "Disable the agent's ability to ask follow-up questions during evaluation so that its turns match the fixed script.",
      "Use user simulation with a conversation scenario: a starting prompt, a plan, and a persona."
     ],
     "correct_index": 3,
@@ -7637,7 +7637,7 @@
     ],
     "question": "ADK supports test files (*.test.json) and evalset files. How does the documentation position them?",
     "options": [
-     "Test files are meant for production monitoring, while evalsets are meant for unit tests.",
+     "Test files are meant for production monitoring, while evalsets are meant for unit tests during development work.",
      "Test files are unit-style checks during development; evalsets hold many sessions for larger runs.",
      "Test files require an LLM judge, while evalsets can only use exact-match scoring.",
      "They are identical formats, and the two names can be used interchangeably."
@@ -7777,7 +7777,7 @@
     "question": "Which elements can an ADK eval turn specify, in addition to the user's query?",
     "options": [
      "Expected tool trajectory, intermediate responses, and the final response.",
-     "The model's temperature and the GPU type to run the evaluation on.",
+     "The model's temperature and the GPU type that the evaluation should run on, for each turn of the case.",
      "The user's password and payment details for test transactions.",
      "The deployment region and the service account for the agent."
     ],
@@ -8003,7 +8003,7 @@
     ],
     "question": "A research agent must always call search_catalog and check_inventory for a product question, but it may issue several searches in varying order and sometimes calls other helper tools. Which trajectory match type avoids false failures?",
     "options": [
-     "EXACT, which requires a perfect match of every call made.",
+     "EXACT, which requires a perfect match of every call made, including the order and any additional helper tool calls.",
      "IN_ORDER, which requires the two calls in a fixed order.",
      "ANY_ORDER, which requires both calls in any order and allows extras.",
      "No trajectory metric; tool calls cannot be evaluated."
@@ -8225,7 +8225,7 @@
     ],
     "question": "A prompt change kept answer quality the same, but the agent now makes many more tool and model calls per request, and costs rose. Which ADK evaluation criteria would have flagged this in CI?",
     "options": [
-     "response_match_score, which compares wording with the reference answers.",
+     "response_match_score, which compares the wording of each answer against the reference answers and would catch the new behavior.",
      "safety_v1, which checks responses for harmful content.",
      "The efficiency criteria: tool_call_count_v1, inference_call_count_v1, and token_usage_v1.",
      "final_response_match_v2, which judges semantic equivalence."
@@ -8270,7 +8270,7 @@
     "question": "A team scaffolded its agent with Agents CLI from the LangChain template, not ADK. Can it still use the Agents CLI evaluation commands?",
     "options": [
      "No, the evaluation commands work only with ADK agents.",
-     "No, it must rewrite the agent in ADK before evaluating.",
+     "No, it must rewrite the agent in ADK before evaluating, because the evaluation commands read ADK session files.",
      "Only by exporting its traces to a spreadsheet first.",
      "Yes, eval run, grade, compare, and analyze are framework-agnostic."
     ],
@@ -8314,7 +8314,7 @@
     "question": "What distinguishes a reference-based metric, such as Exact Match, from a reference-free metric, such as Helpfulness?",
     "options": [
      "Reference-based ones need a reference answer in the case; reference-free ones judge the trace alone.",
-     "Reference-based metrics always use an LLM judge, while reference-free metrics never do.",
+     "Reference-based metrics always use an LLM judge, while reference-free metrics never do and are computed by simple rules.",
      "Reference-free metrics only work on production traffic and never on prepared test cases.",
      "There is no real difference; both terms describe the same scoring method."
     ],
@@ -8360,7 +8360,7 @@
     "options": [
      "response_match_score, which compares the final text with a reference.",
      "rubric_based_tool_use_quality_v1, with a rubric that coverage is checked first.",
-     "tool_trajectory_avg_score with EXACT matching against one fixed path.",
+     "tool_trajectory_avg_score with EXACT matching against one fixed path of tools for every claim type.",
      "safety_v1, which checks whether each response is harmful or unsafe."
     ],
     "correct_index": 1,
@@ -8675,7 +8675,7 @@
     "question": "What does ADK's response_match_score measure?",
     "options": [
      "ROUGE-1 similarity between the agent's response and the reference response.",
-     "Whether the agent's tool calls match the expected trajectory.",
+     "Whether the agent's sequence of tool calls matches the expected trajectory, in any order, for the evaluation case.",
      "Whether the response is grounded in the retrieved context.",
      "How many tokens the agent used to produce the response."
     ],
@@ -8720,7 +8720,7 @@
     ],
     "question": "A RAG agent's answers are often incomplete. The team cannot tell whether retrieval misses the right passages or the model ignores them. How should they build the golden dataset to tell these apart?",
     "options": [
-     "Store only the final reference answers and compare the agent's wording against them.",
+     "Store only the final reference answers and compare the agent's wording against them, one answer for each question.",
      "Record the passages each question should retrieve, and score retrieval separately from answers.",
      "Use only the questions that the agent already answers correctly today as cases.",
      "Measure only latency, since slow retrieval is what causes incomplete answers."
@@ -8857,7 +8857,7 @@
     "question": "A team's golden dataset has eight cases, all about one product line, although the agent serves five product lines and several languages. What should they improve first?",
     "options": [
      "Coverage, so cases reflect the product lines, languages, and requests the agent handles.",
-     "The judge model, so that the existing eight cases are scored more strictly.",
+     "The judge model, so that the existing eight cases about one product line are scored more strictly and consistently.",
      "The run frequency, so that the existing eight cases run every hour instead.",
      "The output format of the results report that the evaluation produces."
     ],
@@ -8980,7 +8980,7 @@
     ],
     "question": "A team wants to deploy its agent application and two custom tools as scalable HTTP endpoints without managing infrastructure. It already keeps conversation context in an external store. Which runtime fits?",
     "options": [
-     "A self-managed Compute Engine VM fleet behind a load balancer.",
+     "A self-managed Compute Engine VM fleet behind a load balancer, patched and scaled by the platform team.",
      "A GKE cluster with custom node pools and GPUs.",
      "Cloud Workstations, one per agent.",
      "Cloud Run, which runs each component as a scalable, stateless HTTP service."
@@ -9115,7 +9115,7 @@
     ],
     "question": "A company serves a fine-tuned open model on GPUs and needs its agent colocated with that model for minimal latency, with granular control over the serving environment. Which runtime fits best?",
     "options": [
-     "Agent Runtime, because it is the most managed option for agents.",
+     "Agent Runtime, because it is the most managed option for agents and places them next to any GPU-based model.",
      "Cloud Run, because it scales to many requests without configuration.",
      "GKE, which supports specialized hardware, colocation, and granular control.",
      "Cloud Workstations, because each developer can tune the environment."
@@ -9160,7 +9160,7 @@
     ],
     "question": "A platform team will run thousands of stateful, CPU-based agents on GKE that spend most of their time idle and frequently suspend and resume. Which GKE orchestration model is recommended?",
     "options": [
-     "Agent Sandbox, giving each agent its own continuously running Pod.",
+     "Agent Sandbox, giving each agent its own continuously running Pod with the strongest isolation between the agents.",
      "A standard Deployment with no sandboxing and one replica per agent.",
      "A DaemonSet so that every node runs a copy of each agent.",
      "Agent Substrate, which shares warm worker Pods and restores sessions quickly."
@@ -9206,7 +9206,7 @@
     "question": "An organization already runs most of its services on Cloud Run with mature CI/CD, monitoring, and on-call processes. Its first production agent has no special hardware needs. What does the architecture guidance suggest weighing?",
     "options": [
      "Using the platform the team already operates, to simplify operations.",
-     "Always moving to GKE, because agents require Kubernetes.",
+     "Always moving to GKE for the first agent, because agents require Kubernetes and cannot run on Cloud Run.",
      "Running the agent on developer laptops until traffic grows.",
      "Building a new platform from scratch dedicated to agents."
     ],
@@ -9251,7 +9251,7 @@
     "options": [
      "AgentBuilder, because the product was split into two services.",
      "ReasoningEngine, kept for backward compatibility after the product was renamed.",
-     "CloudFunction, because agents run as functions behind the scenes.",
+     "CloudFunction, because deployed agents run as functions behind the scenes of the managed runtime service.",
      "WorkflowAgent, because every agent is modeled as a workflow."
     ],
     "correct_index": 1,
@@ -9339,7 +9339,7 @@
     "question": "What does the max_llm_calls setting in ADK's RunConfig do, and what does the documentation say about turning it off in production?",
     "options": [
      "It caps model calls per user per day and should be raised for production.",
-     "It sets how many models the agent may choose between, and 0 selects the default.",
+     "It sets how many different models the agent may choose between at run time, and a value of 0 selects the default model automatically.",
      "It limits tokens per response, and turning it off improves answer quality.",
      "It caps the total model calls per run; unlimited (0 or negative) is not recommended for production."
     ],
@@ -9385,7 +9385,7 @@
     "options": [
      "Combine all three tools into one tool that calls each API in turn.",
      "Implement the tools as async functions, because a synchronous tool blocks parallel execution.",
-     "Increase the model's maximum output tokens so it requests all three tools at once.",
+     "Increase the model's maximum output tokens so that it requests all three tools at once in a single response step.",
      "Lower max_llm_calls so the agent finishes before the tools are called."
     ],
     "correct_index": 1,
@@ -9518,7 +9518,7 @@
     ],
     "question": "An agent's behavior changed overnight although nobody deployed code. The team learns that the model alias it uses now points to a newer model version. How should they prevent this kind of drift?",
     "options": [
-     "Switch to the newest alias, so the agent is always on the latest model.",
+     "Switch to the newest model alias, so that the agent is always on the latest model that the provider has released.",
      "Pin the model version, and run the eval suite on any new version before switching.",
      "Restart the agent every night so that it reloads its configuration.",
      "Remove all tools so behavior depends only on the model."
@@ -9746,7 +9746,7 @@
     "question": "A security reviewer asks whether full user prompts and model responses appear in Cloud Trace spans for an ADK Python agent deployed with Agents CLI's Terraform setup. What is the default behavior?",
     "options": [
      "No content in traces by default; full prompts and responses go to logs in Cloud Storage and BigQuery.",
-     "Traces carry the full prompts and responses, and nothing is logged anywhere else at all.",
+     "Traces carry the full prompts and responses by default, and nothing is logged anywhere else in the project at all.",
      "Neither the traces nor any log store ever record prompts or responses, in any setup.",
      "Prompts are kept in the traces, but responses are deleted at the end of each request."
     ],
@@ -9791,7 +9791,7 @@
     ],
     "question": "Where can a team see token usage per model call for an ADK agent?",
     "options": [
-     "Only on the monthly invoice, which shows totals without any per-call detail.",
+     "Only on the monthly invoice, which shows totals for the project without any per-call or per-model detail.",
      "In Cloud Trace attributes on each model-call span, or in BigQuery Agent Analytics views.",
      "In the agent's system instructions, which are updated after each response.",
      "In the Cloud Storage bucket that holds the agent's source code and assets."
@@ -9888,7 +9888,7 @@
     "options": [
      "It cannot; hallucinations can only be measured with reference answers.",
      "Ask users to rate every answer and treat unrated answers as correct.",
-     "Re-run the golden dataset every hour and treat its score as the production rate.",
+     "Re-run the golden dataset every hour and treat its score as the hallucination rate of the live production traffic.",
      "Score sampled production traces with reference-free raters, such as groundedness and safety."
     ],
     "correct_index": 3,
@@ -9932,7 +9932,7 @@
     "options": [
      "agents-cli eval analyze, which clusters failures from a results file.",
      "agents-cli deploy, which removes the failing cases.",
-     "agents-cli playground, which reruns only the passing cases.",
+     "agents-cli playground, which reruns only the passing cases and groups them by the date they were added.",
      "agents-cli update, which refreshes the installed skills."
     ],
     "correct_index": 0,
@@ -10066,7 +10066,7 @@
     "question": "An internal reporting agent reads one shared sales dashboard dataset. Every employee who can open the agent is entitled to see exactly the same data. Which tool authentication approach is appropriate and simplest?",
     "options": [
      "Agent-auth: the tool uses the agent's own identity, authorized for that dataset, with logging.",
-     "User-auth with a separate OAuth consent screen for every single report request.",
+     "User-auth with a separate OAuth consent screen for every single report request that any employee makes of the agent.",
      "A personal access token from the developer who built the agent, kept in the code.",
      "No authentication, because all employees are trusted to see the dataset anyway."
     ],
@@ -10158,7 +10158,7 @@
      "Keep the broad scopes, because users can always revoke consent later.",
      "Replace OAuth with the agent's own identity so that no consent is needed.",
      "Request only the calendar scopes the agent needs, so delegated access matches the task.",
-     "Ask users to create a separate account that the agent can use without limits."
+     "Ask users to create a separate account that the agent can use without limits, so no consent screen is shown."
     ],
     "correct_index": 2,
     "correct_rationale": "Delegation with OAuth is bounded by the scopes requested. ADK's guidance notes that delegated scopes are often broader than an agent needs, so requesting the minimum scopes keeps delegated access aligned with the task.",
@@ -10246,7 +10246,7 @@
     "question": "A data agent's SQL tool currently accepts any query text from the model. Security wants to remove, by design, the possibility that the agent queries tables outside an approved set. What does ADK's safety guidance suggest?",
     "options": [
      "An in-tool guardrail: the tool exposes only approved operations and tables set by the developer.",
-     "An instruction asking the model to stay within the approved tables at all times.",
+     "An instruction asking the model to stay within the approved tables at all times and to refuse any query that mentions other tables.",
      "A larger model, which is less likely to write queries against other tables.",
      "A weekly audit of query logs to catch queries against unapproved tables."
     ],
@@ -10290,7 +10290,7 @@
     ],
     "question": "A nightly agent, started by no user, pulls exchange rates from a partner API that uses OAuth 2.0. The agent acts on its own authority. Which credential approach fits?",
     "options": [
-     "A 3-legged OAuth token borrowed from the last user who used the agent.",
+     "A 3-legged OAuth token borrowed from the last user who used the agent, refreshed automatically each night for the schedule.",
      "2-legged OAuth credentials from the Agent Identity auth manager, for the agent itself.",
      "The partner's admin password stored in the agent's environment variables.",
      "No credential, because scheduled agents are trusted by the partner's API."
@@ -10335,7 +10335,7 @@
     ],
     "question": "What does a Principal Access Boundary (PAB) policy do for agent identities?",
     "options": [
-     "It grants agents every permission they might need within the organization.",
+     "It grants agents every permission they might need within the organization, so no other policy has to be written.",
      "It encrypts the agent's credentials with customer-managed keys.",
      "It limits which resources an agent can access, regardless of its other permissions.",
      "It records each agent's tool calls for later audit."
@@ -10381,7 +10381,7 @@
     "question": "A company has two rules for agents. First, no agent anywhere may ever delete a Cloud Storage bucket. Second, agents in the analytics project may only touch resources inside the analytics folder. Which control fits the second rule?",
     "options": [
      "An IAM deny policy that lists the delete permission for all agents.",
-     "A Model Armor template that blocks requests mentioning other folders.",
+     "A Model Armor template that blocks any request mentioning other folders or the delete operation from reaching the agent's model at all.",
      "A rule in each agent's instructions to stay inside its folder.",
      "A Principal Access Boundary policy for the agents, limited to the analytics folder."
     ],
@@ -10520,7 +10520,7 @@
     "question": "After a PAB policy confined an agent to Folder A, the agent still gets permission denied when it reads a dataset that is inside Folder A. What is missing?",
     "options": [
      "A second PAB policy covering the same folder again.",
-     "A Model Armor template that allows the dataset's content.",
+     "A Model Armor template that allows the dataset's content to be read by the agent inside the folder.",
      "An allow policy that grants the agent read access on that dataset.",
      "A semantic governance rule that names the dataset."
     ],
@@ -10610,7 +10610,7 @@
     "question": "How do IAM Unified Access Policies (UAPs) for agents differ from standard IAM allow and deny policies?",
     "options": [
      "A single UAP rule can carry an allow or a deny effect, with CEL conditions, in one policy.",
-     "UAPs can only allow access, while deny policies are needed for every restriction.",
+     "UAPs can only allow access, while deny policies are still needed for every restriction placed on an agent.",
      "UAPs apply only to human users and cannot reference agent principals.",
      "UAPs are evaluated by the model, while IAM policies are evaluated by IAM."
     ],
@@ -10698,7 +10698,7 @@
     "question": "A team routes an agent's outbound traffic through a new Agent-to-Anywhere gateway, and immediately every tool and MCP call fails. No authorization policy has been attached yet. Why?",
     "options": [
      "The gateway needs a Model Armor template before it forwards any traffic.",
-     "The gateway must be in a different region from the agent for egress to work.",
+     "The gateway must be placed in a different region from the agent, or all of the egress traffic is denied at first.",
      "Without an authorization policy, an Agent-to-Anywhere gateway denies all outbound traffic.",
      "The gateway blocks traffic only until its first scheduled maintenance window."
     ],
@@ -10788,7 +10788,7 @@
     "question": "An agent's egress through Agent Gateway must stay within a VPC Service Controls perimeter to prevent data exfiltration. How should the gateway's egress be configured?",
     "options": [
      "Route egress into the VPC through a Private Service Connect attachment using ALL_TRAFFIC mode.",
-     "Send egress to the public internet, and rely on the perimeter to inspect the traffic.",
+     "Send egress to the public internet, and rely on the perimeter to inspect and block the exfiltration traffic.",
      "Use PRIVATE_RANGES_ONLY mode, so public destinations bypass the gateway.",
      "Disable the gateway, because VPC Service Controls cannot work with it."
     ],
@@ -10836,7 +10836,7 @@
     "options": [
      "In the payments MCP server's source code repository and its history.",
      "In the gateway's OpenTelemetry traces and access logs in Cloud Logging and Cloud Trace.",
-     "In each agent's system instructions, which list the servers it may use.",
+     "In each agent's system instructions, which list the servers it may use and record every call that the agent has made.",
      "In the Agent Registry search results for the payments MCP server."
     ],
     "correct_index": 1,
@@ -10929,7 +10929,7 @@
     ],
     "question": "A central security project hosts an Agent-to-Anywhere gateway in us-central1. Agents in three other projects, all in us-central1, should send their egress through it. Is this supported?",
     "options": [
-     "No, every agent project needs its own egress gateway in the same project.",
+     "No, every agent project needs its own egress gateway in the same project, because gateways cannot be shared.",
      "No, egress gateways must be global and cannot be regional.",
      "Only if the agents are first moved into the security project.",
      "Yes, egress gateways can be in a different project if they are in the same region."
@@ -11117,7 +11117,7 @@
     ],
     "question": "A project uses Gemini models and Google Cloud remote MCP servers in many applications. Security wants Model Armor protection applied to all of them without changing any application code. What should be configured?",
     "options": [
-     "A Model Armor API call added to every application before each model request.",
+     "A Model Armor API call added to every application before each model request, written and maintained by each team.",
      "A rule in every agent's instructions to call Model Armor first.",
      "A separate Model Armor template for each application, attached by developers.",
      "Project-level floor settings with inline enforcement for Gemini models and MCP servers."
@@ -11539,7 +11539,7 @@
     "question": "A client app calls an agent on Agent Runtime through a Client-to-Agent gateway. Security wants the user's identity verified before the agent runs, and that verified user context passed to the agent. What does the gateway do in this flow?",
     "options": [
      "Its authorization policies verify the user is allowed to invoke the agent and forward the verified context.",
-     "It replaces the user's identity with the agent's identity before the request reaches the agent.",
+     "It replaces the user's identity with the agent's identity before the request reaches the agent, so the agent never sees the user.",
      "It removes all identity information so the agent cannot learn who the user is.",
      "It lets the agent decide on its own whether the user is allowed to call it."
     ],
@@ -11673,7 +11673,7 @@
      "Synced identity data and access control lists from the source, applied to each user's results.",
      "A rule in the agent's instructions to hide documents from unauthorized users.",
      "A separate copy of the data store for each employee in the company.",
-     "Restricting the data store to administrators, who then forward answers to staff."
+     "Restricting the data store to administrators, who then forward the answers to staff members who are allowed to see them."
     ],
     "correct_index": 0,
     "correct_rationale": "Data syncs pull identity data such as users, groups, and permissions from the source, so results reflect who has access to each document. Identity syncs keep membership changes current.",
@@ -11716,7 +11716,7 @@
     "options": [
      "Add an instruction telling the model never to change the customer_id value.",
      "Validate that the customer_id is a well-formed number before running the query.",
-     "Log every customer_id that the model passes so that misuse can be reviewed later.",
+     "Log every customer_id that the model passes to the tool so that misuse can be reviewed by the security team each week.",
      "Have the tool take the customer ID from the authenticated session context, not from model arguments."
     ],
     "correct_index": 3,
