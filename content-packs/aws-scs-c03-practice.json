@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-scs-c03-practice",
- "packVersion": "2026.12.08",
+ "packVersion": "2026.12.9",
  "title": "AWS Certified Security - Specialty (SCS-C03) practice pack",
  "publishedAt": "2026-11-10",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "2fded5775aa01b4202d55ed55ddc951f8ec59810eb2bde6fcbec47d4689d9ad6"
+  "value": "fa0e19d1d506e1d264c03f3edc3af107f03bb70ff24622213d91fef24ae690f4"
  },
  "content": {
   "exams": [
@@ -2657,10 +2657,10 @@
     ],
     "question": "During an incident, the response team must hand an EBS snapshot of a compromised instance to a forensics account, and the snapshot is encrypted with a customer managed KMS key. Analysts in the forensics account must be able to create a volume from the snapshot. No snapshot in the Region may be shared publicly, even by mistake during the response. Which actions should the team take?",
     "options": [
-     "Share the snapshot with the forensics account and turn on block public access for snapshots, leaving the key policy unchanged.",
+     "Share the snapshot with the forensics account and turn on block public access for snapshots, leaving the key policy of the customer managed key unchanged.",
      "Make the snapshot public for a short time so that the forensics account can copy it, then make it private again.",
      "Share the snapshot with the forensics account, allow that account to use the customer managed key, and turn on block public access for snapshots.",
-     "Share the snapshot with the forensics account and allow that account to use the customer managed key in the key policy."
+     "Share the snapshot with the forensics account and allow that account to use the customer managed key in the key policy, leaving public access settings as they are."
     ],
     "correct_index": 2,
     "correct_rationale": "The forensics account needs both the snapshot permission and use of the key, and block public access stops public sharing in the Region.",
@@ -3414,10 +3414,10 @@
     ],
     "question": "A data team in account B needs a role in its account to read objects in a bucket that account A owns, along with all of its objects. Account A's administrators must control which external principals can read the bucket. Account B's administrators must control which of their own roles receive that access. Which policy setup meets these needs?",
     "options": [
-     "Attach an identity policy in account B that lets the role read the bucket, and leave the account A bucket policy unchanged.",
-     "Name the role's ARN in the account A bucket policy and add no identity policy, because the bucket policy is enough by itself.",
+     "Attach an identity policy in account B that lets the role read the bucket and its objects, and leave the account A bucket policy unchanged.",
+     "Name the role's ARN in the account A bucket policy and add no identity policy in account B, because the bucket policy is enough by itself.",
      "Grant account B read access in the account A bucket policy, and attach an identity policy in account B that lets the role read the bucket.",
-     "Make the bucket public for reads with a bucket policy so that the account B role can read objects without other policies."
+     "Make the bucket public for reads with a bucket policy so that the account B role can read the objects without any other policies being attached."
     ],
     "correct_index": 2,
     "correct_rationale": "The bucket policy is account A's grant to account B, and the identity policy is account B's delegation to the role; both are needed.",
@@ -4171,9 +4171,9 @@
     ],
     "question": "A security team wants one view of AWS Config resource and compliance data from every account in its organization, held in an audit account. New member accounts must appear in the view without each account owner approving a request. The audit account must not be able to modify configuration or rules in the source accounts. Which approach meets these needs?",
     "options": [
-     "Create an aggregator in the audit account that lists individual account IDs, then have each source account authorize it.",
+     "Create an aggregator in the audit account that lists the individual account IDs, then have the administrator of each source account authorize the aggregator.",
      "Have each account owner grant the audit account a role that can change AWS Config rules and settings in that account.",
-     "Deploy a role with full AWS Config permissions to each member account through service-managed StackSets and query it centrally.",
+     "Deploy a role with full AWS Config permissions to each member account through service-managed StackSets and query the data centrally by assuming those roles.",
      "Create an aggregator in the audit account that uses the organization as its source, which replicates data for viewing without per-account authorization."
     ],
     "correct_index": 3,
@@ -5473,10 +5473,10 @@
     ],
     "question": "A shared data lake bucket is used by many analytics teams. The bucket policy has grown long and every team change needs a review of the whole policy. Each team must get its own entry point to the bucket, with permissions it can change without editing the bucket policy. The central team must keep control at the bucket level so that access is granted through those entry points and not directly. Which approach meets these requirements?",
     "options": [
-     "Create an access point for each team with its own policy, and keep adding each team's permissions to the bucket policy as well.",
+     "Create an access point for each team with its own policy, and keep adding each team's permissions to the bucket policy as well as to the access points.",
      "Create an access point for each team with its own policy, and set the bucket policy to delegate access control to the bucket's access points.",
-     "Split the bucket policy into one statement block per team, and let each team edit its own statement block in the bucket policy.",
-     "Create a separate IAM role for each team with S3 permissions, and grant the roles access to the bucket in the bucket policy."
+     "Split the bucket policy into one statement block per team, and let each team edit its own statement block in the bucket policy when its needs change.",
+     "Create a separate IAM role for each team with S3 permissions, and grant those roles access to the bucket in the bucket policy one role at a time."
     ],
     "correct_index": 1,
     "correct_rationale": "Delegation lets each access point policy govern its team, while the bucket policy keeps access flowing through access points.",
@@ -7447,9 +7447,9 @@
     ],
     "question": "A platform team runs several Amazon EKS clusters and grants Kubernetes API access by editing the aws-auth ConfigMap in each cluster by hand. A recent typo in that ConfigMap locked every administrator out of one cluster for several hours. The team wants to map IAM roles to Kubernetes permissions through the EKS API so that access can be managed with standard AWS tooling and audited in CloudTrail. Which approach should the team use?",
     "options": [
-     "Create a Kubernetes service account for each administrator and distribute long-lived service account tokens that they use with kubectl.",
+     "Create a Kubernetes service account for each administrator and distribute long-lived service account tokens that they use with kubectl against each of the clusters.",
      "Switch the clusters to an authentication mode that supports access entries, and create an access entry for each IAM role with the required access policy or Kubernetes groups.",
-     "Attach the AmazonEKSClusterPolicy managed policy to each administrator IAM role so that those roles receive Kubernetes administrator rights in every cluster.",
+     "Attach the AmazonEKSClusterPolicy managed policy to each administrator IAM role so that those roles receive Kubernetes administrator rights in every one of the clusters.",
      "Keep the aws-auth ConfigMap, but store a copy of it in a Git repository and apply it to each cluster through a pipeline that validates the YAML syntax first."
     ],
     "correct_index": 1,
@@ -7657,9 +7657,9 @@
     ],
     "question": "A reporting application in account B must read items from a DynamoDB table in account A. The account A team does not want to create and maintain a role in its account that account B assumes. Account A must still be able to restrict access to the specific role that the reporting application uses. Which solution meets these requirements?",
     "options": [
-     "Create an IAM role in account A that trusts account B, and have the reporting application assume it before reading the table.",
+     "Create an IAM role in account A that trusts account B, and have the reporting application assume that role before it reads items from the table.",
      "Turn on DynamoDB Streams for the table, and have a function in account B copy every change into its own table.",
-     "Export the table to an S3 bucket in account B each night, and have the reporting application read the exported files instead.",
+     "Export the table to an S3 bucket in account B each night, and have the reporting application read the exported files instead of the live table.",
      "Attach a resource-based policy to the table that allows read actions for the reporting role's ARN, and grant those actions to that role in account B."
     ],
     "correct_index": 3,
@@ -7700,9 +7700,9 @@
     "question": "A developer subscribes an SQS queue to an SNS topic in the same account, and the subscription is confirmed. Messages published to the topic do not arrive in the queue, and the publisher's role already has sns:Publish on the topic. The security team wants the fix to let that specific topic deliver to the queue without letting other sources send to it. What should the developer change?",
     "options": [
      "Add a statement to the queue's access policy that allows the SNS service principal sqs:SendMessage, with a condition on the topic's ARN as the source.",
-     "Add a statement to the queue's access policy that allows sqs:SendMessage for every principal so that the topic can deliver messages.",
-     "Recreate the subscription with raw message delivery turned on so that SNS sends the message body directly to the queue.",
-     "Add sqs:SendMessage on the queue to the publisher's IAM role so that its calls to the topic are allowed to place messages in the queue."
+     "Add a statement to the queue's access policy that allows sqs:SendMessage for every principal so that the topic can deliver messages to the queue without conditions.",
+     "Recreate the subscription with raw message delivery turned on so that SNS sends the message body directly to the queue without wrapping it.",
+     "Add sqs:SendMessage on the queue to the publisher's IAM role so that its calls to the topic are allowed to place messages in the queue directly."
     ],
     "correct_index": 0,
     "correct_rationale": "The queue policy must allow the SNS service to send, and the source ARN condition limits it to the one topic.",
@@ -7909,9 +7909,9 @@
     ],
     "question": "A company must ensure that every new EBS volume in its production account is encrypted in the two Regions it uses. An engineer turns on the account-level EBS encryption setting for new volumes in the primary Region and reports the task complete. An audit then finds new unencrypted volumes in the second Region and older unencrypted volumes in the primary Region. What should the team do?",
     "options": [
-     "Leave the setting as it is, because enabling it in one Region applies to every Region in the account after a short delay.",
-     "Turn on the account-level EBS encryption setting in the second Region, which also encrypts the older unencrypted volumes in place in both Regions.",
-     "Attach a customer managed KMS key to each older volume through the console, which encrypts its stored data without downtime.",
+     "Leave the setting as it is, because enabling it in one Region applies to every Region in the account after a short propagation delay.",
+     "Turn on the account-level EBS encryption setting in the second Region, which also encrypts the older unencrypted volumes in place in both Regions without any downtime.",
+     "Attach a customer managed KMS key to each older volume through the console, which encrypts the stored data in place without any downtime or snapshot.",
      "Turn on the account-level EBS encryption setting in the second Region, and encrypt the older volumes by copying snapshots with encryption and replacing those volumes."
     ],
     "correct_index": 3,
@@ -7951,10 +7951,10 @@
     ],
     "question": "A provisioned Amazon Redshift cluster was created without encryption and now holds regulated data. The data must be encrypted at rest with a customer managed KMS key. The team wants to avoid moving data by hand and can accept the cluster rejecting writes for a while during the change. What should the team do?",
     "options": [
-     "Unload every table to S3, create a new encrypted cluster with the key, and copy the data back in table by table.",
+     "Unload every table to S3, create a new encrypted cluster with the customer managed key, and copy the data back into it table by table.",
      "Modify the cluster to enable encryption with the customer managed KMS key and let Redshift migrate the data to an encrypted cluster.",
-     "Enable server-side encryption on the S3 bucket that receives the cluster's audit logs, using the customer managed key.",
-     "Turn on SSL for client connections in the cluster parameter group so that data is encrypted with the key."
+     "Enable server-side encryption on the S3 bucket that receives the cluster's audit logs, using the customer managed key, which also encrypts the cluster data.",
+     "Turn on SSL for client connections in the cluster parameter group so that the data at rest is encrypted with the customer managed key."
     ],
     "correct_index": 1,
     "correct_rationale": "Modifying the cluster to enable KMS encryption triggers an automatic migration to an encrypted cluster.",
@@ -7993,9 +7993,9 @@
     ],
     "question": "A team switches an SQS queue from SQS-managed encryption to SSE-KMS with a customer managed key. Right after the change, the producer application's SendMessage calls start failing with a KMS access error, while its sqs:SendMessage permission is unchanged. The team must restore sending without weakening encryption on the queue. What should the team do?",
     "options": [
-     "Switch the queue back to SQS-managed encryption so that the producer no longer needs any KMS permissions to send messages to it.",
-     "Grant the consumer's role kms:Decrypt on the customer managed key so that messages can pass through the queue to the consumer.",
-     "Grant the producer's role kms:Encrypt on the customer managed key so that SQS can encrypt each message body before storing it in the queue.",
+     "Switch the queue back to SQS-managed encryption so that the producer no longer needs any KMS permissions to send messages to the queue at all.",
+     "Grant the consumer's role kms:Decrypt on the customer managed key so that messages can pass through the queue and be read by the consumer.",
+     "Grant the producer's role kms:Encrypt on the customer managed key so that SQS can encrypt each message body before storing it in the queue for delivery.",
      "Grant the producer's role kms:GenerateDataKey and kms:Decrypt on the customer managed key, through the key policy or an IAM policy that the key policy allows."
     ],
     "correct_index": 3,
@@ -8203,9 +8203,9 @@
     ],
     "question": "A company with eighty member accounts in AWS Organizations finds that security notifications from AWS reach former employees. The security alternate contact must be set to the security team's mailbox in every member account. The team wants to do this from one place without signing in to each member account. What should the team do?",
     "options": [
-     "Sign in to each member account with its root user and update the security alternate contact on its account settings page — Signing in to each account with root is the per-account work the team wants to avoid.",
+     "Sign in to each member account with its root user and update the security alternate contact on the account settings page, repeating the change for all eighty accounts.",
      "From the management account or a delegated admin account, update the security alternate contact for each member account through Organizations or the account management API.",
-     "Create an SNS topic in the management account and subscribe the security mailbox so that AWS sends notifications to it.",
+     "Create an SNS topic in the management account and subscribe the security mailbox so that AWS sends the security notifications for every member account to that topic.",
      "Attach an SCP that denies changes to account contacts so that the existing contacts cannot be altered further by members."
     ],
     "correct_index": 1,
@@ -8371,10 +8371,10 @@
     ],
     "question": "A cloud governance team wants one report that combines Trusted Advisor check results from every member account in its organization. Which feature provides this?",
     "options": [
-     "Trusted Advisor Priority, which sends prioritized recommendations from the account team to one account's console for review.",
-     "AWS Artifact reports, which give downloadable AWS compliance documents such as audit reports for the organization.",
+     "Trusted Advisor Priority, which sends prioritized recommendations from the account team to the console of a single account so that its owner can review them.",
+     "AWS Artifact reports, which give downloadable AWS compliance documents such as audit reports and certifications for the whole organization.",
      "Organizational view for Trusted Advisor, which lets the management account create reports that aggregate check results across member accounts.",
-     "AWS Health organizational view, which combines health events for member accounts into one dashboard in the management account."
+     "AWS Health organizational view, which combines health events for all member accounts into one dashboard in the management account for the governance team."
     ],
     "correct_index": 2,
     "correct_rationale": "Organizational view aggregates Trusted Advisor check results across member accounts into reports.",

@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-pmle-practice-2",
- "packVersion": "2026.12.09",
+ "packVersion": "2026.12.10",
  "title": "Google Cloud Professional Machine Learning Engineer (PMLE) practice pack 2",
  "publishedAt": "2026-11-29",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "e3fe7282ebfb2e46993af2e5ac4f46b8fd39dcdde1ff116f53a4236f7a0866c7"
+  "value": "ab3e7556ab832a9b9c365a13f2e56d7d2852f295cb4717a7da6559efc11edf9b"
  },
  "content": {
   "exams": [
@@ -274,7 +274,7 @@
     ],
     "question": "By default, how does BigQuery ML's automatic preprocessing treat a STRING feature column for a linear regression model?",
     "options": [
-     "It drops the column, because linear models accept only numbers.",
+     "It drops the column, because linear models accept only numbers and cannot use text values as features.",
      "It one-hot encodes the column, creating a feature for each unique value.",
      "It standardizes the column to zero mean and unit variance.",
      "It hashes the column into a single numeric value per row."
@@ -455,7 +455,7 @@
     ],
     "question": "A team calls ML.FORECAST against an ARIMA_PLUS model many times a day with different HORIZON values, and query time is higher than expected. According to the documentation, where does the forecasting work actually happen?",
     "options": [
-     "In each ML.FORECAST call, which retrains the model from scratch first.",
+     "In each ML.FORECAST call, which retrains the model from scratch first on the full history of the time series.",
      "In the CREATE MODEL statement; ML.FORECAST retrieves forecasts and computes intervals.",
      "In a separate scheduled job that BigQuery runs automatically each night.",
      "In the ML.EVALUATE call, which must run before every forecast request."
@@ -765,7 +765,7 @@
     "question": "A SQL-focused team has thousands of labeled prompt and response pairs in BigQuery and wants a Gemini model tuned to its house style, without leaving BigQuery. What is the documented approach?",
     "options": [
      "Create a remote model over a Gemini model and use supervised tuning in BigQuery ML, then evaluate it.",
-     "Export the pairs to a laptop and fine-tune an open model there with a Python script.",
+     "Export the pairs to a laptop and fine-tune an open model there with a Python script, then upload the weights back into BigQuery.",
      "Paste all of the pairs into a single prompt as few-shot examples on every request.",
      "Train a BigQuery ML boosted tree model to predict each response from its prompt."
     ],
@@ -943,7 +943,7 @@
     "question": "A team wants to fine-tune an open Gemma model from Model Garden with minimal setup, using a managed pipeline from the console. What does Model Garden offer from the model card?",
     "options": [
      "An option to open a fine-tuning pipeline that runs in Agent Platform Pipelines.",
-     "Only a download link, after which tuning must be built from scratch.",
+     "Only a download link, after which the tuning pipeline must be built from scratch by the team on its own.",
      "A form that emails the training data to Google for manual tuning.",
      "Nothing; open models in Model Garden cannot be tuned at all."
     ],
@@ -1306,7 +1306,7 @@
     "question": "A team has 40 labeled examples and needs a working baseline for a new Gemini extraction feature this week. Some engineers want to start by fine-tuning. What does the tuning guidance recommend?",
     "options": [
      "Start with prompting to find the best prompt, then fine-tune later if needed.",
-     "Fine-tune immediately, because 40 examples are enough for any task.",
+     "Fine-tune immediately, because 40 examples are enough for any task and tuning always beats a good prompt.",
      "Collect 100,000 examples before trying the model at all.",
      "Skip both and build a rules engine instead of using Gemini."
     ],
@@ -1394,7 +1394,7 @@
     "question": "A marketing team has a product photo and wants a short promotional video that starts from that exact image. Which Agent Platform capability fits?",
     "options": [
      "Document AI, using the photo as a scanned page.",
-     "The Translation API, with a glossary of product names.",
+     "The Translation API, with a glossary of product names, to turn the photo's caption into a short video.",
      "Video generation with Veo, using the first frame image to video.",
      "AutoML object detection, trained on the product photo."
     ],
@@ -1710,7 +1710,7 @@
     "question": "A model predicts next-week sales from daily records. The team split the data randomly into training and test sets, and test accuracy is far better than what the model achieves after launch. What is the most likely cause, and the fix?",
     "options": [
      "The test set is too small; double it with another random split.",
-     "The model is too simple; add more layers and train for more epochs.",
+     "The model is too simple; add more layers and train for more epochs until the test accuracy matches production.",
      "The data has too many features; drop half of them at random.",
      "Random splitting let future data inform training; split chronologically instead."
     ],
@@ -2382,7 +2382,7 @@
      "Public notebooks with password protection on each file.",
      "Personal laptops with full-disk encryption enabled.",
      "Workbench instances with CMEK and deployment within the service perimeter.",
-     "Notebooks stored in a public Cloud Storage bucket for easy access."
+     "Notebooks stored in a public Cloud Storage bucket for easy access, with the keys kept in the notebook itself."
     ],
     "correct_index": 2,
     "correct_rationale": "Workbench instances support customer-managed encryption keys and can be used within a VPC Service Controls service perimeter, alongside a chosen VPC network.",
@@ -2467,7 +2467,7 @@
     ],
     "question": "A data scientist wants a training notebook to run every night with a different date parameter, even while the Workbench instance itself is shut down. What feature fits?",
     "options": [
-     "A cron job on the data scientist's laptop that opens the notebook.",
+     "A cron job on the data scientist's laptop that opens the notebook and passes it the date each night.",
      "Keeping the instance running all night with the notebook open.",
      "Copying the notebook into BigQuery as a stored procedure.",
      "The Workbench executor, scheduling parameterized runs on custom training."
@@ -2691,7 +2691,7 @@
     ],
     "question": "After prototyping with an open model in a notebook, a team wants to serve it on an endpoint in its project with a chosen machine type. What does Model Garden support?",
     "options": [
-     "Nothing; models prototyped in notebooks can never be deployed.",
+     "Nothing; models prototyped in notebooks can never be deployed to an endpoint and must be rebuilt first.",
      "Only exporting the notebook as a PDF for the serving team.",
      "Deploying the model from its card or programmatically to an endpoint.",
      "Running the notebook continuously as the production server."
@@ -2913,7 +2913,7 @@
     "question": "What does Agent Platform Experiments help you track?",
     "options": [
      "Only the cost of each training job, broken down by resource type.",
-     "Only the source code of each model, stored as versions in a repository.",
+     "Only the source code of each model, stored as versions in a repository with the date of every commit.",
      "Run steps, inputs such as parameters and datasets, and outputs such as metrics.",
      "Only the users who opened each notebook, recorded for audit purposes."
     ],
@@ -2956,7 +2956,7 @@
     ],
     "question": "A team trains scikit-learn and XGBoost models and wants parameters and metrics recorded to an experiment run automatically, with minimal code changes. It also asks whether this captures model artifacts. What is accurate?",
     "options": [
-     "Autologging records parameters, metrics, models, and datasets for every framework.",
+     "Autologging records parameters, metrics, models, and datasets for every framework without any extra code or setup.",
      "Autologging works only for TensorFlow and records only training logs.",
      "Autologging requires writing each metric manually in the training loop.",
      "Autologging records parameters and metrics for supported frameworks, but not other artifacts."
@@ -3359,7 +3359,7 @@
     "question": "A model's quality dropped after a retrain, and the team needs to rerun the earlier, better workflow exactly, with the same artifacts and parameters, to confirm the cause. What enables this?",
     "options": [
      "Recorded ML Metadata for the earlier run's artifacts, executions, and parameters.",
-     "The current version of the training code, run with default parameters.",
+     "The current version of the training code, run with the default parameters on the same data as before.",
      "A new random sample of the latest data, run through the current code.",
      "Screenshots of the earlier run's dashboard taken by a team member."
     ],
@@ -3443,7 +3443,7 @@
     "options": [
      "A boosted tree or logistic regression model, with feature attributions.",
      "A very deep neural network with millions of parameters.",
-     "A large language model prompted with each applicant's data.",
+     "A large language model prompted with each applicant's data, so that the model writes the reason for each decision.",
      "An image classification model trained on scanned applications."
     ],
     "correct_index": 0,
@@ -3612,7 +3612,7 @@
     "question": "Analysts who know SQL, but not Python, need a churn model on data that already lives in BigQuery. Which product fits?",
     "options": [
      "BigQuery ML, training and predicting with SQL where the data lives.",
-     "Custom training with a hand-written PyTorch training loop.",
+     "Custom training with a hand-written PyTorch training loop that analysts adapt from the platform's samples.",
      "Kubeflow Pipelines on a self-managed GKE cluster.",
      "A Compute Engine VM with scikit-learn installed by hand."
     ],
@@ -4054,7 +4054,7 @@
      "A baseline of zero for every feature, whatever the model does.",
      "The longest ride in the dataset, to highlight extreme values.",
      "A meaningful baseline for the model, such as the median ride duration.",
-     "A random ride selected afresh for each explanation request."
+     "A random ride selected afresh for each explanation request, so the baseline changes every time scores are computed."
     ],
     "correct_index": 2,
     "correct_rationale": "Attribution scores show how much each feature changed the prediction relative to a baseline you specify. The documentation advises choosing a meaningful baseline, such as the median bike ride duration in its example.",
@@ -4140,7 +4140,7 @@
     "question": "A regulator requires a lender to explain both which features matter most overall and why each individual application was declined. The model is a boosted tree in BigQuery ML. What should the team use?",
     "options": [
      "ML.GLOBAL_EXPLAIN for overall importance and ML.EXPLAIN_PREDICT for each decision.",
-     "ML.EVALUATE for overall importance and ML.PREDICT for each decision.",
+     "ML.EVALUATE for overall importance and ML.PREDICT for each decision, since both return feature contributions.",
      "ML.FORECAST for both overall importance and individual decisions.",
      "ML.TRAINING_INFO, which reports explanations at each training iteration."
     ],
@@ -4183,7 +4183,7 @@
     ],
     "question": "After training an AutoML tabular model, a product manager asks which features had the most impact on the model overall. Where can the team find this?",
     "options": [
-     "In the request logs of the model's online endpoint.",
+     "In the request logs of the model's online endpoint, where each prediction is stored with its feature values.",
      "In the global feature importance with the evaluation metrics.",
      "In the billing report for the model's training job.",
      "In the schema of the source dataset in BigQuery."
@@ -4585,7 +4585,7 @@
     "question": "A team wants to train a classifier on the text of 500,000 scanned PDF invoices. The training pipeline expects text. What ingestion step should come first?",
     "options": [
      "Feed the raw PDF bytes straight into the text classifier.",
-     "Convert each PDF to a JPEG and train an image model instead.",
+     "Convert each PDF to a JPEG image and train an image classification model on the pictures of the pages instead.",
      "Extract text and fields with Document AI, then store them for training.",
      "Ask staff to retype the invoices into a spreadsheet."
     ],
@@ -4631,7 +4631,7 @@
     "options": [
      "Keep exporting by hand, but write the steps down in a wiki page.",
      "Email the BigQuery results to the training engineers each Friday.",
-     "Train only on last year's data so that no new ingestion is needed.",
+     "Train only on last year's data so that no new ingestion is needed and the weekly exports can be dropped.",
      "Make data extraction a step in the training pipeline that reads BigQuery."
     ],
     "correct_index": 3,
@@ -4899,7 +4899,7 @@
     ],
     "question": "A training job on Spot VMs fails with a STOCKOUT error, restarts, and loses hours of progress each time. How should the team make Spot VMs work for this job?",
     "options": [
-     "Switch the job to the console, which avoids Spot VM preemption.",
+     "Switch the job to the console, which avoids Spot VM preemption by running it on reserved capacity instead.",
      "Make the job fault-tolerant by saving checkpoints and resuming from them.",
      "Request a larger Spot VM, which is never preempted.",
      "Disable restarts so that the job fails once and stops."
@@ -5243,7 +5243,7 @@
     "options": [
      "The job ran too few trials to compute any objective value.",
      "The training code is not reporting the target metric to the tuning service.",
-     "Bayesian optimization only works with exactly one hyperparameter.",
+     "Bayesian optimization only works with exactly one hyperparameter, so a search over several values fails.",
      "The machine type is too small to compute the metric."
     ],
     "correct_index": 1,
@@ -5285,7 +5285,7 @@
     ],
     "question": "A team wants Gemini to solve multi-step tax calculations whose final answers can be checked automatically against reference values. Labeled step-by-step solutions are scarce, but dozens to a few hundred prompts with references exist. Which tuning method fits?",
     "options": [
-     "Supervised fine-tuning on the few step-by-step solutions available.",
+     "Supervised fine-tuning on the few step-by-step solutions available, repeated until the answers match the references.",
      "Preference tuning on pairs of chosen and rejected answers.",
      "Reinforcement learning fine-tuning with reward functions that check answers.",
      "Hyperparameter tuning of the model's sampling temperature."
@@ -5726,7 +5726,7 @@
     "question": "In a distributed training job on Agent Platform, how can the training code discover its own role and the other replicas in the cluster?",
     "options": [
      "Through the CLUSTER_SPEC or TF_CONFIG environment variables.",
-     "By reading a file the user uploads to each VM by hand.",
+     "By reading a file the user uploads to each VM by hand before the training job starts running.",
      "By querying Cloud DNS for every replica's IP address.",
      "By asking the primary replica over email at startup."
     ],
@@ -5769,7 +5769,7 @@
     ],
     "question": "A team's model trains well on a single TPU device but needs to scale out. What does Cloud TPU provide for scaling, and what must the code go through?",
     "options": [
-     "Edge TPUs grouped into a mobile mesh, with no compiler involved.",
+     "Edge TPUs grouped into a mobile mesh, with no compiler involved, so the code needs no changes at all.",
      "TPU slices that scale with little code change, with code compiled by XLA.",
      "Automatic conversion of TPU code to run on CPUs.",
      "GPU clusters attached automatically to the TPU host."
@@ -6217,7 +6217,7 @@
     ],
     "question": "Serving a large TensorFlow model on prebuilt open source TensorFlow Serving containers is slow and costly. The team wants faster, cheaper inference without rewriting the model. What should it evaluate?",
     "options": [
-     "A custom PyTorch container after converting the model.",
+     "A custom PyTorch container after converting the model, which takes advantage of the cheaper runtime.",
      "BigQuery ML, by importing the TensorFlow model there.",
      "A larger CPU-only machine type with more memory.",
      "The optimized TensorFlow runtime for Agent Platform inference."
@@ -6531,7 +6531,7 @@
     ],
     "question": "A team wants to expose a new model version to 10% of live traffic on its existing endpoint while 90% stays on the current version. How is this done on Agent Platform?",
     "options": [
-     "Deploy the new model to a separate project and use DNS weighting.",
+     "Deploy the new model to a separate project and use DNS weighting to send ten percent of the requests to it.",
      "Replace the current model on the endpoint and monitor errors.",
      "Deploy the new model to the same endpoint with a traffic split of 10 and 90.",
      "Send all traffic to the new model for 10% of each hour."
@@ -6575,7 +6575,7 @@
     ],
     "question": "When an endpoint serves several deployed models, what must be true of the traffic split percentages?",
     "options": [
-     "They can add up to any number; the endpoint normalizes them.",
+     "They can add up to any number, and the endpoint normalizes them so that each model gets its relative share.",
      "Each deployed model must receive exactly the same share.",
      "The newest model must always receive at least 50 percent.",
      "They must add up to 100 (or be empty if the endpoint takes no traffic)."
@@ -6620,7 +6620,7 @@
     "question": "During a canary, a new model on an endpoint receives 20% of traffic and starts showing elevated error rates. The team needs the fastest rollback with minimal risk. What design makes this possible?",
     "options": [
      "Keep the previous model deployed during the canary and set its traffic back to 100.",
-     "Retrain the previous model from scratch and redeploy it to the endpoint.",
+     "Retrain the previous model from scratch and redeploy it to the endpoint once the new training run is done.",
      "Delete the endpoint and create a new one with the previous model.",
      "Wait for autoscaling to add replicas until the errors go away."
     ],
@@ -6663,7 +6663,7 @@
     ],
     "question": "A recommendations team must decide whether a new model increases purchases, not just offline accuracy. Both versions are ready to serve. What approach answers the business question?",
     "options": [
-     "Compare offline accuracy on last year's test set and ship the better model.",
+     "Compare offline accuracy on last year's test set and ship whichever model scores better on those records.",
      "Split live traffic between the versions and compare purchase metrics for each group.",
      "Ask a panel of employees which model's recommendations they prefer.",
      "Deploy the new model to everyone and compare against last month's revenue."
@@ -6927,7 +6927,7 @@
     "question": "Requests to a pricing model contain only a product ID, but the model also needs the product's current inventory level from an internal service. Where can this enrichment happen at serving time?",
     "options": [
      "In the training pipeline, which runs once a week.",
-     "In BigQuery, by joining the request with a static table.",
+     "In BigQuery, by joining the request with a static table that is refreshed by hand each week.",
      "In the endpoint's traffic split configuration.",
      "In preprocessing, which can call external services for more data."
     ],
@@ -7015,7 +7015,7 @@
     ],
     "question": "A feature view's BigQuery source has several rows for the same entity ID, written over time, some with null values. What does Feature Store return for that entity when serving online?",
     "options": [
-     "The first row ever written for the entity, nulls included.",
+     "The first row ever written for the entity, nulls included, regardless of the feature timestamp on later rows.",
      "The most recent non-null feature values, based on the feature timestamp.",
      "An error, because entity IDs must be unique in every source.",
      "The average of the numeric values across all of the rows."
@@ -7195,7 +7195,7 @@
     "options": [
      "A feature view contains many online stores.",
      "An online store can contain multiple feature views, each linked to a data source.",
-     "Online stores and feature views are two names for the same resource.",
+     "Online stores and feature views are two names for the same resource that serve data to the models in production.",
      "Feature views are only used for offline training data."
     ],
     "correct_index": 1,
@@ -7283,7 +7283,7 @@
     "question": "An insurer's on-premises applications must call an online model privately, with requests and responses never crossing the public internet. Which endpoint type is recommended for production?",
     "options": [
      "A shared public endpoint with an API key.",
-     "A dedicated public endpoint behind a firewall rule.",
+     "A dedicated public endpoint behind a firewall rule that only allows the insurer's own network addresses.",
      "A batch inference job triggered from on-premises.",
      "A dedicated private endpoint using Private Service Connect."
     ],
@@ -7425,7 +7425,7 @@
     "question": "A startup's mobile app calls a model directly over the internet, and the team has no private network infrastructure. Which endpoint type is simplest?",
     "options": [
      "A private services access endpoint with VPC peering.",
-     "A dedicated private endpoint using Private Service Connect.",
+     "A dedicated private endpoint using Private Service Connect, set up with the startup's own network.",
      "A public endpoint, which needs no private network infrastructure.",
      "A batch inference job run once per app request."
     ],
@@ -7907,7 +7907,7 @@
     "question": "A large model deployment needs 20 replicas, but capacity arrives slowly, and deployments keep timing out before all replicas are ready. The team would accept the deployment once 12 replicas are serving. What setting helps?",
     "options": [
      "Lower maxReplicaCount to 12 permanently.",
-     "Switch to batch inference so replicas are not needed.",
+     "Switch to batch inference so replicas are not needed, and run the scoring jobs on a schedule instead.",
      "Increase the model's container image size.",
      "Set requiredReplicaCount to 12, below minReplicaCount of 20."
     ],
@@ -8087,7 +8087,7 @@
     "options": [
      "Call the endpoint twice per page view and average the results.",
      "Precompute daily results in batch for lookup; call online only when needed.",
-     "Raise the endpoint's minimum replicas so each call returns faster.",
+     "Raise the endpoint's minimum replicas so each call returns faster and the cost per request drops.",
      "Remove the recommendations from the product pages altogether."
     ],
     "correct_index": 1,
@@ -8129,7 +8129,7 @@
     ],
     "question": "Before launch, a team must choose a machine type and minimum replica count for an online model expected to handle a known peak request rate. What is the sound approach?",
     "options": [
-     "Pick the largest machine available and set minimum replicas to the maximum.",
+     "Pick the largest machine available and set the minimum replicas to the maximum, so that capacity never limits traffic.",
      "Pick the cheapest machine and rely on retries during peaks.",
      "Copy the settings from an unrelated model in another team.",
      "Load test to measure throughput per replica, then size machines and replicas from that."
@@ -8174,7 +8174,7 @@
     "question": "In an automated continuous training pipeline, what is the purpose of the data validation step that runs before training?",
     "options": [
      "To tune the model's hyperparameters on the new data.",
-     "To deploy the previous model again if the data is large.",
+     "To deploy the previous model again whenever the new data is large, so that the endpoint keeps serving.",
      "To decide whether to retrain on the new data or stop the pipeline.",
      "To compress the data so that training finishes faster."
     ],
@@ -8218,7 +8218,7 @@
     "question": "A nightly pipeline receives a data file that is missing two expected feature columns and contains an unexpected new column. What should the data validation step do?",
     "options": [
      "Stop the pipeline so the team can investigate the schema change.",
-     "Fill the missing columns with zeros and continue training.",
+     "Fill the missing columns with zeros and continue training, then report the new column to the team.",
      "Drop the unexpected column and continue as normal.",
      "Retrain twice to average out the effect of the change."
     ],
@@ -8263,7 +8263,7 @@
     "options": [
      "A schema anomaly that should stop the pipeline indefinitely.",
      "A sign that the model's code has a bug that must be fixed first.",
-     "Nothing; distribution changes do not matter if the schema is valid.",
+     "Nothing; distribution changes do not matter as long as the schema of the incoming data is still valid.",
      "A data values skew, meaning patterns are changing and retraining is warranted."
     ],
     "correct_index": 3,
@@ -8524,7 +8524,7 @@
     ],
     "question": "A retrained model has better metrics, but after deployment, the serving API rejects requests because the model now expects a differently named input field. Which validation step would have caught this?",
     "options": [
-     "A larger hyperparameter search before the model is registered.",
+     "A larger hyperparameter search before the model is registered, so that the best configuration is found each run.",
      "A check that the training dataset grew since the last run.",
      "Deployment testing, including consistency with the prediction service API.",
      "A comparison of training loss curves across the last few runs."
@@ -8571,7 +8571,7 @@
      "Configured slices, producing sliced metrics for subsets of the data.",
      "Only one overall metric, with no breakdown possible.",
      "Breakdowns only for image models, not for tabular data.",
-     "Breakdowns only after the model is deployed to production."
+     "Breakdowns only after the model is deployed to production, using the prediction logs of the endpoint."
     ],
     "correct_index": 0,
     "correct_rationale": "Model evaluation supports configuring slices, subsets of tabular data with specified characteristics, to produce sliced metrics. This capability is in Preview.",
@@ -8835,7 +8835,7 @@
     ],
     "question": "New labeled data arrives at irregular times, and the team wants a training pipeline to start whenever a message announcing new data is published. What design fits?",
     "options": [
-     "A daily schedule, whether or not new data has arrived.",
+     "A daily schedule, whether or not new data has arrived, which starts the compiled pipeline each morning.",
      "A Pub/Sub-triggered function that starts the compiled pipeline.",
      "An engineer who checks the bucket each morning.",
      "A pipeline that runs in a loop forever, polling for data."
@@ -8879,7 +8879,7 @@
     ],
     "question": "A team wants to start quickly from a Google-authored pipeline for a common tabular workflow instead of writing one from scratch. Where can it find one?",
     "options": [
-     "In the Cloud Storage public datasets list.",
+     "In the Cloud Storage public datasets list, where Google publishes sample data and ready-made workflows.",
      "In the IAM roles reference.",
      "In the Agent Platform Pipelines Template Gallery.",
      "In the Cloud Billing reports."
@@ -8924,7 +8924,7 @@
     "question": "An organization needs to orchestrate workflows that span on-premises databases, another cloud, and Google Cloud ML steps, using Python DAGs and the Airflow web interface. What fits?",
     "options": [
      "Managed Service for Apache Airflow.",
-     "Agent Platform Pipelines only.",
+     "Agent Platform Pipelines only, which already connects to on-premises databases and other clouds.",
      "BigQuery scheduled queries.",
      "Cloud Run jobs started by hand."
     ],
@@ -9194,7 +9194,7 @@
     ],
     "question": "Normalization statistics, such as the mean and standard deviation of a feature, are used in preprocessing. Where should those statistics come from for serving?",
     "options": [
-     "From each incoming serving request, recomputed on the fly.",
+     "From each incoming serving request, recomputed on the fly for the single instance that is being scored.",
      "From the training data, saved with the model and reused at serving.",
      "From the test set, recomputed after every deployment.",
      "From a fixed value of zero and one for every feature."
@@ -9321,7 +9321,7 @@
     ],
     "question": "Two teams maintain feature code separately, one for training and one for serving, and bugs keep appearing in one but not the other. What is the simplest structural fix?",
     "options": [
-     "Hold a weekly meeting to compare the two code bases.",
+     "Hold a weekly meeting where both teams compare the two code bases and fix any differences by hand.",
      "Let each team keep its own copy, but add more comments.",
      "Freeze both code bases and stop adding new features.",
      "Package the feature code as one versioned library used by both."
@@ -9445,7 +9445,7 @@
     "question": "Which list matches the pipeline retraining triggers described in the MLOps guide?",
     "options": [
      "On demand, on a schedule, on new data, on degradation, or on distribution changes.",
-     "Only on a fixed annual schedule chosen by the finance team each year.",
+     "Only on a fixed annual schedule chosen by the finance team each year, with no other trigger for the pipeline.",
      "Only when the training code changes in the source repository.",
      "Only when a customer files a complaint about a bad prediction."
     ],
@@ -9488,7 +9488,7 @@
     ],
     "question": "New labeled data lands every Monday, and the data patterns change gradually over weeks. Retraining costs are moderate. What retraining policy fits?",
     "options": [
-     "Retrain every hour to always use the newest data.",
+     "Retrain every hour to always use the newest data, even though new labels arrive only once a week.",
      "Never retrain, and rely on the original model.",
      "Retrain only when a customer reports a problem.",
      "Retrain on a weekly schedule aligned with the new data."
@@ -9534,7 +9534,7 @@
     "options": [
      "A fixed daily schedule.",
      "Retraining when new training data becomes available.",
-     "Retraining only once a year.",
+     "Retraining only once a year, when the annual review of the imaging program takes place.",
      "Retraining on every online prediction request."
     ],
     "correct_index": 1,
@@ -9578,7 +9578,7 @@
     "options": [
      "Significant changes in the distributions of the input features.",
      "The number of predictions the endpoint serves each day.",
-     "The model's file size as recorded in the model registry.",
+     "The model's file size as recorded in the model registry after each of the weekly training runs.",
      "The cost of the serving endpoint over the previous month."
     ],
     "correct_index": 0,
@@ -9753,7 +9753,7 @@
     ],
     "question": "A fashion retailer's purchase patterns from three years ago no longer reflect current customer behavior, and including them hurts the retrained model. What retraining design helps?",
     "options": [
-     "Always train on all historical data, however old.",
+     "Always train on all of the historical data, however old, so that the model sees every season and customer.",
      "Train only on a single day of the most recent data.",
      "Train on a recent time window that reflects current patterns.",
      "Stop retraining and freeze the current model."
@@ -9836,7 +9836,7 @@
     ],
     "question": "A scheduled retraining pipeline sometimes runs longer than its interval, and overlapping runs compete for resources and write conflicting outputs. Which scheduler setting prevents this?",
     "options": [
-     "A shorter cron interval so runs finish faster.",
+     "A shorter cron interval so runs finish faster and overlap with the next scheduled run is less likely.",
      "A higher model learning rate.",
      "A maximum concurrent run count of 1 on the schedule.",
      "Disabling execution caching."
@@ -9971,7 +9971,7 @@
     "options": [
      "Continuous training of the model by automating the ML pipeline.",
      "Manual training of models a few times a year.",
-     "Replacing data scientists with automated code review.",
+     "Replacing data scientists with automated code review so that models can be built without any manual experiments.",
      "Serving models without any monitoring."
     ],
     "correct_index": 0,
@@ -10376,7 +10376,7 @@
     "question": "A bank fears that a compromised credential could be used from the internet to copy training data and models out of its Agent Platform project. IAM is already in place. Which additional control limits this exfiltration risk?",
     "options": [
      "Grant the Owner role to fewer people and rotate passwords monthly.",
-     "Enable Cloud CDN in front of every prediction endpoint in the project.",
+     "Enable Cloud CDN in front of every prediction endpoint in the project to block requests from unknown networks.",
      "Place the project in a VPC Service Controls perimeter that protects Agent Platform.",
      "Move all training data into a public bucket with a randomized name."
     ],
@@ -10421,7 +10421,7 @@
     "question": "A compliance team requires that it can control, rotate, and revoke the encryption keys protecting the data in its Agent Platform training jobs and datasets. What should it configure?",
     "options": [
      "Nothing; Google-managed default encryption meets this requirement.",
-     "Client-side encryption of every file, decrypted inside the model code.",
+     "Client-side encryption of every file, decrypted inside the model code, with keys held by the team.",
      "A signed URL policy on every Cloud Storage object used in training.",
      "Customer-managed encryption keys in Cloud KMS for the Agent Platform resources."
     ],
@@ -10555,7 +10555,7 @@
      "The model's maximum output token limit being exceeded.",
      "A billing quota that throttles some regions more than others.",
      "Inconsistent quality for groups underrepresented in the training data.",
-     "A network latency problem affecting some users' requests."
+     "A network latency problem affecting some users' requests from regions that are far from the endpoint."
     ],
     "correct_index": 2,
     "correct_rationale": "The Responsible AI page notes that generative models can provide inconsistent service quality to different users; performance can be worse for dialects or language varieties underrepresented in training data.",
@@ -10731,7 +10731,7 @@
      "Lowering the safety filter thresholds for harassment.",
      "Running the model in a region closer to its users.",
      "Grounding the model's answers in the company's own handbook data.",
-     "Increasing the maximum output token limit for responses."
+     "Increasing the maximum output token limit for responses so the model can include all the relevant rules."
     ],
     "correct_index": 2,
     "correct_rationale": "Hallucinations are a known limitation; generative models need context grounded in real information and your specific data to reduce inaccurate or nonsensical outputs.",
@@ -10951,7 +10951,7 @@
      "Disable explanations and rely only on accuracy.",
      "Use a smaller model so attributions are faster.",
      "Choose a meaningful baseline that makes sense for the model.",
-     "Retrain the model on fewer features to simplify it."
+     "Retrain the model on fewer features to simplify it, so that the all-zeros baseline becomes easier to read."
     ],
     "correct_index": 2,
     "correct_rationale": "Local attributions measure the effect of each feature relative to a baseline. The documentation advises choosing a meaningful baseline that makes sense for your model.",
@@ -11174,7 +11174,7 @@
     ],
     "question": "A model scores customers weekly with batch inference jobs and has no endpoint. The team still wants a skew analysis of each batch's inputs. What can it do?",
     "options": [
-     "Deploy the model to an endpoint only so it can be monitored.",
+     "Deploy the model to an endpoint only so it can be monitored, and send each batch's rows to it as requests.",
      "Include Model Monitoring analysis in the batch inference job request.",
      "Export the results to a spreadsheet and compare them by hand.",
      "Skip monitoring, since batch jobs cannot drift or skew."
@@ -11219,7 +11219,7 @@
     "question": "Which distance measures does Model Monitoring v1 use to score skew and drift for categorical and numerical features?",
     "options": [
      "L-infinity distance for categorical and Jensen-Shannon divergence for numerical.",
-     "Euclidean distance for categorical and cosine similarity for numerical.",
+     "Euclidean distance for categorical features and cosine similarity for numerical features, over each time window.",
      "Accuracy for categorical and mean squared error for numerical.",
      "BLEU for categorical and ROUGE for numerical features."
     ],
@@ -11263,7 +11263,7 @@
     ],
     "question": "A team serves a model on its own infrastructure outside Google Cloud but wants Model Monitoring v2. What must it do first?",
     "options": [
-     "Move serving to an Agent Platform endpoint, which v2 requires.",
+     "Move serving to an Agent Platform endpoint, which version 2 of Model Monitoring requires for any model.",
      "Retrain the model inside Agent Platform before monitoring.",
      "Register the model in Model Registry, without uploading the artifact.",
      "Export all predictions to Cloud Storage as image files."
@@ -11437,7 +11437,7 @@
     "question": "A demand model's input features and their distributions are unchanged, but after a competitor's launch the same inputs now lead to different sales. Which problem is this, and what helps most?",
     "options": [
      "Concept drift; evaluate against fresh labels and retrain on recent data.",
-     "Training-serving skew; fix the serving preprocessing code.",
+     "Training-serving skew; fix the serving preprocessing code so that it matches the code used for training.",
      "A schema skew; stop the pipeline and add the missing columns.",
      "Feature drift; tighten the input drift alert thresholds."
     ],
