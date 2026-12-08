@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-pmle-practice-2",
- "packVersion": "2026.11.29",
+ "packVersion": "2026.12.09",
  "title": "Google Cloud Professional Machine Learning Engineer (PMLE) practice pack 2",
  "publishedAt": "2026-11-29",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "b77f199631887437cd3cfd77c3a0ccb7a91c907dab61ecba89dc524bea6aba25"
+  "value": "e3fe7282ebfb2e46993af2e5ac4f46b8fd39dcdde1ff116f53a4236f7a0866c7"
  },
  "content": {
   "exams": [
@@ -587,7 +587,7 @@
     "question": "Which data types and objectives does AutoML on Gemini Enterprise Agent Platform support?",
     "options": [
      "Image classification and object detection; tabular classification, regression, and forecasting.",
-     "Only tabular regression, because image models always need custom training code.",
+     "Only tabular regression, because image models always need custom training code and cannot use AutoML in any form.",
      "Only text generation and chat, using foundation models from Model Garden.",
      "Only audio transcription and video generation, for media workloads."
     ],
@@ -854,7 +854,7 @@
     ],
     "question": "A team tuned a Gemini model through BigQuery and wants to decide whether to switch production to it. What evaluation approach does the BigQuery tutorial follow?",
     "options": [
-     "Ship the tuned model and judge it from user complaints over the next month.",
+     "Ship the tuned model and judge it from user complaints over the next month, then roll back if the complaints increase.",
      "Compare the training loss of the tuned model with its first training step.",
      "Evaluate both the baseline and the tuned model with ML.EVALUATE on held-out evaluation data.",
      "Ask the tuned model to rate its own answers on the training examples."
@@ -1125,7 +1125,7 @@
     "question": "A legal team needs specific fields, such as renewal date, liability cap, and governing law, extracted from its own contract formats. Which Document AI approach fits?",
     "options": [
      "A custom extractor with a schema of those fields, starting with the generative AI option.",
-     "Form Parser, which returns those legal fields by default for any contract.",
+     "Form Parser, which returns those legal fields by default for any contract without a schema or any extra setup.",
      "The Vision API's label detection on scanned contract pages.",
      "The Translation API with a glossary of legal terms."
     ],
@@ -2425,7 +2425,7 @@
     "options": [
      "The notebook's sharing permissions for each user.",
      "A VM configuration, such as machine type, accelerators, and disk.",
-     "The Python packages that every notebook must import.",
+     "The Python packages that every notebook created from the template must import and install at start-up.",
      "The schedule on which notebooks run automatically."
     ],
     "correct_index": 1,
@@ -2512,7 +2512,7 @@
     "question": "What does an Agent Platform Workbench instance come with for model development?",
     "options": [
      "JupyterLab with preinstalled deep learning packages, with CPU or GPU options.",
-     "Only a text editor; every package must be compiled from source.",
+     "Only a text editor, so that every package must be compiled from source before a notebook can use it for training.",
      "A spreadsheet interface for entering training data by hand.",
      "A fixed GPU that cannot be removed, for every instance."
     ],
@@ -3575,7 +3575,7 @@
     "options": [
      "When the data is small and a simple, explainable model is required.",
      "When the only goal is the lowest possible training cost.",
-     "When the label is a straight-line function of a few numeric features.",
+     "When the label is a straight-line function of a few numeric features and the data is small and well understood.",
      "When there is a lot of data with complex, non-linear patterns or unstructured inputs."
     ],
     "correct_index": 3,
@@ -4409,7 +4409,7 @@
      "Store everything in one huge CSV file in a single bucket folder.",
      "Encode the audio as text and store it in BigQuery alongside the labels.",
      "Audio files in Cloud Storage; transcripts, attributes, and labels in BigQuery with file URIs.",
-     "Keep audio on the call-recording system and copy labels into a spreadsheet."
+     "Keep the audio on the call-recording system and copy the labels into a spreadsheet that analysts can query by hand."
     ],
     "correct_index": 2,
     "correct_rationale": "Unstructured audio fits Cloud Storage, while structured, queryable metadata fits BigQuery. Linking rows to file URIs keeps the dataset coherent for training and for analysts.",
@@ -5331,7 +5331,7 @@
     "options": [
      "Lower inference latency and cost, because prompts can be shorter.",
      "Unlimited context windows for the tuned model.",
-     "Removal of the need for any evaluation after tuning.",
+     "Removal of the need for any evaluation after tuning, since the tuned model is checked automatically before use.",
      "Automatic access to live data without retrieval."
     ],
     "correct_index": 0,
@@ -5550,7 +5550,7 @@
     "question": "For which workload does the Cloud TPU guidance suggest CPUs?",
     "options": [
      "Quick prototyping that needs maximum flexibility, and small models.",
-     "Large models trained for months with large batch sizes.",
+     "Large models trained for months with very large batch sizes, which need more flexibility than accelerators give.",
      "Models with ultra-large embeddings for ranking.",
      "Models dominated by large matrix multiplications."
     ],
@@ -5813,7 +5813,7 @@
     ],
     "question": "A team picked an open model in Model Garden and wants it served on an endpoint in its own project, choosing the region and machine type, without writing deployment code. What should it do?",
     "options": [
-     "Download the weights and build a serving stack on a VM by hand.",
+     "Download the weights and build a serving stack on a virtual machine by hand, then expose it with a custom endpoint.",
      "Ask Google support to host the model for the team.",
      "Click Deploy on the model card and set the endpoint, region, and machine type.",
      "Copy the model into BigQuery and call it with SQL."
@@ -5903,7 +5903,7 @@
     "question": "A batch inference job is configured with a starting replica count of 4 and a max replica count of 20. During the run, how many replicas does Agent Platform use?",
     "options": [
      "It uses the starting replica count; batch jobs don't autoscale and ignore the max.",
-     "It grows up to 20 replicas as the job runs, like an online endpoint.",
+     "It grows up to 20 replicas as the job runs, as an online endpoint does, and shrinks again when input is done.",
      "It always uses a single replica, whatever the settings say.",
      "It scales down to zero replicas between input rows."
     ],
@@ -6085,7 +6085,7 @@
     "question": "A team has a trained scikit-learn model and a PyTorch model, both using standard framework features. What is the least effort way to serve them on Agent Platform?",
     "options": [
      "Use the prebuilt inference containers for scikit-learn and PyTorch.",
-     "Write a custom HTTP server for each model from scratch.",
+     "Write a custom HTTP server for each model from scratch and package both servers in their own containers.",
      "Rewrite both models in TensorFlow to use one container.",
      "Serve both from a notebook kept running all the time."
     ],
@@ -6350,7 +6350,7 @@
     ],
     "question": "A team wants its deployment scripts to always deploy \"the current champion\" model version without editing version IDs after each promotion. What should they use?",
     "options": [
-     "A spreadsheet that lists the current version ID for scripts to read.",
+     "A spreadsheet that lists the current version ID, which the deployment scripts read each time before they deploy a model.",
      "A new model resource for every version, named by date.",
      "A custom alias such as champion, referenced as model@champion and moved on promotion.",
      "The version with the most recent creation time, found by sorting."
@@ -6710,7 +6710,7 @@
      "Move straight to 100% because the canary passed once.",
      "Stop the rollout, because canaries cannot be extended.",
      "Increase its traffic share in steps, checking metrics before each increase.",
-     "Remove the old model so the new one gets all traffic sooner."
+     "Remove the old model so the new one gets all of the traffic sooner and the team can watch the final metrics."
     ],
     "correct_index": 2,
     "correct_rationale": "Progressive rollouts raise the new version's traffic share in stages, adjusting the endpoint's traffic split while monitoring metrics, so problems at higher volumes are caught before full exposure.",
@@ -6883,7 +6883,7 @@
     "question": "A classifier returns class IDs such as 0 to 4, but client apps need readable labels and should never show predictions below a confidence threshold. Where is the cleanest place to apply this?",
     "options": [
      "In each client app's user interface code.",
-     "In the training data, by renaming the classes.",
+     "In the training data, by renaming the classes and retraining the classifier so it never outputs the old IDs.",
      "In serving postprocessing, such as a custom inference routine.",
      "In a nightly report that fixes yesterday's outputs."
     ],
@@ -7237,7 +7237,7 @@
     ],
     "question": "Why does the documentation recommend dedicated public endpoints over shared public endpoints for online inference?",
     "options": [
-     "They are the only endpoints that can serve tuned Gemini models.",
+     "They are the only endpoints that can serve tuned Gemini models and they are always cheaper than the shared ones.",
      "They require a VPC network and Private Service Connect.",
      "They offer production isolation, larger payloads, and longer request timeouts.",
      "They are free of charge for any amount of traffic."
@@ -7561,7 +7561,7 @@
     "options": [
      "No; TPUs can be used only for training jobs.",
      "Yes; models can be deployed to Cloud TPU VMs for online inference.",
-     "Only through BigQuery ML remote models that call TPUs.",
+     "Only through BigQuery ML remote models that call TPUs on behalf of the endpoint, with no direct deployment option.",
      "Only on developer laptops with attached Edge TPUs."
     ],
     "correct_index": 1,
@@ -8306,7 +8306,7 @@
     "options": [
      "Only that the training job finished without errors.",
      "That the new model performs better than the current production or baseline model.",
-     "That the model's file size is smaller than the previous version's.",
+     "That the model's file size is smaller than the previous version's and that it loads quickly on the serving machines.",
      "That the model was trained on the largest available dataset."
     ],
     "correct_index": 1,
@@ -8437,7 +8437,7 @@
     "question": "A Kubeflow pipeline on Agent Platform trains and evaluates a model on every run. The team wants deployment to happen only when the evaluation metric beats a threshold. How should this be built?",
     "options": [
      "Always deploy, then undeploy manually if metrics look poor.",
-     "Run two separate pipelines and compare the logs by hand afterward.",
+     "Run two separate pipelines, one that trains and one that deploys, and compare the logs by hand before each release.",
      "Deploy in a notebook after each run, if the engineer approves it.",
      "Use a conditional block in the pipeline, such as dsl.If, around the deploy step."
     ],
@@ -9103,7 +9103,7 @@
     "question": "Training uses features computed in BigQuery, while the serving team reimplemented the same features in application code, and the values sometimes differ. What does the MLOps guide recommend to avoid this?",
     "options": [
      "Use a feature store as the shared data source for training and online serving.",
-     "Retrain more often so the model adapts to the different values.",
+     "Retrain more often so the model adapts to the different values that the serving application computes in its own code.",
      "Have the serving team review the BigQuery SQL each quarter.",
      "Remove the features that differ from the model."
     ],
@@ -9925,7 +9925,7 @@
     ],
     "question": "A team wants tests, container builds, and pipeline deployment to run automatically whenever code is pushed to the ML repository. How does the reference architecture use Cloud Build?",
     "options": [
-     "Cloud Build trains every model directly on its build machines.",
+     "Cloud Build trains every model directly on its build machines and then pushes the artifacts to the endpoint.",
      "Cloud Build monitors model drift in production.",
      "A build trigger runs the steps in cloudbuild.yaml on changes to the source.",
      "Cloud Build replaces Agent Platform Pipelines entirely."
@@ -10015,7 +10015,7 @@
     "question": "In MLOps level 2, which statement correctly distinguishes pipeline continuous delivery from model continuous delivery?",
     "options": [
      "They are two names for deploying the same model artifact.",
-     "Pipeline CD deploys a trained model, and model CD deploys pipeline code.",
+     "Pipeline CD deploys a trained model to an endpoint, while model CD deploys the pipeline code that built it.",
      "Neither stage exists; level 2 only adds monitoring.",
      "Pipeline CD deploys the pipeline; model CD serves the model that the pipeline produces."
     ],
@@ -10332,7 +10332,7 @@
     "options": [
      "Defining the filters and confidence thresholds used to screen prompts and responses.",
      "Defining the machine types used to serve a model on an endpoint.",
-     "Defining the training container and hyperparameters for a tuning job.",
+     "Defining the training container and the hyperparameters that a tuning job uses for the assistant's responses each week.",
      "Defining the budget alerts for a project's generative AI spending."
     ],
     "correct_index": 0,
@@ -10817,7 +10817,7 @@
     "question": "What is the difference between local and global explainability?",
     "options": [
      "Local explains each prediction; global shows each feature's overall influence.",
-     "Local runs on a laptop; global runs in the cloud across regions.",
+     "Local runs on a laptop for small tests, while global runs in the cloud across several regions for full-size datasets.",
      "Local is for images only; global is for tabular models only.",
      "Local explains training loss; global explains serving latency."
     ],
@@ -11350,7 +11350,7 @@
     ],
     "question": "A team inherited a deployed model, but the original training data is no longer available. Which kind of Model Monitoring detection can it still enable?",
     "options": [
-     "Skew detection only, using the production data as training data.",
+     "Skew detection only, using the production data as the training data, which makes the comparison always match.",
      "Drift detection, comparing production inputs against earlier production data.",
      "Neither, because all monitoring requires the training data.",
      "Only latency monitoring, which uses no feature data."
@@ -11703,7 +11703,7 @@
      "Release the change and watch social media for user complaints.",
      "Ask one engineer to try five prompts in the console before release.",
      "Evaluate both versions on representative prompts with the Gen AI evaluation service.",
-     "Raise the safety thresholds so that poor-quality answers are blocked."
+     "Raise the safety thresholds so that poor-quality answers are blocked before they reach users, then release the change."
     ],
     "correct_index": 2,
     "correct_rationale": "The Gen AI evaluation service evaluates responses on an evaluation dataset of prompt instances that reflect the use case, using rubric-based or computation-based metrics, so versions can be compared before release.",

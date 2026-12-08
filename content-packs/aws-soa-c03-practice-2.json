@@ -1,7 +1,7 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-soa-c03-practice-2",
- "packVersion": "2026.12.08",
+ "packVersion": "2026.12.09",
  "title": "AWS Certified CloudOps Engineer - Associate (SOA-C03) practice pack 2",
  "publishedAt": "2026-12-06",
  "minAppSchema": 1,
@@ -1884,7 +1884,7 @@
      "Customer-managed keys cannot be rotated.",
      "AWS managed keys cannot be rotated at all.",
      "Rotating a key re-encrypts all existing data.",
-     "Customer-managed keys support automatic key rotation."
+     "Customer-managed keys support automatic annual key rotation, which must be enabled; AWS managed keys rotate on an AWS schedule."
     ],
     "correct_index": 3,
     "correct_rationale": "Customer-managed CMKs support automatic annual rotation that must be enabled; rotation changes backing key material but does not re-encrypt old data.",
@@ -1924,7 +1924,7 @@
     ],
     "question": "Account B must read S3 objects in account A that are encrypted with a customer-managed KMS key in account A. What must be configured for decryption to succeed?",
     "options": [
-     "The key policy grants B kms:Decrypt and the bucket s3:GetObject.",
+     "The key policy in account A must grant account B's principals kms:Decrypt, and the bucket policy must grant B's principals s3:GetObject.",
      "Only the bucket policy; KMS is irrelevant.",
      "Only the key policy; the bucket can stay private to A.",
      "Share the key ARN but not the key policy."
@@ -4247,6 +4247,6 @@
  },
  "checksum": {
   "alg": "SHA-256",
-  "value": "c25ff8b0c254a81846aa6fa2a556449089b2dd5ebae44307bd9477759c23864c"
+  "value": "5bea951feb7ad8cb5a076fb0390c258e6794f8aa9d0d8fdb796a1242825ec8c7"
  }
 }
