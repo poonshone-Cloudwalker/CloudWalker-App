@@ -197,8 +197,11 @@ function main() {
   const decks = buildDecks();
   const defsDir = path.join(ROOT, 'src/content/flashcard-defs');
   const defs = {};
+  const defsByVendor = {};
   if (fs.existsSync(defsDir)) for (const f of fs.readdirSync(defsDir).filter(f => f.endsWith('.json')).sort()) {
-    Object.assign(defs, JSON.parse(fs.readFileSync(path.join(defsDir, f), 'utf8')));
+    const parsed = JSON.parse(fs.readFileSync(path.join(defsDir, f), 'utf8'));
+    defsByVendor[f.replace(/\.json$/, '')] = parsed;
+    Object.assign(defs, parsed);
   }
 
   if (process.argv.includes('--extract')) {
@@ -208,21 +211,30 @@ function main() {
     return;
   }
 
+  // Per-deck domain corrections and the decks a person has reviewed ({ exam: 'YYYY-MM-DD' }).
+  const readJson = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content', f), 'utf8')); } catch (e) { return {}; } };
+  const domainOverrides = readJson('flashcard-domain-overrides.json');
+  const reviewed = readJson('flashcard-reviewed.json');
+  const excluded = new Set((readJson('flashcard-exclude.json').terms) || []);
   const gaps = [];
   const cards = [];
   for (const exam of EXAMS) {
     for (const x of decks[exam]) {
-      const d = defs[x.term] || {};
+      if (excluded.has(x.term)) continue; // junk or too-thin terms listed in flashcard-exclude.json
+      // Prefer the definition written for this exam's vendor; fall back to the shared pool.
+      const d = (defsByVendor[VENDOR[exam]] || {})[x.term] || defs[x.term] || {};
+      const domain = (domainOverrides[exam] || {})[x.term] || x.domain || '';
       if (!d.definition) gaps.push(x.term);
       cards.push({
         id: slug(exam) + '-' + slug(x.term),
         exam_code: exam,
-        domain: x.domain || '',
+        domain,
         term: x.term,
         definition: d.definition || '',
         useWhen: d.useWhen || '',
         dontConfuseWith: d.dontConfuseWith || '',
-        status: 'draft',
+        status: reviewed[exam] ? 'approved' : 'draft',
+        ...(reviewed[exam] ? { lastReviewed: reviewed[exam] } : {}),
       });
     }
   }

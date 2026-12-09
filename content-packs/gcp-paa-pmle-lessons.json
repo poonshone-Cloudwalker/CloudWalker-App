@@ -1,0 +1,739 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-paa-pmle-lessons",
+ "packVersion": "2026.12.130",
+ "title": "Google Cloud PAA and PMLE domain lessons",
+ "publishedAt": "2026-12-09",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "eb6e57d8463054b512047a74f84745c4224363e3c034c27e883ab35bcf005f51"
+ },
+ "content": {
+  "exams": [],
+  "questions": [],
+  "lessons": [
+   {
+    "id": "les-paa-1",
+    "exam": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "title": "Where a rule belongs in a low-code agent",
+    "body": [
+     "Low-code questions usually ask where to put a rule so it behaves the same way every time. A rule that must be auditable, such as routing by region and budget, belongs in a flow control step with conditional branching, and the model is kept for work that needs judgment, such as drafting the email. A Request info step pauses a workflow to ask the user for missing data, while an approval step is for reviewing outputs.",
+     "Prompts need boundaries. Instructions should set the output format and say what to exclude, and one consistently formatted example shows the target. Few-shot examples need tuning: too few may not change behavior, and too many can make the model overfit to them. System instructions do not fully prevent jailbreaks or leaks, so credentials belong with the tool or connector that uses them. In Dialogflow CX, a transition target can only be a flow start page or a page in the active flow, and a built-in event such as a webhook error can route to a fallback page.",
+     "Connecting data is the second half. A full sync replaces the data store with the entire state of the source, including deletions, while an incremental sync captures only added or updated data and does not sync deletions. Gemini accepts video and audio, so process each file once at ingestion into searchable text and keep a link to the source. An asynchronous tool returns a pending response so the agent can keep talking while a slow result is fetched."
+    ],
+    "decisions": [
+     [
+      "A routing rule must be deterministic and traceable",
+      "A flow control step with conditional branching",
+      "Asking the model to decide in the prompt"
+     ],
+     [
+      "The workflow needs missing information from the user to continue",
+      "A Request info step",
+      "An approval step"
+     ],
+     [
+      "Records deleted at the source must disappear from the data store",
+      "A full sync",
+      "An incremental sync"
+     ],
+     [
+      "A tool is slow and the user should keep chatting meanwhile",
+      "An asynchronous tool",
+      "A synchronous tool"
+     ],
+     [
+      "The agent must answer from recorded calls or videos",
+      "Process each file once into searchable text and link back to the source",
+      "Sending the raw media to the model on every question"
+     ]
+    ],
+    "traps": [
+     "Putting credentials or sensitive data in system instructions, where they can leak.",
+     "Assuming an incremental sync removes records that were deleted at the source.",
+     "Adding ever more few-shot examples on the assumption that more is always better.",
+     "Setting a Dialogflow CX transition target on a page outside the active flow."
+    ],
+    "links": [
+     {
+      "title": "Introduction to connectors and data stores",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores"
+     },
+     {
+      "title": "Workflows overview",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows"
+     },
+     {
+      "title": "Include few-shot examples",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples"
+     },
+     {
+      "title": "State handlers (Dialogflow CX)",
+      "url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/handler"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-paa-2",
+    "exam": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "title": "Controlling what a coding agent can reach",
+    "body": [
+     "Coding agent questions are about control: what the agent can touch and which instructions it follows. Run agents in secure sandboxes; the guide names GKE, Cloud Workstations, and Antigravity as examples. GKE Sandbox uses gVisor, a user-space re-implementation of the Linux kernel API, to protect a cluster from untrusted or third-party workloads, and the documentation notes there is generally no advantage to sandboxing trusted first-party workloads. Least privilege is enforced, not requested: a read-only scoped credential lets an agent inspect schemas without changing data, and an MCP server entry's enabledTools allowlist hides every other tool on that server.",
+     "Customization comes through rules, subagents, and MCP configuration. Each file in .agents/rules/ needs YAML frontmatter with a valid trigger. An unrecognized value such as camelCase alwaysOn makes Antigravity silently discard the rule, because the valid value is always_on. A glob-triggered rule loads only when the agent touches matching files. Subagents give focused roles, such as security review or testing. MCP servers load from a global configuration and from a workspace file, <workspace>/.agents/mcp_config.json, that applies only to that workspace.",
+     "Good working habits matter too. Characterization tests pin down what code does today so a refactor can be checked against a baseline, whereas tests written afterward encode any behavior change as correct. Headless mode sends one prompt, returns the response, and exits, which suits CI, and it uses cached credentials, so set up authentication first. Pin model versions when deploying to many users, and pin the Agents CLI version with a matching --skills-source tag so skills do not float on the default branch."
+    ],
+    "decisions": [
+     [
+      "An agent runs generated code or third-party workloads",
+      "A sandbox such as GKE Sandbox or Cloud Workstations",
+      "Running it directly on a laptop with broad access"
+     ],
+     [
+      "An agent should use only two tools from a large MCP server",
+      "An enabledTools allowlist",
+      "A prompt asking it to avoid the others"
+     ],
+     [
+      "Conventions should apply only when working on .proto files",
+      "A glob-triggered rule",
+      "An always-on rule"
+     ],
+     [
+      "Refactoring an untested module safely",
+      "Characterization tests written first",
+      "Tests written after the refactor"
+     ],
+     [
+      "A CI job needs one prompt and machine-readable output",
+      "Headless mode with json output",
+      "An interactive session"
+     ]
+    ],
+    "traps": [
+     "Typing alwaysOn or another unrecognized trigger value; the rule is silently discarded.",
+     "Sandboxing trusted first-party workloads in GKE Sandbox and expecting a benefit.",
+     "Letting Agents CLI setup follow the default branch when you need reproducible skills.",
+     "Relying on instructions to limit tool access instead of enforcing it with an allowlist or scoped credential."
+    ],
+    "links": [
+     {
+      "title": "Rules (Antigravity)",
+      "url": "https://antigravity.google/docs/rules"
+     },
+     {
+      "title": "MCP (Antigravity)",
+      "url": "https://antigravity.google/docs/mcp"
+     },
+     {
+      "title": "Custom subagents (Antigravity)",
+      "url": "https://antigravity.google/docs/subagents"
+     },
+     {
+      "title": "GKE Sandbox",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-paa-3",
+    "exam": "PAA",
+    "domain": "3. Developing custom agents",
+    "title": "Building custom agents with tools, memory and peers",
+    "body": [
+     "When you build in code, the Agent Development Kit (ADK) is the open-source library the guide names. Models choose tools from their names and descriptions, so use semantically meaningful names and high-quality descriptions. ADK Python tries to run function tools in parallel, but only asynchronous tools (async def with await) benefit, since a synchronous tool blocks the others. Local MCP servers usually run on your machine over standard input and output, while remote servers offer an HTTP endpoint. An auth manager stores credential configurations as auth providers and handles OAuth flow, token storage, and auditing.",
+     "Domain knowledge has two parts. Retrieval can only be as current as its corpus, so remove superseded documents and filter on metadata such as effective date instead of hoping the model picks the right version. For memory, PreloadMemoryTool retrieves at the start of every turn to set baseline context, while LoadMemoryTool retrieves only when the model decides it needs memories. Use add_events_to_memory for incremental processing after each turn and add_session_to_memory once at the end. Choose self-deployment when you need custom weights or a fine-tuned model, and a managed model service for standard models.",
+     "For coordination, ADK recommends A2A when the other agent is a separate standalone service, maintained by a different team, or built in a different language or framework. Sub-agents in the same process stay local. Agent Registry catalogs agents and MCP servers, and an ADK registry client can resolve endpoints at runtime from governed, registered components."
+    ],
+    "decisions": [
+     [
+      "Another team's agent runs in a different framework",
+      "A2A",
+      "A local sub-agent"
+     ],
+     [
+      "The app needs custom weights or a fine-tuned model",
+      "Self-deployed model",
+      "A managed model service"
+     ],
+     [
+      "Memories should be loaded at the start of every turn",
+      "PreloadMemoryTool",
+      "LoadMemoryTool"
+     ],
+     [
+      "Send new events to memory after each turn without reprocessing",
+      "add_events_to_memory",
+      "add_session_to_memory on every turn"
+     ],
+     [
+      "Several tool calls should run in parallel",
+      "Asynchronous tools using async def and await",
+      "Synchronous tools"
+     ]
+    ],
+    "traps": [
+     "Hoping the model picks the newest document version instead of cleaning and filtering the corpus.",
+     "Writing vague tool names and descriptions, so the model picks the wrong tool.",
+     "Calling add_session_to_memory repeatedly, so the same events are processed again.",
+     "Choosing self-deployment for a standard model that needs no customization."
+    ],
+    "links": [
+     {
+      "title": "Workflow patterns (ADK)",
+      "url": "https://adk.dev/workflows/patterns/"
+     },
+     {
+      "title": "Introduction to A2A (ADK)",
+      "url": "https://adk.dev/a2a/intro/"
+     },
+     {
+      "title": "Model Context Protocol tools (ADK)",
+      "url": "https://adk.dev/tools-custom/mcp-tools/"
+     },
+     {
+      "title": "Overview of self-deployed models",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/self-deployed-models"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-paa-4",
+    "exam": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "title": "Evaluating agents, then shipping them",
+    "body": [
+     "Agents are evaluated against a golden dataset: curated cases with known-good references, such as expected final responses and expected tool-call trajectories. response_match_score measures ROUGE-1 word overlap, which penalizes correct answers phrased differently, while final_response_match_v2 uses an LLM judge to assess semantic match. Agent evaluation can also generate multi-turn synthetic scenarios from an agent's instructions and tool definitions, so testing can start without hand-written cases. In Agents CLI, eval generate produces traces and eval grade grades existing ones, so you can re-grade without re-running the agent.",
+     "Agents drift as data, tools, and usage change, so evaluation continues in production. In the observe phase, teams use Cloud Trace and BigQuery analytics and add production cases to the dataset. Per-tool span counts reveal a chatty tool early, and efficiency criteria such as tool-call counts catch the regression before release. To debug, reproduce the failure with agents-cli run and the failing prompt, adding -v for full JSON event payloads. Repeated near-identical tool calls with no progress are a reasoning loop, fixed with stop conditions and clearer tool and instruction design.",
+     "For deployment, Agent Runtime can deploy from a container image in Artifact Registry or from a Dockerfile it builds, and deploying the scanned image keeps the artifact that passed checks. Cloud Run runs stateless containers, so a multi-step workflow needs a storage service for context, such as Agent Platform Sessions, Memorystore, Firestore, or ADK's database session service."
+    ],
+    "decisions": [
+     [
+      "Answers may be correct but phrased differently",
+      "final_response_match_v2",
+      "response_match_score"
+     ],
+     [
+      "Re-grade traces after changing criteria without paying to re-run the agent",
+      "eval grade on existing traces",
+      "Running eval generate again"
+     ],
+     [
+      "An agent repeats near-identical tool calls with no progress",
+      "Stop conditions and clearer tool and instruction design",
+      "Adding more tools"
+     ],
+     [
+      "A multi-step agent on Cloud Run must keep context",
+      "An external session store such as Sessions, Memorystore, or Firestore",
+      "Container memory"
+     ],
+     [
+      "Testing must start before any hand-written cases exist",
+      "Synthetic multi-turn scenarios generated from instructions and tools",
+      "Waiting for production traffic"
+     ]
+    ],
+    "traps": [
+     "Reading a low response_match_score as proof the answers are wrong.",
+     "Evaluating once before release and never again, even though agents drift.",
+     "Assuming a Cloud Run container remembers state between requests.",
+     "Deploying a freshly built image instead of the one that was scanned."
+    ],
+    "links": [
+     {
+      "title": "Evaluation criteria (ADK)",
+      "url": "https://adk.dev/evaluate/criteria/"
+     },
+     {
+      "title": "Agent evaluation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation"
+     },
+     {
+      "title": "Agent Runtime",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime"
+     },
+     {
+      "title": "Debug a failing agent (Agents CLI)",
+      "url": "https://google.github.io/agents-cli/guide/debugging/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-paa-5",
+    "exam": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "title": "Identity, boundaries and guardrails for agents",
+    "body": [
+     "Agent governance is a chain of four parts. Agent Identity answers who made the request. Agent Registry lists approved destinations. IAM Unified Access Policies link an agent's identity to those destinations, and connections are blocked by default unless a policy grants access, for example with the IAP Egressor role. Agent Gateway is where policies are enforced, using the registry to check permissions before allowing a connection, and it records OpenTelemetry traces and access logs in Cloud Logging and Cloud Trace for auditing.",
+     "Limits and rules sit on top. A Principal Access Boundary (PAB) limits which resources an agent is eligible to access, whatever else it is granted, but it grants nothing, so the agent still needs IAM allow permissions inside the boundary. Semantic governance policies are natural-language rules enforced at the gateway: the policy engine checks each proposed tool call against the prompt, the conversation, and the policies, and blocks business-rule violations that static IAM cannot express. Verify policies first in dry-run mode, ideally in staging, where disallowed communications are logged to Cloud Audit Logs but not blocked.",
+     "Secure behavior covers content and identity. Attacks can arrive through tool results, so Model Armor on Agent Gateway scans user prompts and tool responses. Use decoupled templates: input for prompt injection, jailbreaks, and sensitive uploads, and output for data leakage, harmful content, and malicious URLs. Identity-bound parameters must come from trusted, developer-controlled context such as the authenticated user in the session, never from model output. OAuth 2.0 lets a user grant scoped access to a tool without sharing credentials."
+    ],
+    "decisions": [
+     [
+      "Cap what an agent can ever reach, whatever else it is granted",
+      "A Principal Access Boundary policy",
+      "Another IAM allow role"
+     ],
+     [
+      "Block a tool call that breaks a business rule IAM cannot express",
+      "A semantic governance policy",
+      "A static IAM policy"
+     ],
+     [
+      "Test new gateway policies without risking outages",
+      "Dry-run mode in staging",
+      "Enforcing straight in production"
+     ],
+     [
+      "Screen tool responses for prompt injection",
+      "Model Armor on Agent Gateway",
+      "Filtering logic copied into each agent"
+     ],
+     [
+      "A tool must return only the calling user's data",
+      "Take the user ID from authenticated session context",
+      "Take it from an argument the model supplies"
+     ]
+    ],
+    "traps": [
+     "Believing a PAB grants access; it only limits eligibility.",
+     "Screening user prompts but not tool responses, which can also carry attacks.",
+     "Using one combined template when separate input and output templates give finer control.",
+     "Letting model output supply identity parameters that decide whose data is returned."
+    ],
+    "links": [
+     {
+      "title": "Agent Gateway overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview"
+     },
+     {
+      "title": "Agent Identity overview",
+      "url": "https://docs.cloud.google.com/iam/docs/agent-identity-overview"
+     },
+     {
+      "title": "Govern your agents",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern"
+     },
+     {
+      "title": "Safety and Security for AI Agents (ADK)",
+      "url": "https://adk.dev/safety/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-1",
+    "exam": "PMLE",
+    "domain": "1. Architecting low-code AI solutions",
+    "title": "Matching the problem to a low-code tool",
+    "body": [
+     "Start by naming the problem type. A yes-or-no outcome learned from labeled examples is binary classification, and logistic regression is a supervised BigQuery ML model for it. Finding natural groups with no labels is unsupervised clustering. An AutoML object detection model returns a label and bounding box for each object, while classification says only which categories apply to the whole image. In BigQuery ML, ML.PREDICT generates predictions, ML.EVALUATE computes metrics, and ML.DETECT_ANOMALIES finds anomalies, using ARIMA_PLUS or ARIMA_PLUS_XREG for time series. Non-numeric columns such as STRING are one-hot encoded for most models, boosted tree and random forest models use label encoding, and the TRANSFORM clause handles feature engineering.",
+     "For generative work, start with prompting, which suits limited labeled data and rapid prototyping, and fine-tune if needed. Fine-tuning works best with a sizable labeled set, around 100 examples or more. BigQuery ML can tune a remote model that references a hosted Gemini model using supervised tuning, and you compare baseline and tuned models with ML.EVALUATE on the same evaluation data. Document AI is a pre-built API for extracting structured data from documents without custom training.",
+     "Two delivery choices come up. Cover baseline Gemini traffic with Provisioned Throughput and let spillover go to Standard PayGo, or to Priority PayGo for more reliable performance at a premium. Batch inferences are asynchronous requests made from the model resource without deploying an endpoint, so they suit accumulated data that needs no immediate response."
+    ],
+    "decisions": [
+     [
+      "Predict yes or no from labeled data using SQL",
+      "Logistic regression in BigQuery ML",
+      "Clustering"
+     ],
+     [
+      "Find natural groups when there are no labels",
+      "Unsupervised clustering",
+      "Classification"
+     ],
+     [
+      "Extract structured fields from documents without custom training",
+      "A Document AI pre-built processor",
+      "Training a custom model"
+     ],
+     [
+      "Limited labeled data and a fast prototype with a foundation model",
+      "Prompting first, tuning later",
+      "Fine-tuning from the start"
+     ],
+     [
+      "Predictable baseline traffic with occasional spikes",
+      "Provisioned Throughput with PayGo spillover",
+      "PayGo only"
+     ],
+     [
+      "Score accumulated data and no immediate answer is needed",
+      "Batch inference",
+      "Deploying an endpoint"
+     ]
+    ],
+    "traps": [
+     "Treating object detection as image classification; only detection returns locations.",
+     "Comparing a tuned and a baseline model on different evaluation data.",
+     "Fine-tuning before trying prompting.",
+     "Hand-encoding STRING columns that BigQuery ML already one-hot encodes for most models."
+    ],
+    "links": [
+     {
+      "title": "End-to-end user journeys for ML models (BigQuery)",
+      "url": "https://docs.cloud.google.com/bigquery/docs/e2e-journey"
+     },
+     {
+      "title": "AutoML training overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     },
+     {
+      "title": "Use tuning and evaluation to improve model performance (BigQuery)",
+      "url": "https://docs.cloud.google.com/bigquery/docs/tune-evaluate"
+     },
+     {
+      "title": "Document AI processor list",
+      "url": "https://docs.cloud.google.com/document-ai/docs/processors-list"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-2",
+    "exam": "PMLE",
+    "domain": "2. Collaborating within and across teams to manage data and models",
+    "title": "Preparing data and running notebook experiments",
+    "body": [
+     "Data preparation questions test leakage and reuse. For time-ordered data, split by time with training data before test data; a random split lets the model learn from records later than those it is tested on, which inflates scores. Dataflow is a managed service for batch and stream processing at scale, which the guide lists for preprocessing. A feature store lets teams create and consolidate features, so one shared definition reduces duplication and keeps training and serving logic consistent. Embeddings belong in Vector Search, because Bigtable online serving does not support embeddings management.",
+     "Notebooks run on Workbench instances, which come with JupyterLab and a preinstalled suite of deep learning packages, including TensorFlow and PyTorch, on CPU-only or GPU-enabled machines. They support idle shutdown, customer-managed encryption keys, and use inside a VPC Service Controls perimeter. The Workbench executor runs a notebook once or on a schedule, with parameters, on custom training, and scheduled runs happen even while the instance is shut down.",
+     "Experiments record architectures, hyperparameters, and training environments so runs can be compared, and ML Metadata tracks the artifacts and lineage. For generative models, the Gen AI evaluation service supports model selection and migration. Adaptive rubrics, the recommended method, generate a unique set of pass or fail rubrics for each prompt. Static rubrics apply fixed criteria, and computation-based metrics such as ROUGE or BLEU need ground truth. Evaluation datasets can be sampled from production logs to reflect real usage."
+    ],
+    "decisions": [
+     [
+      "Testing a model on time-ordered data",
+      "Split by time, training before test",
+      "A random split"
+     ],
+     [
+      "A notebook should run nightly with parameters",
+      "A scheduled Workbench executor run",
+      "Keeping an instance up and running it by hand"
+     ],
+     [
+      "Stop paying for an idle notebook instance",
+      "Idle shutdown",
+      "Relying on people to stop it"
+     ],
+     [
+      "Training and serving must use the same feature logic",
+      "A shared feature store",
+      "Separate copies of preprocessing code"
+     ],
+     [
+      "Judge generative responses prompt by prompt",
+      "Adaptive rubrics",
+      "Computation-based metrics with no ground truth"
+     ]
+    ],
+    "traps": [
+     "Using a random split on time-ordered data, which inflates test scores.",
+     "Assuming a scheduled notebook run needs the instance to be running.",
+     "Using ROUGE or BLEU when there is no ground truth to compare against.",
+     "Treating Bigtable online serving as an embeddings store instead of using Vector Search."
+    ],
+    "links": [
+     {
+      "title": "Introduction to Agent Platform Workbench",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction"
+     },
+     {
+      "title": "Introduction to Agent Platform ML Metadata",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/ml-metadata/introduction"
+     },
+     {
+      "title": "Gen AI evaluation service overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
+     },
+     {
+      "title": "About Feature Store on Gemini Enterprise Agent Platform",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-3",
+    "exam": "PMLE",
+    "domain": "3. Scaling prototypes into ML models",
+    "title": "Choosing models, training setups and hardware",
+    "body": [
+     "Model choice follows data and constraints. Deep neural networks shine with large datasets, complex non-linear relationships, and unstructured inputs such as images or text, while linear models suit small data, simple relationships, and strict explainability. AutoML trains from managed datasets, which it requires, whereas custom training can read data directly from storage. Custom architectures and losses need custom training, which runs your own code in prebuilt or custom containers, and Pipelines orchestrate the repeated multi-step workflow.",
+     "Training setup is mostly about location and access. Keeping training data in Cloud Storage, Bigtable, or another Google Cloud storage service in the same project and region as the job simplifies authentication and reduces latency. A serverless training job can read same-project buckets by default through the Custom Code Service Agent, and buckets elsewhere need access granted to that agent or to the service account the job runs as. Reduction Server is an all-reduce algorithm that can raise throughput and cut latency, but it needs multi-host data-parallel GPU training with NCCL all-reduce and runs in its own worker pool.",
+     "Explanations and forecasts also appear here. For structured data, feature attributions use Sampled Shapley, and more paths improve the approximation. In BigQuery ML, ML.GLOBAL_EXPLAIN gives a feature's overall influence and ML.EXPLAIN_PREDICT gives local attributions per prediction. ARIMA_PLUS_XREG accepts external regressors, so ML.FORECAST takes a table of future feature values, while ARIMA_PLUS forecasts from the series alone."
+    ],
+    "decisions": [
+     [
+      "Large image or text data with complex relationships",
+      "A deep neural network",
+      "A linear model"
+     ],
+     [
+      "Small data and strict explainability",
+      "A linear model",
+      "A deep neural network"
+     ],
+     [
+      "A custom architecture or loss function is required",
+      "Custom training in a container",
+      "AutoML"
+     ],
+     [
+      "Speed up multi-host data-parallel GPU training",
+      "Reduction Server with NCCL all-reduce",
+      "Single-node training"
+     ],
+     [
+      "Forecast using known future values of a driver such as promotions",
+      "ARIMA_PLUS_XREG",
+      "ARIMA_PLUS"
+     ],
+     [
+      "Overall influence of each feature on the model",
+      "ML.GLOBAL_EXPLAIN",
+      "ML.EXPLAIN_PREDICT"
+     ]
+    ],
+    "traps": [
+     "Assuming AutoML can read straight from storage; it needs a managed dataset.",
+     "Using Reduction Server without multi-host GPU training and NCCL all-reduce.",
+     "Confusing global explanations with local, per-prediction ones.",
+     "Keeping training data in a different region from the training job."
+    ],
+    "links": [
+     {
+      "title": "Custom containers overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/containers-overview"
+     },
+     {
+      "title": "Distributed training",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training"
+     },
+     {
+      "title": "Overview of hyperparameter tuning",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview"
+     },
+     {
+      "title": "AutoML training overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-4",
+    "exam": "PMLE",
+    "domain": "4. Serving and scaling models",
+    "title": "Serving models and scaling endpoints",
+    "body": [
+     "First choose the inference mode. Online inferences are synchronous requests to a model endpoint. Batch inferences are asynchronous requests made from the model resource without deploying an endpoint, and unlike online inference they do not autoscale: all input is known, so the data is partitioned to the replicas at start using the starting replica count and ignoring the maximum. When outputs change slowly, precompute them in batch and serve them from storage rather than paying for an online call on every page view. Online feature serving fetches the latest values for an entity ID from a feature view with fetchFeatureValues.",
+     "Deployment is managed through the Model Registry, which holds custom, AutoML, and BigQuery ML models, the last without exporting or importing. Traffic split values across deployed models must add up to 100, or the map can be empty if the endpoint accepts no traffic, and rollout strategies such as A/B testing and canary deployments limit blast radius. Model co-hosting groups deployments in a DeploymentResourcePool that shares a VM, which suits many models with sparse traffic.",
+     "Scaling has quirks worth knowing. Billing is based on the active replicas that are running, while quota is reserved based on maxReplicaCount. Setting requiredReplicaCount below minReplicaCount marks the deployment successful once the required number of replicas is reached, while deployment continues toward the minimum. Compute Engine reservations give a high level of assurance that VMs, including GPUs, are available, and reserved resources are charged at on-demand rates until the reservation is deleted. For Tabular Workflow End-to-End AutoML, distillation or a smaller ensemble reduces model size and improves latency."
+    ],
+    "decisions": [
+     [
+      "Each request needs an immediate answer",
+      "An online endpoint",
+      "Batch inference"
+     ],
+     [
+      "A large accumulated dataset needs scoring and no immediate answer",
+      "Batch inference",
+      "Deploying an endpoint"
+     ],
+     [
+      "Many models each get sparse traffic",
+      "Co-hosting in a DeploymentResourcePool",
+      "A dedicated VM for every model"
+     ],
+     [
+      "Test a new model on a small slice of live traffic",
+      "A canary deployment with a traffic split",
+      "Replacing the deployed model outright"
+     ],
+     [
+      "GPUs must be available when traffic spikes",
+      "A Compute Engine reservation",
+      "Hoping autoscaling finds capacity"
+     ],
+     [
+      "Cut model size and latency in End-to-End AutoML",
+      "Distillation or a smaller ensemble",
+      "A larger machine type"
+     ]
+    ],
+    "traps": [
+     "Expecting a batch inference job to autoscale.",
+     "Setting traffic split values that do not add up to 100.",
+     "Forgetting that quota is reserved on maxReplicaCount even though billing follows active replicas.",
+     "Paying for an online call per page view when the outputs change slowly."
+    ],
+    "links": [
+     {
+      "title": "Choose an endpoint type",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type"
+     },
+     {
+      "title": "Scale inference nodes by using autoscaling",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling"
+     },
+     {
+      "title": "Deploy a model by using the gcloud CLI or API",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api"
+     },
+     {
+      "title": "Get batch inferences from a custom trained model",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-batch-predictions"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-5",
+    "exam": "PMLE",
+    "domain": "5. Automating and orchestrating ML pipelines",
+    "title": "From manual scripts to automated pipelines",
+    "body": [
+     "The MLOps guide describes maturity in levels. Level 0 is manual and script-driven, with handoffs, infrequent releases, and no monitoring. The next step is level 1, which automates the ML pipeline for continuous training, with data and model validation, triggers, and metadata. In CI/CD, pipeline continuous delivery deploys the CI artifacts as a deployed pipeline, the pipeline runs on triggers to produce a model that is pushed to the model registry, and model continuous delivery then serves it as a prediction service.",
+     "Training-serving skew is a mismatch between the data or transformations used in training and at serving time. Preprocessing parameters learned from training data must be saved and reused at serving, because recomputing them on serving data creates skew. The guide recommends a feature store as the data source for experimentation, continuous training, and online serving, since one shared definition serves the same feature data offline and online.",
+     "Tooling follows the job. Agent Platform Pipelines run ML steps, with Google Cloud Pipeline Components, execution caching, and a scheduler API for scheduled runs. Evaluation components take ground truth and batch prediction results and generate metrics. Cloud Build runs a build as steps defined in a configuration file, each in a Docker container. Managed Airflow orchestrates pipelines that span clouds and on-premises data centers using Python DAGs. Ray on Agent Platform runs open-source Ray code, and its clusters stay available until deleted but are billed while running. When online performance is hard to assess, watch for significant shifts in feature distributions and retrain when they occur."
+    ],
+    "decisions": [
+     [
+      "Releases are manual and infrequent with no monitoring",
+      "Automate the pipeline for continuous training (level 1)",
+      "Tuning the model further"
+     ],
+     [
+      "Training and serving must share feature logic",
+      "A shared feature store",
+      "Reimplementing the logic in the serving code"
+     ],
+     [
+      "Preprocessing must match training at serving time",
+      "Reuse parameters saved from training",
+      "Recompute them on serving data"
+     ],
+     [
+      "A workflow spans clouds and on-premises systems",
+      "Managed Airflow",
+      "A single-cloud pipeline alone"
+     ],
+     [
+      "Labels arrive too slowly to judge online performance",
+      "Retrain when feature distributions shift",
+      "Wait for labeled outcomes"
+     ]
+    ],
+    "traps": [
+     "Recomputing normalization statistics on serving data, which creates skew.",
+     "Leaving a Ray cluster running between jobs; it is billed while running.",
+     "Skipping data and model validation in an automated pipeline.",
+     "Treating pipeline delivery and model delivery as one step; the pipeline is deployed first, then it produces the model."
+    ],
+    "links": [
+     {
+      "title": "MLOps: Continuous delivery and automation pipelines in machine learning",
+      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+     },
+     {
+      "title": "Introduction to Google Cloud Pipeline Components",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/components-introduction"
+     },
+     {
+      "title": "Schedule a pipeline run with scheduler API",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/schedule-pipeline-run"
+     },
+     {
+      "title": "Ray on Agent Platform overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-pmle-6",
+    "exam": "PMLE",
+    "domain": "6. Monitoring AI solutions",
+    "title": "Watching for drift, skew and risk after launch",
+    "body": [
+     "Model Monitoring v2 requires the model to be registered in the Model Registry; a model served outside the platform needs no uploaded artifact. You then create a model monitor for the model version. Its objectives include input feature drift, output inference drift, which compares the distribution of the model's inferences with a baseline, and feature attribution. For skew detection the baseline is the feature's distribution in the training data, and for drift detection it is the distribution seen in production in the past. A drop in a key feature's attribution often signals that the feature changed in a way that can affect accuracy.",
+     "Not every failure shows in the inputs. When the relationship between inputs and the target changes while the inputs look the same, that is concept drift, which input monitoring will not show. Evaluate against new labels and retrain on recent data. Attributions are measured relative to a baseline, so choose a meaningful one for your model; they are typically signed and across all features add up to the inference score.",
+     "Responsible AI adds its own risks. Removing a sensitive attribute does not remove bias, since other features can act as proxies and imbalanced data can cause unequal errors, so find the cause, mitigate it, and re-check the affected slices. Safety classifiers are not applied when input or output exceeds the token limit. Models can lack specialized domain expertise, so tune them on domain data and add human supervision where outputs could materially affect individual rights. The Gen AI evaluation service lets you compare versions on prompts that reflect the use case before release."
+    ],
+    "decisions": [
+     [
+      "Compare serving data with the training data",
+      "Skew detection",
+      "Drift detection"
+     ],
+     [
+      "Detect change in production inputs over time",
+      "Drift detection against past production data",
+      "A training-data baseline"
+     ],
+     [
+      "Inputs look unchanged but accuracy keeps falling",
+      "Evaluate against new labels and retrain on recent data",
+      "Input drift monitoring"
+     ],
+     [
+      "A key feature's contribution to predictions has shifted",
+      "Feature attribution monitoring",
+      "Output drift monitoring only"
+     ],
+     [
+      "A model errs more often for one group",
+      "Find the cause, mitigate, and re-check the affected slices",
+      "Simply delete the sensitive column"
+     ]
+    ],
+    "traps": [
+     "Believing that removing a sensitive attribute removes bias.",
+     "Assuming safety classifiers always run, even when input or output exceeds the token limit.",
+     "Choosing an arbitrary baseline for attributions instead of a meaningful one.",
+     "Expecting input monitoring to catch concept drift."
+    ],
+    "links": [
+     {
+      "title": "Introduction to Model Monitoring",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview"
+     },
+     {
+      "title": "Monitor feature skew and drift",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/using-model-monitoring"
+     },
+     {
+      "title": "Responsible AI",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai"
+     },
+     {
+      "title": "Gen AI evaluation service overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   }
+  ],
+  "labs": [],
+  "examProfiles": {}
+ }
+}

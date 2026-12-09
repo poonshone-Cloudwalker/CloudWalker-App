@@ -35,6 +35,8 @@ function fcData() {
 }
 const fcName = code => FC_EXAM_NAMES[code] || examMetaFor(code)?.name || EXAM_PROFILES[code]?.name || code;
 function fcAllCards() { return (FLASHCARD_DECKS_SEED && FLASHCARD_DECKS_SEED.decks) || []; }
+// A deck counts as reviewed when every one of its cards is approved.
+function fcReviewed(exam) { const cs = fcCards(exam, ''); return cs.length > 0 && cs.every(c => c.status === 'approved'); }
 function fcExams() { const s = new Set(fcAllCards().map(c => c.exam_code)); return FC_EXAM_ORDER.filter(e => s.has(e)); }
 function fcCards(exam, domain) {
   return fcAllCards().filter(c => (!exam || c.exam_code === exam) && (!domain || c.domain === domain));
@@ -77,7 +79,7 @@ function fcGrade(gotIt) {
 
 /* ---------- Views */
 function fcExamPicker(cur) {
-  const opts = [['', 'All decks'], ...fcExams().map(c => [c, fcName(c)])];
+  const opts = [['', 'All decks'], ...fcExams().map(c => [c, fcName(c) + (fcReviewed(c) ? ' (reviewed)' : ' (draft)')])];
   return `<div class="row fc-exams" role="group" aria-label="Deck">${opts.map(([c, l]) => `<button type="button" class="chip ${c === cur ? 'strong' : ''}" data-action="flashcards-exam" data-exam="${esc(c)}" aria-pressed="${c === cur}"${c ? ` title="${esc(l)}"` : ''}>${esc(l)}</button>`).join('')}</div>`;
 }
 function fcDomainPicker(cur, exam) {
@@ -90,7 +92,7 @@ function fcDeckView() {
   const ready = Math.min(FC_SESSION_MAX, n.due + n.new);
   const label = { new: 'New', learning: 'Learning', learned: 'Learned' };
   const heading = d.exam ? fcName(d.exam) : 'All decks';
-  return `<div class="page-head"><div><h1>Flashcards</h1><p class="muted">Tap a card to flip it, then mark it "Got it" or "Missed it." Key terms come from the approved questions of each certification. Every card is draft until reviewed.</p></div></div>
+  return `<div class="page-head"><div><h1>Flashcards</h1><p class="muted">Tap a card to flip it, then mark it "Got it" or "Missed it." Key terms come from the approved questions of each certification. Decks marked "reviewed" have been checked; the rest are still drafts.</p></div></div>
   <section class="card" aria-labelledby="h-fc-pick"><h2 id="h-fc-pick">Choose a deck</h2>${fcExamPicker(d.exam)}${fcDomainPicker(d.domain, d.exam)}</section>
   <section class="card" style="margin-top:16px" aria-labelledby="h-fc-deck"><h2 id="h-fc-deck">${esc(heading)}</h2>
     <div class="grid g-3 fc-kpis" style="margin-top:8px">
