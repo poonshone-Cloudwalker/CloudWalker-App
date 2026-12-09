@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-unlabelled-approved",
- "packVersion": "2026.12.44",
+ "packVersion": "2026.12.46",
  "title": "Review status for original built-in questions (117 questions)",
  "publishedAt": "2026-12-08",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "e209e769ade66fe879923623bc3080178c7743903c6c54930ecaba9f60df3a4c"
+  "value": "45a1e4badaac8b204fd22a3659f55c5fa6567f5411a6a5930c858f28975a2a30"
  },
  "content": {
   "exams": [],
@@ -4602,6 +4602,72 @@
     "distractor_summary": "Speech-to-Text is a pre-trained API, general-purpose CPUs are much slower for large-scale training, and Nearline is a storage class.",
     "section": 34,
     "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-ace-059",
+    "source_id": "ACE-059",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "subdomain": "2.2 Planning and configuring data storage",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "governance",
+     "cost-optimization",
+     "observability",
+     "storage",
+     "risk-compliance"
+    ],
+    "question": "A company keeps application logs in Cloud Storage. Logs are rarely accessed except when the team runs a monthly audit, and each object is kept for at least 60 days. Which storage class minimizes total cost?",
+    "options": [
+     "Standard.",
+     "Nearline.",
+     "Coldline.",
+     "Archive."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Nearline suits data accessed about once a month, with a 30-day minimum storage duration and moderate retrieval costs.",
+    "distractor_summary": "Standard costs more for rarely accessed data, while Coldline and Archive have higher retrieval costs and longer minimum durations (90 and 365 days) that don't fit monthly access.",
+    "section": 6,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-ace-060",
+    "source_id": "ACE-060",
+    "exam_code": "ACE",
+    "domain": "2. Planning and Configuring a Cloud Solution",
+    "subdomain": "2.2 Planning and configuring data storage",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Storage"
+    ],
+    "tags": [
+     "governance",
+     "storage",
+     "risk-compliance"
+    ],
+    "question": "A bank must keep scanned loan documents for 10 years for regulatory purposes. The documents are almost never accessed after the first year, but must be retrievable within minutes if an auditor requests them. Which storage class should be used for documents older than one year?",
+    "options": [
+     "Standard.",
+     "Nearline.",
+     "Coldline.",
+     "Archive."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Archive has the lowest storage cost for data accessed less than once a year, and unlike tape-based archives, Cloud Storage Archive data is available with millisecond latency.",
+    "distractor_summary": "Standard, Nearline, and Coldline cost more to store for data that is almost never accessed.",
+    "section": 6,
+    "difficulty_source": "inferred",
     "reviewStatus": "approved",
     "lastReviewed": "2026-12-08",
     "origin": "reserve"
