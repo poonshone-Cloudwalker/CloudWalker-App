@@ -45,12 +45,26 @@ const card = async p => `${(await p.locator('#fc-pos').innerText())} | ${(await 
   console.log('10 phone width: overflow', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), '| grade grid columns after flip:', (await (async () => { await p.click('#fc-flip'); return p.locator('.fc-grade-row').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length); })()));
   await p.setViewportSize({ width: 1024, height: 1000 });
   await p.goto(U + '#/flashcards'); await p.waitForTimeout(300); console.log('11 deck after grades:', await kpis(p), '|', await p.locator('#fc-summary').innerText());
+
+  /* mobile responsiveness on the deck page: no horizontal overflow, KPI grid stacks to one
+     column, exam chips wrap onto multiple rows, domain selector and term list stay visible. */
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(300);
+  const mOv = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const mKpiCols = await p.evaluate(() => getComputedStyle(document.querySelector('.fc-kpis')).gridTemplateColumns.split(' ').length);
+  const mChipsWrapped = await p.evaluate(() => { const cs = [...document.querySelectorAll('[data-action="flashcards-exam"]')]; if (cs.length < 2) return false; const tops = new Set(cs.map(c => Math.round(c.getBoundingClientRect().top))); return tops.size > 1; });
+  const mDomain = await p.locator('#fc-domain').isVisible();
+  const mList = await p.locator('.fc-list').isVisible();
+  const mItems = await p.locator('.fc-list li').count();
+  const mStudy = await p.locator('[data-action="flashcards-start"]').isVisible();
+  console.log('12 mobile deck: overflow', mOv, '| kpi cols', mKpiCols, '| chips wrapped', mChipsWrapped, '| domain', mDomain, '| list', mList, 'items', mItems, '| study btn', mStudy);
+  await p.setViewportSize({ width: 1024, height: 1000 });
+
   const ids = await p.evaluate(() => [...document.querySelectorAll('.fc-list li')].slice(0, 2).map(li => li.dataset.fcId));
   await p.waitForTimeout(1800); await ctx.close();
 
   ctx = await chromium.launchPersistentContext(dir, { viewport: { width: 1024, height: 1000 } }); p = ctx.pages()[0]; p.on('pageerror', e => errs.push(e.message));
   await p.goto(U + '#/flashcards'); await p.waitForTimeout(2500);
-  console.log('12 after restart:', await kpis(p), '| exam kept:', await p.locator('[data-action="flashcards-exam"][aria-pressed="true"]').innerText());
+  console.log('13 after restart:', await kpis(p), '| exam kept:', await p.locator('[data-action="flashcards-exam"][aria-pressed="true"]').innerText());
 
   /* import: one card newer (moves to the 14-day step, so learned), one card older (ignored), an older exam choice (ignored) */
   const now = Date.now(); const ws = { format: 'cloudwalker-workspace', version: 4, workspace: { flashcards: { exam: 'ACE', updated: 1, cards: {
@@ -59,6 +73,6 @@ const card = async p => `${(await p.locator('#fc-pos').innerText())} | ${(await 
   await p.goto(U + '#/settings'); await p.waitForTimeout(400);
   await p.evaluate(txt => { const inp = document.querySelector('#fileWorkspace'); const dt = new DataTransfer(); dt.items.add(new File([txt], 'ws.json', { type: 'application/json' })); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); }, JSON.stringify(ws));
   await p.waitForTimeout(1200); await p.goto(U + '#/flashcards'); await p.waitForTimeout(300);
-  console.log('13 after import merge:', await kpis(p), '| exam still:', await p.locator('[data-action="flashcards-exam"][aria-pressed="true"]').innerText());
+  console.log('14 after import merge:', await kpis(p), '| exam still:', await p.locator('[data-action="flashcards-exam"][aria-pressed="true"]').innerText());
   console.log('errors:', errs.length ? errs : 'none'); await ctx.close();
 })();
