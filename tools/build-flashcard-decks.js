@@ -215,10 +215,12 @@ function main() {
   const readJson = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content', f), 'utf8')); } catch (e) { return {}; } };
   const domainOverrides = readJson('flashcard-domain-overrides.json');
   const reviewed = readJson('flashcard-reviewed.json');
+  const excluded = new Set((readJson('flashcard-exclude.json').terms) || []);
   const gaps = [];
   const cards = [];
   for (const exam of EXAMS) {
     for (const x of decks[exam]) {
+      if (excluded.has(x.term)) continue; // junk or too-thin terms listed in flashcard-exclude.json
       // Prefer the definition written for this exam's vendor; fall back to the shared pool.
       const d = (defsByVendor[VENDOR[exam]] || {})[x.term] || defs[x.term] || {};
       const domain = (domainOverrides[exam] || {})[x.term] || x.domain || '';
