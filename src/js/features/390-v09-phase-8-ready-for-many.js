@@ -282,7 +282,7 @@ function mergePack(rep) {
 const _applyLocalP8 = applyLocal;
 applyLocal = function (rec) { const r = _applyLocalP8(rec); try { p8Apply(); } catch (e) { console.warn('Content pack could not be applied', e); } return r; };
 registerImportHook({ id: 'p8-packs', order: 80,
-  pre: data => { if (data && data.format === PACK_FORMAT) { const rep = analyzePack(data, 'file'); S.p8.preview = rep; setTimeout(() => go('packs'), 0); return { result: { ok: rep.ok, title: rep.ok ? 'Content pack ready to review.' : 'This content pack has problems.', body: rep.ok ? 'Nothing is merged until you choose Merge on the Content updates page.' : rep.errors.join(' ') } }; } return null; },
+  pre: data => { if (data && data.format === PACK_FORMAT) { const rep = analyzePack(data, 'file'); S.p8.preview = [rep]; setTimeout(() => go('packs'), 0); return { result: { ok: rep.ok, title: rep.ok ? 'Content pack ready to review.' : 'This content pack has problems.', body: rep.ok ? 'Nothing is merged until you choose Merge on the Content updates page.' : rep.errors.join(' ') } }; } return null; },
   post: (r, { orig: data }) => {
   const w = data && (data.workspace || data); if (!w || data.format !== 'cloudwalker-workspace') return;
   if (w.packContent && typeof w.packContent === 'object') { const c = PKC(); for (const k of ['questions', 'lessons', 'labs', 'examProfiles', 'exams']) for (const [id, v] of Object.entries(w.packContent[k] || {})) if (!c[k][id]) c[k][id] = v; for (const k of ['questions', 'lessons']) for (const id of (w.packContent.retired?.[k] || [])) if (!c.retired[k].includes(id)) c.retired[k].push(id); }
@@ -346,6 +346,7 @@ function templatePack() {
 }
 
 /* ---------- Content updates page */
+/* preview holds the batch being reviewed: an array of analyzePack reports (one per file or address) */
 S.p8 = { preview: null, url: '', busy: false, contrib: null, meta: { packId: 'my-team-pack', packVersion: '1.0.0', title: '' } };
 async function fetchPack(url) {
   if (!safeUrl(url)) throw new Error('Enter an https address for the pack.');
@@ -356,18 +357,32 @@ async function fetchPack(url) {
   try { return JSON.parse(txt); } catch { throw new Error('The file at that address is not valid JSON.'); }
 }
 const TYPE_LABEL = { questions: 'Questions', lessons: 'Lessons', labs: 'Labs', examProfiles: 'Exam profiles' };
-function previewHtml(rep) {
+/* withActions is false inside a batch: the batch card owns the single Merge and Cancel buttons */
+function previewHtml(rep, withActions = true) {
   const lists = (arr, cap = 40) => arr.length ? `<ul class="small pk-ids">${arr.slice(0, cap).map(x => `<li><code>${esc(x.id)}</code>${x.why ? `: ${esc(x.why.join('; '))}` : ''}</li>`).join('')}${arr.length > cap ? `<li>…and ${arr.length - cap} more</li>` : ''}</ul>` : '';
   const anything = Object.values(rep.types).some(t => t.added.length + t.changed.length + t.retired.length);
-  return `<section class="card pk-preview" style="margin-top:16px" aria-labelledby="h-pk-prev"><div class="card-head"><h2 id="h-pk-prev" tabindex="-1">Preview: ${esc(rep.meta.title || rep.meta.packId || 'content pack')}</h2><span class="chip ${rep.ok ? 'ok-chip' : 'warn-chip'}">${rep.ok ? 'Checksum verified' : 'Cannot merge'}</span></div>
+  return `<section class="card pk-preview" style="margin-top:16px"${withActions ? ' aria-labelledby="h-pk-prev"' : ''}><div class="card-head"><h2${withActions ? ' id="h-pk-prev" tabindex="-1"' : ''}>Preview: ${esc(rep.meta.title || rep.meta.packId || 'content pack')}</h2><span class="chip ${rep.ok ? 'ok-chip' : 'warn-chip'}">${rep.ok ? 'Checksum verified' : 'Cannot merge'}</span></div>
     <p class="small muted">Pack <code>${esc(rep.meta.packId || '?')}</code> · version ${esc(rep.meta.packVersion || '?')}${rep.meta.publishedAt ? ` · published ${esc(rep.meta.publishedAt)}` : ''} · from ${esc(rep.src)}</p>
     ${rep.errors.length ? `<div class="notice notice-err" role="alert" style="margin-top:10px"><strong>Problems:</strong><ul>${rep.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     ${Object.keys(rep.types).length ? `<div class="cmp-wrap" style="margin-top:12px"><table><thead><tr><th scope="col">Type</th><th scope="col" class="num">Added</th><th scope="col" class="num">Changed</th><th scope="col" class="num">Retired</th><th scope="col" class="num">Unchanged</th><th scope="col" class="num">Rejected</th></tr></thead><tbody>${Object.entries(rep.types).map(([k, t]) => `<tr><th scope="row">${TYPE_LABEL[k]}</th><td class="num">${t.added.length}</td><td class="num">${t.changed.length}</td><td class="num">${t.retired.length}</td><td class="num">${t.unchanged.length}</td><td class="num ${t.rejected.length ? 'bad-cell' : ''}">${t.rejected.length}</td></tr>`).join('')}</tbody></table></div>
     ${Object.entries(rep.types).map(([k, t]) => (t.added.length + t.changed.length + t.retired.length + t.rejected.length) ? `<details style="margin-top:8px"><summary class="small"><strong>${TYPE_LABEL[k]}</strong> details</summary>${t.added.length ? `<p class="small" style="margin-top:6px">Added</p>${lists(t.added)}` : ''}${t.changed.length ? `<p class="small">Changed</p>${lists(t.changed)}` : ''}${t.retired.length ? `<p class="small">Retired (hidden from practice; history kept)</p>${lists(t.retired)}` : ''}${t.rejected.length ? `<p class="small">Rejected (not merged)</p>${lists(t.rejected)}` : ''}</details>` : '').join('')}` : ''}
     ${rep.warnings.length ? `<details style="margin-top:8px"><summary class="small">${rep.warnings.length} warning${rep.warnings.length === 1 ? '' : 's'}</summary><ul class="small">${rep.warnings.slice(0, 60).map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
-    <div class="row" style="margin-top:12px">${rep.ok && anything ? '<button class="btn primary" data-action="p8-merge">Merge into this app</button>' : ''}<button class="btn ghost" data-action="p8-cancel">${rep.ok && anything ? 'Cancel' : 'Close'}</button></div>
     ${rep.ok && !anything ? '<p class="small" style="margin-top:8px">Nothing new: every item already matches.</p>' : ''}
-    <p class="small muted" style="margin-top:8px">Rejected items are skipped; everything else merges by id. Your own edits from Content review still apply on top. Practice material, not exam content.</p></section>`;
+    ${withActions ? `<div class="row" style="margin-top:12px">${rep.ok && anything ? '<button class="btn primary" data-action="p8-merge">Merge into this app</button>' : ''}<button class="btn ghost" data-action="p8-cancel">${rep.ok && anything ? 'Cancel' : 'Close'}</button></div>
+    <p class="small muted" style="margin-top:8px">Rejected items are skipped; everything else merges by id. Your own edits from Content review still apply on top. Practice material, not exam content.</p>` : ''}</section>`;
+}
+/* A batch shows one summary card (single Merge for every ready pack) above each pack's own preview */
+function previewBatchHtml(reps) {
+  if (reps.length === 1) return previewHtml(reps[0]);
+  const ready = reps.filter(r => r.ok);
+  const mergeable = ready.filter(r => Object.values(r.types).some(t => t.added.length + t.changed.length + t.retired.length));
+  const bad = reps.length - ready.length;
+  return `<section class="card pk-batch" style="margin-top:16px" aria-labelledby="h-pk-batch"><div class="card-head"><h2 id="h-pk-batch" tabindex="-1">Preview: ${reps.length} packs</h2><span class="chip ${bad ? 'warn-chip' : 'ok-chip'}">${ready.length} of ${reps.length} ready</span></div>
+    <p class="small muted">Review each pack below. Packs with problems are skipped; the rest merge together in the order shown.</p>
+    <div class="cmp-wrap" style="margin-top:12px"><table><thead><tr><th scope="col">Pack</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col" class="num">Added</th><th scope="col" class="num">Changed</th><th scope="col" class="num">Retired</th><th scope="col" class="num">Rejected</th></tr></thead><tbody>${reps.map(r => { const n = t => Object.values(r.types).reduce((a, x) => a + x[t].length, 0); return `<tr><td>${esc(r.meta.title || r.meta.packId || '?')}<div class="small muted"><code>${esc(r.meta.packId || '?')}</code> · ${esc(r.src)}</div></td><td>${esc(r.meta.packVersion || '?')}</td><td class="small">${r.ok ? (Object.values(r.types).some(t => t.added.length + t.changed.length + t.retired.length) ? 'Ready' : 'Nothing new') : 'Cannot merge'}</td><td class="num">${n('added')}</td><td class="num">${n('changed')}</td><td class="num">${n('retired')}</td><td class="num ${n('rejected') ? 'bad-cell' : ''}">${n('rejected')}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:12px">${mergeable.length ? `<button class="btn primary" data-action="p8-merge">Merge ${mergeable.length} pack${mergeable.length === 1 ? '' : 's'} into this app</button>` : ''}<button class="btn ghost" data-action="p8-cancel">${mergeable.length ? 'Cancel' : 'Close'}</button></div>
+    <p class="small muted" style="margin-top:8px">Rejected items are skipped; everything else merges by id. Your own edits from Content review still apply on top. Practice material, not exam content.</p></section>
+    ${reps.map(r => previewHtml(r, false)).join('')}`;
 }
 function packDraftCounts() { const by = new Map(); let n = 0; for (const id of S.order) { const q = Q(id); if (q && q.packId && q.reviewStatus === 'draft') { n++; by.set(q.exam_code, (by.get(q.exam_code) || 0) + 1); } } return { n, by }; }
 function draftsHtml() {
@@ -398,25 +413,38 @@ VIEWS.packs = () => {
     : '<p class="small muted">None yet. The built-in content is the base; packs add to it.</p>'}
     <p class="small muted" style="margin-top:6px">${[[c.questions, 'question'], [c.lessons, 'lesson'], [c.labs, 'lab'], [c.examProfiles, 'exam profile']].map(([o, w]) => { const n = Object.keys(o).length; return `${n} ${w}${n === 1 ? '' : 's'}`; }).join(', ')} come from packs.</p></section>
   <section class="card" style="margin-top:16px" aria-labelledby="h-pk-u"><h2 id="h-pk-u">Check for content update</h2>
-    <div class="field"><label for="pk-url">Pack address (https)</label><input id="pk-url" type="url" inputmode="url" value="${esc(S.p8.url || S.ws.packSource || '')}" placeholder="https://example.org/cloudwalker/pack.json" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-    <div class="row" style="margin-top:10px"><button class="btn primary" data-action="p8-check" ${S.p8.busy ? 'disabled aria-busy="true"' : ''}>${S.p8.busy ? 'Checking…' : 'Check for update'}</button><button class="btn" data-action="p8-file">Load a pack file…</button></div>
-    <p class="small muted" style="margin-top:8px">Optional and only when you ask: core study never needs a connection. A pack file can also be opened with Import in Settings.</p></section>
+    <div class="field"><label for="pk-url">Pack addresses (https, one per line)</label><textarea id="pk-url" rows="2" placeholder="https://example.org/cloudwalker/pack.json" autocomplete="off" autocapitalize="none" spellcheck="false">${esc(S.p8.url || S.ws.packSource || '')}</textarea></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-action="p8-check" ${S.p8.busy ? 'disabled aria-busy="true"' : ''}>${S.p8.busy ? 'Checking…' : 'Check for updates'}</button><button class="btn" data-action="p8-file">Load pack files…</button></div>
+    <p class="small muted" style="margin-top:8px">Paste one address per line, or choose several pack files at once: they preview together and merge in one step. Optional and only when you ask — core study never needs a connection. A pack file can also be opened with Import in Settings.</p></section>
   ${draftsHtml()}
-  ${S.p8.preview ? previewHtml(S.p8.preview) : ''}
+  ${S.p8.preview && S.p8.preview.length ? previewBatchHtml(S.p8.preview) : ''}
   ${contribHtml()}`;
 };
 
 /* ---------- Events */
 const p8Picker = (accept, cb) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.className = 'sr-only'; i.addEventListener('change', async () => { const f = i.files && i.files[0]; i.remove(); if (!f) return; if (f.size > 25e6) { showStatus('That file is larger than 25 MB.'); return; } cb(f.name, await f.text()); }); document.body.append(i); i.click(); };
+/* Same picker, but the person can select several packs at once */
+const p8PickerMany = (accept, cb) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = true; i.className = 'sr-only'; i.addEventListener('change', async () => { const fs = [...(i.files || [])]; i.remove(); if (!fs.length) return; cb(await Promise.all(fs.map(async f => ({ name: f.name, size: f.size, text: await f.text() })))); }); document.body.append(i); i.click(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-action^="p8-"]'); if (!b) return; e.preventDefault(); const d = b.dataset;
-  const showPreview = rep => { S.p8.preview = rep; render(); $('#h-pk-prev')?.focus(); };
+  const showPreview = reps => { S.p8.preview = reps; render(); $(reps.length > 1 ? '#h-pk-batch' : '#h-pk-prev')?.focus(); };
   if (d.action === 'p8-check') {
-    const url = ($('#pk-url')?.value || '').trim(); S.p8.url = url; S.p8.busy = true; render();
-    fetchPack(url).then(p => { S.ws.packSource = url; const rep = analyzePack(p, url); const inst = (S.ws.packs || []).find(x => x.packId === rep.meta.packId); if (inst && rep.ok && vcmp(rep.meta.packVersion, inst.packVersion) === 0) showStatus(`You already have the latest version (${inst.packVersion}).`); S.p8.busy = false; showPreview(rep); })
-      .catch(err => { S.p8.busy = false; render(); showStatus(err.message); $('#pk-url')?.focus(); });
-  } else if (d.action === 'p8-file') p8Picker('.json,application/json', (name, txt) => { let j; try { j = JSON.parse(txt); } catch { showStatus(`${name} is not valid JSON.`); return; } showPreview(analyzePack(j, name)); });
-  else if (d.action === 'p8-merge') { const rep = S.p8.preview; if (!rep || !rep.ok) return; snapshot('Before content pack ' + rep.meta.packId); const rec = mergePack(rep); S.p8.preview = null; render(); showStatus(`Merged ${rec.title} ${rec.packVersion}.`); $('#h-pk-i')?.focus(); }
+    const urls = ($('#pk-url')?.value || '').split(/\s+/).map(s => s.trim()).filter(Boolean); S.p8.url = urls.join('\n'); S.p8.busy = true; render();
+    if (!urls.length) { S.p8.busy = false; render(); showStatus('Enter an https address for the pack.'); return; }
+    Promise.all(urls.map(url => fetchPack(url).then(p => analyzePack(p, url), err => ({ ok: false, src: url, errors: [err.message], warnings: [], meta: {}, types: {} }))))
+      .then(reps => { S.ws.packSource = urls[0]; const stale = reps.filter(r => { const inst = (S.ws.packs || []).find(x => x.packId === r.meta.packId); return inst && r.ok && vcmp(r.meta.packVersion, inst.packVersion) === 0; }); S.p8.busy = false; showPreview(reps); if (stale.length === 1) showStatus(`You already have the latest version (${stale[0].meta.packVersion}).`); else if (stale.length) showStatus(`You already have the latest version of ${stale.map(r => r.meta.packId).join(', ')}.`); });
+  } else if (d.action === 'p8-file') p8PickerMany('.json,application/json', files => showPreview(files.map(f => {
+    if (f.size > 25e6) return { ok: false, src: f.name, errors: [`${f.name} is larger than 25 MB.`], warnings: [], meta: {}, types: {} };
+    let j; try { j = JSON.parse(f.text); } catch { return { ok: false, src: f.name, errors: [`${f.name} is not valid JSON.`], warnings: [], meta: {}, types: {} }; }
+    return analyzePack(j, f.name);
+  })));
+  else if (d.action === 'p8-merge') {
+    const reps = (S.p8.preview || []).filter(r => r.ok && Object.values(r.types).some(t => t.added.length + t.changed.length + t.retired.length)); if (!reps.length) return;
+    snapshot('Before content pack' + (reps.length === 1 ? ' ' : 's ') + reps.map(r => r.meta.packId).join(', '));
+    const recs = reps.map(mergePack); S.p8.preview = null; render();
+    showStatus(recs.length === 1 ? `Merged ${recs[0].title} ${recs[0].packVersion}.` : `Merged ${recs.length} packs: ${recs.map(r => `${r.title} ${r.packVersion}`).join(', ')}.`);
+    $('#h-pk-i')?.focus();
+  }
   else if (d.action === 'p8-cancel') { S.p8.preview = null; render(); $('#h-pk-u')?.focus(); }
   else if (d.action === 'p8-tpl') { if (d.v === 'csv') downloadText('cloudwalker-questions-template.csv', templateCsv(), 'text/csv'); else downloadText('cloudwalker-pack-template.json', JSON.stringify(templatePack(), null, 2), 'application/json'); }
   else if (d.action === 'p8-validate') p8Picker('.csv,.json,text/csv,application/json', (name, txt) => {
