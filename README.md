@@ -22,12 +22,15 @@ You need Node.js 18 or newer. The tests also need Playwright with Chromium (`npm
 | `src/js/boot.js` | Starts the app. It is always last. |
 | `src/content/bank/` | The built-in question bank: `bank-head.json` (exams, fields) and 16 chunks of 100 rows. |
 | `src/content/glossary-seed.json` | The glossary that ships with the app. |
+| `src/content/flashcard-decks.json` | The flashcard decks that ship with the app: one key-term deck per certification, generated from the question bank. |
+| `src/content/flashcard-defs/` | Human-authored definitions for flashcard terms, grouped by vendor (aws, azure, gcp, sec). Merged in by the deck generator. |
 | `src/content/bootcamp/` | The Cloud Architect Operator Bootcamp as JSON: levels, 9 lab files, exemplars, rubric, framework and the certification mapping. Generated; see below. |
 | `content-src/bootcamp/` | The bootcamp source: the curriculum markdown, the editorial classification and the certification mapping. |
 | `src/static/` | Files copied next to the app (the service worker). |
 | `tests/` | The browser test suite, its fixtures and the expected outputs. |
 | `tools/split.js` | The one-time tool that split V09.1 into `src/`. |
 | `tools/bootcamp-extract.js` | Turns `content-src/bootcamp/` into `src/content/bootcamp/`. |
+| `tools/build-flashcard-decks.js` | Builds `src/content/flashcard-decks.json` from the question bank + content packs, merging authored definitions. `--extract` lists terms to define, `--check` lists terms missing a definition. |
 
 **Important:** the JS files are not separate modules. They are consecutive pieces of one script that runs inside a single function, so a constant in `core/070-routing-chrome.js` is visible in every later file. Order matters, which is why the manifest exists. The files are numbered in steps of 10 so a new file can go between two others without renaming anything.
 
@@ -63,28 +66,31 @@ The features up to V09.1 still use the older pattern of wrapping an earlier func
 `src/js/features/400-flashcards.js` is the first feature built only on `registerFeature`. Copy its shape for a new feature:
 
 ```js
-const FC_SESSION_MAX = 20;                       // feature constants: prefix them, the scope is shared
-let FC = { session: null };                      // screen state that isn't saved
-function fcData() { return (S.ws.flashcards ||= { exam: '', cards: {}, updated: 0 }); }   // saved state, created on demand
+const FC_KNOWN_STEP = 3, FC_SESSION_MAX = 25;        // feature constants: prefix them, the scope is shared
+let FC = { session: null };                          // screen state that isn't saved
+function fcData() { return (S.ws.flashcards ||= { exam: '', domain: '', cards: {}, updated: 0 }); }   // saved state, on demand
 
 registerFeature({
   id: 'flashcards',
-  css: `.fc-card{min-height:260px} @media (prefers-reduced-motion:no-preference){ … }`,
+  css: `.fc-card{min-height:280px} @media (prefers-reduced-motion:no-preference){ … }`,
   views: { flashcards: arg => arg === 'study' ? fcStudyView() : fcDeckView() },   // #/flashcards and #/flashcards/study
   nav: [{ route: 'flashcards', label: 'Flashcards', group: 'Certify', after: 'study', icon: '<rect …/>' }],
   actions: {
+    'flashcards-exam': data => { /* pick a certification deck (or All decks) */ },
     'flashcards-flip': () => { FC.session.flipped = true; render(); $('#fc-back')?.focus(); },   // move focus yourself after render()
-    'flashcards-grade': data => { fcGrade(data.grade); render(); $('#fc-flip')?.focus(); },      // data-grade="good" arrives as data.grade
+    'flashcards-grade': data => { fcGrade(data.grade === 'got'); render(); … },   // data-grade="got" / "missed"
   },
+  inputs: { 'flashcards-domain': (data, el) => { fcData().domain = el.value; … } },   // <select>: read el.value, not data
   mergeImport(w) { /* per card id: take w.flashcards.cards[id] only when its updated is newer */ },
 });
 ```
 
 Points worth copying:
-- **Read existing data; don't copy it.** Terms come from `glTerms()`, the glossary's merged view, so imported glossary terms show up automatically. Intervals reuse the retention engine's `LADDER`.
+- **Ship content as a JSON seed.** The decks live in `src/content/flashcard-decks.json`, loaded as `FLASHCARD_DECKS_SEED` by a `json` entry in `src/manifest.json`. The cards are generated from the question bank by `tools/build-flashcard-decks.js`, which extracts the terms that appear in each certification's approved questions, canonicalizes spelling variants, ranks them most-tested-first, and merges in human-authored definitions from `src/content/flashcard-defs/*.json`. Every card is marked `status: "draft"` until reviewed.
 - **Create saved data on demand.** `fcData()` creates the data the first time it's needed. The feature still works after a workspace restore replaces `S.ws`, and people who never open it keep an unchanged workspace. Because of that, flashcards needs no `onBoot`.
-- **Use buttons for choices.** The API routes clicks, so the certification picker is a row of `aria-pressed` buttons rather than a `<select>`.
-- **Test against the real build.** `tests/suite/flashcards.js` is the matching test. It uses the real build, covers keyboard use, and checks saving across a restart and import merge.
+- **Use buttons for choices, fields for values.** The certification picker is a row of `aria-pressed` buttons; the domain filter is a `<select>`. For a select, read the value from the element (`el.value`), not the dataset.
+- **Reuse the retention engine.** Grading uses the retention engine's `LADDER` (same day, 1, 3, 7, 14, 30 days): "Got it" advances a step, "Missed it" resets to the same-day step and re-inserts the card later in the session. A card is "new" until first graded, "learning" below the 7-day step, "learned" from it.
+- **Test against the real build.** `tests/suite/flashcards.js` is the matching test. It uses the real build, covers keyboard use, the domain filter, missed-card re-insertion, and saving across a restart and import merge.
 
 ## Bootcamp (V10.1)
 
