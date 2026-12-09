@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-pcne-doc-links",
- "packVersion": "2026.12.02",
+ "packVersion": "2026.12.07",
  "title": "PCNE official documentation links (190 of 195 questions linked)",
  "publishedAt": "2026-11-24",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "1e2a9c397f4a4915c2b199ab0197b4a1f9b0a55c822c628ab25f03f9b09bc46a"
+  "value": "4c4fd39cb35889e8fbfbe66a44b0446f724e5770c74de8f2215e12a304072c61"
  },
  "content": {
   "exams": [],
@@ -785,7 +785,7 @@
     "options": [
      "Use `100.64.0.0/10` (RFC 6598 shared address space) as non-RFC 1918 private ranges.",
      "Use a routable `/12` owned by another company as privately used public IP space overall.",
-     "Use `169.254.0.0/16` link-local space for the workloads in the VPC networks in Azure.",
+     "Use `169.254.0.0/16` link-local space for the workloads in the VPC networks.",
      "Use `127.0.0.0/8` loopback space for the workloads in the VPC networks in production."
     ],
     "correct_index": 0,
@@ -2849,7 +2849,7 @@
     "question": "A company has one shared-services VPC and 12 development VPCs, all non-overlapping. Every development VPC must reach the shared-services VPC, but development VPCs must never reach each other. The team wants a managed solution without writing firewall rules to block inter-dev traffic. What should the engineer configure?",
     "options": [
      "Use an NCC hub in mesh topology with all of the VPCs added as spokes.",
-     "Use VPC Network Peering from each dev VPC to shared services, plus deny firewall rules in Azure.",
+     "Use VPC Network Peering from each dev VPC to shared services, plus deny firewall rules.",
      "Use Shared VPC with each development team as a service project of the host across the subscriptions.",
      "Use an NCC star hub with shared services in the center group and development VPCs on the edge."
     ],
@@ -4340,7 +4340,7 @@
     "question": "A company serves downloads from a Cloud Storage backend bucket through Cloud CDN. It needs to block requests from sanctioned countries, including requests that would be served from the CDN cache. A backend security policy with a geo-deny rule was attached, but cached content is still served to blocked countries. What should the engineer do?",
     "options": [
      "Disable Cloud CDN for the bucket so that the policy applies to the origin traffic as needed.",
-     "Add the geo-deny rule to the backend security policy with a higher priority number in Azure.",
+     "Add the geo-deny rule to the backend security policy with a higher priority number.",
      "Create an edge security policy with the geo-deny rule and attach it to the backend bucket.",
      "Set the bucket to uniform bucket-level access and deny the countries in the bucket policy overall."
     ],
@@ -6898,7 +6898,7 @@
      "Enable BGP graceful restart on the single appliance in the region for the failover case.",
      "Add router appliances in other zones to the same spoke and peer each with both Cloud Router interfaces.",
      "Move the appliance to a larger machine type in the same zone of the region throughout the organization overall.",
-     "Replace the router appliance spoke with a VPC spoke on the same hub throughout the organization in Azure."
+     "Replace the router appliance spoke with a VPC spoke on the same hub throughout the organization."
     ],
     "correct_index": 1,
     "correct_rationale": "A router appliance spoke can include multiple appliance instances, and placing them in different zones with BGP sessions to both redundant Cloud Router interfaces removes a single point of failure.",
@@ -7793,7 +7793,7 @@
     "question": "During a major backend incident, an e-commerce team wants to immediately redirect all traffic from its global external Application Load Balancer to a static maintenance page hosted in a Cloud Storage bucket, then restore normal routing afterward, without changing DNS or the load balancer's IP address. What should the engineer do?",
     "options": [
      "Point the URL map at a backend bucket with the maintenance page, then revert it afterward.",
-     "Delete the backend service so that the load balancer returns errors to the clients in Azure.",
+     "Delete the backend service so that the load balancer returns errors to the clients.",
      "Change the DNS A record to point at the public URL of the bucket for the clients by default.",
      "Set all backend capacity scalers to 0 and wait for the load balancer to find the bucket overall."
     ],
