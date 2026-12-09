@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-ace-doc-links",
- "packVersion": "2026.12.05",
+ "packVersion": "2026.12.66",
  "title": "ACE official documentation links (154 of 198 questions linked)",
  "publishedAt": "2026-11-24",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "8706850f4ffbccf84e4b0fe4732c247b720daa649560519d7b777e98f2ae0166"
+  "value": "541ca1927e9f2191b4b2ffa47418472aa1f93e36c526a26d002448980ffc2ad6"
  },
  "content": {
   "exams": [],
@@ -66,9 +66,9 @@
     ],
     "question": "A contractor was granted the Viewer role at the organization level for an audit. The audit is over for the `payroll` project, so an administrator removed the contractor's Viewer role binding from `payroll`, but the contractor can still view resources there. Other projects must remain visible. What should the administrator do?",
     "options": [
-     "Remove and re-add the contractor's account in Cloud Identity to reset the access for the application.",
-     "Grant the contractor a custom role that has no permissions on the `payroll` project for the application.",
-     "Move the `payroll` project to a different organization to separate it from the audit in every region.",
+     "Remove and re-add the contractor's account in Cloud Identity to clear the inherited organization binding.",
+     "Grant the contractor a custom role with no permissions on `payroll` to override the inherited Viewer role.",
+     "Move the `payroll` project to a different organization so that it no longer inherits the audit role.",
      "Create an IAM deny policy on `payroll` for the contractor, since inherited allows can't be removed."
     ],
     "correct_index": 3,
@@ -103,8 +103,8 @@
     "question": "A company manages 4,000 employees in on-premises Microsoft Active Directory. It wants users and groups automatically provisioned in Cloud Identity, and employees to sign in to Google Cloud with their existing corporate passwords without Google storing them. What should the engineer implement?",
     "options": [
      "Use Google Cloud Directory Sync for users and groups, with SAML single sign-on via the identity provider.",
-     "Create the users by hand in the Admin console and require new passwords from them.",
-     "Create a service account for every one of the employees of the company.",
+     "Create the users by hand in the Admin console and require new passwords from them at first sign-in.",
+     "Create a service account for every one of the employees.",
      "Use Cloud Directory Sync with password synchronization and no single sign-on."
     ],
     "correct_index": 0,
@@ -135,8 +135,8 @@
     "tags": [],
     "question": "A startup wants its 25 engineers to use Google Cloud with company-managed identities under its domain. It doesn't use or want to pay for Gmail, Docs, or other Google Workspace apps. What should the engineer set up?",
     "options": [
-     "Use personal Gmail accounts that are added to IAM for the engineers across the subscriptions.",
-     "Use a Google Workspace Business Starter subscription for the engineers across the subscriptions.",
+     "Use personal Gmail accounts added to IAM for each engineer, with no verified company domain at all.",
+     "Use a Google Workspace Business Starter subscription for each engineer to get managed accounts.",
      "Use Cloud Identity Free, verifying the domain to get the organization and managed accounts.",
      "Use service accounts with downloaded keys for each of the engineers."
     ],
@@ -238,9 +238,9 @@
     ],
     "question": "A security team needs a role that lets auditors list and get Compute Engine instances and Cloud Storage bucket metadata, but not read object contents. The same role must be reusable across 50 projects in the organization. What should the engineer do?",
     "options": [
-     "Grant the Viewer basic role in each of the projects for the auditors across the subscriptions.",
+     "Grant the Viewer basic role in each of the projects, which also exposes the contents of the objects.",
      "Create a custom role in each folder that holds the projects.",
-     "Grant `roles/storage.objectViewer` and `roles/compute.viewer` to the auditors in every region.",
+     "Grant `roles/storage.objectViewer` and `roles/compute.viewer`, which let the auditors read object contents.",
      "Create an organization-level custom role with only the needed `list` and `get` permissions."
     ],
     "correct_index": 3,
@@ -315,9 +315,9 @@
     "question": "An organization policy set at the organization level restricts VM creation to specific machine families. One research project needs an exception to use GPU machine types. How should the engineer allow this with minimal impact?",
     "options": [
      "Set a policy on the research project that overrides the parent with the needed allowed values.",
-     "Remove the organization-level policy so that no project is restricted by it in the project as a result.",
+     "Remove the organization-level policy, so that no project in the whole organization is restricted by it.",
      "Move the research project out of the organization to avoid the policy.",
-     "Grant the team the Organization Policy Administrator role so they can ignore constraints at that point."
+     "Grant the team the Organization Policy Administrator role so they can ignore the constraint entirely."
     ],
     "correct_index": 0,
     "correct_rationale": "Organization policies can be set on a project to override or merge with inherited policies, creating a targeted exception.",
@@ -395,7 +395,7 @@
     "question": "A company discovered that a developer granted IAM roles on a production project to a personal Gmail account. Security wants to prevent anyone from granting IAM roles to identities outside the company's Cloud Identity domain. What should the engineer configure?",
     "options": [
      "Remove the Gmail account and send a policy reminder to all of the developers.",
-     "Restrict API access with VPC Service Controls around the projects of the company.",
+     "Restrict API access with VPC Service Controls around the projects, which does not limit who gets IAM roles.",
      "Turn on Cloud Audit Logs to review the IAM changes that the developers make.",
      "Set `constraints/iam.allowedPolicyMemberDomains` to the company's Cloud Identity customer ID."
     ],
@@ -476,9 +476,9 @@
     "question": "A developer runs `gcloud pubsub topics create orders` in a new project and receives an error that the Pub/Sub API has not been used in the project before or is disabled. What should the developer do?",
     "options": [
      "Enable the API with `gcloud services enable pubsub.googleapis.com`, then retry the command.",
-     "Request a Pub/Sub quota increase for the project and then retry it throughout the organization.",
-     "Link a new billing account to the project and then retry the command across the subscriptions.",
-     "Re-authenticate with `gcloud auth login` and then retry the command across the subscriptions."
+     "Request a Pub/Sub quota increase for the project, then retry the topic creation command.",
+     "Link a new billing account to the project and then retry the same topic creation command.",
+     "Re-authenticate with `gcloud auth login` using the same account and then retry the command."
     ],
     "correct_index": 0,
     "correct_rationale": "Most Google Cloud APIs must be enabled per project before use, which `gcloud services enable` does.",
@@ -576,7 +576,7 @@
     ],
     "question": "A company plans a product launch in three weeks that will require 800 vCPUs of N2 instances in `us-central1`. The current regional CPU quota is 500. What should the engineer do now?",
     "options": [
-     "Wait until the launch and request more quota if the instance creation fails in every region.",
+     "Wait until the launch and request more quota only if the instance creation starts to fail.",
      "Split the workload across several projects without checking the quotas.",
      "Request an N2 CPU quota increase for `us-central1` on the Quotas page, well before launch.",
      "Upgrade the project's support plan, which removes the quotas of the project."
@@ -629,10 +629,10 @@
     "tags": [],
     "question": "An engineer works in a development project with a personal account and in a production project with a separate admin account, and frequently runs the wrong gcloud command against the wrong project. What should the engineer do?",
     "options": [
-     "Reinstall the Google Cloud CLI each time they switch between the two projects in every region.",
+     "Reinstall the Google Cloud CLI each time they switch between the two projects and accounts.",
      "Create a gcloud named configuration for each account and project and activate the right one.",
-     "Use Cloud Shell only for production and a browser for the development project in every region.",
-     "Set `CLOUDSDK_CORE_PROJECT` in a shared profile that is used for both of them in every region."
+     "Use Cloud Shell only for production and a separate browser session for the development project.",
+     "Set `CLOUDSDK_CORE_PROJECT` in a shared profile that is used for both accounts and projects."
     ],
     "correct_index": 1,
     "correct_rationale": "Named configurations store account, project, and default settings, making switching between environments explicit and fast.",
@@ -679,10 +679,10 @@
     "tags": [],
     "question": "A developer accidentally deleted a project containing important test data two days ago. What should the engineer do?",
     "options": [
-     "Contact support, because deleted projects can't be restored once they are deleted overall.",
+     "Contact support, because deleted projects can't be restored after the deletion is requested.",
      "Create a new project that uses the same project ID as the deleted one.",
      "Run `gcloud projects undelete`, since projects stay pending deletion for about 30 days.",
-     "Restore the project from the billing export that is kept for the account in every region."
+     "Restore the project from the billing export data that Cloud Billing keeps for the account."
     ],
     "correct_index": 2,
     "correct_rationale": "Deleted projects are shut down and marked for deletion, and they can be restored during the roughly 30-day recovery period.",
@@ -713,7 +713,7 @@
      "Place a lien on the project that blocks its deletion until the lien is removed.",
      "Remove all of the Owner role bindings on the project to protect it.",
      "Create a daily project snapshot that can be used to restore it.",
-     "Set an organization policy that disables the project deletion globally as needed."
+     "Set an organization policy constraint that disables project deletion globally."
     ],
     "correct_index": 0,
     "correct_rationale": "A lien prevents project deletion until it's removed, protecting critical projects from accidental deletion.",
@@ -749,10 +749,10 @@
     ],
     "question": "An administrator moved a project from the `Engineering` folder to the `Shared-Services` folder. Afterward, engineers who previously had access lost their permissions on the project, and a different organization policy now applies. What caused this?",
     "options": [
-     "Moving a project deletes its project-level IAM bindings throughout the organization for the team.",
+     "Moving a project deletes its project-level IAM bindings and the policies set on it directly.",
      "Roles and policies from the old folder stop applying; the project inherits from the new folder.",
-     "Moving a project resets all of the APIs that were enabled in it throughout the organization overall.",
-     "The project was moved to a different billing account when it moved throughout the organization overall."
+     "Moving a project resets all of the APIs that were enabled in it and disables the billing link.",
+     "The project was moved to a different billing account when it moved folders, so access changed."
     ],
     "correct_index": 1,
     "correct_rationale": "Inherited policies come from the project's ancestors, so moving it changes which folder-level IAM bindings and organization policies apply, while project-level bindings remain.",
@@ -785,9 +785,9 @@
     ],
     "question": "A user reports that they can't delete objects in a Cloud Storage bucket even though an administrator believes the user was granted the correct role at the folder level. The administrator wants to determine exactly why access is denied. What should the administrator use?",
     "options": [
-     "Use Cloud Monitoring dashboards to find out why the user cannot delete objects overall.",
+     "Use Cloud Monitoring dashboards to find out why the user cannot delete objects in the bucket.",
      "Use VPC Flow Logs to find out why the user cannot delete the objects.",
-     "Use IAM Recommender to find out why the user cannot delete the objects for the team.",
+     "Use IAM Recommender to find out why the user cannot delete the objects in the bucket.",
      "Use Policy Troubleshooter with the user, the bucket and `storage.objects.delete`."
     ],
     "correct_index": 3,
@@ -860,9 +860,9 @@
     "question": "Security notices from Google about the organization's projects are being sent to a former employee's inbox. The company wants technical, security, and billing notifications to reach the appropriate team mailing lists at the organization level. What should the engineer configure?",
     "options": [
      "Use Essential Contacts at the organization, with team emails for the notification categories.",
-     "Use a Cloud Monitoring notification channel for each of the teams in the organization across the setup.",
+     "Use a Cloud Monitoring notification channel for each of the teams to receive Google's security notices.",
      "Grant the Organization Administrator role to each of the team mailing lists.",
-     "Use billing budget alerts that are sent to each of the teams of the company."
+     "Use billing budget alerts that are sent to each of the teams for all of the notice categories."
     ],
     "correct_index": 0,
     "correct_rationale": "Essential Contacts routes Google Cloud notifications by category, such as security, technical, and billing, and can be set at the organization, folder, or project level.",
@@ -894,10 +894,10 @@
     ],
     "question": "A company wants to attribute cost to teams in billing reports and also grant IAM roles conditionally so that a group can only administer resources marked as `environment=dev`. Which combination should the engineer use?",
     "options": [
-     "Use labels for both the cost reporting and the conditional IAM access throughout the organization overall.",
+     "Use labels for both the cost reporting and the conditional IAM access, since labels can drive IAM Conditions.",
      "Use labels for billing cost attribution, and Resource Manager tags with IAM Conditions for access.",
-     "Use network tags for both the cost reporting and the conditional IAM access across the subscriptions.",
-     "Use tags for the cost attribution and labels for the IAM Conditions throughout the organization overall."
+     "Use network tags for both the cost reporting and the conditional IAM access to the resources.",
+     "Use tags for the cost attribution and labels for the IAM Conditions, which reverses the two features."
     ],
     "correct_index": 1,
     "correct_rationale": "Labels are key-value metadata that appear in billing exports and reports, while Resource Manager tags are IAM-controlled and can be referenced in IAM Conditions and organization policies.",
@@ -922,7 +922,7 @@
     "question": "A project owner tries to link a new project to the company's billing account and receives a permission error. The owner has the Owner role on the project. What additional role does the owner need?",
     "options": [
      "Billing Account Viewer on the billing account, granted to the project owner.",
-     "Organization Viewer on the organization, granted to the project owner overall.",
+     "Organization Viewer on the organization, granted to the project owner for the billing link.",
      "Project Billing Manager on the project, granted to the project owner.",
      "Billing Account User on the billing account, granted to the project owner."
     ],
@@ -982,7 +982,7 @@
     "question": "A company set a $5,000 monthly budget with alerts at 50%, 90%, and 100% for a development project. Spending reached $7,200 this month despite the alerts. The manager asks why Google Cloud allowed spending past the budget. What should the engineer explain?",
     "options": [
      "Budgets send notifications at the thresholds but do not cap spending or stop resources.",
-     "The budget was misconfigured, since budgets automatically disable billing at 100% for the team.",
+     "The budget was misconfigured, since budgets automatically disable billing when they reach 100%.",
      "Budgets apply only to Compute Engine spending in the development project.",
      "Budgets only take effect after they have been active for 90 days."
     ],
@@ -1025,10 +1025,10 @@
     ],
     "question": "A university gives students sandbox projects with a strict $100 limit each. When a project reaches its budget, all its resources must stop automatically. What should the engineer implement?",
     "options": [
-     "Set a budget with an email alert to the professor at the 100% threshold across the subscriptions.",
+     "Set a budget with an email alert to the professor at the 100% threshold, which only sends a notice.",
      "Publish the budget's notifications to Pub/Sub and use a Cloud Run function to disable billing.",
-     "Use the Compute Engine quota to limit the spending of each project throughout the organization overall.",
-     "Set labels on each project that hold the budget amount for each student across the subscriptions."
+     "Use the Compute Engine quota to cap the dollar spending of each student's sandbox project.",
+     "Set labels on each project that hold the budget amount, which Google Cloud enforces automatically."
     ],
     "correct_index": 1,
     "correct_rationale": "Programmatic budget notifications to Pub/Sub can trigger automation that unlinks billing, stopping billable resources, which is Google's documented approach to capping costs.",
@@ -1066,9 +1066,9 @@
     ],
     "question": "A company wants early warning if the BigQuery spending in its analytics projects is likely to exceed $20,000 by month-end, even before actual spending gets close. What should the engineer configure?",
     "options": [
-     "Use a budget for the whole billing account with an actual-spend alert at 100% for the application.",
+     "Use a budget for the whole billing account with an actual-spend alert at 100% of the amount.",
      "Use a daily billing export query that the finance team runs manually.",
-     "Use a Cloud Monitoring alert on the BigQuery slot usage of the projects across the subscriptions.",
+     "Use a Cloud Monitoring alert on the BigQuery slot usage of the projects, as a proxy for cost.",
      "Use a budget scoped to the analytics projects and BigQuery with a forecasted-spend threshold."
     ],
     "correct_index": 3,
@@ -1114,7 +1114,7 @@
      "Use the Cloud Billing reports in the console only, without any export.",
      "Export the invoices as PDF files every month for the finance team.",
      "Use Cloud Billing export to BigQuery with detailed usage cost data enabled.",
-     "Use a Cloud Monitoring dashboard with the CPU metrics of each resource overall."
+     "Use a Cloud Monitoring dashboard with the CPU metrics of each resource as a cost measure."
     ],
     "correct_index": 2,
     "correct_rationale": "The detailed usage cost export includes resource-level information in BigQuery, supporting SQL analysis and dashboards.",
@@ -1152,9 +1152,9 @@
     "question": "Multiple teams share a single project, and finance wants to see how much each team's resources cost. What should the engineer do?",
     "options": [
      "Apply consistent labels such as `team=checkout` and group costs by them in billing.",
-     "Create a separate billing account for each team inside the same project for the team.",
-     "Use network tags on the VMs to separate the costs of the teams across the subscriptions.",
-     "Ask each team to estimate its own share of the costs by hand across the subscriptions."
+     "Create a separate billing account for each team inside the same project and link them.",
+     "Use network tags on the VMs to separate the costs of the teams in the billing reports.",
+     "Ask each team to estimate its own share of the costs by hand and report it monthly."
     ],
     "correct_index": 0,
     "correct_rationale": "Labels are included in billing data, so costs can be grouped and filtered by team in reports and BigQuery exports.",
@@ -1192,7 +1192,7 @@
      "Use the billing export to BigQuery with a custom Looker dashboard for the manager.",
      "Use Cloud Billing reports grouped by service and SKU, compared with last month.",
      "Use Cloud Monitoring usage metrics to see which services drove the cost.",
-     "Use the Pricing Calculator to see which services drove the cost last month overall."
+     "Use the Pricing Calculator to see which services drove the cost last month, per SKU."
     ],
     "correct_index": 1,
     "correct_rationale": "Cloud Billing reports provide built-in charts with grouping and filtering by service, SKU, project, and time range, requiring no setup.",
@@ -1229,9 +1229,9 @@
     ],
     "question": "A company bought Compute Engine committed use discounts in one project, but its steady-state workloads now run across 10 projects on the same billing account. The discount is underused. What should the engineer do?",
     "options": [
-     "Move all of the workloads into the single project that holds the commitments at that point.",
+     "Move all of the workloads into the project that holds the commitments to use them up.",
      "Cancel the commitments and buy new ones in each of the projects.",
-     "Switch the workloads to Spot VMs instead of using the commitments in the project as a result.",
+     "Switch the workloads to Spot VMs instead of using the commitments.",
      "Enable committed use discount sharing on the billing account so linked projects benefit."
     ],
     "correct_index": 3,
@@ -1295,8 +1295,8 @@
     "question": "Finance wants to stop charges for a project by disabling its billing. The project contains Compute Engine VMs, persistent disks, and Cloud Storage data that the team may need later. What should the engineer warn about?",
     "options": [
      "Disabling billing stops paid services and can delete resources, so back up data first.",
-     "Disabling billing has no effect on the resources that are already running in production.",
-     "Disabling billing only pauses the VMs, while disks and storage are kept forever overall.",
+     "Disabling billing has no effect on the resources that are already running.",
+     "Disabling billing only pauses the VMs, while disks and storage are kept forever.",
      "Billing can't be disabled for projects that are in an organization."
     ],
     "correct_index": 0,
@@ -1331,10 +1331,10 @@
     ],
     "question": "A holding company operates three subsidiaries in one Google Cloud organization. Each subsidiary pays its own cloud costs and needs its own invoices. What should the engineer set up?",
     "options": [
-     "Use a single billing account with labels for each of the subsidiaries in every region.",
+     "Use a single billing account with labels for each of the subsidiaries.",
      "Use a billing account for each subsidiary, with its projects linked to that account.",
-     "Use one billing account and a budget for each of the subsidiaries for the application.",
-     "Use separate organizations and one shared billing account for all of them for the team."
+     "Use one billing account and a budget for each of the subsidiaries.",
+     "Use separate organizations for each subsidiary and one shared billing account for all of them."
     ],
     "correct_index": 1,
     "correct_rationale": "Each billing account produces its own invoices and payment relationship, so separate accounts match separate payers while keeping one organization for governance.",
@@ -1362,7 +1362,7 @@
     ],
     "question": "Budget alerts for a project are only reaching billing administrators, but the project's engineering team needs to receive them in its team channel. What should the engineer configure?",
     "options": [
-     "Grant every engineer the Billing Account Administrator role for the project across the setup.",
+     "Grant every engineer the Billing Account Administrator role for the project to see alerts.",
      "Create a log-based metric on the billing logs for the engineers.",
      "Set up a billing export to BigQuery for the engineering team to query.",
      "Link Monitoring notification channels, such as the team's email list, to the budget alerts."
@@ -1486,9 +1486,9 @@
     "question": "A marketing team uploads images to a Cloud Storage bucket several times a day. Each upload must trigger a short piece of Python code that generates a thumbnail. The team wants minimal code and no servers to manage. What should the engineer use?",
     "options": [
      "A Cloud Run function triggered by the Cloud Storage object finalize event.",
-     "A Compute Engine VM that polls the bucket every minute for new images overall.",
-     "A GKE CronJob that scans the bucket every hour for new images in production.",
-     "A Dataflow streaming pipeline that reads the new images from the bucket overall."
+     "A Compute Engine VM that polls the bucket every minute for new images.",
+     "A GKE CronJob that scans the bucket every hour for new images.",
+     "A Dataflow streaming pipeline that reads the new images from the bucket."
     ],
     "correct_index": 0,
     "correct_rationale": "Event-driven functions triggered by Cloud Storage events run small pieces of code in response to uploads, with no servers to manage and no idle cost.",
@@ -1528,8 +1528,8 @@
     ],
     "question": "A company must migrate a legacy application that runs only on a specific older Linux distribution with a custom kernel module. The application can't be containerized and requires full control of the operating system. Which compute option should the engineer choose?",
     "options": [
-     "Cloud Run, which runs a container that holds the legacy application overall.",
-     "GKE Autopilot, which runs a container that holds the legacy application overall.",
+     "Cloud Run, which runs a container that holds the legacy application.",
+     "GKE Autopilot, which runs a container that holds the legacy application.",
      "Cloud Run functions, which run the legacy application as a function.",
      "Compute Engine, using a custom image that is built from the required OS."
     ],
@@ -1572,7 +1572,7 @@
      "GKE Autopilot, where the node configuration is managed by Google.",
      "GKE Standard, where the team controls the nodes and can install node agents.",
      "Cloud Run, where the nodes are fully managed by Google for the services.",
-     "Compute Engine MIGs without Kubernetes, which is not the platform they run overall."
+     "Compute Engine MIGs without Kubernetes, which is not the platform they run."
     ],
     "correct_index": 1,
     "correct_rationale": "GKE Standard gives full control over nodes and node pools, including privileged DaemonSets, node configuration, and machine types.",
@@ -1650,10 +1650,10 @@
     ],
     "question": "A research lab runs a nightly batch job that processes thousands of independent files. The job checkpoints progress, tolerates interruptions, and can run for longer than 24 hours when data volume is high. The lab wants the lowest compute cost. What should the engineer choose?",
     "options": [
-     "Use standard on-demand VMs with committed use discounts for the batch job overall.",
-     "Use Preemptible VMs, since they are cheapest and run for as long as needed.",
+     "Use standard on-demand VMs with committed use discounts for the batch job.",
+     "Use Preemptible VMs, since they are cheapest and run for as long.",
      "Use Spot VMs, which offer deep discounts and can be preempted at any time.",
-     "Use sole-tenant nodes for the batch job to lower the cost of the VMs overall."
+     "Use sole-tenant nodes for the batch job to lower the cost of the VMs."
     ],
     "correct_index": 2,
     "correct_rationale": "Spot VMs provide large discounts for fault-tolerant workloads and, unlike legacy preemptible VMs, don't have a 24-hour maximum runtime.",
@@ -1716,7 +1716,7 @@
     ],
     "question": "A company is deploying SAP HANA, which requires several terabytes of memory on a single VM. Which Compute Engine machine family should the engineer select?",
     "options": [
-     "E2 general-purpose machines, which offer a balanced cost for the workload overall.",
+     "E2 general-purpose machines, which offer a balanced cost for the workload.",
      "M-series memory-optimized machines, which offer terabytes of memory in one VM.",
      "C3 compute-optimized machines, which offer the highest CPU performance.",
      "A2 accelerator-optimized machines, which attach GPUs to the workload."
@@ -1757,7 +1757,7 @@
     "options": [
      "Use Cloud Run jobs triggered on a schedule by Cloud Scheduler.",
      "Use a Cloud Run service with a minimum of one instance kept running.",
-     "Use a GKE Standard cluster with a CronJob that runs the task overall.",
+     "Use a GKE Standard cluster with a CronJob that runs the task.",
      "Use an always-on Compute Engine VM with cron that runs the task."
     ],
     "correct_index": 0,
@@ -1795,10 +1795,10 @@
     ],
     "question": "A data science team needs VMs with NVIDIA GPUs to train deep learning models in `us-central1`. What should the engineer check before planning the deployment?",
     "options": [
-     "Check that Private Google Access is enabled in the region for the VMs throughout the organization.",
+     "Check that Private Google Access is enabled in the region for the VMs.",
      "Check that the project uses Standard Tier networking for the GPU VMs.",
      "Check that the GPU types and machine types exist in the zones, and that GPU quota is available.",
-     "Check that the VMs use preemptible instances, which are required for the GPUs for the application."
+     "Check that the VMs use preemptible instances, because GPUs can only be attached to preemptible VMs."
     ],
     "correct_index": 2,
     "correct_rationale": "GPU models and machine types vary by zone, and GPU quota is separate and often starts low, so both must be verified.",
@@ -1870,7 +1870,7 @@
     "tags": [],
     "question": "A company is moving Windows Server and SQL Server workloads to Compute Engine and wants to reuse its existing per-core licenses. The licensing terms require dedicated physical servers that aren't shared with other customers. What should the engineer use?",
     "options": [
-     "Spot VMs, which lower the cost of the licensed workloads on Compute Engine overall.",
+     "Spot VMs, which lower the cost of the licensed workloads on Compute Engine.",
      "Sole-tenant nodes, which give dedicated hardware for bring-your-own licenses.",
      "Confidential VMs, which encrypt the memory of the licensed workloads.",
      "Cloud Run with Windows containers, which hosts the licensed workloads."
@@ -1954,10 +1954,10 @@
     ],
     "question": "An energy company collects readings from 2 million sensors every second. It needs to store petabytes of time-series data and serve single-digit-millisecond reads by sensor ID and time range. SQL joins aren't required. Which service should the engineer choose?",
     "options": [
-     "Use Cloud SQL for PostgreSQL to store the sensor readings as needed.",
-     "Use BigQuery to store the sensor readings as they arrive by default.",
+     "Use Cloud SQL for PostgreSQL to store the sensor readings in tables.",
+     "Use BigQuery to store the sensor readings as they arrive.",
      "Use Bigtable, a wide-column store built for high write throughput.",
-     "Use Firestore to store the sensor readings as documents for the team."
+     "Use Firestore to store the sensor readings as documents."
     ],
     "correct_index": 2,
     "correct_rationale": "Bigtable is a wide-column NoSQL database designed for very high write throughput and low-latency key and range lookups at petabyte scale, which fits time-series data.",
@@ -2000,8 +2000,8 @@
     "options": [
      "Use Cloud SQL to store the shared lists and sync them to clients.",
      "Use Firestore in Native mode, which has real-time listeners and offline support.",
-     "Use Bigtable to store the shared lists and sync them to the clients in production.",
-     "Use Memorystore for Redis to store the shared lists for the clients in production."
+     "Use Bigtable to store the shared lists and sync them to the clients in real time.",
+     "Use Memorystore for Redis to store the shared lists for the clients."
     ],
     "correct_index": 1,
     "correct_rationale": "Firestore in Native mode is a serverless document database with real-time listeners and offline support in its mobile and web SDKs.",
@@ -2130,10 +2130,10 @@
     ],
     "question": "A financial analytics company runs a demanding PostgreSQL workload that mixes high-volume transactions with real-time analytical queries. It needs PostgreSQL compatibility, higher performance than standard managed PostgreSQL, and a fully managed service. Which service should the engineer recommend?",
     "options": [
-     "Use Cloud SQL for MySQL, which is a different engine from PostgreSQL for the application.",
-     "Use BigQuery, which is a warehouse and not a transactional database across the subscriptions.",
+     "Use Cloud SQL for MySQL, which is a different engine from PostgreSQL and not compatible.",
+     "Use BigQuery, which is an analytics warehouse and not a transactional database.",
      "Use AlloyDB for PostgreSQL, built for demanding mixed transactional and analytic loads.",
-     "Use Firestore, which is a document database and not a relational one for the application."
+     "Use Firestore, which is a document database and not a relational one."
     ],
     "correct_index": 2,
     "correct_rationale": "AlloyDB is a fully managed, PostgreSQL-compatible database built for high transactional performance and fast analytical queries on the same data.",
@@ -2170,9 +2170,9 @@
     "question": "A media company stores millions of objects in one bucket with unpredictable access patterns: some old files suddenly become popular, while many new files are never read. The team doesn't want to write or maintain lifecycle rules. What should the engineer configure?",
     "options": [
      "Set the bucket to Autoclass so objects move between classes automatically as access changes.",
-     "Store everything in the Archive class to get the lowest storage cost across the subscriptions.",
+     "Store everything in the Archive class, which has the lowest storage cost per gigabyte.",
      "Create lifecycle rules that move objects to Coldline after 30 days.",
-     "Use a dual-region bucket so that the objects are kept in two regions across the subscriptions."
+     "Use a dual-region bucket so that the objects are kept in two regions for availability."
     ],
     "correct_index": 0,
     "correct_rationale": "Autoclass automatically transitions objects to colder classes when not accessed and back to Standard when accessed, which fits unpredictable patterns without manual rules.",
@@ -2202,8 +2202,8 @@
     ],
     "question": "A company needs a Cloud Storage bucket that stays available if an entire region becomes unavailable, with data stored in two specific US regions for compliance, and with a recovery point objective of 15 minutes for replication. What should the engineer configure?",
     "options": [
-     "Use a single-region bucket with object versioning enabled on the bucket as a result.",
-     "Use a multi-region `US` bucket, with its location spread over the country in the project.",
+     "Use a single-region bucket with object versioning enabled on the bucket.",
+     "Use a multi-region `US` bucket, with its location spread over the country.",
      "Use a dual-region bucket in the needed regions with turbo replication enabled.",
      "Use two single-region buckets with a daily Storage Transfer Service job."
     ],
@@ -2239,10 +2239,10 @@
     ],
     "question": "A self-managed PostgreSQL database on Compute Engine needs consistently high IOPS and low latency for its data volume, and the data must persist if the VM is stopped or recreated. Which disk option should the engineer choose?",
     "options": [
-     "Use Local SSD, which is fast but does not keep its data when the VM stops overall.",
+     "Use Local SSD, which is fast but does not keep its data when the VM stops.",
      "Use an SSD persistent disk (`pd-ssd`), which gives high IOPS and keeps its data.",
      "Use a standard persistent disk (`pd-standard`), which is meant for sequential access.",
-     "Use a Cloud Storage bucket mounted with Cloud Storage FUSE for the database overall."
+     "Use a Cloud Storage bucket mounted with Cloud Storage FUSE for the database."
     ],
     "correct_index": 1,
     "correct_rationale": "SSD persistent disks provide high IOPS with low latency and persist independently of the VM's lifecycle.",
@@ -2280,9 +2280,9 @@
     ],
     "question": "A company runs a stateful application on a single Compute Engine VM in `us-east1-b`. It needs to recover quickly in another zone if `us-east1-b` fails, without losing any data written to disk. What should the engineer use?",
     "options": [
-     "Use a daily snapshot schedule of the zonal persistent disk of the VM for the team at that point in the project.",
-     "Use a local SSD with RAID 1 for the data of the application on the VM in the zone across the setup in that case.",
-     "Use a zonal persistent disk together with a machine image of the VM as a result across the setup in that case.",
+     "Use a daily snapshot schedule of the zonal persistent disk of the VM.",
+     "Use a local SSD with RAID 1 for the application data on the VM and copy it to another zone nightly.",
+     "Use a zonal persistent disk together with a machine image of the VM.",
      "Use a regional persistent disk, replicated across two zones, attached to a standby VM on failover."
     ],
     "correct_index": 3,
@@ -2394,8 +2394,8 @@
     "options": [
      "Use Bigtable as a cache in front of the Cloud SQL database.",
      "Use Memorystore for Redis as an in-memory cache in front of the database.",
-     "Use Firestore as a cache in front of the Cloud SQL database in every region.",
-     "Use Cloud CDN to cache the database queries in front of Cloud SQL."
+     "Use Firestore as a cache in front of the Cloud SQL database.",
+     "Use Cloud CDN to cache the database queries in front of Cloud SQL at the edge."
     ],
     "correct_index": 1,
     "correct_rationale": "Memorystore for Redis is a managed in-memory data store commonly used as an application cache in front of databases.",
@@ -2432,9 +2432,9 @@
     ],
     "question": "A company is creating its first production VPC. It needs subnets only in `us-central1` and `europe-west1` with IP ranges that don't overlap its on-premises networks (`10.0.0.0/9`). What should the engineer create?",
     "options": [
-     "Use an auto mode VPC, which creates subnets in every region automatically for the application.",
-     "Use the default network and then delete the subnets that are not needed for the application.",
-     "Use two separate VPCs, one for each of the two required regions throughout the organization.",
+     "Use an auto mode VPC, which creates subnets in every region automatically with preset ranges.",
+     "Use the default network and then delete the subnets that are not needed.",
+     "Use two separate VPCs, one for each of the two required regions.",
      "Use a custom mode VPC with subnets in the two regions, with ranges outside `10.0.0.0/9`."
     ],
     "correct_index": 3,
@@ -2510,10 +2510,10 @@
     ],
     "question": "A three-tier application has application servers that connect to a pool of database proxy VMs on TCP 6432 in the same region. The traffic must remain private within the VPC, and the database proxies should see the application servers' IP addresses. Which load balancer should the engineer choose?",
     "options": [
-     "Use a global external Application Load Balancer for the database pool overall.",
+     "Use a global external Application Load Balancer for the database pool.",
      "Use an internal Application Load Balancer for the database pool.",
      "Use an internal passthrough Network Load Balancer for the database pool.",
-     "Use an external proxy Network Load Balancer for the database pool overall."
+     "Use an external proxy Network Load Balancer for the database pool."
     ],
     "correct_index": 2,
     "correct_rationale": "The internal passthrough Network Load Balancer distributes TCP traffic privately within a region while preserving client source IPs.",
@@ -2552,10 +2552,10 @@
     ],
     "question": "A company hosts a public download site for customers located mostly in the same country as its Google Cloud region. It wants to lower network egress costs and accepts somewhat lower network performance. What should the engineer configure?",
     "options": [
-     "Use Premium Tier with Cloud CDN for the external addresses.",
+     "Use Premium Tier with Cloud CDN for the external addresses to reach more regions.",
      "Use Standard Tier for the external IP addresses, since users are in one region.",
-     "Use a global external Application Load Balancer in front of the site for the team.",
-     "Use Cloud Interconnect to connect the customers to the download site."
+     "Use a global external Application Load Balancer in front of the site.",
+     "Use Cloud Interconnect to connect the customers to the download site over private links."
     ],
     "correct_index": 1,
     "correct_rationale": "Standard Tier has lower egress pricing and routes traffic over the public internet closer to the region, which suits cost-sensitive regional audiences.",
@@ -2594,9 +2594,9 @@
     ],
     "question": "A company plans to deploy an application using a specific machine family and a specific GPU in `asia-southeast1`. Before finalizing the architecture, what should the engineer confirm?",
     "options": [
-     "Check that the region supports VPC Network Peering for the application for the team.",
-     "Check that the Cloud DNS API is enabled in the project for the application.",
-     "Check that the region has a proxy-only subnet for the application across the subscriptions.",
+     "Check that the region supports VPC Network Peering for the networks that the VMs will use.",
+     "Check that the Cloud DNS API is enabled in the project that will hold the VMs.",
+     "Check that the region has a proxy-only subnet for the load balancer that fronts the VMs.",
      "Check that the machine family and the GPU are offered in the zones of that region."
     ],
     "correct_index": 3,
@@ -2635,8 +2635,8 @@
     "question": "An engineer creates a subnet `app-subnet` in `us-central1`. The team wants to place VMs in zones `us-central1-a` and `us-central1-c` for resilience. What is true about the subnet?",
     "options": [
      "Subnets are regional, so VMs in any zone of `us-central1` can use `app-subnet`.",
-     "Subnets are zonal, so a second subnet is needed for `us-central1-c` for the team.",
-     "Subnets are global, so VMs in any region can use `app-subnet` for the application.",
+     "Subnets are zonal, so a second subnet is needed to place VMs in `us-central1-c`.",
+     "Subnets are global, so VMs in any region can use `app-subnet`.",
      "Subnets must be created for each project and for each zone."
     ],
     "correct_index": 0,
@@ -2676,7 +2676,7 @@
     ],
     "question": "A small company needs encrypted connectivity between its office network and a Google Cloud VPC for a few hundred Mbps of traffic. It needs to be operational this week and can't justify colocation costs. What should the engineer recommend?",
     "options": [
-     "Use Dedicated Interconnect, which is a private link and not encrypted by default.",
+     "Use Dedicated Interconnect, which is a private link and not encrypted.",
      "Use Partner Interconnect with a 10 Gbps attachment, which is more than needed.",
      "Use HA VPN, which gives encrypted connectivity over the internet at a low cost.",
      "Use Direct Peering, which connects to Google's network but not to a VPC."
@@ -2790,7 +2790,7 @@
     ],
     "question": "A web application runs on identical Compute Engine VMs. The team wants the VMs spread across multiple zones in `europe-west1`, with the number of instances automatically adjusted to keep average CPU utilization around 60%. What should the engineer create?",
     "options": [
-     "Use several standalone VMs in different zones, configured with a startup script overall.",
+     "Use several standalone VMs in different zones, configured with a startup script.",
      "Use an unmanaged instance group that has instances spread over multiple zones.",
      "Use a zonal managed instance group with manual scaling of the instance count.",
      "Use an instance template and a regional MIG with an autoscaling policy at 60% CPU."
@@ -2824,9 +2824,9 @@
     "question": "A managed instance group with autohealing keeps deleting and recreating new VMs in a loop. Logs show that the application takes about four minutes to start, and the autohealing health check marks VMs unhealthy after about one minute. What should the engineer change?",
     "options": [
      "Raise the autohealing initial delay above the application's startup time, such as five minutes.",
-     "Disable the health check entirely so that the group stops recreating VMs across the subscriptions.",
-     "Switch the group to a larger machine type so the application starts faster across the subscriptions.",
-     "Change the group to use Spot VMs so that the VMs are recreated less often across the subscriptions."
+     "Disable the health check entirely so that the group stops recreating VMs.",
+     "Switch the group to a larger machine type so the application starts faster than four minutes.",
+     "Change the group to use Spot VMs so that the VMs are recreated less often by autohealing."
     ],
     "correct_index": 0,
     "correct_rationale": "The initial delay gives new VMs time to start before autohealing health checks can trigger recreation.",
@@ -2856,10 +2856,10 @@
     ],
     "question": "An engineer is creating VMs with attached NVIDIA GPUs for a training workload and wants them to restart automatically after Google Cloud host maintenance events. The default availability policy settings cause VM creation to fail. What should the engineer set?",
     "options": [
-     "`--maintenance-policy=MIGRATE` and `--restart-on-failure` on the VMs overall.",
+     "`--maintenance-policy=MIGRATE` and `--restart-on-failure` on the VMs.",
      "`--preemptible` and `--maintenance-policy=MIGRATE` on the VMs.",
      "`--maintenance-policy=TERMINATE` and `--restart-on-failure` on the VMs.",
-     "`--no-restart-on-failure` only, with no other maintenance setting overall."
+     "`--no-restart-on-failure` only, with no other maintenance setting."
     ],
     "correct_index": 2,
     "correct_rationale": "VMs with attached GPUs generally can't live-migrate, so the host maintenance policy must be `TERMINATE`, while automatic restart brings them back after maintenance.",
@@ -2886,7 +2886,7 @@
     ],
     "question": "A security audit found that SSH keys added to project-wide metadata years ago still grant access to every VM in a project. The team wants a sensitive VM to accept only its own instance-level keys immediately, while it plans a wider move to OS Login. What should the engineer do for that VM?",
     "options": [
-     "Delete the boot disk of the VM and recreate it to remove the old keys overall.",
+     "Delete the boot disk of the VM and recreate it to remove the old keys.",
      "Set the instance metadata key `block-project-ssh-keys` to `TRUE` on the VM.",
      "Remove the Compute Engine default service account from the VM.",
      "Create a firewall rule that denies TCP 22 from all of the sources."
@@ -2960,9 +2960,9 @@
     "question": "An engineer adds a startup script to a VM's metadata to install and start Nginx, but after booting, Nginx isn't running. SSH access is restricted. How should the engineer troubleshoot?",
     "options": [
      "View the serial port output, or the Cloud Logging logs, for the startup script's output.",
-     "Recreate the VM with a larger boot disk, then run the script again across the subscriptions.",
-     "Check the VPC Flow Logs of the VM for the failure of the script throughout the organization.",
-     "Enable Private Google Access on the subnet of the VM and retry throughout the organization."
+     "Recreate the VM with a larger boot disk, then run the startup script again to see the result.",
+     "Check the VPC Flow Logs of the VM for the failure of the script.",
+     "Enable Private Google Access on the subnet of the VM and retry."
     ],
     "correct_index": 0,
     "correct_rationale": "Startup script output is written to the serial console and Cloud Logging, which reveal errors without SSH access.",
@@ -3054,10 +3054,10 @@
     ],
     "question": "An engineer created a GKE cluster named `prod-cluster` in region `us-east1` using the console. Running `kubectl get nodes` from Cloud Shell returns an error saying that no configuration was provided. What should the engineer run?",
     "options": [
-     "`kubectl config set-cluster prod-cluster` throughout the organization overall.",
-     "`gcloud auth application-default login` throughout the organization overall.",
+     "`kubectl config set-cluster prod-cluster`.",
+     "`gcloud auth application-default login`.",
      "`gcloud container clusters get-credentials prod-cluster --region=us-east1`",
-     "`gcloud components install kubectl --cluster=prod-cluster` for the application."
+     "`gcloud components install kubectl --cluster=prod-cluster --region=us-east1`"
     ],
     "correct_index": 2,
     "correct_rationale": "`get-credentials` writes the cluster's endpoint and authentication details into the kubeconfig file so kubectl can connect.",
@@ -3093,9 +3093,9 @@
     "question": "A company's production GKE Standard cluster runs in a single zone. During a zonal outage, both the control plane and the workloads became unavailable. The company wants the control plane and nodes to survive the loss of a zone. What should the engineer create?",
     "options": [
      "Use a regional cluster, which replicates the control plane and spreads nodes over zones.",
-     "Use a zonal cluster with a node pool in a second zone (multi-zonal) as a result across the setup.",
-     "Use two zonal clusters that are placed in the same zone for the application in the project.",
-     "Use a zonal cluster with a larger node count in the same zone in that case for the team at that point."
+     "Use a zonal cluster with a node pool in a second zone (multi-zonal) in the same region.",
+     "Use two zonal clusters that are placed in the same zone.",
+     "Use a zonal cluster with a larger node count in the same zone."
     ],
     "correct_index": 0,
     "correct_rationale": "Regional clusters run multiple control plane replicas across zones and distribute nodes across zones, surviving a zone failure.",
@@ -3219,8 +3219,8 @@
     "options": [
      "Grant `roles/artifactregistry.reader` to the node service account on the repository or project.",
      "Make the repository public so that the nodes can pull the images.",
-     "Grant `roles/owner` on `shared-images` to the node service account throughout the organization overall.",
-     "Copy the images into a Cloud Storage bucket in the `apps-prod` project throughout the organization."
+     "Grant `roles/owner` on `shared-images` to the node service account to allow the pulls.",
+     "Copy the images into a Cloud Storage bucket in the `apps-prod` project and pull from it."
     ],
     "correct_index": 0,
     "correct_rationale": "Nodes pull images using their service account, which needs Artifact Registry Reader on the repository in the other project.",
@@ -3261,10 +3261,10 @@
     ],
     "question": "An application running in GKE Pods must read objects from a Cloud Storage bucket. The security team prohibits service account key files and wants each application to have its own identity rather than using the node's service account. What should the engineer configure?",
     "options": [
-     "Store a service account key in a Kubernetes Secret for the Pods throughout the organization for the team.",
-     "Grant the storage role to the node's Compute Engine default service account throughout the organization overall.",
+     "Store a service account key in a Kubernetes Secret for the Pods and mount it as a file.",
+     "Grant the storage role to the node's Compute Engine default service account for every Pod.",
      "Enable Workload Identity Federation for GKE and grant a Storage role to the Kubernetes service account.",
-     "Make the bucket public-read so that the Pods can read the objects throughout the organization by default."
+     "Make the bucket public-read so that the Pods can read the objects without any credentials."
     ],
     "correct_index": 2,
     "correct_rationale": "Workload Identity Federation for GKE lets Kubernetes service accounts authenticate to Google Cloud APIs without keys, and roles can be granted per application.",
@@ -3301,7 +3301,7 @@
     ],
     "question": "A GKE Standard cluster's default node pool uses `e2-standard-4` machines. A new in-memory analytics service needs nodes with 64 GB of memory, and only that service should run on them. What should the engineer do?",
     "options": [
-     "Change the machine type of the default node pool in place for the service across the setup.",
+     "Change the machine type of the default node pool in place so that the service gets 64 GB.",
      "Create a second cluster for the service that uses larger machines.",
      "Increase the number of the nodes in the default node pool of the cluster.",
      "Add a high-memory node pool with a taint, plus a toleration and selector on the Pods."
@@ -3338,10 +3338,10 @@
     ],
     "question": "A company operates 15 GKE clusters across several projects and regions. It wants to apply consistent Kubernetes configurations and security policies from a Git repository across all clusters and view them from a central place. What should the engineer use?",
     "options": [
-     "Use a separate CI pipeline for each cluster that runs `kubectl apply` overall.",
+     "Use a separate CI pipeline for each cluster that runs `kubectl apply`.",
      "Use GKE Enterprise fleet management with Config Sync and Policy Controller.",
      "Use organization policies for the Kubernetes objects in the clusters.",
-     "Use Cloud Deployment Manager templates for the objects in each cluster overall."
+     "Use Cloud Deployment Manager templates for the objects in each cluster."
     ],
     "correct_index": 1,
     "correct_rationale": "GKE Enterprise fleets let you manage many clusters together, with Config Sync applying configuration from Git and Policy Controller enforcing policies.",
@@ -3466,8 +3466,8 @@
     "question": "A data team wants a Cloud Run service to run automatically whenever a BigQuery job completes in its project, so it can post results to a dashboard. BigQuery doesn't publish these events directly to Pub/Sub. What should the engineer configure?",
     "options": [
      "Use a Cloud Scheduler job that runs every minute to call the service.",
-     "Use a Cloud Storage notification on the BigQuery dataset to call the service overall.",
-     "Use a Cloud Monitoring alert that calls the service when a job completes by default.",
+     "Use a Cloud Storage notification on the BigQuery dataset to call the service.",
+     "Use a Cloud Monitoring alert that calls the service when a job completes.",
      "Use an Eventarc trigger on the Cloud Audit Logs event for BigQuery job completion."
     ],
     "correct_index": 3,
@@ -3584,9 +3584,9 @@
     "question": "A Cloud Run service that loads a large ML model at startup sometimes takes 12 seconds to respond to the first request after periods of low traffic. The business wants to eliminate these cold starts during business hours, accepting some added cost. What should the engineer configure?",
     "options": [
      "Increase the maximum instances to 100 so the model loads on more of them.",
-     "Set the concurrency of the service to 1 for each of the instances overall.",
+     "Set the concurrency of the service to 1 for each of the instances.",
      "Set a minimum number of instances so that some of them remain warm.",
-     "Move the model into an environment variable of the service as needed."
+     "Move the model into an environment variable of the service."
     ],
     "correct_index": 2,
     "correct_rationale": "Minimum instances keep containers initialized and ready to serve, avoiding cold starts at the cost of paying for idle instances.",
@@ -3625,9 +3625,9 @@
     ],
     "question": "A Cloud Run service needs to connect to a Cloud SQL for PostgreSQL instance. The team wants encrypted, IAM-authorized connections without managing SSL certificates or allowlisting IP addresses. What should the engineer do?",
     "options": [
-     "Give the instance a public IP and add `0.0.0.0/0` to the authorized networks in production.",
-     "Store the database password in the container image of the service.",
-     "Create a VPC Network Peering connection between Cloud Run and Cloud SQL for the application.",
+     "Give the instance a public IP and add `0.0.0.0/0` to the authorized networks.",
+     "Store the database password in the container image of the service and use the public IP.",
+     "Create a VPC Network Peering connection between Cloud Run and Cloud SQL.",
      "Configure the Cloud SQL connection and grant the service account `roles/cloudsql.client`."
     ],
     "correct_index": 3,
@@ -3668,9 +3668,9 @@
     "question": "A team wrote an event-driven Cloud Run function triggered by Pub/Sub messages. Some messages trigger processing that takes about 30 minutes, and the function times out. What should the engineer do?",
     "options": [
      "Use a Cloud Run job for the long processing, since event-driven functions time out near 9 minutes.",
-     "Increase the timeout of the event-driven function to 60 minutes for the long job for the team at that point.",
-     "Increase the memory of the function to 32 GB for the long processing job.",
-     "Change the trigger from Pub/Sub to Cloud Storage for the long processing job."
+     "Increase the timeout of the event-driven function to 60 minutes for the long job.",
+     "Increase the memory of the function to 32 GB for the long processing job to finish sooner.",
+     "Change the trigger from Pub/Sub to Cloud Storage for the long processing job to avoid timeouts."
     ],
     "correct_index": 0,
     "correct_rationale": "Event-driven functions have a much lower maximum timeout than HTTP functions, so long tasks should run in Cloud Run jobs or another service designed for them.",
@@ -3709,7 +3709,7 @@
     ],
     "question": "A company is deploying a Cloud SQL for MySQL instance for a production order system. The database must fail over automatically to another zone if its primary zone becomes unavailable, with no data loss for committed transactions. What should the engineer configure when creating the instance?",
     "options": [
-     "Use a single-zone instance with daily automated backups for the system for the application.",
+     "Use a single-zone instance with daily automated backups and restore after a zone failure.",
      "Use a high availability (regional) configuration, such as `--availability-type=REGIONAL`.",
      "Use a cross-region read replica that an engineer promotes manually.",
      "Use point-in-time recovery on a zonal instance for the system."
@@ -3748,9 +3748,9 @@
     ],
     "question": "An engineer uploaded a SQL dump file to `gs://migration-dumps/orders.sql` and runs `gcloud sql import sql orders-db gs://migration-dumps/orders.sql`. The import fails with a permission error reading the file. What should the engineer do?",
     "options": [
-     "Make the bucket public so that the instance can read the dump throughout the organization in production.",
-     "Grant the engineer `roles/cloudsql.admin` on the project for the import throughout the organization overall.",
-     "Copy the file to Cloud Shell and import it from there for the instance throughout the organization overall.",
+     "Make the bucket public so that the instance can read the dump without any other access.",
+     "Grant the engineer `roles/cloudsql.admin` on the project for the import.",
+     "Copy the file to Cloud Shell and import it from there, since the instance can't read the bucket.",
      "Grant the instance's service account read access, such as `roles/storage.objectViewer`, on the bucket."
     ],
     "correct_index": 3,
@@ -3835,8 +3835,8 @@
     ],
     "question": "A retailer publishes clickstream events to a Pub/Sub topic. The analytics team wants events written continuously into a BigQuery table with minimal development effort and no servers to manage. What should the engineer deploy?",
     "options": [
-     "Use a Compute Engine VM that runs a custom subscriber script.",
-     "Use a Cloud Scheduler job that exports the Pub/Sub messages each hour for the application.",
+     "Use a Compute Engine VM that runs a custom subscriber script to insert the rows into BigQuery.",
+     "Use a Cloud Scheduler job that exports the Pub/Sub messages each hour.",
      "Use the Pub/Sub-to-BigQuery Dataflow template, or a BigQuery subscription on the topic.",
      "Use a Cloud Storage bucket notification for the clickstream events."
     ],
@@ -3876,10 +3876,10 @@
     ],
     "question": "An engineer needs to upload about 50 GB of files from a workstation with a fast internet connection to a Cloud Storage bucket as quickly as possible. What should the engineer use?",
     "options": [
-     "Use the console's upload button, one file at a time, for the files.",
+     "Use the console's upload button, one file at a time, to upload each of the files.",
      "Run `gcloud storage cp -r ./data gs://bucket-name/`, which transfers in parallel.",
-     "Order a Transfer Appliance to move the files to the Cloud Storage bucket in that case.",
-     "Use Storage Transfer Service with an on-premises agent for the files for the team at that point."
+     "Order a Transfer Appliance to move the files to the Cloud Storage bucket.",
+     "Use Storage Transfer Service with an on-premises agent for the files."
     ],
     "correct_index": 1,
     "correct_rationale": "`gcloud storage cp` uses parallelism by default and is well suited to uploading tens of gigabytes from a workstation.",
@@ -3914,9 +3914,9 @@
     ],
     "question": "A company must move 400 TB of archived video from its data center to Cloud Storage within six weeks. Its internet connection is 200 Mbps and is heavily used during business hours. What should the engineer recommend?",
     "options": [
-     "Use `gcloud storage cp` over the internet during the nights and weekends overall.",
-     "Use Storage Transfer Service with on-premises agents over the existing link overall.",
-     "Use an HA VPN with multiple tunnels to carry the data to the cloud by default.",
+     "Use `gcloud storage cp` over the internet during the nights and weekends.",
+     "Use Storage Transfer Service with on-premises agents over the existing link.",
+     "Use an HA VPN with multiple tunnels to carry the data to the cloud.",
      "Use a Transfer Appliance, which is shipped to the data center and sent back."
     ],
     "correct_index": 3,
@@ -3959,8 +3959,8 @@
     "question": "A company wants to copy new and changed files from an on-premises NFS file server to Cloud Storage every night, with managed scheduling, retries, and logging, and without writing scripts. What should the engineer use?",
     "options": [
      "Use Storage Transfer Service with on-premises agents and a scheduled transfer job.",
-     "Use a cron job on the file server that runs `gcloud storage rsync` each night overall.",
-     "Use a Transfer Appliance each night to carry the new and changed files for the team.",
+     "Use a cron job on the file server that runs `gcloud storage rsync` each night.",
+     "Use a Transfer Appliance each night to carry the new and changed files.",
      "Use Cloud Scheduler to call the Cloud Storage JSON API each night."
     ],
     "correct_index": 0,
@@ -3998,7 +3998,7 @@
     ],
     "question": "A team is creating the first Firestore database for a new mobile app whose users are mostly in Europe. A teammate suggests picking any location now and changing it later if needed. What should the engineer advise?",
     "options": [
-     "The location can be changed at any time from the console for the database by default.",
+     "The location can be changed at any time from the console, so the choice doesn't matter.",
      "The location only affects billing and has no effect on latency for users.",
      "Choose a European location now, since a database's location can't be changed later.",
      "Firestore is global, so the database does not have a location."
@@ -4037,10 +4037,10 @@
     ],
     "question": "A startup wants to use Spanner for a new service that currently has a small dataset and low traffic, but expects growth. It wants to minimize initial costs while keeping the option to scale. How should the engineer size the instance?",
     "options": [
-     "Create a multi-region instance with 10 nodes to start with throughout the organization by default.",
+     "Create a multi-region instance with 10 nodes to start with.",
      "Create a regional instance with a small capacity, such as 100 processing units, and scale later.",
-     "Use Cloud SQL now and migrate to Spanner later with no changes needed throughout the organization.",
-     "Use Bigtable with a single node instead of Spanner for the service throughout the organization overall."
+     "Use Cloud SQL now and migrate to Spanner later with no schema or query changes needed.",
+     "Use Bigtable with a single node instead of Spanner, since it supports SQL joins."
     ],
     "correct_index": 1,
     "correct_rationale": "Spanner compute capacity can be provisioned in processing units, starting at 100, allowing small, low-cost instances that can scale without downtime.",
@@ -4077,9 +4077,9 @@
     ],
     "question": "A subscriber to a Pub/Sub subscription repeatedly fails on a few malformed messages, which are redelivered indefinitely and slow down processing. The team wants these messages set aside after five failed delivery attempts for later inspection. What should the engineer configure?",
     "options": [
-     "Reduce the message retention duration of the subscription to 10 minutes throughout the organization overall.",
+     "Reduce the message retention duration of the subscription to 10 minutes so they expire.",
      "Enable message ordering on the subscription for the malformed messages.",
-     "Delete the subscription and recreate it so that the messages are dropped throughout the organization.",
+     "Delete the subscription and recreate it so that the malformed messages are dropped for good.",
      "Add a dead-letter topic with five delivery attempts, and grant the Pub/Sub service agent its roles."
     ],
     "correct_index": 3,
@@ -4114,7 +4114,7 @@
     "options": [
      "`gcloud compute networks create prod-net --subnet-mode=custom`, then create `web-us` in `us-east1` with `10.10.0.0/24`.",
      "`gcloud compute networks create prod-net --subnet-mode=auto`, then delete the extra subnets that it created.",
-     "`gcloud compute networks subnets create web-us --region=us-east1 --range=10.10.0.0/24`, with no network created first in the project.",
+     "`gcloud compute networks subnets create web-us --region=us-east1 --range=10.10.0.0/24`, with no network created first.",
      "`gcloud compute networks create prod-net --range=10.10.0.0/24`, then create `web-us` in `us-east1` by hand."
     ],
     "correct_index": 0,
@@ -4149,7 +4149,7 @@
      "Use an ingress rule that allows TCP 80 and 443 from `0.0.0.0/0` to all instances.",
      "Use an egress rule that allows TCP 80 and 443 to `0.0.0.0/0` for the tag `web`.",
      "Use an ingress rule that allows TCP 80 and 443 from `0.0.0.0/0` with target tag `web`.",
-     "Use an ingress rule that allows all protocols from `0.0.0.0/0` with target tag `web` overall."
+     "Use an ingress rule that allows all protocols from `0.0.0.0/0` with target tag `web`."
     ],
     "correct_index": 2,
     "correct_rationale": "Target tags limit the rule to tagged VMs, and specifying ports 80 and 443 follows least privilege.",
@@ -4211,10 +4211,10 @@
     ],
     "question": "A team's firewall rules target VMs using network tags, but any developer who can edit instances can add tags and gain access through the rules. The team wants firewall targeting tied to VM identity. What should the engineer use?",
     "options": [
-     "Use labels as the targets of the firewall rules for the VMs throughout the organization.",
+     "Use labels as the targets of the firewall rules for the VMs in place of the network tags.",
      "Use target service accounts in the rules, with the VMs running as dedicated accounts.",
-     "Use a separate VPC for every one of the VMs of the team throughout the organization overall.",
-     "Use firewall rules with source tags only, without any target throughout the organization."
+     "Use a separate VPC for every one of the VMs.",
+     "Use firewall rules with source tags only, without any target service account or tag."
     ],
     "correct_index": 1,
     "correct_rationale": "Firewall rules can target VMs by service account, and changing a VM's service account requires more privileged permissions than editing tags.",
@@ -4368,10 +4368,10 @@
     ],
     "question": "An engineer created an external Application Load Balancer for a managed instance group. The backends show as unhealthy, although the application works when tested directly from inside the VPC. Which firewall rule should the engineer add?",
     "options": [
-     "Allow ingress from `0.0.0.0/0` on all ports to the backend VMs for the application.",
+     "Allow ingress from `0.0.0.0/0` on all ports to the backend VMs.",
      "Allow ingress from `35.191.0.0/16` and `130.211.0.0/22` on the health check port.",
-     "Allow egress to `35.191.0.0/16` from the backend VMs on the health check port overall.",
-     "Allow ingress from `35.235.240.0/20` on port 22 to the backend VMs in every region."
+     "Allow egress to `35.191.0.0/16` from the backend VMs on the health check port.",
+     "Allow ingress from `35.235.240.0/20` on port 22 to the backend VMs."
     ],
     "correct_index": 1,
     "correct_rationale": "Google Cloud health checks originate from `35.191.0.0/16` and `130.211.0.0/22`, so backends must allow ingress from those ranges on the health check port.",
@@ -4413,8 +4413,8 @@
     "question": "A company has 25 VPCs in projects under the `Production` folder. Security wants a single set of firewall rules, such as blocking inbound RDP from the internet, applied to all of them and future VPCs in that folder. What should the engineer create?",
     "options": [
      "Use a hierarchical firewall policy associated with the `Production` folder.",
-     "Use a script to put the same VPC firewall rules in all 25 VPCs in production.",
-     "Use an organization policy constraint for the firewall ports of the VPCs overall.",
+     "Use a script to put the same VPC firewall rules in all 25 VPCs.",
+     "Use an organization policy constraint for the firewall ports of the VPCs.",
      "Use a Cloud Armor policy on every VM in the 25 VPCs."
     ],
     "correct_index": 0,
@@ -4455,9 +4455,9 @@
     "question": "A team of five engineers uses Terraform to manage Google Cloud infrastructure. They keep state files on their laptops, and recent concurrent runs corrupted infrastructure. What should the engineer configure?",
     "options": [
      "Commit the state file to the Git repository after each run.",
-     "Store the state file in a shared Filestore instance for the engineers for the team.",
+     "Store the state file in a shared Filestore instance that all of the engineers mount.",
      "Use a Cloud Storage backend with object versioning, which supports state locking.",
-     "Run Terraform only from one engineer's laptop for the whole team."
+     "Run Terraform only from one engineer's laptop so that the runs never overlap."
     ],
     "correct_index": 2,
     "correct_rationale": "The Cloud Storage backend stores shared remote state with locking to prevent concurrent writes, and versioning allows recovery.",
@@ -4494,8 +4494,8 @@
     ],
     "question": "An engineer suspects that someone manually changed firewall rules in the console that are managed by Terraform. Before applying new changes, the engineer wants to see exactly what Terraform would modify, including any drift. What should the engineer run?",
     "options": [
-     "`terraform apply -auto-approve`, which changes the resources to match the code at that point.",
-     "`terraform init -upgrade`, which upgrades the providers and the modules in the project as a result.",
+     "`terraform apply -auto-approve`, which changes the resources to match the code right away.",
+     "`terraform init -upgrade`, which upgrades the providers and the modules.",
      "`terraform destroy`, which removes all of the resources in the state.",
      "`terraform plan`, which shows the differences between the state and the real resources."
     ],
@@ -4537,10 +4537,10 @@
     ],
     "question": "A platform team manages all workloads through Kubernetes manifests and GitOps. It wants to create and manage Google Cloud resources such as Cloud Storage buckets, Pub/Sub topics, and Cloud SQL instances using Kubernetes YAML in the same workflow. What should the engineer use?",
     "options": [
-     "Use Helm charts that call gcloud to create the Google Cloud resources across the subscriptions.",
+     "Use Helm charts with hooks that call gcloud to create the Google Cloud resources.",
      "Use Config Connector, which represents Google Cloud resources as Kubernetes custom resources.",
-     "Use Cloud Deployment Manager to create the Google Cloud resources throughout the organization overall.",
-     "Use startup scripts on the GKE nodes to create the Google Cloud resources across the subscriptions."
+     "Use Cloud Deployment Manager to create the Google Cloud resources.",
+     "Use startup scripts on the GKE nodes to create the Google Cloud resources as Pods start."
     ],
     "correct_index": 1,
     "correct_rationale": "Config Connector lets you declare Google Cloud resources as Kubernetes objects and reconciles them, fitting a GitOps workflow.",
@@ -4583,8 +4583,8 @@
     "question": "A team deploys the same Kubernetes application, consisting of a Deployment, Service, ConfigMap, and HorizontalPodAutoscaler, to development, staging, and production clusters with different replica counts and image tags. It wants a packaged, versioned template with per-environment values. What should the engineer use?",
     "options": [
      "Use Helm charts with separate values files for each of the environments.",
-     "Use Terraform with a Cloud Storage backend only for the application overall.",
-     "Copy and edit the YAML files for each one of the environments for the team.",
+     "Use Terraform with a Cloud Storage backend to render the Kubernetes objects per environment.",
+     "Copy and edit the YAML files for each one of the environments by hand.",
      "Use Cloud Run services in place of the Kubernetes application."
     ],
     "correct_index": 0,
@@ -4626,10 +4626,10 @@
     ],
     "question": "A company is building its Google Cloud landing zone and wants to use Google-maintained, opinionated Terraform modules and blueprints for projects, networking, and IAM that follow best practices, rather than writing everything from scratch. What should the engineer use?",
     "options": [
-     "Use Cloud Shell Editor templates for the landing zone of the company.",
+     "Use Cloud Shell Editor templates to build the landing zone one project at a time.",
      "Use `gcloud` scripts that are written by the team for the landing zone.",
      "Use Cloud Foundation Toolkit Terraform modules and blueprints for the landing zone.",
-     "Use Deployment Manager Jinja examples for the landing zone of the company by default."
+     "Use Deployment Manager Jinja examples to build the landing zone resources."
     ],
     "correct_index": 2,
     "correct_rationale": "The Cloud Foundation Toolkit provides Google-maintained Terraform modules and blueprints for common foundations such as projects, networks, and IAM.",
@@ -4708,9 +4708,9 @@
     "question": "A company runs 40 Compute Engine VMs whose persistent disks must be backed up every night at 2:00 AM, with backups kept for 14 days and older ones deleted automatically. The team doesn't want to maintain scripts. What should the engineer configure?",
     "options": [
      "Use a snapshot schedule policy with a daily start time and 14-day retention, on the disks.",
-     "Use a cron job on each VM that runs `gcloud compute disks snapshot` for the disks as needed.",
+     "Use a cron job on each VM that runs `gcloud compute disks snapshot` on its attached disks.",
      "Use a machine image that is created by hand each night for each of the VMs.",
-     "Use Object Lifecycle Management on a bucket where the disks are copied each night as needed."
+     "Use Object Lifecycle Management on a bucket where the disks are copied each night."
     ],
     "correct_index": 0,
     "correct_rationale": "Snapshot schedules automatically create and delete snapshots on a set schedule and retention period when attached to disks.",
@@ -4749,7 +4749,7 @@
      "Create a custom image from the boot disk of the configured VM.",
      "Create a snapshot of the boot disk of the configured VM only.",
      "Create a machine image of the VM, which keeps the attached disks and settings.",
-     "Create an instance template from scratch that matches the configured VM overall."
+     "Create an instance template from scratch that matches the configured VM settings."
     ],
     "correct_index": 2,
     "correct_rationale": "Machine images capture a VM's configuration, metadata, permissions, and data from all attached disks, making them ideal for cloning full VMs.",
@@ -4811,9 +4811,9 @@
     ],
     "question": "An auditor asks for a list of all Compute Engine VMs across 60 projects in the organization that have the label `env=prod`, along with their zones and status. What is the most efficient way to produce it?",
     "options": [
-     "Log in to each project in the console and export its list of VMs across the subscriptions.",
-     "Run `gcloud compute instances list` in each project and merge the results in every region.",
-     "Check the billing export for the VM names across the projects throughout the organization.",
+     "Log in to each project in the console and export its list of VMs to a spreadsheet.",
+     "Run `gcloud compute instances list` in each project and merge the results by hand.",
+     "Check the billing export for the VM names across the projects.",
      "Use Cloud Asset Inventory at the organization scope, filtering by asset type and label."
     ],
     "correct_index": 3,
@@ -4851,7 +4851,7 @@
     "options": [
      "`gcloud compute ssh vm-name --zone=us-central1-a --tunnel-through-iap`",
      "`gcloud compute ssh vm-name --zone=us-central1-a --internal-ip`",
-     "`ssh user@<external-ip>` from the workstation of the administrator overall.",
+     "`ssh user@<external-ip>` from the workstation of the administrator.",
      "`gcloud compute connect-to-serial-port vm-name` for all of the administration"
     ],
     "correct_index": 0,
@@ -4912,9 +4912,9 @@
     ],
     "question": "A company's application runs on a VM in `us-east1`. For a disaster recovery drill, the team must restore the VM's data disk in `us-west1` from last night's snapshot. What should the engineer do?",
     "options": [
-     "Export the regional snapshot to Cloud Storage and import it in `us-west1` for the team.",
-     "Move the original VM to `us-west1` with `gcloud compute instances move` in every region.",
-     "Create a machine image in `us-east1` and copy it with Storage Transfer Service overall.",
+     "Export the regional snapshot to Cloud Storage and import it in `us-west1`.",
+     "Move the original VM to `us-west1` with `gcloud compute instances move`.",
+     "Create a machine image in `us-east1` and copy it with Storage Transfer Service to `us-west1`.",
      "Create a new disk in a `us-west1` zone from the snapshot and attach it to a VM there."
     ],
     "correct_index": 3,
@@ -4951,8 +4951,8 @@
     "options": [
      "Run `kubectl delete pod` and watch the Pod restart for the cause.",
      "Run `kubectl logs <pod-name> --previous` and `kubectl describe pod` for events and exit codes.",
-     "Check the VPC Flow Logs for the Pods that keep crashing in the cluster across the subscriptions.",
-     "Run `gcloud container clusters describe` for the cluster that hosts the Pods for the application."
+     "Check the VPC Flow Logs for the Pods that keep crashing, filtered by their IP addresses.",
+     "Run `gcloud container clusters describe` and read the Pod exit codes from the output."
     ],
     "correct_index": 1,
     "correct_rationale": "`kubectl logs --previous` shows logs from the prior crashed container, and `describe` shows events such as exit codes and OOM kills.",
@@ -4991,7 +4991,7 @@
     "options": [
      "Use a HorizontalPodAutoscaler at 70% CPU with `minReplicas: 3` and `maxReplicas: 20`.",
      "Use a VerticalPodAutoscaler in `Auto` mode for the Deployment of the web tier.",
-     "Use the cluster autoscaler only, without any Pod autoscaler for the Deployment at that point.",
+     "Use the cluster autoscaler only, without any Pod autoscaler for the web Deployment itself.",
      "Use a larger node machine type for the node pool that runs the Deployment."
     ],
     "correct_index": 0,
@@ -5060,8 +5060,8 @@
     ],
     "question": "After a traffic surge, several Pods in a GKE Standard cluster remain in `Pending` with events saying there are insufficient CPU resources on nodes. The node pool has a fixed size of 3. What should the engineer do so capacity grows automatically in the future?",
     "options": [
-     "Enable the VerticalPodAutoscaler on the Deployment of the Pending Pods in every region.",
-     "Increase the replica count of the Deployment of the Pending Pods across the subscriptions.",
+     "Enable the VerticalPodAutoscaler on the Deployment so the Pending Pods get larger requests.",
+     "Increase the replica count of the Deployment of the Pending Pods to spread the load.",
      "Enable the cluster autoscaler on the node pool with minimum and maximum node counts.",
      "Delete the Pending Pods and let the Deployment create them again."
     ],
@@ -5100,10 +5100,10 @@
     ],
     "question": "A team is deploying a three-node distributed database on GKE. Each replica needs a stable network identity (for example, `db-0`, `db-1`, `db-2`) and its own persistent volume that stays with it when Pods are rescheduled. Which Kubernetes resource should the engineer use?",
     "options": [
-     "Use a Deployment with one shared PersistentVolumeClaim for the replicas overall.",
+     "Use a Deployment with one shared PersistentVolumeClaim for all of the replicas.",
      "Use a StatefulSet with `volumeClaimTemplates` for the three database replicas.",
-     "Use a DaemonSet so that every node runs one replica of the database for the team.",
-     "Use a Job that runs the three replicas of the database to completion by default."
+     "Use a DaemonSet so that every node runs exactly one replica of the database.",
+     "Use a Job that runs the three replicas of the database to completion."
     ],
     "correct_index": 1,
     "correct_rationale": "StatefulSets give each Pod a stable name and ordinal and create a dedicated persistent volume per replica through volume claim templates.",
@@ -5135,9 +5135,9 @@
     ],
     "question": "A retailer's GKE cluster has auto-upgrades enabled. The company wants upgrades to happen only on weekend nights and to be blocked entirely during the two-week holiday shopping season. What should the engineer configure?",
     "options": [
-     "Disable the auto-upgrade permanently on the cluster of the retailer in that case for the team.",
-     "Pin the cluster to one specific GKE version forever and skip upgrades as a result across the setup.",
-     "Set a Pod disruption budget of zero for the Deployments in the cluster in the project.",
+     "Disable the auto-upgrade permanently on the cluster of the retailer.",
+     "Pin the cluster to one specific GKE version forever and skip all of the upgrades.",
+     "Set a Pod disruption budget of zero for the Deployments so no node can be upgraded.",
      "Set a weekend-night maintenance window and an exclusion covering the holiday period."
     ],
     "correct_index": 3,
@@ -5168,8 +5168,8 @@
     ],
     "question": "A new image version was rolled out to a Deployment with `kubectl set image`, and error rates immediately increased. The team needs to return to the previous version as quickly as possible. What should the engineer run?",
     "options": [
-     "Run `kubectl delete deployment web` and recreate it from the old manifest overall.",
-     "Run `kubectl scale deployment web --replicas=0` to stop the bad rollout overall.",
+     "Run `kubectl delete deployment web` and recreate it from the old manifest.",
+     "Run `kubectl scale deployment web --replicas=0` to stop the bad rollout.",
      "Run `kubectl rollout undo deployment/web` to return to the previous revision.",
      "Run `gcloud container clusters upgrade --rollback` for the cluster."
     ],
@@ -5199,9 +5199,9 @@
     ],
     "question": "A team wants to deploy version 2 of a Cloud Run service and test it through a dedicated URL before any production traffic reaches it. What should the engineer do?",
     "options": [
-     "Deploy version 2 to a separate project for testing before the release across the subscriptions.",
+     "Deploy version 2 to a separate project for testing before the release to production.",
      "Deploy with `gcloud run deploy --no-traffic --tag=v2`, then test the tagged revision URL.",
-     "Deploy normally and roll back if the tests fail on the new revision.",
+     "Deploy normally and roll back if the tests fail on the new revision afterwards.",
      "Set the minimum instances to 0 on version 1 while version 2 is tested."
     ],
     "correct_index": 1,
@@ -5270,8 +5270,8 @@
     ],
     "question": "Minutes after a new Cloud Run revision received 100% of traffic, customers report errors. The previous revision is still available. What's the fastest way to restore service?",
     "options": [
-     "Rebuild the previous container image and redeploy it as a new revision.",
-     "Delete the service and recreate it from the previous configuration for the team.",
+     "Rebuild the previous container image and redeploy it as a new revision of the service.",
+     "Delete the service and recreate it from the previous configuration.",
      "Increase the memory limit of the new revision and deploy it again.",
      "Route 100% of the traffic back to the previous revision with `update-traffic`."
     ],
@@ -5308,7 +5308,7 @@
     "question": "A Cloud Run service connects to a Cloud SQL instance that supports at most 200 connections. During a traffic spike, Cloud Run scaled out to hundreds of instances and exhausted database connections, causing errors. What should the engineer configure?",
     "options": [
      "Set the minimum instances to 100 so that connections are spread out.",
-     "Increase the request timeout of the service so that connections are reused for the team.",
+     "Increase the request timeout of the service so that the open connections are reused.",
      "Set a maximum number of instances so total connections stay within the database limit.",
      "Enable CPU boost at startup so that connections are opened faster."
     ],
@@ -5380,9 +5380,9 @@
     "question": "A bucket with Object Versioning enabled is growing quickly because every overwrite keeps the old version forever. The team wants to keep noncurrent versions for 30 days and then delete them automatically. What should the engineer configure?",
     "options": [
      "Add a lifecycle rule that deletes noncurrent objects older than 30 days (`daysSinceNoncurrentTime: 30`).",
-     "Disable Object Versioning on the bucket that is growing quickly throughout the organization in production.",
-     "Set a retention policy of 30 days on the bucket that is growing quickly throughout the organization overall.",
-     "Use a cron job that lists and deletes the old versions in the bucket throughout the organization."
+     "Disable Object Versioning on the bucket that is growing quickly and recreate the objects.",
+     "Set a retention policy of 30 days on the bucket, which keeps every version for 30 days.",
+     "Use a cron job on a VM that lists and deletes the old versions in the bucket every month."
     ],
     "correct_index": 0,
     "correct_rationale": "Lifecycle rules can target noncurrent versions based on how long they've been noncurrent, deleting them automatically.",
@@ -5444,8 +5444,8 @@
     ],
     "question": "A brokerage firm must keep trade confirmation records in Cloud Storage for seven years in a write-once, read-many (WORM) manner. Nobody, including administrators, may delete or overwrite them before seven years. What should the engineer configure?",
     "options": [
-     "Use Object Versioning with a lifecycle rule on the bucket of records for the team.",
-     "Use uniform bucket-level access and IAM deny policies on the bucket.",
+     "Use Object Versioning with a lifecycle rule on the bucket of records for seven years.",
+     "Use uniform bucket-level access and IAM deny policies on the bucket to block deletions.",
      "Set a seven-year retention policy on the bucket, then lock it with Bucket Lock.",
      "Use the Archive storage class for the bucket of the trade records."
     ],
@@ -5482,10 +5482,10 @@
     ],
     "question": "An analyst wants to know how much a large BigQuery query will cost under on-demand pricing before running it. What should the engineer recommend?",
     "options": [
-     "Run the query with `LIMIT 10` to reduce the cost of the query throughout the organization overall.",
+     "Run the query with `LIMIT 10` to reduce the cost of the query to the first rows.",
      "Run the query as a dry run, such as `bq query --dry_run`, to see the bytes it will process.",
-     "Check Cloud Monitoring after the query has been run to see the cost across the subscriptions.",
-     "Export the table to Cloud Storage first to find the size of the query across the subscriptions."
+     "Check Cloud Monitoring after the query has been run to see the cost it incurred.",
+     "Export the table to Cloud Storage first to find the size of the data the query reads."
     ],
     "correct_index": 1,
     "correct_rationale": "A dry run estimates the bytes processed without running the query, which determines on-demand cost.",
@@ -5523,8 +5523,8 @@
     "question": "At 14:32, a developer accidentally ran a `DELETE` without a `WHERE` clause on a production Cloud SQL for PostgreSQL table. Automated backups and point-in-time recovery are enabled. The team wants to recover the data as it was at 14:31 without overwriting the current instance. What should the engineer do?",
     "options": [
      "Use point-in-time recovery to clone the instance to 14:31, then copy the data back.",
-     "Restore last night's automated backup onto the production instance for the application.",
-     "Promote a read replica of the production instance to a new primary for the application.",
+     "Restore last night's automated backup onto the production instance, overwriting the data.",
+     "Promote a read replica of the production instance to a new primary to recover the rows.",
      "Export the table from the current instance and import it again."
     ],
     "correct_index": 0,
@@ -5605,8 +5605,8 @@
     ],
     "question": "An engineer needs to check, from the command line, whether a Dataflow pipeline launched overnight is still running and whether a BigQuery load job succeeded. Which commands should the engineer use?",
     "options": [
-     "Run `gcloud compute instances list` and `gcloud logging read` for the job as a result across the setup.",
-     "Run `kubectl get jobs` against the cluster for both the pipeline and the table in the project.",
+     "Run `gcloud compute instances list` and `gcloud logging read` for the pipeline job.",
+     "Run `kubectl get jobs` against the cluster for both the pipeline and the load table.",
      "Run `gcloud dataflow jobs list --status=active`, then `bq show -j <job_id>` for the load.",
      "Run `gcloud run jobs list` and `bq ls` to see the status of the pipeline."
     ],
@@ -5646,10 +5646,10 @@
     ],
     "question": "An engineer needs to run a few ad hoc SQL queries against a Cloud SQL for MySQL instance from Cloud Shell to verify data after a migration, without configuring IP allowlists manually. What should the engineer do?",
     "options": [
-     "Open port 3306 to `0.0.0.0/0` on the instance and connect directly from the laptop as needed.",
+     "Open port 3306 to `0.0.0.0/0` on the instance and connect directly from the laptop.",
      "Run `gcloud sql connect <instance> --user=<user>` from Cloud Shell to open a MySQL session.",
-     "Export the whole database to CSV files and inspect the results locally.",
-     "Use `bq query` against the instance after creating a federated connection for the application."
+     "Export the whole database to CSV files and inspect the results locally on the laptop.",
+     "Use `bq query` against the instance after creating a federated connection to Cloud SQL."
     ],
     "correct_index": 1,
     "correct_rationale": "`gcloud sql connect` handles temporary access for the client and starts a database session, which is convenient for ad hoc queries.",
@@ -5683,7 +5683,7 @@
     "options": [
      "Promote the VM's current ephemeral external IP to a static external IP address.",
      "Take a snapshot of the VM before maintenance and restore it on a new VM.",
-     "Reserve a new static IP and send it to the partners after the maintenance overall.",
+     "Reserve a new static IP and send it to the partners after the maintenance.",
      "Add the current IP to a firewall rule that permits the partners' traffic."
     ],
     "correct_index": 0,
@@ -5711,9 +5711,9 @@
     ],
     "question": "Application servers connect to a self-managed database VM by its internal IP address. When the database VM was recreated, it received a different internal IP and applications broke. What should the engineer configure?",
     "options": [
-     "Assign an external IP to the database VM and connect through that address for the team.",
-     "Use an ephemeral internal IP and extend the DHCP lease on the VM across the subscriptions.",
-     "Place the database VM behind Cloud NAT so the address is stable across the subscriptions.",
+     "Assign an external IP to the database VM and connect through that address instead.",
+     "Use an ephemeral internal IP and extend the DHCP lease on the database VM.",
+     "Place the database VM behind Cloud NAT so that its address is stable for the clients.",
      "Reserve a static internal IP address in the subnet and assign it to the database VM."
     ],
     "correct_index": 3,
@@ -5746,10 +5746,10 @@
     ],
     "question": "A company with an existing custom mode VPC `prod-net` is expanding to Asia and needs VMs in `asia-northeast1`. The VPC currently has subnets only in the US and Europe. What should the engineer do?",
     "options": [
-     "Create a new VPC for Asia and peer it with `prod-net` to connect both in every region.",
-     "Expand an existing US subnet so that it also covers the Asia region.",
+     "Create a new VPC for Asia and peer it with `prod-net` to connect both networks.",
+     "Expand an existing US subnet's range so that it also covers the Asia region.",
      "Create a new subnet in `asia-northeast1` in `prod-net` with a non-overlapping range.",
-     "Switch `prod-net` to auto mode so that it adds a subnet in each region in every region."
+     "Switch `prod-net` to auto mode so that it adds a subnet in each region at once."
     ],
     "correct_index": 2,
     "correct_rationale": "VPCs are global, so adding a subnet in the new region extends the same network.",
@@ -5861,9 +5861,9 @@
     ],
     "question": "A company wants the on-call team to be notified by SMS and email whenever its public website at `https://www.example.com` is unreachable from multiple locations. What should the engineer configure?",
     "options": [
-     "A log-based metric on the load balancer logs, with an alert on its count by default.",
-     "VPC Flow Logs for the web servers, with a sink to Pub/Sub for the team in production.",
-     "A dashboard that shows CPU utilization for the web servers over time in every region.",
+     "A log-based metric on the load balancer logs, with an alert on its request count.",
+     "VPC Flow Logs for the web servers, with a sink to Pub/Sub and an email trigger.",
+     "A dashboard that shows CPU utilization for the web servers over the last day.",
      "An uptime check on the URL, with an alert policy that uses SMS and email channels."
     ],
     "correct_index": 3,
@@ -5902,10 +5902,10 @@
     ],
     "question": "An application team wants to track the number of completed checkouts per minute as a metric in Cloud Monitoring and alert when it drops. This value isn't available as a built-in metric. What should the engineer recommend?",
     "options": [
-     "Enable VPC Flow Logs on the subnet and count the connections to the app.",
-     "Use the default CPU utilization metric as a proxy for completed checkouts for the application.",
+     "Enable VPC Flow Logs on the subnet and count the connections to the app per minute.",
+     "Use the default CPU utilization metric as a proxy for completed checkouts.",
      "Write a custom metric from the app (OpenTelemetry or the Monitoring API) and alert on it.",
-     "Enable Data Access audit logs and count the matching log entries per minute in every region."
+     "Enable Data Access audit logs and count the matching log entries per minute for checkouts."
     ],
     "correct_index": 2,
     "correct_rationale": "Custom metrics let applications publish business-specific values to Cloud Monitoring for dashboards and alerts.",
@@ -5944,7 +5944,7 @@
     "options": [
      "An uptime check on the payment gateway endpoint, with an alert on failures.",
      "A counter log-based metric on the log text, with an alert at 20 in five minutes.",
-     "A log sink to BigQuery, with a scheduled query that checks the count of entries overall.",
+     "A log sink to BigQuery, with a scheduled query that checks the count of entries.",
      "A custom metric written by the application, with an alert on its value."
     ],
     "correct_index": 1,
@@ -5986,9 +5986,9 @@
     "question": "A security team needs all audit logs from every project in the organization copied to a central BigQuery dataset for long-term analysis, and separately streamed to an on-premises SIEM. What should the engineer configure?",
     "options": [
      "Organization-level aggregated sinks with `--include-children`: one to BigQuery and one to Pub/Sub.",
-     "A log sink in each project that routes the audit logs to Cloud Storage buckets across the subscriptions.",
-     "Cloud Monitoring dashboards that show the audit log volume of every project across the subscriptions.",
-     "Enable Data Access logs only, and let the SIEM read them from each project across the subscriptions."
+     "A log sink in each project that routes the audit logs to Cloud Storage buckets for later analysis.",
+     "Cloud Monitoring dashboards that show the audit log volume of every project in the organization.",
+     "Enable Data Access logs only, and let the SIEM read them from each project through the console."
     ],
     "correct_index": 0,
     "correct_rationale": "Organization-level aggregated sinks capture logs from all child projects and can route them to BigQuery and to Pub/Sub for external systems.",
@@ -6028,7 +6028,7 @@
     "question": "Application logs for a project must be retained for two years and analyzed with SQL directly in Cloud Logging, while other logs keep the default retention. What should the engineer configure?",
     "options": [
      "Increase the `_Default` bucket retention to two years and use Logs Explorer.",
-     "Change the `_Required` bucket retention to two years and query it with SQL as needed.",
+     "Change the `_Required` bucket retention to two years and query it with SQL.",
      "Export the application logs to a Filestore share and analyze them there.",
      "Create a log bucket with two-year retention and Log Analytics, plus a routing sink."
     ],
@@ -6068,7 +6068,7 @@
     ],
     "question": "Cloud Monitoring shows CPU utilization for Compute Engine VMs but not memory usage or disk space utilization, and Nginx access logs from the VMs aren't in Cloud Logging. What should the engineer do?",
     "options": [
-     "Enable VPC Flow Logs for the subnet and read the memory data in the logs in that case.",
+     "Enable VPC Flow Logs for the subnet and read the memory data in the logs.",
      "Increase the machine type of the VMs so that they report memory usage.",
      "Install the Ops Agent on the VMs and configure it to collect the Nginx logs.",
      "Create an uptime check for each of the VMs and chart the results."
@@ -6147,8 +6147,8 @@
     "question": "A production VM was deleted yesterday, and management wants to know who deleted it and when. No additional logging was configured in the project. Where should the engineer look?",
     "options": [
      "Cloud Audit Logs Admin Activity logs, which are on by default and record deletions.",
-     "Data Access audit logs, which must be enabled first and then record who deleted it overall.",
-     "VPC Flow Logs for the subnet of the VM, which show the deleting user in every region.",
+     "Data Access audit logs, which must be enabled first and then record who deleted it.",
+     "VPC Flow Logs for the subnet of the VM, which show the deleting user.",
      "The serial port output of the VM, which lists the deletion event."
     ],
     "correct_index": 0,
@@ -6187,7 +6187,7 @@
      "`gcloud iam roles list --project=payments-prod`",
      "`gcloud projects get-iam-policy payments-prod`",
      "`gcloud iam service-accounts list --project=payments-prod`",
-     "`gcloud projects describe payments-prod` overall."
+     "`gcloud projects describe payments-prod`."
     ],
     "correct_index": 1,
     "correct_rationale": "`get-iam-policy` returns the project's allow policy with all role bindings and members. `roles list` lists role definitions, `service-accounts list` lists only service accounts, and `describe` shows project metadata rather than IAM bindings.",
@@ -6317,7 +6317,7 @@
      "A custom role whose description says that it expires after two weeks.",
      "An IAM binding with a condition that allows access only before the end date.",
      "A calendar reminder for an admin to remove the binding at the end of the two weeks.",
-     "An organization policy that expires on June 30 and removes the access overall."
+     "An organization policy that expires on June 30 and removes the access."
     ],
     "correct_index": 1,
     "correct_rationale": "IAM Conditions can restrict a binding based on time, so access stops automatically after the specified timestamp.",
@@ -6345,8 +6345,8 @@
     ],
     "question": "A development team should have `roles/storage.objectAdmin` only on buckets whose names start with `dev-` in a shared project that also contains production buckets. New `dev-` buckets are created frequently. What should the engineer configure?",
     "options": [
-     "Grant the role at the project level, so that it applies to all of the buckets throughout the organization.",
-     "Grant the role on each `dev-` bucket individually as each bucket is created throughout the organization overall.",
+     "Grant the role at the project level, so that it applies to every bucket the project holds.",
+     "Grant the role on each `dev-` bucket individually as each new bucket is created by the team.",
      "Create a separate VPC for the development buckets and restrict access to it.",
      "Grant it at the project level with an IAM Condition on names that start with `projects/_/buckets/dev-`."
     ],
@@ -6486,9 +6486,9 @@
     ],
     "question": "An audit found that 40 developers hold the Editor role on production projects. The CISO asks why this is a concern when developers need to deploy applications. What's the best explanation and recommendation?",
     "options": [
-     "Editor can't change IAM, so it is safe and no action is needed throughout the organization overall.",
+     "Editor can't change IAM, so it is safe and no action is needed.",
      "Replace Editor with Owner, which has stronger audit logging for each of the changes.",
-     "Remove all access and have developers email the operations team throughout the organization overall.",
+     "Remove all access and have developers email the operations team.",
      "Editor is broad, so replace it with predefined roles for the services that developers deploy."
     ],
     "correct_index": 3,
@@ -6546,10 +6546,10 @@
     ],
     "question": "A security analyst discovered that an unknown user was granted the Owner role on a project last week. The analyst needs to identify who made the change and when. Where should the engineer look?",
     "options": [
-     "VPC Flow Logs for the subnets in the project, filtered by the Owner role overall.",
-     "Cloud Monitoring metrics for the project, such as the IAM change count overall.",
+     "VPC Flow Logs for the subnets in the project, filtered by the Owner role.",
+     "Cloud Monitoring metrics for the project, such as the IAM change count.",
      "Cloud Audit Logs Admin Activity entries for `SetIamPolicy` on the project.",
-     "Billing export data in BigQuery, filtered by the last week for the application."
+     "Billing export data in BigQuery, filtered by the last week."
     ],
     "correct_index": 2,
     "correct_rationale": "IAM policy changes are recorded in Admin Activity audit logs, including the principal who called `SetIamPolicy` and the timestamp.",
@@ -6620,7 +6620,7 @@
     "question": "A Cloud Run service needs to read one database password stored in Secret Manager. The project contains 30 other secrets for different applications. What's the least-privilege configuration?",
     "options": [
      "Grant `roles/secretmanager.admin` on the project to the service account.",
-     "Grant `roles/secretmanager.secretAccessor` on the project to the service account overall.",
+     "Grant `roles/secretmanager.secretAccessor` on the project to the service account.",
      "Store the password as a plain environment variable on the service instead.",
      "Grant `roles/secretmanager.secretAccessor` on that one secret to the service account."
     ],
@@ -6659,9 +6659,9 @@
     "question": "Two administrators downloaded a project's IAM policy at the same time, each added a different binding, and each ran `set-iam-policy`. The second update failed with a concurrency error. Why did this happen, and what should the second administrator do?",
     "options": [
      "The policy's `etag` changed after the first update, so reread it, reapply the change, and set it again.",
-     "IAM allows only one administrator to change the policy of a project at a time throughout the organization.",
-     "The second administrator lacks the permission, so grant them the Owner role throughout the organization overall.",
-     "IAM policies can be changed only once per hour on each project throughout the organization in production."
+     "IAM allows only one administrator to change the policy of a project at a time, so the update was locked.",
+     "The second administrator lacks the permission to change the policy, so grant them the Owner role.",
+     "IAM policies can be changed only once per hour on each project."
     ],
     "correct_index": 0,
     "correct_rationale": "IAM uses etags for optimistic concurrency, rejecting writes based on a stale policy so changes aren't silently overwritten.",
@@ -6692,7 +6692,7 @@
     "question": "An engineer with `roles/logging.viewer` can see most logs in a project, but can't see Data Access audit logs needed for an investigation of who read sensitive Cloud Storage objects. What additional role does the engineer need?",
     "options": [
      "`roles/logging.admin` on the project.",
-     "`roles/storage.objectViewer` on the project overall.",
+     "`roles/storage.objectViewer` on the project.",
      "`roles/logging.privateLogViewer` on the project.",
      "`roles/monitoring.viewer` on the project."
     ],
@@ -6762,9 +6762,9 @@
     ],
     "question": "A data pipeline needs to write objects to the `pipeline-output` bucket. The project also contains buckets holding financial records. An engineer proposes granting `roles/storage.objectAdmin` at the project level to keep things simple. What should the engineer recommend instead?",
     "options": [
-     "Grant `roles/owner` to the pipeline for simplicity and consistency.",
-     "Make `pipeline-output` public-write so the pipeline can always write.",
-     "Grant `roles/storage.admin` at the organization level for the pipeline for the application.",
+     "Grant `roles/owner` to the pipeline for simplicity and consistency across all of the buckets.",
+     "Make `pipeline-output` public-write so the pipeline can always write without any credentials.",
+     "Grant `roles/storage.admin` at the organization level for the pipeline to manage every bucket.",
      "Grant `roles/storage.objectCreator` or `objectUser` only on the `pipeline-output` bucket."
     ],
     "correct_index": 3,
@@ -6894,10 +6894,10 @@
     ],
     "question": "A VM runs as a custom service account that has `roles/bigquery.dataEditor` on a dataset. The VM was created with default access scopes, and the application receives \"insufficient authentication scopes\" errors when writing to BigQuery. What should the engineer do?",
     "options": [
-     "Grant the service account `roles/owner` on the project to fix it at that point in the project.",
+     "Grant the service account `roles/owner` on the project to fix the insufficient scope error.",
      "Stop the VM, set its access scope to `cloud-platform`, and let IAM roles control access.",
-     "Create a service account key and use it in the application code.",
-     "Enable the BigQuery API again in the project and restart the VM."
+     "Create a service account key and use it in the application code to bypass the access scope.",
+     "Enable the BigQuery API again in the project and restart the VM to refresh its access scope."
     ],
     "correct_index": 1,
     "correct_rationale": "Access scopes limit OAuth tokens for the VM's service account, and default scopes don't include BigQuery write, so Google recommends the `cloud-platform` scope with IAM controlling access.",
@@ -6959,10 +6959,10 @@
     ],
     "question": "A scheduled script running under a user's identity must call an API as a service account for only a few minutes per run. Security wants credentials that expire quickly and are never written to disk. What should the engineer use?",
     "options": [
-     "A service account key that has a one-year expiration date throughout the organization.",
-     "The service account's email address and a shared password for the script across the subscriptions.",
+     "A service account key that has a one-year expiration date, kept in the script's directory.",
+     "The service account's email address and a shared password for the script.",
      "Short-lived access tokens from the IAM Service Account Credentials API through impersonation.",
-     "The Compute Engine default service account used on the laptop throughout the organization overall."
+     "The Compute Engine default service account used on the laptop where the script runs."
     ],
     "correct_index": 2,
     "correct_rationale": "The Service Account Credentials API issues short-lived tokens (by default an hour or less) to authorized callers, without persistent keys.",
@@ -6994,9 +6994,9 @@
     ],
     "question": "A security review found hundreds of long-lived service account keys in code repositories. The company wants to prevent anyone in the organization from creating new service account keys going forward. What should the engineer configure?",
     "options": [
-     "A conditional IAM binding restricting Service Account Key Administrators.",
-     "Rotate every existing key monthly, alerting whenever new keys appear.",
-     "Disable the Identity and Access Management API throughout the organization.",
+     "A conditional IAM binding restricting Service Account Key Administrators to office hours.",
+     "Rotate every existing key monthly, alerting whenever new keys appear in the repositories.",
+     "Disable the Identity and Access Management API in every project of the organization.",
      "Enforce the organization policy constraint `constraints/iam.disableServiceAccountKeyCreation` for all."
     ],
     "correct_index": 3,
@@ -7094,10 +7094,10 @@
     ],
     "question": "An application running on Amazon EC2 needs to write data to a Cloud Storage bucket. The company doesn't want to store Google Cloud service account keys in AWS. What should the engineer set up?",
     "options": [
-     "Make the bucket public-write so that the EC2 instance can upload throughout the organization in every region.",
-     "Copy a service account key to each of the EC2 instances throughout the organization across the subscriptions.",
+     "Make the bucket public-write so that the EC2 instance can upload data without credentials.",
+     "Copy a service account key to each of the EC2 instances and rotate it every year.",
      "Workload Identity Federation with an AWS provider, so the instance's AWS role gets short-lived credentials.",
-     "Create a Cloud Identity user for the EC2 instance and share its password throughout the organization overall."
+     "Create a Cloud Identity user for the EC2 instance and share its password with the application."
     ],
     "correct_index": 2,
     "correct_rationale": "Workload Identity Federation supports AWS as an identity provider, so AWS workloads can obtain short-lived Google credentials without keys.",
@@ -7132,9 +7132,9 @@
     ],
     "question": "An engineer believes the service account `old-etl-sa` is no longer used and wants to remove it, but isn't completely sure. What is the safest approach?",
     "options": [
-     "Delete the service account immediately, even though it can't be restored overall.",
+     "Delete the service account immediately, even though it can't be restored.",
      "Remove all of its roles and delete its keys at once to be safe.",
-     "Rename the service account and wait to see what breaks in the logs by default.",
+     "Rename the service account and wait to see what breaks in the logs.",
      "Disable it first, watch for failures, and delete it later if nothing breaks."
     ],
     "correct_index": 3,
@@ -7286,7 +7286,7 @@
     ],
     "question": "A company has 12 Cloud Run services that all run as a single shared service account with permissions for every database, bucket, and topic they collectively need. A vulnerability in one service could expose all resources. What should the engineer recommend?",
     "options": [
-     "Grant the shared service account fewer roles and accept that some calls fail in the project.",
+     "Grant the shared service account fewer roles and accept that some calls fail.",
      "Create a dedicated service account for each service with only the roles that it needs.",
      "Use the Compute Engine default service account for all of the services.",
      "Use a service account key for each of the services and rotate it."

@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "gcp-pmle-practice-2",
- "packVersion": "2026.12.41",
+ "packVersion": "2026.12.88",
  "title": "Google Cloud Professional Machine Learning Engineer (PMLE) practice pack 2",
  "publishedAt": "2026-11-29",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "79c60801c733398fe00cfc522e58cac7cc8ed9bf0dc8094fa548205b213fa503"
+  "value": "5d69ae6614ecf3c778d0399bce4ec95c08b63b4480e8db9732dc3174c2add0f1"
  },
  "content": {
   "exams": [
@@ -186,7 +186,7 @@
     "question": "A streaming service has a BigQuery table of user IDs, title IDs, and the ratings users gave. It wants to recommend titles each user has not rated yet, using SQL only. Which BigQuery ML model type fits?",
     "options": [
      "Boosted trees, trained to predict the genre of each title.",
-     "ARIMA_PLUS, trained on each user's viewing history over time.",
+     "ARIMA_PLUS, trained on each user's viewing history.",
      "Autoencoder, trained to reconstruct each title's metadata.",
      "Matrix factorization, trained on the user-title rating data."
     ],
@@ -5814,7 +5814,7 @@
     "question": "A team picked an open model in Model Garden and wants it served on an endpoint in its own project, choosing the region and machine type, without writing deployment code. What should it do?",
     "options": [
      "Download the weights and build a serving stack on a virtual machine by hand, then expose it with a custom endpoint.",
-     "Ask Google support to host the model for the team.",
+     "Ask Google support to host the model.",
      "Click Deploy on the model card and set the endpoint, region, and machine type.",
      "Copy the model into BigQuery and call it with SQL."
     ],
@@ -7195,7 +7195,7 @@
     "options": [
      "A feature view contains many online stores.",
      "An online store can contain multiple feature views, each linked to a data source.",
-     "Online stores and feature views are two names for the same resource that serve data to the models in production.",
+     "Online stores and feature views are two names for the same resource that serve data to the models.",
      "Feature views are only used for offline training data."
     ],
     "correct_index": 1,
@@ -7818,7 +7818,7 @@
     ],
     "question": "Can a deployed model on Agent Platform scale down to zero replicas when it has no traffic?",
     "options": [
-     "Yes, always; every deployment scales to zero replicas by default.",
+     "Yes, always; every deployment scales to zero replicas.",
      "No; the minimum is 1 unless the Preview scale-to-zero option is used.",
      "Only for batch inference jobs, which never use any replicas at all.",
      "Only if the model has been deployed to a private endpoint instead."
@@ -9360,7 +9360,7 @@
     ],
     "question": "A model's online accuracy is lower than offline accuracy. Comparing logged serving inputs with training data shows that one feature's values are systematically about 100 times larger online. What is the likely cause?",
     "options": [
-     "Concept drift caused by gradual changes in customer behavior over time.",
+     "Concept drift caused by gradual changes in customer behavior.",
      "A unit or scaling mismatch between training and serving preprocessing.",
      "Overfitting caused by training the model for too many epochs.",
      "A hardware fault on the serving machines that corrupts the inputs."
@@ -9926,7 +9926,7 @@
     "question": "A team wants tests, container builds, and pipeline deployment to run automatically whenever code is pushed to the ML repository. How does the reference architecture use Cloud Build?",
     "options": [
      "Cloud Build trains every model directly on its build machines and then pushes the artifacts to the endpoint.",
-     "Cloud Build monitors model drift in production.",
+     "Cloud Build monitors model drift.",
      "A build trigger runs the steps in cloudbuild.yaml on changes to the source.",
      "Cloud Build replaces Agent Platform Pipelines entirely."
     ],

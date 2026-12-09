@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-dva-c03-practice",
- "packVersion": "2026.12.30",
+ "packVersion": "2026.12.78",
  "title": "AWS Developer Associate (DVA-C03) practice pack",
  "publishedAt": "2026-11-10",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "19b2f3e66b199344281dd407ca40c2cc603740e5189cfe6850aa62a460eb6d78"
+  "value": "b3402f56ad6a3607a941d60c97f50ebc93cd022c8ece8785409679f802381145"
  },
  "content": {
   "exams": [
@@ -3001,7 +3001,7 @@
     ],
     "question": "Engineers run privileged CLI workflows against production. The security team requires that these API calls are only authorized when the engineer's login was confirmed with a second factor in the same session. Which mechanism enforces this?",
     "options": [
-     "A longer session duration so engineers need to re-authenticate less often overall.",
+     "A longer session duration so engineers need to re-authenticate less often.",
      "A policy condition requiring the multi-factor authentication claim when the role is assumed.",
      "A dedicated IAM user per engineer with programmatic access keys for the CLI.",
      "IP allowlisting of the office network in the role's trust policy"
@@ -7297,7 +7297,7 @@
     ],
     "question": "Developers share one SSH private key to reach Linux EC2 instances for debugging. Security wants SSH access granted through IAM policies so no shared keys are managed. What should the team use?",
     "options": [
-     "A new key pair per instance, with the private keys stored in a shared folder for the team.",
+     "A new key pair per instance, with the private keys stored in a shared folder.",
      "EC2 Instance Connect, which controls SSH access with IAM policies and principals instead of shared keys.",
      "Password authentication on each instance, with the password rotated by hand every month.",
      "Security group rules that allow port 22 from the office network so any developer can connect."
@@ -8113,7 +8113,7 @@
     ],
     "question": "A CloudFormation stack contains an application tier and a production database. Stack updates must be prevented from accidentally replacing or deleting the database resource. The application tier's resources must remain updatable through normal stack updates. What should the developer set on the stack?",
     "options": [
-     "A stack policy with no Allow statements, so every resource in the stack is protected from updates by default.",
+     "A stack policy with no Allow statements, so every resource in the stack is protected from updates.",
      "Drift detection scheduled daily so that changes to the database are reported after each stack update.",
      "An IAM policy for the deployment role that allows all CloudFormation actions on the stack's resources.",
      "A stack policy that allows updates on all resources and adds a Deny statement for the database resource."
@@ -8287,7 +8287,7 @@
     "options": [
      "A Logs Insights query that groups error lines by caller IP, saved and rerun by hand during incidents.",
      "A Contributor Insights rule on the log group that uses the caller IP field as the contributor key.",
-     "A metric filter that counts error lines from all caller IPs together and graphs the total over time.",
+     "A metric filter that counts error lines from all caller IPs together and graphs the total.",
      "An X-Ray group that filters traces by HTTP status so that slow requests are shown on the service map."
     ],
     "correct_index": 1,

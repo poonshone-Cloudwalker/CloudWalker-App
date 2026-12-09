@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-scs-c03-practice",
- "packVersion": "2026.12.34",
+ "packVersion": "2026.12.81",
  "title": "AWS Certified Security - Specialty (SCS-C03) practice pack",
  "publishedAt": "2026-11-10",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "a520178081c0ff188d8020281a315c3b5a28e229182d371b6bbddd9499a261a4"
+  "value": "58d158929b0280a74088126d13de06aa4bbf02abb0e5107f67c49d3a6f30d73d"
  },
  "content": {
   "exams": [
@@ -594,7 +594,7 @@
      "Shorten the maximum session duration on the role so the leaked credentials expire sooner than planned.",
      "Rotate the access keys of the IAM users who can assume the role so new sessions use the new keys.",
      "Use the revoke active sessions feature on the role so credentials issued before now are denied all actions.",
-     "Delete the IAM role so that all of its issued credentials stop working, then recreate a new role for the application."
+     "Delete the IAM role so that all of its issued credentials stop working, then recreate a new role."
     ],
     "correct_index": 2,
     "correct_rationale": "Revoking sessions denies credentials issued before the chosen time while new sessions of the same role keep working.",
@@ -5012,7 +5012,7 @@
     "question": "A team runs many Lambda functions and wants Amazon Inspector findings on them. Findings must cover vulnerable packages in the function dependencies and code flaws such as injection and hardcoded secrets in the custom code. The team wants Amazon Inspector to provide both, with no scanning tools added to the build pipeline. What should the team activate?",
     "options": [
      "Lambda standard scanning and then Lambda code scanning in Amazon Inspector for the account.",
-     "Amazon ECR enhanced scanning on the repository that stores the function packages for the team.",
+     "Amazon ECR enhanced scanning on the repository that stores the function packages.",
      "Lambda code scanning in Amazon Inspector for the account, with Lambda standard scanning left deactivated.",
      "Lambda standard scanning in Amazon Inspector, with a static code analysis tool added to the build pipeline."
     ],
@@ -5266,7 +5266,7 @@
      "Add the customer's SAML 2.0 identity provider to the user pool and enable it on the app client used by the application.",
      "Create an IAM SAML identity provider in the AWS account, and have the application call AWS STS to assume a role for each employee.",
      "Create a Cognito identity pool for the employees, and have the application use the identity pool credentials in place of user pool tokens.",
-     "Create user pool accounts for the employees with temporary passwords, and email each employee a sign-in link for the application."
+     "Create user pool accounts for the employees with temporary passwords, and email each employee a sign-in link."
     ],
     "correct_index": 0,
     "correct_rationale": "A SAML provider on the user pool lets employees federate with their own IdP, and the application still receives user pool tokens.",

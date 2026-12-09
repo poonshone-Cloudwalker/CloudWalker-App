@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-az305-doc-links",
- "packVersion": "2026.12.06",
+ "packVersion": "2026.12.67",
  "title": "AZ-305 official documentation links (162 of 200 questions linked)",
  "publishedAt": "2026-11-24",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "a2c92c3ff1cf773d4fa31d08446248a5cb2b01bc65c344d591b7d5c6f8b352c5"
+  "value": "d6e6085dba92d948c092738405aae0dab5708fd08e3c01e08a306e1ba1224e56"
  },
  "content": {
   "exams": [],
@@ -1523,7 +1523,7 @@
     "options": [
      "Keep adding the team members to each subscription as Owners one at a time as they join.",
      "Assign least-privilege roles to a platform group at management group scope, using PIM.",
-     "Create one shared platform account that holds Owner at the tenant root scope for the team.",
+     "Create one shared platform account that holds Owner at the tenant root scope.",
      "Assign roles to each platform user separately on every resource group that they manage."
     ],
     "correct_index": 1,
@@ -1599,7 +1599,7 @@
     "options": [
      "Enable Defender for Cloud CSPM across all subscriptions and track the secure score.",
      "Create Azure Monitor metric alerts on each subscription for the security settings in question.",
-     "Place resource locks on every subscription to keep the configuration unchanged over time.",
+     "Place resource locks on every subscription to keep the configuration unchanged.",
      "Commission a penetration test every quarter and review the findings with the CISO afterward."
     ],
     "correct_index": 0,
@@ -1803,8 +1803,8 @@
     "options": [
      "Maintain a security group by hand and add Sales staff to it as they join.",
      "Use a dynamic group with the rule `department -eq \"Sales\"` assigned to the CRM app.",
-     "Assign the CRM enterprise application to all users in the tenant directory as needed.",
-     "Use a Conditional Access policy that blocks every user who is not in Sales as needed."
+     "Assign the CRM enterprise application to all users in the tenant directory.",
+     "Use a Conditional Access policy that blocks every user who is not in Sales."
     ],
     "correct_index": 1,
     "correct_rationale": "Dynamic groups update membership automatically based on attributes, so application access follows department changes.",
@@ -1838,9 +1838,9 @@
     ],
     "question": "A managed service provider (MSP) must operate Azure resources for 40 customer organizations, each with its own Microsoft Entra tenant. Customers want to grant the MSP scoped, auditable access without creating accounts for MSP staff in their tenants. What should the architect recommend?",
     "options": [
-     "Create guest accounts for each MSP engineer in every customer tenant with Owner overall.",
-     "Ask each customer to share the credentials of their Global Administrator account overall.",
-     "Move all of the customer subscriptions into the MSP's own tenant for management overall.",
+     "Create guest accounts for each MSP engineer in every customer tenant with Owner.",
+     "Ask each customer to share the credentials of their Global Administrator account.",
+     "Move all of the customer subscriptions into the MSP's own tenant for management.",
      "Use Azure Lighthouse so customers delegate specific roles to groups in the MSP tenant."
     ],
     "correct_index": 3,
@@ -1916,7 +1916,7 @@
     ],
     "question": "Auditors require evidence that Windows and Linux VMs (both in Azure and Arc-enabled) comply with OS-level settings such as password complexity, installed agents, and disabled insecure protocols. Azure Policy currently reports only on Azure resource properties. What should the architect recommend?",
     "options": [
-     "Have administrators check the settings manually over RDP and SSH on each server overall.",
+     "Have administrators check the settings manually over RDP and SSH on each server.",
      "Run Azure Resource Graph queries against the VM properties to confirm settings in Azure.",
      "Use Azure Policy machine configuration to audit settings inside the operating systems.",
      "Collect NSG flow logs from the VMs and review them for configuration drift."
@@ -1958,7 +1958,7 @@
      "The design is fine because management group nesting has no depth limit in Azure.",
      "Depth is limited to six levels, so prefer a flatter design based on governance needs.",
      "Management groups must mirror the organization chart exactly to apply policy.",
-     "Subscriptions cannot be placed under management groups that are nested at any depth overall."
+     "Subscriptions cannot be placed under management groups that are nested at any depth."
     ],
     "correct_index": 1,
     "correct_rationale": "Management groups support up to six levels of depth, and landing zone guidance recommends a relatively flat hierarchy aligned to policy and access needs.",
@@ -1992,8 +1992,8 @@
     "question": "A new Azure Policy with the Deny effect prohibiting public IP addresses on network interfaces was assigned to a subscription that already has 50 VMs with public IPs. The operations manager worries that the existing VMs will be disrupted. What should the architect explain?",
     "options": [
      "The policy immediately deletes every existing public IP address in the subscription.",
-     "The policy shuts down the VMs whose network interfaces have public IP addresses overall.",
-     "The policy has no effect until the existing resources are recreated by the teams overall.",
+     "The policy shuts down the VMs whose network interfaces have public IP addresses.",
+     "The policy has no effect until the existing resources are recreated by the teams.",
      "Deny blocks new or updated resources; existing ones are reported as non-compliant."
     ],
     "correct_index": 3,
@@ -2034,10 +2034,10 @@
     ],
     "question": "A company has data across Azure SQL Database, Azure Data Lake Storage, on-premises SQL Server, and Amazon S3. The chief data officer wants a unified map of data assets, automated classification of sensitive data, and lineage across pipelines. What should the architect recommend?",
     "options": [
-     "Use Azure Resource Graph to scan the data stores and inventory their contents for the team.",
+     "Use Azure Resource Graph to scan the data stores and inventory their contents.",
      "Apply Azure Policy tags on each storage account and database to classify data.",
      "Use Microsoft Purview to scan sources into the Data Map with classification and lineage.",
-     "Use Log Analytics workspaces to collect the contents of each of the data stores as needed."
+     "Use Log Analytics workspaces to collect the contents of each of the data stores."
     ],
     "correct_index": 2,
     "correct_rationale": "Microsoft Purview discovers, catalogs, and classifies data across multicloud and on-premises sources, and captures lineage.",
@@ -2166,9 +2166,9 @@
     "question": "An analytics-heavy SaaS application uses a 60 TB Azure SQL database that is expected to keep growing. It needs rapid scale-up of compute, fast backups and restores regardless of size, and additional read replicas for reporting. What should the architect recommend?",
     "options": [
      "The Hyperscale service tier of Azure SQL Database, which scales storage to 128 TB.",
-     "The General Purpose tier of Azure SQL Database with the maximum storage size overall.",
-     "SQL Server on a single large Azure VM with many attached data disks in every region.",
-     "The Business Critical tier of Azure SQL Database with the maximum storage size overall."
+     "The General Purpose tier of Azure SQL Database with the maximum storage size.",
+     "SQL Server on a single large Azure VM with many attached data disks.",
+     "The Business Critical tier of Azure SQL Database with the maximum storage size."
     ],
     "correct_index": 0,
     "correct_rationale": "Hyperscale supports very large databases (up to about 128 TB), near-instant backups and fast restores, rapid compute scaling, and named or high-availability replicas for reads.",
@@ -2207,8 +2207,8 @@
     ],
     "question": "A development team uses several Azure SQL databases that are active only a few hours per day, with long idle periods at night and on weekends. The company wants to minimize compute costs while keeping the databases available on demand. What should the architect recommend?",
     "options": [
-     "Provision a Business Critical tier database for each of the development databases overall.",
-     "Run SQL Server on VMs that the developers stop by hand when not in use for the application.",
+     "Provision a Business Critical tier database for each of the development databases.",
+     "Run SQL Server on VMs that the developers stop by hand when not in use.",
      "Use the serverless General Purpose tier with auto-pause so idle databases cost little.",
      "Use Azure SQL Managed Instance for each group of the development databases."
     ],
@@ -2249,7 +2249,7 @@
     ],
     "question": "A SaaS provider uses a database-per-tenant model with 300 small Azure SQL databases. Individual tenant usage is unpredictable and spiky, but total usage across tenants is relatively stable. The provider wants to reduce costs while preventing any single tenant from starving others. What should the architect recommend?",
     "options": [
-     "Merge all of the tenants into one large single database with a tenant column overall.",
+     "Merge all of the tenants into one large single database with a tenant column.",
      "Use elastic pools with per-database minimum and maximum limits for the tenants.",
      "Provision each tenant database for its own expected peak level of usage.",
      "Move the tenants to Azure Cosmos DB and rebuild the application on it."
@@ -2290,9 +2290,9 @@
     ],
     "question": "A trading application on Azure SQL Database needs the lowest storage latency, high transaction throughput, automatic failover within the region with zone resilience, and a built-in readable secondary for reporting at no extra charge. What should the architect recommend?",
     "options": [
-     "Use the General Purpose tier with serverless compute and automatic scaling overall.",
-     "Use the Basic tier with geo-replication enabled to a second region for the team.",
-     "Use Hyperscale with zero replicas to keep costs low for the application overall.",
+     "Use the General Purpose tier with serverless compute and automatic scaling.",
+     "Use the Basic tier with geo-replication enabled to a second region.",
+     "Use Hyperscale with zero replicas to keep costs low.",
      "Use the Business Critical tier with zone redundancy enabled for the database."
     ],
     "correct_index": 3,
@@ -2331,7 +2331,7 @@
     "options": [
      "Create a failover group across East US and West US using the read-write listener.",
      "Use active geo-replication per database and manually update the application during failover.",
-     "Restore long-term retention backups in West US if East US becomes unavailable overall.",
+     "Restore long-term retention backups in West US if East US becomes unavailable.",
      "Use zone-redundant configuration for the databases in East US only."
     ],
     "correct_index": 0,
@@ -2386,7 +2386,7 @@
     ],
     "question": "A Business Critical Azure SQL database is slowed down by heavy reporting queries during business hours. The reports can tolerate slightly stale data, and the company doesn't want to pay for additional databases. What should the architect recommend?",
     "options": [
-     "Create a separate copy of the database each night just for the reporting users by default.",
+     "Create a separate copy of the database each night just for the reporting users.",
      "Use read scale-out and connect reports with `ApplicationIntent=ReadOnly` to the replica.",
      "Limit reporting so that it only runs during the off-peak hours of the primary.",
      "Downgrade the database to General Purpose to reduce the cost of reporting."
@@ -2448,9 +2448,9 @@
     "question": "A bank stores customer national ID numbers in Azure SQL Database. Compliance requires that database administrators and cloud operators can't view the plaintext values, even with full database access, while the application can read and write them. What should the architect recommend?",
     "options": [
      "Use Always Encrypted with column master keys in Key Vault, available only to the app.",
-     "Use Transparent Data Encryption with a customer-managed key for the database as needed.",
-     "Use dynamic data masking so that administrators see only masked ID numbers for the team.",
-     "Use row-level security so that administrators cannot read the ID number rows as needed."
+     "Use Transparent Data Encryption with a customer-managed key for the database.",
+     "Use dynamic data masking so that administrators see only masked ID numbers.",
+     "Use row-level security so that administrators cannot read the ID number rows."
     ],
     "correct_index": 0,
     "correct_rationale": "Always Encrypted encrypts data on the client side so the database engine and its administrators never see plaintext, with keys controlled outside the database.",
@@ -2534,7 +2534,7 @@
      "Create separate databases for each region and for each of the support roles.",
      "Use row-level security by region and dynamic data masking on email and phone columns.",
      "Use Always Encrypted on all of the columns so that only the app can read them in Azure.",
-     "Use Transparent Data Encryption so that support staff cannot read the stored data overall."
+     "Use Transparent Data Encryption so that support staff cannot read the stored data."
     ],
     "correct_index": 1,
     "correct_rationale": "Row-level security restricts which rows users see, and dynamic data masking obscures sensitive values for non-privileged users without changing the application.",
@@ -2562,7 +2562,7 @@
     "question": "A company wants to detect anomalous activities on its Azure SQL databases, such as potential SQL injection, access from unusual locations, and brute-force attempts, and to get vulnerability assessments with remediation guidance. What should the architect recommend?",
     "options": [
      "Enable geo-replication so that the databases are copied to another region.",
-     "Configure firewall rules only, to limit which clients can reach the server overall.",
+     "Configure firewall rules only, to limit which clients can reach the server.",
      "Enable read scale-out so that the queries are spread over a replica.",
      "Enable Microsoft Defender for SQL on the servers to detect threats and anomalies."
     ],
@@ -2594,9 +2594,9 @@
     "question": "A startup builds its application on open-source PostgreSQL and wants a managed service with automatic failover to a standby in a different availability zone, scheduled maintenance windows, and the ability to stop the server in development to save costs. What should the architect recommend?",
     "options": [
      "Use Azure Database for PostgreSQL flexible server with zone-redundant high availability.",
-     "Install PostgreSQL on a single Azure VM and manage the failover and backups yourself overall.",
-     "Use Azure SQL Managed Instance after converting the application from PostgreSQL as needed.",
-     "Use Azure Cosmos DB for NoSQL after rewriting the application's queries for the application."
+     "Install PostgreSQL on a single Azure VM and manage the failover and backups yourself.",
+     "Use Azure SQL Managed Instance after converting the application from PostgreSQL.",
+     "Use Azure Cosmos DB for NoSQL after rewriting the application's queries."
     ],
     "correct_index": 0,
     "correct_rationale": "PostgreSQL flexible server supports zone-redundant HA with automatic failover, custom maintenance windows, and stop/start.",
@@ -2633,10 +2633,10 @@
     ],
     "question": "A web application uses Azure Database for MySQL flexible server in West Europe. The company wants to serve read-heavy traffic from users in North America with low latency and have a copy that can be promoted if West Europe becomes unavailable. What should the architect recommend?",
     "options": [
-     "Increase the compute size of the server in West Europe for the extra load for the application.",
+     "Increase the compute size of the server in West Europe for the extra load.",
      "Enable same-zone high availability so that the server survives a zone failure in West Europe.",
      "Create a cross-region read replica in North America for local reads and disaster promotion.",
-     "Take daily backups to geo-redundant storage and restore them when users need data by default."
+     "Take daily backups to geo-redundant storage and restore them when users need data."
     ],
     "correct_index": 2,
     "correct_rationale": "Cross-region read replicas serve reads close to users and can be promoted to standalone servers for disaster recovery.",
@@ -2666,7 +2666,7 @@
     ],
     "question": "A multi-tenant SaaS analytics product built on PostgreSQL has outgrown a single server. It needs to scale out horizontally across nodes, distributing tables by tenant ID, while keeping PostgreSQL compatibility and supporting real-time analytical queries. What should the architect recommend?",
     "options": [
-     "Use Azure SQL Database Hyperscale after converting the PostgreSQL schemas to T-SQL overall.",
+     "Use Azure SQL Database Hyperscale after converting the PostgreSQL schemas to T-SQL.",
      "Use Azure Cosmos DB for PostgreSQL, a distributed PostgreSQL service based on Citus.",
      "Use Azure Database for MySQL after converting the schemas and the queries.",
      "Use a single larger PostgreSQL flexible server with more vCores and memory."
@@ -2750,9 +2750,9 @@
     "question": "A social app stores user activity in Cosmos DB for NoSQL. Queries almost always filter by `userId`, and there are 50 million users. The team initially partitioned by `country`, and now a few partitions for large countries are throttled while others are idle. What should the architect recommend?",
     "options": [
      "Repartition by `userId`, which has high cardinality and matches the queries, into a new container.",
-     "Increase the provisioned throughput of the container tenfold to cover the hot partitions by default.",
-     "Keep `country` as the partition key and add more regions to spread the load across the subscriptions.",
-     "Use `timestamp` as the partition key so that the writes are spread over time across the subscriptions."
+     "Increase the provisioned throughput of the container tenfold to cover the hot partitions.",
+     "Keep `country` as the partition key and add more regions to spread the load.",
+     "Use `timestamp` as the partition key so that the writes are spread."
     ],
     "correct_index": 0,
     "correct_rationale": "A high-cardinality partition key that aligns with the most common query filter distributes load evenly and keeps queries single-partition.",
@@ -2823,7 +2823,7 @@
     ],
     "question": "A global gaming company needs players on every continent to write game state to a database with single-digit-millisecond latency, and the service must continue accepting writes even if an entire region goes down. What should the architect recommend?",
     "options": [
-     "Azure SQL Database with active geo-replication to the regions where players are overall.",
+     "Azure SQL Database with active geo-replication to the regions where players are.",
      "Cosmos DB with multi-region writes and a conflict resolution policy in each region.",
      "Cosmos DB with a single write region and read replicas in the other regions in Azure.",
      "Azure Database for PostgreSQL with read replicas placed on each continent."
@@ -2865,7 +2865,7 @@
     "options": [
      "Provisioned throughput set at the level of the peak burst for the tool.",
      "A dedicated gateway for the account to cache the intermittent requests.",
-     "Multi-region writes enabled so that the intermittent traffic is spread out overall.",
+     "Multi-region writes enabled so that the intermittent traffic is spread out.",
      "Cosmos DB serverless, which bills only for the requests that the tool uses."
     ],
     "correct_index": 3,
@@ -2903,9 +2903,9 @@
     "question": "A company stores compliance archives in Azure Blob Storage. The data is almost never accessed, but when auditors request it, a delay of up to 15 hours is acceptable. The company wants the lowest storage cost. Which access tier should the architect recommend?",
     "options": [
      "The Archive tier, which has the lowest storage cost for rarely read data.",
-     "The Cool tier, which suits data that is kept for at least thirty days overall.",
-     "The Cold tier, which suits data that is kept for at least ninety days overall.",
-     "The Hot tier, which keeps the data online with the lowest access cost overall."
+     "The Cool tier, which suits data that is kept for at least thirty days.",
+     "The Cold tier, which suits data that is kept for at least ninety days.",
+     "The Hot tier, which keeps the data online with the lowest access cost."
     ],
     "correct_index": 0,
     "correct_rationale": "The archive tier has the lowest storage cost and is offline, requiring rehydration that can take hours, which fits rarely accessed data with tolerant retrieval times.",
@@ -2935,10 +2935,10 @@
     ],
     "question": "A media company's blob data is accessed frequently for the first 30 days, occasionally for the next five months, and rarely afterward, but must be kept for seven years. The company wants tiering to happen automatically. What should the architect recommend?",
     "options": [
-     "Move the blobs between the tiers by hand at the end of each quarter for the application.",
-     "Keep all of the data in the hot tier for the full seven years.",
+     "Move the blobs between the tiers manually with a script that the team runs at each quarter end.",
+     "Keep everything in the hot tier for seven years and delete the blobs by hand afterward.",
      "Use a lifecycle policy: cool at 30 days, archive at 180, and delete at seven years.",
-     "Store all of the data in the archive tier from the day it is uploaded in every region."
+     "Store all data in the archive tier from upload and rehydrate it whenever the editors need a file."
     ],
     "correct_index": 2,
     "correct_rationale": "Lifecycle management rules automatically transition and delete blobs based on age or last access, optimizing cost.",
@@ -2967,7 +2967,7 @@
     "options": [
      "Enable blob soft delete with a retention period of 365 days.",
      "Apply immutable storage with a locked time-based retention policy of six years.",
-     "Place a resource lock on the storage account that holds the trade records overall.",
+     "Place a resource lock on the storage account that holds the trade records.",
      "Enable blob versioning so that earlier versions of the records are kept."
     ],
     "correct_index": 1,
@@ -3033,9 +3033,9 @@
     "question": "A data engineering team is building a data lake for Spark and Synapse analytics. It needs directory-level operations such as atomic renames, and fine-grained POSIX-style access control on folders for different teams. What should the architect recommend?",
     "options": [
      "Azure Data Lake Storage Gen2 with hierarchical namespace, using ACLs and Azure RBAC.",
-     "A standard blob storage account without the hierarchical namespace feature enabled overall.",
-     "Azure Files standard shares mounted by the Spark and Synapse clusters in every region.",
-     "Azure Table Storage, which holds the files as structured table entities in production."
+     "A standard blob storage account without the hierarchical namespace feature enabled.",
+     "Azure Files standard shares mounted by the Spark and Synapse clusters.",
+     "Azure Table Storage, which holds the files as structured table entities."
     ],
     "correct_index": 0,
     "correct_rationale": "Hierarchical namespace enables true directories with atomic operations and POSIX ACLs, optimized for analytics engines.",
@@ -3076,9 +3076,9 @@
     "question": "A company is migrating SAP HANA and a high-performance Linux application that requires an NFS file system with sub-millisecond latency, very high throughput, and enterprise features such as snapshots and cross-region replication. What should the architect recommend?",
     "options": [
      "Azure Files standard tier, with shares mounted over the SMB protocol.",
-     "Azure Blob Storage with NFS 3.0 enabled on a premium block blob account overall.",
+     "Azure Blob Storage with NFS 3.0 enabled on a premium block blob account.",
      "Azure NetApp Files, which provides high-performance NFS volumes for HANA.",
-     "Azure Table Storage, with tables mounted as file systems for the application."
+     "Azure Table Storage, with tables mounted as file systems."
     ],
     "correct_index": 2,
     "correct_rationale": "Azure NetApp Files provides high-performance, low-latency NFS and SMB volumes with snapshots and replication, and it's certified for SAP HANA.",
@@ -3117,7 +3117,7 @@
     ],
     "question": "A company with 60 branch offices wants to consolidate file servers into Azure while keeping fast local access to frequently used files at each branch, and users must continue using their Active Directory credentials and NTFS permissions. What should the architect recommend?",
     "options": [
-     "Azure Blob Storage, with a SAS token issued to each of the branch users overall.",
+     "Azure Blob Storage, with a SAS token issued to each of the branch users.",
      "Azure Files with AD DS authentication and Azure File Sync at each branch.",
      "Azure NetApp Files deployed in every one of the sixty branch offices.",
      "Email attachments in place of the shared file servers at each branch."
@@ -3162,9 +3162,9 @@
     ],
     "question": "A company's storage accounts must not be reachable from the internet. Applications in Azure virtual networks and on-premises servers connected through ExpressRoute must access them using private IP addresses, with names resolving correctly from both environments. What should the architect recommend?",
     "options": [
-     "Service endpoints only, leaving public network access enabled on the accounts in every region.",
-     "Firewall rules that allow the on-premises public IP addresses to connect for the application.",
-     "Short-lived SAS tokens issued to the applications and the on-premises users for the application.",
+     "Service endpoints only, leaving public network access enabled on the accounts and the on-premises users on the internet path.",
+     "Firewall rules that allow the on-premises public IP address ranges to connect to the storage accounts over the internet.",
+     "Short-lived SAS tokens issued to the applications and the on-premises users, with public network access left enabled.",
      "Private endpoints with public access disabled, plus Private DNS and on-premises forwarding."
     ],
     "correct_index": 3,
@@ -3202,9 +3202,9 @@
     "question": "A web application must give browsers temporary upload access to specific blob containers. Security prohibits distributing storage account keys and wants the delegated access tied to a Microsoft Entra identity so it can be audited and revoked. What should the architect recommend?",
     "options": [
      "User delegation SAS tokens from the managed identity, scoped to the container and short-lived.",
-     "Account SAS tokens that are signed with the storage account key.",
-     "Make the containers public so that the browsers can upload the files throughout the organization.",
-     "Share the storage account key with the front end of the web application across the subscriptions."
+     "Account SAS tokens signed with the storage account key, scoped to the containers and given an expiry date.",
+     "Make the containers public with anonymous write access so that the browsers can upload without any tokens.",
+     "Share the storage account key with the front end so each browser signs its own upload requests directly."
     ],
     "correct_index": 0,
     "correct_rationale": "User delegation SAS tokens are secured with Microsoft Entra credentials instead of account keys, supporting auditing and revocation of the delegation key.",
@@ -3260,10 +3260,10 @@
     ],
     "question": "A database transaction log volume on an Azure VM requires sub-millisecond latency and the ability to adjust IOPS and throughput dynamically without detaching the disk. What disk type should the architect recommend?",
     "options": [
-     "A Standard HDD managed disk, which has the lowest cost per gigabyte for the application.",
+     "A Standard HDD managed disk, which has the lowest cost per gigabyte and is suited to infrequent access.",
      "An Ultra Disk (or Premium SSD v2) configured with the required IOPS and throughput.",
-     "A Standard SSD managed disk, which is suited to light web workloads.",
-     "An Azure Files premium share mounted on the VM for the log volume."
+     "A Standard SSD managed disk, which is suited to light web workloads and development or test servers.",
+     "An Azure Files premium share mounted on the VM, with the log volume placed on the SMB share."
     ],
     "correct_index": 1,
     "correct_rationale": "Ultra Disk offers sub-millisecond latency and dynamically adjustable IOPS and throughput for demanding transactional workloads, and Premium SSD v2 also allows independent performance tuning.",
@@ -3337,9 +3337,9 @@
     "question": "An application bug overwrote thousands of blobs with corrupted content, and a script accidentally deleted others. The company wants to be able to recover previous versions of overwritten blobs and restore deleted blobs for up to 30 days. What should the architect recommend?",
     "options": [
      "Enable blob versioning and soft delete for blobs and containers with a retention period.",
-     "Enable geo-redundant storage so that a copy of every blob is kept elsewhere in production.",
-     "Apply a CanNotDelete lock on the storage account that holds the blobs for the application.",
-     "Move the blobs to the archive tier so that they cannot be overwritten for the application."
+     "Enable geo-redundant storage so that an asynchronous copy of every blob is kept in the paired region.",
+     "Apply a CanNotDelete lock on the storage account, so that the blobs cannot be removed by the script.",
+     "Move the blobs to the archive tier, because blobs in that tier cannot be overwritten by an application."
     ],
     "correct_index": 0,
     "correct_rationale": "Versioning keeps previous versions when blobs are overwritten, and soft delete retains deleted blobs and containers for a set period.",
@@ -3410,7 +3410,7 @@
     ],
     "question": "A company wants a unified SaaS analytics platform where data engineers use Spark, analysts use SQL, and business users use Power BI, all over a single copy of data in an open lakehouse format, with minimal infrastructure management. What should the architect recommend?",
     "options": [
-     "Separate Azure SQL databases that each of the teams manages for itself for the team.",
+     "Separate Azure SQL databases that each of the teams manages for itself.",
      "Microsoft Fabric with OneLake, a lakehouse, a warehouse and Power BI experiences.",
      "An HDInsight cluster that is provisioned separately for each of the teams in Azure.",
      "Azure Table Storage with custom reporting built by each of the teams."
@@ -3453,9 +3453,9 @@
     ],
     "question": "A manufacturer streams millions of telemetry events per minute from factory sensors. It needs to detect anomalies with SQL-like queries over time windows in near real time and send results to a dashboard and a database. What should the architect recommend?",
     "options": [
-     "Azure Data Factory pipelines that are scheduled to run every hour.",
-     "Azure Queue Storage with a nightly batch job to process the events for the application.",
-     "Azure Blob Storage with Logic Apps triggered when new files arrive.",
+     "Azure Data Factory pipelines scheduled every hour to copy the telemetry into a SQL database for reporting.",
+     "Azure Queue Storage with a nightly batch job that processes the events and refreshes the report.",
+     "Azure Blob Storage with Logic Apps triggered whenever a new file arrives, then a refreshed dashboard.",
      "Event Hubs for ingestion with Stream Analytics windowed queries for the dashboard."
     ],
     "correct_index": 3,
@@ -3497,9 +3497,9 @@
     "question": "An order service stores orders in Cosmos DB for NoSQL. Whenever an order is inserted or updated, several downstream systems (search index, notifications, analytics) must be updated in near real time, without adding logic to the order service's write path. What should the architect recommend?",
     "options": [
      "Use the Cosmos DB change feed with Azure Functions to push changes downstream.",
-     "Poll the container every hour and look for the documents that have changed overall.",
+     "Poll the container every hour and look for the documents that have changed.",
      "Have the order service call each downstream system synchronously on every write.",
-     "Export the container to Blob Storage each night for the downstream systems overall."
+     "Export the container to Blob Storage each night for the downstream systems."
     ],
     "correct_index": 0,
     "correct_rationale": "The change feed provides an ordered log of changes that functions or processors can consume to update downstream systems asynchronously.",
@@ -3537,10 +3537,10 @@
     "tags": [],
     "question": "A data science team needs a collaborative Apache Spark platform for large-scale data engineering and machine learning on Delta Lake tables, with notebooks, job orchestration, and integration with Azure Data Lake Storage. What should the architect recommend?",
     "options": [
-     "Azure SQL Database with hyperscale compute for the Spark workloads overall.",
+     "Azure SQL Database with hyperscale compute for the Spark workloads.",
      "Azure Stream Analytics jobs running the Spark code in the cloud.",
      "Azure Databricks, a collaborative Apache Spark platform with notebooks.",
-     "Azure Functions with long timeouts running the data engineering code overall."
+     "Azure Functions with long timeouts running the data engineering code."
     ],
     "correct_index": 2,
     "correct_rationale": "Azure Databricks is a managed Spark platform with collaborative notebooks, Delta Lake, and ML capabilities integrated with Azure storage.",
@@ -3662,9 +3662,9 @@
     "question": "An operational application uses Cosmos DB for NoSQL. Analysts want near-real-time analytics on the operational data using Spark and SQL without building ETL pipelines and without consuming the request units provisioned for the transactional workload. What should the architect recommend?",
     "options": [
      "Enable Synapse Link or Fabric mirroring so analytics use a separate analytical store.",
-     "Run the analytical queries directly against the transactional container in every region.",
-     "Export the data each night with Data Factory into a data warehouse for the application.",
-     "Increase the provisioned throughput of the container for the analytical queries overall."
+     "Run the analytical queries directly against the transactional container.",
+     "Export the data each night with Data Factory into a data warehouse.",
+     "Increase the provisioned throughput of the container for the analytical queries."
     ],
     "correct_index": 0,
     "correct_rationale": "Synapse Link and Fabric mirroring replicate Cosmos DB data into an analytical store automatically, enabling analytics without ETL and without affecting transactional RUs.",
@@ -3704,10 +3704,10 @@
     ],
     "question": "Security requires that Azure Data Factory pipelines access Azure SQL Database, storage accounts, and Key Vault only over private connections, with no public network access enabled on those data stores. What should the architect recommend?",
     "options": [
-     "Allow all Azure services through the firewall of each of the data stores in every region.",
-     "Use the Azure integration runtime on the public network with IP allowlists in production.",
+     "Allow all Azure services through the firewall on each data store and use the public integration runtime.",
+     "Use the Azure integration runtime on the public network, with IP allowlists on each of the data stores.",
      "Use an integration runtime in a managed virtual network with managed private endpoints.",
-     "Store the data in public containers so that the pipelines can reach it."
+     "Store the data in public containers so that the pipelines can reach it without any private networking."
     ],
     "correct_index": 2,
     "correct_rationale": "A managed virtual network with managed private endpoints lets Data Factory reach data stores privately, allowing public access to be disabled.",
@@ -3750,7 +3750,7 @@
     "options": [
      "Azure SQL Database General Purpose with more vCores added for the queries.",
      "An MPP warehouse, such as a Synapse dedicated SQL pool or Fabric warehouse.",
-     "Azure Cosmos DB for NoSQL with the data modeled for the analytical queries overall.",
+     "Azure Cosmos DB for NoSQL with the data modeled for the analytical queries.",
      "Azure Table Storage with the tables partitioned by date for each query."
     ],
     "correct_index": 1,
@@ -3879,8 +3879,8 @@
     "question": "A company runs SQL Server on Azure VMs hosting business-critical databases. It needs an RPO of 15 minutes, point-in-time restore of individual databases, and centralized backup management without writing custom scripts. What should the architect recommend?",
     "options": [
      "VM-level backups taken once each day for the SQL Server VMs.",
-     "Copies of the database files to Blob Storage that run every hour overall.",
-     "Azure Site Recovery replication on its own for the SQL Server VMs overall.",
+     "Copies of the database files to Blob Storage that run every hour.",
+     "Azure Site Recovery replication on its own for the SQL Server VMs.",
      "Azure Backup for SQL in Azure VMs, with log backups every 15 minutes."
     ],
     "correct_index": 3,
@@ -3919,10 +3919,10 @@
     ],
     "question": "A manufacturer runs SAP HANA on Azure VMs. The SAP basis team requires backups integrated with SAP HANA's native backup interface, with log backups for point-in-time recovery and long-term retention, without managing backup infrastructure. What should the architect recommend?",
     "options": [
-     "Storage account snapshots of the OS disk of each of the HANA VMs.",
+     "Storage account snapshots of the OS disk on each HANA VM, taken by a scheduled job every night.",
      "Azure Backup for SAP HANA databases, which uses the Backint-certified integration.",
-     "Azure Files backup of the shares that store the HANA data files.",
-     "Manual copies of the HANA data files that the team makes each night in every region."
+     "Azure Files backup of the shares that hold the HANA data files, restored through the file share.",
+     "Manual copies of the HANA data files, made each night by the team with a script and kept in Blob Storage."
     ],
     "correct_index": 1,
     "correct_rationale": "Azure Backup for SAP HANA uses the certified Backint interface for database-consistent backups, including logs, without backup servers.",
@@ -4009,9 +4009,9 @@
     "question": "A small company with a few on-premises Windows file servers wants to back up selected folders directly to Azure, with no backup server infrastructure and minimal cost. What should the architect recommend?",
     "options": [
      "The MARS agent installed on each file server backing up to a Recovery Services vault.",
-     "Microsoft Azure Backup Server installed on a dedicated server for the file servers overall.",
-     "Azure Site Recovery replication of the file servers into the Azure region by default.",
-     "Azure Data Box shipments each month carrying the selected folders to Azure as needed."
+     "Microsoft Azure Backup Server installed on a dedicated server for the file servers.",
+     "Azure Site Recovery replication of the file servers into the Azure region.",
+     "Azure Data Box shipments each month carrying the selected folders to Azure."
     ],
     "correct_index": 0,
     "correct_rationale": "The MARS agent backs up files and folders from Windows machines directly to Azure without an intermediate server.",
@@ -4051,9 +4051,9 @@
     ],
     "question": "A company needs application-consistent backups of on-premises Hyper-V VMs, SQL Server, and SharePoint, with short-term local recovery copies on-premises and long-term retention in Azure. What should the architect recommend?",
     "options": [
-     "The MARS agent installed on each of the VMs and the application servers across the subscriptions.",
-     "Azure Site Recovery with recovery plans for the VMs and the SQL Server.",
-     "Blob Storage with AzCopy scripts that copy the application data each night for the application.",
+     "The MARS agent installed on each of the VMs and application servers, backing up files and folders to the vault.",
+     "Azure Site Recovery with recovery plans for the VMs and SQL Server, replicating continuously to Azure.",
+     "Blob Storage with AzCopy scripts that copy the application data each night from the Hyper-V hosts.",
      "Azure Backup Server on-premises, with local backups offloaded to a Recovery Services vault."
     ],
     "correct_index": 3,
@@ -4123,9 +4123,9 @@
     "question": "A company backs up VMs to a geo-redundant Recovery Services vault in East US. During a prolonged East US outage, it must restore critical VMs into the paired region without waiting for Microsoft to declare a regional disaster. What should the architect have enabled?",
     "options": [
      "Enable Cross Region Restore on the geo-redundant Recovery Services vault in East US.",
-     "Use locally redundant storage for the vault in East US and West US overall.",
-     "Use Azure Site Recovery for the backup items held in the vault in Azure.",
-     "Turn on blob versioning on the vault so the backups exist in West US overall."
+     "Use locally redundant storage for the vault, and replicate the VMs to West US with a script of your own.",
+     "Use Azure Site Recovery for the backup items held in the vault, then fail the VMs over to West US.",
+     "Turn on blob versioning on the vault storage so that the backups also exist in West US after an outage."
     ],
     "correct_index": 0,
     "correct_rationale": "Cross Region Restore lets customers restore backup data in the secondary region at any time from a geo-redundant vault.",
@@ -4165,9 +4165,9 @@
     ],
     "question": "A team created a Recovery Services vault and began protecting VMs. Later, compliance required backup data to be stored in two regions, but the team found it couldn't change the vault's storage redundancy. What should the architect advise for future deployments?",
     "options": [
-     "Storage redundancy can be changed at any time, even after items are protected for the application.",
-     "Use LRS for all of the vaults to reduce the cost of the backups.",
-     "Rely on VM-level geo-replication instead of the vault's storage redundancy across the subscriptions.",
+     "Storage redundancy can be changed at any time, even after items are protected, and existing backups migrate over.",
+     "Use LRS for all of the vaults to reduce backup cost, and copy the data to a second region when needed.",
+     "Rely on VM-level geo-replication instead of the vault's storage redundancy, which then needs no setting up.",
      "Set the vault redundancy, such as GRS, before protecting items because it cannot change later."
     ],
     "correct_index": 3,
@@ -4326,9 +4326,9 @@
     "question": "A company uses Azure Database for PostgreSQL flexible server, whose built-in backups support point-in-time restore for up to 35 days. Compliance requires retaining monthly backups for seven years. What should the architect recommend?",
     "options": [
      "Use Azure Backup long-term retention for PostgreSQL flexible server, with a Backup vault.",
-     "Increase the built-in backup retention period of the server to seven years for the team.",
-     "Export the data to CSV files each month and store them in Blob Storage for the application.",
-     "Use a read replica of the server as a backup for the required period for the application."
+     "Increase the built-in backup retention period of the server to seven years, which the service allows.",
+     "Export the data to CSV files each month and store them in Blob Storage with an immutability policy.",
+     "Use a read replica of the server as the backup for the required retention period and promote it if needed."
     ],
     "correct_index": 0,
     "correct_rationale": "Azure Backup provides long-term retention for PostgreSQL flexible server backups in a Backup vault, well beyond the built-in window.",
@@ -4395,8 +4395,8 @@
     "options": [
      "Azure Backup with Cross Region Restore to restore the VMs in North Europe.",
      "Azure Site Recovery Azure-to-Azure replication to North Europe, with recovery plans.",
-     "Daily VM snapshots copied to North Europe and restored whenever there is an outage overall.",
-     "Geo-redundant storage on the VM disks so that a copy exists in North Europe as needed."
+     "Daily VM snapshots copied to North Europe and restored whenever there is an outage.",
+     "Geo-redundant storage on the VM disks so that a copy exists in North Europe."
     ],
     "correct_index": 1,
     "correct_rationale": "Site Recovery continuously replicates VMs to another region with low RPO and orchestrated failover through recovery plans.",
@@ -4434,7 +4434,7 @@
     "question": "During DR drills, the team failed over database, application, and web VMs in random order, causing application errors because the application tier started before the database. The team also needs to run a script to update DNS and pause for a manual verification. What should the architect recommend?",
     "options": [
      "Fail over all of the VMs at the same time and restart the services later.",
-     "Write a separate runbook outside Azure that lists the order of the failover for the team.",
+     "Write a separate runbook outside Azure that lists the order of the failover.",
      "Fail over each VM by hand in the correct order during the drill.",
      "Use a Site Recovery recovery plan with ordered groups and Automation runbooks for DNS."
     ],
@@ -4472,8 +4472,8 @@
     "options": [
      "Run a test failover to an isolated virtual network, validate the app, then clean up.",
      "Perform a planned failover of the production workload every quarter for the auditors.",
-     "Stop the replication of the VMs during the test to protect the production data overall.",
-     "Test the plan only by reviewing the written documentation with the auditors overall."
+     "Stop the replication of the VMs during the test to protect the production data.",
+     "Test the plan only by reviewing the written documentation with the auditors."
     ],
     "correct_index": 0,
     "correct_rationale": "Test failover creates VMs in an isolated network without affecting production or ongoing replication, enabling realistic validation.",
@@ -4511,10 +4511,10 @@
     ],
     "question": "A company runs 300 VMware VMs on-premises and wants Azure as its disaster recovery site, with continuous replication, low RPO, and the ability to fail back to on-premises after an incident, without maintaining a second data center. What should the architect recommend?",
     "options": [
-     "Azure Backup with the MARS agent installed on each of the VMware VMs in every region.",
-     "Azure Data Box shipments each month carrying the VM disks to Azure.",
+     "Azure Backup with the MARS agent installed on each of the VMware VMs, replicating them continuously.",
+     "Azure Data Box shipments each month that carry the VM disks to Azure, where they are attached to new VMs.",
      "Azure Site Recovery for VMware with a replication appliance, failover and failback.",
-     "Azure File Sync with the VM data copied to a cloud endpoint in Azure in every region."
+     "Azure File Sync with the VM data copied to a cloud endpoint, then rebuild the VMs from that data after failure."
     ],
     "correct_index": 2,
     "correct_rationale": "Site Recovery replicates on-premises VMware VMs continuously to Azure and supports failover and failback.",
@@ -4556,7 +4556,7 @@
      "Use separate replication policies for each VM with different recovery point settings.",
      "A replication group in Site Recovery that provides multi-VM consistency for the five VMs.",
      "Use Azure Backup for each of the VMs with the same schedule for all five of them.",
-     "Snapshots of the VM disks that are scheduled at different times of the day in every region."
+     "Snapshots of the VM disks that are scheduled at different times of the day."
     ],
     "correct_index": 1,
     "correct_rationale": "Multi-VM consistency groups create shared crash-consistent and application-consistent recovery points across VMs.",
@@ -4636,9 +4636,9 @@
     "question": "A company must choose a DR approach for two applications. Application A has an RTO of 24 hours and tight budget constraints. Application B is revenue-critical with an RTO of under five minutes. What should the architect recommend?",
     "options": [
      "A: backup or active-passive with minimal standby; B: active-active with global load balancing.",
-     "Active-active across two regions for both of the applications at the same time for the application.",
-     "Backup and restore for both of the applications, with each tested every year for the application.",
-     "No DR for Application A, and backup and restore for Application B throughout the organization overall."
+     "Active-active across two regions for both of the applications, running at full capacity all of the time.",
+     "Backup and restore for both applications, with each restore procedure tested once every year by the team.",
+     "No DR for Application A, and a backup and restore plan for Application B that is tested every year."
     ],
     "correct_index": 0,
     "correct_rationale": "DR strategies should match business requirements, using cheaper approaches for relaxed RTOs and active-active for near-zero RTOs.",
@@ -4665,7 +4665,7 @@
      "Always choose the region closest to the headquarters, whatever the other constraints.",
      "Always use the paired region, whatever the data residency and service availability.",
      "Choose a region that meets residency and service needs, and plan for pairing limits.",
-     "Choose the cheapest region in the world as the secondary site for the company."
+     "Choose the cheapest region in the world as the secondary site."
     ],
     "correct_index": 2,
     "correct_rationale": "DR region selection must satisfy residency, service availability, and capacity, while understanding what depends on region pairs, such as geo-redundant replication targets.",
@@ -4741,9 +4741,9 @@
     ],
     "question": "A company runs a microservices platform on a single AKS cluster in one region. The business now needs regional DR with an RTO of under 30 minutes. Application configuration is in Git, and state is stored in Azure SQL and Cosmos DB. What should the architect recommend?",
     "options": [
-     "Back up the node VMs and restore them in another region if there is an outage in production.",
-     "Increase the node count of the cluster so that it can absorb the failure for the application.",
-     "Enable availability zones on the existing cluster in its current region only in every region.",
+     "Back up the node VMs and restore them in another region if there is an outage, then redeploy the services.",
+     "Increase the node count of the cluster so that it can absorb a failure, and add zones in the same region.",
+     "Enable availability zones on the existing cluster, and add a standby node pool in its current region only.",
      "Deploy a second AKS cluster in another region with GitOps, replicated data and Front Door routing."
     ],
     "correct_index": 3,
@@ -4893,7 +4893,7 @@
     "options": [
      "Enable zone redundancy on a Premium v3 App Service plan with instances spread over zones.",
      "Scale up the app to a larger instance size to absorb the failure of a zone.",
-     "Deploy two App Service plans in the same zone and balance traffic between them for the team.",
+     "Deploy two App Service plans in the same zone and balance traffic between them.",
      "Use deployment slots so that the app can be swapped when a zone fails."
     ],
     "correct_index": 0,
@@ -4935,7 +4935,7 @@
      "Use a Basic Load Balancer, which supports availability zones for its frontend.",
      "Assign the frontend to a single zone, the one that holds the most VMs in Azure.",
      "Use a Standard Load Balancer with a zone-redundant frontend IP configuration.",
-     "Replace the load balancer with DNS round robin across the VMs in each zone overall."
+     "Replace the load balancer with DNS round robin across the VMs in each zone."
     ],
     "correct_index": 2,
     "correct_rationale": "A zone-redundant frontend on Standard Load Balancer is served from all zones and survives a single zone failure.",
@@ -5055,9 +5055,9 @@
     "question": "A solution consists of a web app with a 99.95% SLA that depends on an Azure SQL database with a 99.99% SLA. Both components are required for the solution to work. What is the approximate composite SLA, and what does it imply?",
     "options": [
      "About 99.94%; the composite is lower than either part, so a higher target needs redundancy.",
-     "99.99%, which is the highest of the component SLAs in the solution.",
-     "99.95%, which is the lowest of the component SLAs in the solution.",
-     "About 99.99%, because the SQL database SLA covers the web app as well across the subscriptions."
+     "99.99%, which is the highest of the component SLAs, because the database is the most critical dependency.",
+     "99.95%, which is the lowest of the component SLAs, because the weakest part sets the limit for the solution.",
+     "About 99.99%, because the SQL database SLA covers the web app too once the two are deployed together."
     ],
     "correct_index": 0,
     "correct_rationale": "For serially dependent components, SLAs multiply (0.9995 × 0.9999 ≈ 0.9994), so the composite SLA is below each component's SLA.",
@@ -5085,10 +5085,10 @@
     ],
     "question": "A company uses Azure Service Bus Premium with the Geo-disaster recovery feature, pairing a primary namespace in East US with a secondary in West US. During a DR test, the team discovers that messages in the primary queues weren't available in the secondary namespace after failover. What should the architect explain and recommend?",
     "options": [
-     "Geo-disaster recovery replicates all messages, so the test must have been misconfigured overall.",
+     "Geo-disaster recovery replicates all messages, so the test must have been misconfigured.",
      "Service Bus does not support any form of disaster recovery for its namespaces.",
      "Geo-DR replicates metadata only, not messages; use geo-replication (Premium) for message data.",
-     "Enable zone redundancy, which replicates the messages across regions to the secondary as needed."
+     "Enable zone redundancy, which replicates the messages across regions to the secondary."
     ],
     "correct_index": 2,
     "correct_rationale": "Geo-disaster recovery replicates metadata only, so in-flight messages aren't copied; message-level replication requires the geo-replication feature or an application pattern such as sending to both namespaces.",
@@ -5120,10 +5120,10 @@
     ],
     "question": "A clustered application uses a shared managed disk between two VMs in a single zone. The company wants the shared disk and cluster to remain available if that zone fails, with the VMs deployed in different zones. What should the architect recommend?",
     "options": [
-     "Locally redundant (LRS) managed disks shared between the two VMs in the zone overall.",
+     "Locally redundant (LRS) managed disks shared between the two VMs in the zone.",
      "Zone-redundant (ZRS) shared managed disks used by VMs deployed in different zones.",
-     "A Standard HDD disk attached to both VMs and replicated by the cluster software overall.",
-     "Daily snapshots of the shared disk, restored in another zone if the zone fails overall."
+     "A Standard HDD disk attached to both VMs and replicated by the cluster software.",
+     "Daily snapshots of the shared disk, restored in another zone if the zone fails."
     ],
     "correct_index": 1,
     "correct_rationale": "ZRS managed disks replicate synchronously across zones and can be attached to VMs in different zones, keeping the cluster available through a zone failure.",
@@ -5198,9 +5198,9 @@
     "question": "A platform team needs to run hundreds of containerized services with custom Kubernetes operators, custom admission controllers, a specific service mesh configuration, and fine-grained control over node pools and networking. What should the architect recommend?",
     "options": [
      "Azure Kubernetes Service, which supports custom operators and full control of Kubernetes.",
-     "Azure Container Apps, which hides the Kubernetes API from the platform team.",
-     "Azure Container Instances, which runs single containers without orchestration for the team.",
-     "Azure App Service for Containers, which hosts web apps from container images in production."
+     "Azure Container Apps, which hides the Kubernetes API and does not allow custom operators or admission controllers.",
+     "Azure Container Instances, which runs single containers without orchestration, operators or admission controllers.",
+     "Azure App Service for Containers, which hosts web apps from container images but has no cluster-level control."
     ],
     "correct_index": 0,
     "correct_rationale": "AKS exposes the full Kubernetes API with control over node pools, networking, and custom extensions such as operators and admission controllers.",
@@ -5241,7 +5241,7 @@
     "options": [
      "A dedicated VM that is created for each uploaded file and then deleted.",
      "Azure App Service with a web app that handles each upload in a request.",
-     "Azure Batch with a permanent pool that stays running between the file uploads overall.",
+     "Azure Batch with a permanent pool that stays running between the file uploads.",
      "Azure Container Instances, or AKS virtual nodes for bursting from the cluster."
     ],
     "correct_index": 3,
@@ -5283,10 +5283,10 @@
     ],
     "question": "A company is modernizing a .NET web application. It needs managed hosting with autoscaling, deployment slots for zero-downtime releases, managed TLS certificates, and integration with Microsoft Entra ID authentication, with minimal infrastructure work. What should the architect recommend?",
     "options": [
-     "Azure VMs behind a load balancer, with scaling and patching run by the team overall.",
+     "Azure VMs behind a load balancer, with scaling and patching run by the team.",
      "Azure App Service, a managed host with autoscaling for .NET web applications.",
      "Azure Container Instances running the application as one container with no scaling.",
-     "Azure Batch pools that host the web application on the pool nodes for the team."
+     "Azure Batch pools that host the web application on the pool nodes."
     ],
     "correct_index": 1,
     "correct_rationale": "App Service is a managed platform for web apps with autoscaling, deployment slots, managed certificates, and built-in authentication.",
@@ -5326,10 +5326,10 @@
     ],
     "question": "A company is building event-driven functions that process messages and must access databases through private endpoints in a virtual network. Traffic is bursty, with long idle periods. The company wants scale to zero when idle, fast scale-out during bursts, and the option to keep a few instances always ready. What Azure Functions hosting option should the architect recommend?",
     "options": [
-     "The legacy Consumption plan, which does not support virtual network integration overall.",
+     "The legacy Consumption plan, which does not support virtual network integration.",
      "A dedicated App Service plan that runs continuously at its largest size.",
      "The Flex Consumption plan with virtual network integration and always-ready instances.",
-     "Azure Container Instances running the function host in a container group in every region."
+     "Azure Container Instances running the function host in a container group."
     ],
     "correct_index": 2,
     "correct_rationale": "The Flex Consumption plan combines serverless scale to zero with virtual network integration, fast scaling, and optional always-ready instances.",
@@ -5367,9 +5367,9 @@
     "question": "An expense approval workflow must call several services in parallel (fan-out), aggregate the results (fan-in), then wait up to five days for a manager's approval before continuing, all in code with state managed automatically. What should the architect recommend?",
     "options": [
      "Durable Functions orchestrations with activity functions and external events for approval.",
-     "A single HTTP-triggered function that is allowed to run for up to five days in every region.",
-     "A VM that runs a custom workflow engine for the expense approval process.",
-     "Azure Event Grid on its own, to fan out and wait for the approvals."
+     "A single HTTP-triggered function that is allowed to run for up to five days while it waits for the approval.",
+     "A VM that runs a custom workflow engine for expense approval, with the team patching and scaling it.",
+     "Azure Event Grid on its own, to fan out the calls and wait for the approvals with no orchestrator."
     ],
     "correct_index": 0,
     "correct_rationale": "Durable Functions manage stateful orchestrations, including fan-out/fan-in and waiting for external events like approvals, without holding compute during waits.",
@@ -5479,10 +5479,10 @@
     ],
     "question": "A regulated company must run its Windows workloads on physical servers dedicated to its subscription, control the timing of host maintenance, and use existing per-core licenses that require dedicated hardware. What should the architect recommend?",
     "options": [
-     "Standard multi-tenant VMs, with data encryption turned on at the host for the team.",
+     "Standard multi-tenant VMs, with data encryption turned on at the host.",
      "Azure Spot VMs, which run on spare capacity from the shared pool.",
      "Azure Dedicated Host, which gives physical servers dedicated to the subscription.",
-     "Azure Container Apps, which run on a shared environment managed by Azure as needed."
+     "Azure Container Apps, which run on a shared environment managed by Azure."
     ],
     "correct_index": 2,
     "correct_rationale": "Dedicated Host provides physical servers dedicated to a single customer, with maintenance control and support for licensing scenarios requiring dedicated hardware.",
@@ -5516,9 +5516,9 @@
     ],
     "question": "A company needs to provide 2,000 remote employees with Windows desktops and line-of-business apps from Azure. Most users can share multi-session hosts, user profiles must roam across sessions, and the company wants to use Microsoft 365 licenses where possible. What should the architect recommend?",
     "options": [
-     "One personal Azure VM for each employee, which stays running all day.",
-     "Remote Desktop Services deployed by hand on-premises for the employees.",
-     "VPN access for the employees to their desktops in the on-premises network for the application.",
+     "One personal Azure VM for each employee, which stays running all day and is sized for peak use.",
+     "Remote Desktop Services deployed by hand on-premises, with the employees connecting through a gateway.",
+     "VPN access for the employees to desktops in the on-premises network, with local profiles on each desktop.",
      "Azure Virtual Desktop with pooled multi-session hosts and FSLogix profiles on Azure Files."
     ],
     "correct_index": 3,
@@ -5559,10 +5559,10 @@
     ],
     "question": "A web tier must scale automatically across zones, mixing several VM sizes for capacity availability and combining a base of standard-priority VMs with additional Spot VMs to reduce cost. What should the architect recommend?",
     "options": [
-     "An availability set with VMs that the team creates and scales by hand for the team.",
+     "An availability set with VMs that the team creates and scales by hand, in a single size within one zone.",
      "A Flexible orchestration scale set with several VM sizes and a Spot priority mix.",
-     "A single Dedicated Host group that holds the VMs for the web tier for the application.",
-     "Azure Container Instances groups created in each zone for the web tier for the team."
+     "A single Dedicated Host group that holds the VMs for the web tier and is sized for the peak load.",
+     "Azure Container Instances groups created separately in each zone, with no autoscaling for the web tier."
     ],
     "correct_index": 1,
     "correct_rationale": "Flexible orchestration scale sets support multiple VM sizes, zone spreading, autoscaling, and mixing Spot and standard instances.",
@@ -5604,8 +5604,8 @@
     "options": [
      "Reservations for the stable VMs, and a compute savings plan for the variable usage.",
      "Spot VMs for everything that runs in the production environment.",
-     "Pay-as-you-go pricing only, because it avoids any commitment to usage in every region.",
-     "A savings plan for the stable VMs only, with no discount for the other usage overall."
+     "Pay-as-you-go pricing only, because it avoids any commitment to usage.",
+     "A savings plan for the stable VMs only, with no discount for the other usage."
     ],
     "correct_index": 0,
     "correct_rationale": "Reservations give the deepest discount for predictable, specific resources, while savings plans apply flexibly to variable compute across services and families.",
@@ -5717,10 +5717,10 @@
     ],
     "question": "An AKS cluster runs critical system components and a mix of production APIs and interruptible batch jobs. The team wants system components isolated from application workloads, and batch jobs run on low-cost capacity that can be evicted, with node counts adjusting automatically. What should the architect recommend?",
     "options": [
-     "A single node pool for all of the workloads in the cluster.",
+     "A single node pool for all of the workloads in the cluster, with the system components on it as well.",
      "A system pool, a user pool for production APIs and a Spot pool for batch jobs, autoscaled.",
-     "Separate AKS clusters for each type of workload that runs in the cluster for the application.",
-     "Run the batch jobs on the system node pool to save costs on the cluster for the application."
+     "Separate AKS clusters for each type of workload, each one with a single node pool and its own autoscaler.",
+     "Run the batch jobs on the system node pool to save costs, and scale that pool to fit the jobs as well."
     ],
     "correct_index": 1,
     "correct_rationale": "Separate system and user node pools isolate critical components, and a Spot user pool with taints runs evictable batch jobs cheaply, with autoscaling adjusting capacity.",
@@ -5758,9 +5758,9 @@
     "question": "Applications running in AKS Pods need to read secrets from Azure Key Vault and write to Azure Storage. Security prohibits storing credentials in Kubernetes secrets or container images and wants each application to have its own identity. What should the architect recommend?",
     "options": [
      "Use Entra Workload ID for AKS, federating Pod service accounts with managed identities.",
-     "Store a service principal secret in a Kubernetes secret that the Pods mount for the team.",
-     "Use the managed identity of the AKS node pool for all of the Pods in the cluster overall.",
-     "Hardcode the storage account keys in environment variables set on the Pods in production."
+     "Store a service principal secret in a Kubernetes secret that the Pods mount.",
+     "Use the managed identity of the AKS node pool for all of the Pods in the cluster.",
+     "Hardcode the storage account keys in environment variables set on the Pods."
     ],
     "correct_index": 0,
     "correct_rationale": "Workload ID federates Kubernetes service accounts with Microsoft Entra identities, giving each application its own identity without stored secrets.",
@@ -5799,10 +5799,10 @@
     ],
     "question": "An order processing system must process messages for each customer in the exact order they were sent, avoid processing duplicate messages that clients might resend, and support transactional operations across multiple messages. What should the architect recommend?",
     "options": [
-     "Azure Queue Storage, which delivers the messages in a roughly first-in order for the application.",
-     "Azure Event Grid, which pushes each event to the subscribers of the topic.",
+     "Azure Queue Storage, which delivers the messages in a roughly first-in order but has no sessions or transactions.",
+     "Azure Event Grid, which pushes each event to the subscribers of the topic with at-least-once delivery.",
      "Service Bus queues with sessions keyed by customer ID, duplicate detection and transactions.",
-     "Azure Event Hubs with a single partition for all of the customers' messages for the application."
+     "Azure Event Hubs with a single partition for all customers' messages, relying on checkpointing for duplicates."
     ],
     "correct_index": 2,
     "correct_rationale": "Service Bus sessions provide ordered processing per session key, and Service Bus supports duplicate detection and transactions.",
@@ -5888,7 +5888,7 @@
     "options": [
      "Azure Service Bus topics, with one subscription for each of the consumers.",
      "Azure Queue Storage, with one queue for the telemetry from each vehicle.",
-     "Azure Event Grid, with one subscription for each of the consumers of telemetry overall.",
+     "Azure Event Grid, with one subscription for each of the consumers of telemetry.",
      "Event Hubs with partitions, a consumer group per consumer and the Kafka endpoint."
     ],
     "correct_index": 3,
@@ -5927,9 +5927,9 @@
     ],
     "question": "An e-commerce platform publishes order events. The shipping service needs only orders from the US, the fraud service needs orders above $1,000, and the analytics service needs all orders. Each service must receive its own copy of relevant messages reliably, even if it's temporarily offline. What should the architect recommend?",
     "options": [
-     "One Service Bus queue that is shared by all of the services for the events overall.",
+     "One Service Bus queue that is shared by all of the services for the events.",
      "A Service Bus topic with a subscription per service, each using its own filter.",
-     "Azure Queue Storage with three queues that the producer writes to separately overall.",
+     "Azure Queue Storage with three queues that the producer writes to separately.",
      "Direct HTTP calls from the order service to each of the consuming services."
     ],
     "correct_index": 1,
@@ -5970,10 +5970,10 @@
     ],
     "question": "A background processing system needs a simple, low-cost queue to buffer work items between a web front end and worker VMs. It doesn't need ordering guarantees, sessions, transactions, or pub/sub, but it may need to hold a very large backlog of messages accessible over HTTPS. What should the architect recommend?",
     "options": [
-     "Azure Service Bus Premium with sessions turned on for the work items overall.",
+     "Azure Service Bus Premium with sessions turned on for the work items.",
      "Azure Event Hubs Dedicated, which is sized for very high event volumes.",
      "Azure Queue Storage, a simple and low-cost queue in a storage account.",
-     "Azure Event Grid Namespaces with pull delivery for the work items overall."
+     "Azure Event Grid Namespaces with pull delivery for the work items."
     ],
     "correct_index": 2,
     "correct_rationale": "Queue Storage is a simple, inexpensive queue that can hold very large backlogs limited by storage account capacity.",
@@ -6054,7 +6054,7 @@
     "tags": [],
     "question": "A business operations team needs to automate a process that triggers when a new order appears in Salesforce, retrieves customer data from SAP, creates a record in Dynamics 365, and sends a Teams notification. The team prefers a low-code, visual designer with prebuilt connectors. What should the architect recommend?",
     "options": [
-     "Azure Functions with custom API clients written for each of the systems overall.",
+     "Azure Functions with custom API clients written for each of the systems.",
      "Azure Batch jobs that run on a schedule and poll each of the systems.",
      "Azure Event Hubs, which receives the order events and sends them on to the systems.",
      "Azure Logic Apps workflows that use prebuilt connectors for the systems."
@@ -6096,7 +6096,7 @@
     ],
     "question": "A product catalog API backed by Azure SQL Database suffers high latency during peak traffic because the same product details are read repeatedly. The team also needs a shared session store for web instances. What should the architect recommend?",
     "options": [
-     "Increase the SQL database tier to the highest one available for the API by default.",
+     "Increase the SQL database tier to the highest one available for the API.",
      "Use Azure Managed Redis with cache-aside for product data and as a session store.",
      "Use Azure Blob Storage to hold the session data for the web front end.",
      "Use Azure Table Storage as a cache in front of the SQL database."
@@ -6140,10 +6140,10 @@
     ],
     "question": "A global web application with static and dynamic content experiences slow load times for users far from its two hosting regions. It also needs protection against OWASP attacks and bots at the edge, and automatic failover between regions. What should the architect recommend?",
     "options": [
-     "Azure Traffic Manager, which routes users to a region with no caching for the application.",
-     "An Application Gateway in each region with DNS round robin between them in every region.",
+     "Azure Traffic Manager, which routes users to the closest region with DNS and does no caching for them.",
+     "An Application Gateway in each region with DNS round robin between them and no caching at the edge.",
      "Azure Front Door with caching, WAF policies and health-probe routing to both origins.",
-     "Azure Load Balancer across the two regions with a global frontend address for the team."
+     "Azure Load Balancer across the two regions with a global frontend address and a health probe on each."
     ],
     "correct_index": 2,
     "correct_rationale": "Front Door accelerates global delivery through its edge network, caches static content, applies WAF and bot protection, and fails over between origins.",
@@ -6178,9 +6178,9 @@
     "question": "A report generation API takes up to 10 minutes per request. Clients currently hold HTTP connections open and frequently time out through gateways. The team wants clients to get an immediate response and check back for results. Which design pattern should the architect recommend?",
     "options": [
      "Asynchronous request-reply: return 202 Accepted, process in the background and let clients poll.",
-     "Increase all of the gateway timeouts to 15 minutes for the report API throughout the organization.",
-     "Keep the processing synchronous and move the API to larger servers.",
-     "Return partial results right away and discard the rest of the report throughout the organization overall."
+     "Increase all of the gateway and client timeouts to 15 minutes, so that the connections can stay open longer.",
+     "Keep the processing synchronous and move the API to larger servers so that each report completes faster.",
+     "Return partial results right away and discard the rest of the report when the client connection closes."
     ],
     "correct_index": 0,
     "correct_rationale": "The asynchronous request-reply pattern decouples long-running processing from the client connection, avoiding timeouts.",
@@ -6208,9 +6208,9 @@
     ],
     "question": "A ticket booking service writes to a database that can handle a steady 500 writes per second. During ticket releases, incoming requests spike to 20,000 per second for a few minutes, overwhelming the database and causing failures. Some delay in processing is acceptable. What should the architect recommend?",
     "options": [
-     "Scale the database to handle 20,000 writes per second at all times.",
-     "Reject all requests that arrive above 500 per second from the clients.",
-     "Add a CDN in front of the booking service to absorb the traffic spikes for the application.",
+     "Scale the database to handle 20,000 writes per second at all times, even when the load is steady.",
+     "Reject every request that arrives above 500 per second and ask the clients to retry after a short delay.",
+     "Add a CDN in front of the booking service to absorb the traffic spikes and cache the write requests.",
      "Use queue-based load leveling: queue the requests and let workers write at a steady rate."
     ],
     "correct_index": 3,
@@ -6290,10 +6290,10 @@
     ],
     "question": "A company runs 40 microservices across App Service, Functions, and AKS. Configuration values are duplicated in each service's settings, and feature toggles require redeployments. The company wants centralized configuration with dynamic refresh and feature flags, with secrets stored securely. What should the architect recommend?",
     "options": [
-     "Store the configuration inside the code of each of the services throughout the organization.",
-     "Keep a shared configuration file on a VM that the services read throughout the organization.",
+     "Store the configuration inside the code of each service and redeploy the service whenever a value changes.",
+     "Keep a shared configuration file on a VM that every service reads when it starts up, and edit it by hand.",
      "Use Azure App Configuration for settings and flags, with Key Vault references for secrets.",
-     "Set environment variables by hand in each deployment of each service across the subscriptions."
+     "Set environment variables by hand in each deployment of each service, and copy secrets into them as well."
     ],
     "correct_index": 2,
     "correct_rationale": "App Configuration centralizes settings and feature flags with dynamic refresh, and Key Vault references keep secrets in Key Vault.",
@@ -6329,9 +6329,9 @@
     "question": "A live sports app must push score updates to 500,000 connected browser and mobile clients within a second of changes, without the backend managing WebSocket connections itself. What should the architect recommend?",
     "options": [
      "Use Azure SignalR Service or Web PubSub to hold the connections and broadcast updates.",
-     "Have the clients poll an API every second for the latest scores across the subscriptions.",
-     "Use Azure Queue Storage so that each client reads its own update queue for the application.",
-     "Send email notifications to each user whenever a score changes."
+     "Have the clients poll an API every second for the latest scores, with a cache in front of the database.",
+     "Use Azure Queue Storage so that each client reads from its own update queue, polling for new messages.",
+     "Send email notifications to each user whenever a score changes, with links that open the app on the phone."
     ],
     "correct_index": 0,
     "correct_rationale": "SignalR Service manages large numbers of persistent connections and broadcasts messages in real time, offloading connection handling from the backend.",
@@ -6366,7 +6366,7 @@
     ],
     "question": "A marketing team is building a single-page React application with a small serverless API. It wants global distribution of static content, automatic builds and deployments from GitHub with preview environments for pull requests, custom domains with free TLS, and minimal operations. What should the architect recommend?",
     "options": [
-     "A VM running Nginx to serve the application and the API for the team.",
+     "A VM running Nginx to serve the application and the API.",
      "Azure Kubernetes Service with a cluster for the app and the API.",
      "Azure Batch pools that host the static files and the serverless API.",
      "Azure Static Web Apps with an integrated managed Functions API."
@@ -6410,10 +6410,10 @@
     ],
     "question": "A team building microservices on Azure Container Apps wants service-to-service invocation with retries and mutual TLS, pub/sub messaging, and state management through a common API, so that the underlying messaging or state store (for example, Service Bus or Cosmos DB) can be swapped without code changes. What should the architect recommend?",
     "options": [
-     "Implement custom libraries for each of the backing services in the code in every region.",
+     "Implement custom libraries for each of the backing services in the application code, with hand-written retries.",
      "Enable Dapr in Container Apps and use its building blocks with configured components.",
-     "Use an Azure Load Balancer for the calls between the services across the subscriptions.",
-     "Store all of the state in local container storage on each replica across the subscriptions."
+     "Use an Azure Load Balancer for the calls between the services, with a health probe that retries failures.",
+     "Store all of the state in local container storage on each replica and replicate it with a custom sidecar."
     ],
     "correct_index": 1,
     "correct_rationale": "Dapr provides building blocks for service invocation, pub/sub, and state management through a consistent API, with pluggable components for backing services, and it's integrated with Container Apps.",
@@ -6452,8 +6452,8 @@
     "options": [
      "Peer every spoke to every other spoke and rely on NSGs to filter traffic.",
      "Deploy Azure Firewall in the hub and use UDRs on the spokes to route traffic to it.",
-     "Deploy a NAT gateway in each of the spoke networks to inspect the traffic by default.",
-     "Enable gateway transit on the hub peering to filter the traffic between spokes overall."
+     "Deploy a NAT gateway in each of the spoke networks to inspect the traffic.",
+     "Enable gateway transit on the hub peering to filter the traffic between spokes."
     ],
     "correct_index": 1,
     "correct_rationale": "In a hub-and-spoke design, UDRs direct spoke traffic to a central firewall in the hub, enabling inspection of east-west and outbound traffic.",
@@ -6541,7 +6541,7 @@
     "options": [
      "A site-to-site VPN gateway coexisting with the ExpressRoute gateway as a backup path.",
      "A second circuit from the same provider in the same peering location.",
-     "Azure Bastion configured as the backup path for traffic to the virtual network overall.",
+     "Azure Bastion configured as the backup path for traffic to the virtual network.",
      "A point-to-site VPN connection that is configured on every one of the servers."
     ],
     "correct_index": 0,
@@ -6583,8 +6583,8 @@
     ],
     "question": "A company has ExpressRoute circuits connecting its data centers in London and Singapore to Azure. It wants the two data centers to communicate with each other over Microsoft's global network instead of its own WAN, without deploying additional appliances. What should the architect recommend?",
     "options": [
-     "VNet peering between the two regions that carry the circuits to Azure overall.",
-     "A site-to-site VPN that runs between the data centers through Azure as needed.",
+     "VNet peering between the two regions that carry the circuits to Azure.",
+     "A site-to-site VPN that runs between the data centers through Azure.",
      "ExpressRoute Global Reach, which links the two circuits for private traffic.",
      "Azure Front Door, which routes traffic between the two data centers."
     ],
@@ -6630,7 +6630,7 @@
      "A site-to-site VPN with multiple tunnels to the Azure virtual network gateway.",
      "ExpressRoute Direct with 100 Gbps ports, with MACsec encryption enabled.",
      "A standard ExpressRoute circuit from a provider at one gigabit per second.",
-     "Azure Virtual WAN with a point-to-site VPN for the ingestion servers overall."
+     "Azure Virtual WAN with a point-to-site VPN for the ingestion servers."
     ],
     "correct_index": 1,
     "correct_rationale": "ExpressRoute Direct provides dedicated 10 or 100 Gbps ports at peering locations and supports MACsec encryption.",
@@ -6708,8 +6708,8 @@
     "question": "A three-tier application has web, app, and database VMs in one subnet, and VMs are added and removed frequently. The team wants NSG rules like \"web tier can reach app tier on port 8443\" without maintaining IP addresses in rules. What should the architect recommend?",
     "options": [
      "Create ASGs for each tier, assign VM NICs to them and reference them in NSG rules.",
-     "Create a separate virtual network for each VM and peer them all together by default.",
-     "Maintain the individual IP addresses of the VMs in the NSG rules for the application.",
+     "Create a separate virtual network for each VM and peer them all together.",
+     "Maintain the individual IP addresses of the VMs in the NSG rules.",
      "Use Azure Firewall alone to filter the traffic between the tiers."
     ],
     "correct_index": 0,
@@ -6782,10 +6782,10 @@
     ],
     "question": "A company operates Azure Firewall instances in hubs across five regions. Security wants to define global baseline rules once, let regional teams add local rules, and manage all firewalls centrally. What should the architect recommend?",
     "options": [
-     "Configure the rules separately on each of the firewalls in the five regions for the application.",
+     "Configure the rules separately on each of the firewalls in the five regions and keep them aligned by hand.",
      "Use Azure Firewall Manager with a global parent policy inherited by regional child policies.",
-     "Use NSGs in each of the spoke networks in place of the firewalls.",
-     "Deploy one firewall in a single region and route all of the traffic to it."
+     "Use NSGs in each spoke network in place of the firewalls, with the baseline rules copied to each one.",
+     "Deploy one firewall in a single region and route all of the traffic from the other regions through it."
     ],
     "correct_index": 1,
     "correct_rationale": "Firewall Manager centralizes policy management, and policy inheritance lets global rules apply everywhere while regional teams add local rules.",
@@ -6823,9 +6823,9 @@
     ],
     "question": "A public-facing gaming platform with many public IP addresses has experienced large volumetric attacks. The company wants enhanced, adaptively tuned DDoS mitigation for its virtual network resources, attack analytics, access to Microsoft's DDoS rapid response team, and cost protection for scale-out during attacks. What should the architect recommend?",
     "options": [
-     "Rely on the default infrastructure DDoS protection that Azure provides for the application.",
-     "Add NSG rules that block the known bad IP addresses seen in the attacks for the application.",
-     "Deploy Azure Firewall Standard in front of the public gaming endpoints for the application.",
+     "Rely on the default infrastructure DDoS protection that Azure provides, with no added cost or tuning.",
+     "Add NSG rules that block the known bad IP addresses seen in earlier attacks and update them as they change.",
+     "Deploy Azure Firewall Standard in front of the public gaming endpoints to filter and absorb the floods.",
      "Enable Azure DDoS Network Protection on the virtual networks with the public resources."
     ],
     "correct_index": 3,
@@ -6861,9 +6861,9 @@
     "question": "A SaaS provider hosts a service behind an internal Standard Load Balancer. Enterprise customers in their own Azure tenants want to consume it privately from their virtual networks without VNet peering, and address ranges may overlap. What should the architect recommend?",
     "options": [
      "Create a Private Link service on the Standard Load Balancer; customers add private endpoints.",
-     "Peer each customer's virtual network with the virtual network of the provider for the application.",
-     "Expose the service through a public IP address with allowlists for customers for the application.",
-     "Set up a site-to-site VPN from the provider to each of the customers."
+     "Peer each customer's virtual network with the provider's virtual network and share the load balancer privately.",
+     "Expose the service through a public IP address with allowlists for each customer's outbound addresses.",
+     "Set up a site-to-site VPN from the provider to each customer, with a gateway for every single tenant."
     ],
     "correct_index": 0,
     "correct_rationale": "Private Link service exposes a service behind a Standard Load Balancer to consumers via private endpoints, working across tenants and with overlapping IP ranges.",
@@ -6901,7 +6901,7 @@
      "Create private endpoints with a private DNS zone for the storage account.",
      "Use a NAT gateway on the subnet that hosts the VMs for storage traffic.",
      "Use a Microsoft.Storage service endpoint on the subnet and a matching network rule.",
-     "Use an ExpressRoute circuit with Microsoft peering for the storage traffic as needed."
+     "Use an ExpressRoute circuit with Microsoft peering for the storage traffic."
     ],
     "correct_index": 2,
     "correct_rationale": "Service endpoints restrict storage access to specific subnets over the Azure backbone without additional cost or private IPs.",
@@ -6973,9 +6973,9 @@
     ],
     "question": "Application teams create private endpoints in their spoke subnets, but name resolution often fails because the private DNS zone records are missing or created in the wrong zone. The company wants consistent, automatic DNS registration for all private endpoints. What should the architect recommend?",
     "options": [
-     "Let each team create its own private DNS zones in its own spoke network across the subscriptions.",
-     "Use public DNS records for the private endpoints that the teams create across the subscriptions.",
-     "Ask each team to add the DNS records by hand after creating an endpoint across the subscriptions.",
+     "Let each team create its own private DNS zones in its own spoke network, then link them to the hub.",
+     "Use public DNS records for the private endpoints that the teams create and restrict them with firewalls.",
+     "Ask each team to add the DNS records by hand after it creates an endpoint, following a written runbook.",
      "Centralize private DNS zones in the hub, and use DeployIfNotExists Policy for DNS zone groups."
     ],
     "correct_index": 3,
@@ -7012,8 +7012,8 @@
     "options": [
      "Attach an Azure NAT Gateway to the subnet with static public IPs or a prefix.",
      "Assign a public IP address to every one of the VMs in the subnet.",
-     "Use a Basic Load Balancer to provide the outbound connections for the VMs overall.",
-     "Use Azure Bastion to provide the outbound connections for the VMs for the team."
+     "Use a Basic Load Balancer to provide the outbound connections for the VMs.",
+     "Use Azure Bastion to provide the outbound connections for the VMs."
     ],
     "correct_index": 0,
     "correct_rationale": "NAT Gateway provides scalable outbound SNAT with static public IPs, reducing port exhaustion.",
@@ -7051,10 +7051,10 @@
     ],
     "question": "Security requires that no VMs have public IP addresses and that administrators use RDP and SSH over TLS from the Azure portal or native clients, without deploying and maintaining jump boxes. What should the architect recommend?",
     "options": [
-     "Place a public IP on one VM and use it as a jump box for the others.",
-     "Open RDP and SSH to the internet and protect them with strong passwords in production.",
+     "Place a public IP on one VM and use it as a jump box for the other VMs, with RDP and SSH allowed in.",
+     "Open RDP and SSH to the internet and protect them with strong passwords and account lockout policies.",
      "Deploy Azure Bastion in the virtual network, using a SKU with native client support.",
-     "Use Azure Front Door to publish RDP and SSH to the administrators."
+     "Use Azure Front Door to publish RDP and SSH to the administrators, with a WAF policy in front of it."
     ],
     "correct_index": 2,
     "correct_rationale": "Bastion provides secure RDP and SSH without public IPs on VMs, with native client support in higher SKUs.",
@@ -7093,10 +7093,10 @@
     ],
     "question": "A company uses third-party SD-WAN network virtual appliances in its hub virtual network. The appliances learn many on-premises routes that change frequently, and the team spends hours updating UDRs manually. The company wants dynamic route exchange between the NVAs and the Azure virtual network. What should the architect recommend?",
     "options": [
-     "Update the UDRs with a script that runs every night on an admin VM for the application.",
+     "Update the UDRs with a script that runs every night on an admin VM and reads the NVA routing tables.",
      "Use Azure Route Server to peer with the NVAs over BGP and learn routes automatically.",
-     "Use VNet peering only, since it exchanges the routes with the NVAs for the application.",
-     "Use Azure Traffic Manager to send the traffic to the NVAs in the hub for the application."
+     "Use VNet peering only, since peering exchanges the routes with the NVAs automatically over BGP.",
+     "Use Azure Traffic Manager to send the traffic to the NVAs in the hub, with priority routing for failover."
     ],
     "correct_index": 1,
     "correct_rationale": "Route Server exchanges routes with NVAs over BGP and programs them into the virtual network, eliminating manual UDR maintenance.",
@@ -7131,7 +7131,7 @@
     "question": "A company has a hub virtual network with an ExpressRoute gateway and 10 peered spokes. Spoke workloads must reach on-premises through the hub's gateway without deploying gateways in each spoke. Spokes should not communicate directly with each other. What should the architect configure?",
     "options": [
      "Deploy an ExpressRoute gateway in each of the ten spoke networks.",
-     "Peer each of the spokes with all of the other spokes in the environment in production.",
+     "Peer each of the spokes with all of the other spokes in the environment.",
      "Enable service endpoints on the subnets of the spokes for on-premises access in Azure.",
      "Use \"allow gateway transit\" on the hub peerings and \"use remote gateways\" on spokes."
     ],
@@ -7212,10 +7212,10 @@
     ],
     "question": "A company deploys two third-party firewall NVAs in an active-active configuration in its hub. It needs a highly available internal frontend that load balances all TCP and UDP ports and protocols to the NVAs, used as the next hop in UDRs. What should the architect recommend?",
     "options": [
-     "Use Application Gateway with several listeners in front of the two NVAs for the team.",
-     "Use Traffic Manager with priority routing in front of the two NVAs.",
+     "Use Application Gateway with several listeners in front of the two NVAs, and route only the web traffic.",
+     "Use Traffic Manager with priority routing in front of the two NVAs, and fail over by DNS when one is down.",
      "Use an internal Standard Load Balancer with an HA ports rule in front of the NVAs.",
-     "Use a Basic Load Balancer with a separate rule for each of the ports."
+     "Use a Basic Load Balancer with a separate rule for each port, in front of the two NVAs in the hub."
     ],
     "correct_index": 2,
     "correct_rationale": "HA ports rules on an internal Standard Load Balancer balance all ports and protocols, making it ideal for NVA high availability.",
@@ -7256,10 +7256,10 @@
     ],
     "question": "A regional web application has separate backend pools for `/api/*` and `/images/*`. The company needs Layer 7 routing by URL path, end-to-end TLS encryption to the backends, and WAF protection within a single Azure region. What should the architect recommend?",
     "options": [
-     "Use an Azure Standard Load Balancer in front of the two backend pools overall.",
+     "Use an Azure Standard Load Balancer in front of the two backend pools.",
      "Use Application Gateway v2 with WAF, path-based routing and end-to-end TLS.",
      "Use Azure Traffic Manager to route the paths to the two backend pools.",
-     "Use network security groups to route the paths to the two backend pools overall."
+     "Use network security groups to route the paths to the two backend pools."
     ],
     "correct_index": 1,
     "correct_rationale": "Application Gateway provides regional Layer 7 load balancing with path-based routing, end-to-end TLS, and WAF.",
@@ -7297,9 +7297,9 @@
     ],
     "question": "A company is planning AKS clusters that will run thousands of Pods. The corporate network team has allocated only a small, non-overlapping address range for Azure. Using traditional Azure CNI, which assigns a VNet IP to every Pod, would exhaust the address space. What should the architect recommend?",
     "options": [
-     "Use public IP addresses for the Pods so they avoid the corporate range for the application.",
-     "Request a larger overlapping address range from the corporate network team for the team.",
-     "Deploy one AKS node for each Pod so that the nodes hold all the addresses in production.",
+     "Use public IP addresses for the Pods so that they avoid the corporate range, with a NAT gateway for egress.",
+     "Request a larger overlapping address range from the corporate network team and peer the networks anyway.",
+     "Deploy one AKS node for each Pod so that the nodes hold all of the addresses the Pods need.",
      "Use Azure CNI Overlay so Pods use a private overlay CIDR and nodes use VNet addresses."
     ],
     "correct_index": 3,
@@ -7378,10 +7378,10 @@
     ],
     "question": "A company plans to migrate 1,200 on-premises VMware and physical servers to Azure. It needs an inventory, performance-based sizing and cost estimates, and application dependency mapping to plan migration waves, without installing agents on every server if possible. What should the architect recommend?",
     "options": [
-     "Collect manual spreadsheets from the owner of each of the applications.",
-     "Use Azure Advisor recommendations to list the servers and their dependencies across the subscriptions.",
+     "Collect manual spreadsheets from the owner of each application and merge them into a single inventory file.",
+     "Use Azure Advisor recommendations to list the servers and their dependencies, then group them by tier.",
      "Use Azure Migrate discovery and assessment with its appliance and agentless dependency analysis.",
-     "Use Azure Resource Graph queries to list the on-premises servers and dependencies in every region."
+     "Use Azure Resource Graph queries to list the on-premises servers, dependencies and their performance data."
     ],
     "correct_index": 2,
     "correct_rationale": "Azure Migrate discovers servers, performs performance-based assessments with cost estimates, and provides agentless dependency analysis for VMware environments.",
@@ -7504,9 +7504,9 @@
     ],
     "question": "A company is migrating 30 SQL Server databases to Azure SQL Managed Instance and can accept only a few minutes of downtime per database at cutover. What should the architect recommend?",
     "options": [
-     "Export BACPAC files and import them during a weekend outage window in every region.",
+     "Export BACPAC files and import them during a weekend outage window.",
      "Use Database Migration Service online mode, or the MI link, with a short cutover.",
-     "Copy the database files to Blob Storage and attach them to the instance by default.",
+     "Copy the database files to Blob Storage and attach them to the instance.",
      "Rebuild the schemas by hand and reload the data from CSV files."
     ],
     "correct_index": 1,
@@ -7551,7 +7551,7 @@
     ],
     "question": "A company must migrate 80 TB of data from on-premises NFS and SMB file shares to Azure Files and Blob Storage over its network, with centrally managed migration jobs, incremental copies, and minimal disruption. What should the architect recommend?",
     "options": [
-     "Run Robocopy scripts by hand from an administrator's laptop for each share overall.",
+     "Run Robocopy scripts by hand from an administrator's laptop for each share.",
      "Use an Azure Data Box Disk for each of the shares to send the data.",
      "Use Azure Storage Mover with on-premises agents and jobs managed from Azure.",
      "Use Azure Site Recovery to replicate the file servers that hold the shares."
@@ -7634,9 +7634,9 @@
     ],
     "question": "A company is about to begin migrating hundreds of workloads, but it hasn't yet defined networking, identity, governance, or management standards in Azure. Early pilot migrations produced inconsistent configurations. What should the architect recommend before scaling migrations?",
     "options": [
-     "Migrate everything first and standardize the environment later on throughout the organization.",
-     "Let each team design its own environment for its own workloads throughout the organization overall.",
-     "Use a single subscription for all of the workloads that are migrated across the subscriptions.",
+     "Migrate everything first and standardize the environment later on, once the workloads are running in Azure.",
+     "Let each team design its own environment for its own workloads and merge them later in the migration.",
+     "Use a single subscription for all migrated workloads and apply the policies after the last wave is done.",
      "Deploy an Azure landing zone aligned to the Cloud Adoption Framework, then migrate in waves."
     ],
     "correct_index": 3,
@@ -7666,10 +7666,10 @@
     ],
     "question": "Three months after migrating 500 VMs to Azure using on-premises sizing, the company's costs exceed forecasts. Many VMs show low CPU and memory utilization, and workloads run continuously. What should the architect recommend?",
     "options": [
-     "Move all of the VMs to Spot instances to lower the cost of running them for the application.",
+     "Move all of the VMs to Spot instances to lower the cost, accepting evictions of the production workloads.",
      "Right-size with Advisor and Migrate data, then buy reservations and apply Hybrid Benefit.",
-     "Purchase reservations for the current VM sizes immediately to cut the cost in every region.",
-     "Migrate the VMs back to on-premises, where the cost is lower for them."
+     "Purchase reservations for the current VM sizes immediately to cut cost, and revisit the sizes next year.",
+     "Migrate the VMs back to on-premises, where the cost is lower, and keep only the backups in Azure."
     ],
     "correct_index": 1,
     "correct_rationale": "Right-sizing before committing avoids locking in waste, and reservations, savings plans, and Hybrid Benefit reduce costs for steady workloads.",
@@ -7740,9 +7740,9 @@
     ],
     "question": "A company is ready to cut over its first migration wave from on-premises to Azure VMs using Azure Migrate. The business wants confidence that applications will work in Azure before the final cutover, without affecting on-premises production or ongoing replication. What should the architect recommend?",
     "options": [
-     "Perform the final migration right away and fix the problems afterward throughout the organization.",
-     "Shut down the on-premises servers during the testing of the migration throughout the organization.",
-     "Test only the network connectivity between the sites before the migration across the subscriptions.",
+     "Perform the final migration right away and fix any problems afterward, using the on-premises VMs as backup.",
+     "Shut down the on-premises servers during testing of the migration, so that the replicas are exact copies.",
+     "Test only the network connectivity between the sites before the migration, and skip the application checks.",
      "Run test migrations in an isolated virtual network, validate, then plan cutover with rollback."
     ],
     "correct_index": 3,

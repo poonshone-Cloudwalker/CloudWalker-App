@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-saa-c03-practice",
- "packVersion": "2026.12.16",
+ "packVersion": "2026.12.91",
  "title": "AWS Solutions Architect - Associate (SAA-C03) practice pack",
  "publishedAt": "2026-12-05",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "86666818860e0397e10b3db9d0de08dbafaa668e0c5d7e71490d888e968fc163"
+  "value": "90b41223d399d1faaa90e8af7712784e40c5a99afb85ac617cd3a529c5dbdd5f"
  },
  "content": {
   "exams": [],
@@ -474,7 +474,7 @@
     ],
     "question": "A subnet's custom network ACL allows inbound HTTPS. Web requests reach the instances, but responses never get back to clients. Why?",
     "options": [
-     "Security groups block all outbound traffic from instances by default",
+     "Security groups block all outbound traffic from instances",
      "Network ACLs only apply to traffic between two of the VPC's subnets",
      "NACLs are stateless, so outbound rules must allow ephemeral ports",
      "HTTPS needs a NAT gateway to send its responses back to clients"
@@ -557,31 +557,32 @@
     "domain": "1. Design Secure Architectures",
     "domain_number": 1,
     "subdomain": "1.2 Design secure workloads and applications",
-    "question_type": "concept",
-    "difficulty": "easy",
+    "question_type": "scenario",
+    "difficulty": "medium",
     "services": [
      "Amazon VPC"
     ],
     "tags": [
      "subnets",
+     "public-private-subnets",
      "skill-1-2-2"
     ],
-    "question": "What makes a subnet in a VPC a public subnet?",
+    "question": "A web application's load balancer and web servers must accept traffic from the internet, while its database servers must never be reachable directly from the internet. How should the architect configure the VPC subnets?",
     "options": [
-     "Its route table has a route to an internet gateway",
-     "Its instances all use the largest available instance types",
-     "Its network ACL has no rules defined for inbound traffic",
-     "It is the first subnet that was created in the VPC"
+     "Put the web tier in a subnet routed to an internet gateway and the database tier in one with no such route",
+     "Place both tiers in one subnet and rely on the database's security group to hide it from the internet",
+     "Give every instance in both tiers an Elastic IP address and block the database with a network ACL rule",
+     "Place both tiers in subnets routed to an internet gateway and name the database subnet as a private one"
     ],
     "correct_index": 0,
-    "correct_rationale": "A public subnet has a route to an internet gateway, so its resources can reach the public internet.",
+    "correct_rationale": "A public subnet is one whose route table has a route to an internet gateway. Keeping the database tier in a subnet with no such route (a private subnet) means it can't be reached directly from the internet, while the web tier stays reachable.",
     "distractor_rationales": [
      "",
-     "Instance size has nothing to do with it.",
-     "An empty custom NACL denies traffic.",
-     "Creation order doesn't matter."
+     "Both tiers would share the same routing, so the database would sit in a public subnet; a security group is an extra layer, not a substitute for network isolation.",
+     "Elastic IPs make instances more exposed, and a network ACL is a coarse subnet-level control rather than the way to build a private tier.",
+     "Names don't change routing; a subnet with a route to an internet gateway is public whatever it is called."
     ],
-    "distractor_summary": "Public subnet: route to an internet gateway.",
+    "distractor_summary": "Public subnet = route to an internet gateway; keep databases in a subnet without one.",
     "docLinks": [
      {
       "title": "Subnets for your VPC - Amazon Virtual Private Cloud",
@@ -786,7 +787,7 @@
      "AWS WAF managed rules applied to every web application",
      "AWS Shield Standard, applied automatically at no extra cost",
      "AWS Shield Advanced, with access to the shield response team",
-     "Amazon GuardDuty, enabled in every Region by default"
+     "Amazon GuardDuty, enabled in every Region"
     ],
     "correct_index": 1,
     "correct_rationale": "All AWS customers get Shield Standard automatically at no additional charge.",
@@ -828,7 +829,7 @@
     ],
     "question": "A company links its data center to AWS with Direct Connect. Auditors require all traffic over that link to be encrypted. What should the architect know?",
     "options": [
-     "Direct Connect encrypts all traffic with IPsec by default",
+     "Direct Connect encrypts all traffic with IPsec",
      "Direct Connect traffic can't be encrypted, so the link must go",
      "Direct Connect isn't encrypted by default; add an option such as VPN",
      "Direct Connect is encrypted only when it uses a public virtual interface"
