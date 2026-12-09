@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-pca-doc-links",
- "packVersion": "2026.12.01",
+ "packVersion": "2026.12.63",
  "title": "PCA official documentation links (143 of 198 questions linked)",
  "publishedAt": "2026-11-24",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "4213b437bf6c6e0cc29c966a3a57635f430589080942a6be2110a8ff1891af42"
+  "value": "4a6e5117b42ca8ca85a93d0586be62199397ee2a816639ebcd0f7c5b03f39dc7"
  },
  "content": {
   "exams": [],
@@ -205,7 +205,7 @@
      "Store patient data in US multi-region BigQuery where analysts query it, and replicate a synchronized copy to EU regions for clinicians.",
      "Deploy the application and data stores in EU regions, let US analysts query EU BigQuery remotely, and enforce EU locations with org policies.",
      "Store all patient data in EU regions and export nightly encrypted extracts to US Cloud Storage buckets for the analytics team.",
-     "Use globally distributed BigQuery and Cloud Storage resources, since Google Cloud encrypts all data at rest and in transit by default."
+     "Use globally distributed BigQuery and Cloud Storage resources, since Google Cloud encrypts all data at rest and in transit."
     ],
     "correct_index": 1,
     "correct_rationale": "Keeping data stores and datasets in EU locations satisfies residency, and analysts can query EU datasets from anywhere without moving data, with location constraints enforcing the rule.",
@@ -1426,7 +1426,7 @@
     ],
     "question": "A company runs a content management system that needs a shared NFS file system for many VMs. The file system must remain available if a zone fails, without the team managing replication. What should the architect choose?",
     "options": [
-     "A single persistent disk shared in read-only mode across all the VMs in the project.",
+     "A single persistent disk shared in read-only mode across all the VMs.",
      "Filestore Basic HDD tier with a single zonal instance mounted by all the VMs.",
      "Filestore Enterprise (regional) tier providing NFS across multiple zones automatically.",
      "Local SSDs on each VM synchronized with rsync across instances on a regular schedule."
@@ -1686,7 +1686,7 @@
     "question": "A video platform stores user uploads in Standard class. Analysis shows most videos are viewed heavily in the first 30 days, occasionally for the next year, and almost never afterward, but must be retained indefinitely. What should the architect implement?",
     "options": [
      "Lifecycle rules transitioning objects to Nearline at 30 days, Coldline at 90, and Archive at 365.",
-     "Store everything in Archive storage class from the start to minimize long-term storage costs over time.",
+     "Store everything in Archive storage class from the start to minimize long-term storage costs.",
      "Keep everything in the Standard storage class indefinitely for simplicity and fast access to all videos.",
      "Delete videos older than one year to reduce the storage footprint and the associated storage costs."
     ],
@@ -1798,7 +1798,7 @@
     "question": "A company's development and test environments run 150 Compute Engine VMs 24/7, but developers only work weekdays from 8 AM to 7 PM. The team wants to cut these costs without changing applications. What should the architect recommend?",
     "options": [
      "Buy committed use discounts for the development VMs to reduce the hourly compute rate.",
-     "Delete development environments at night and recreate them manually each week or month as needed.",
+     "Delete development environments at night and recreate them manually each week or month.",
      "Move development VMs to sole-tenant nodes for better isolation and performance guarantees across projects.",
      "Use instance schedules to stop development VMs outside working hours and restart on weekdays."
     ],
@@ -2384,7 +2384,7 @@
      "Manual security review of every pull request by a member of the security team.",
      "Policy validation of Terraform plans in CI that fails the build on any rule violations.",
      "Security Command Center scans after deployment with alerts to the security team.",
-     "A Cloud Monitoring dashboard showing resource counts and configuration changes over time."
+     "A Cloud Monitoring dashboard showing resource counts and configuration changes."
     ],
     "correct_index": 1,
     "correct_rationale": "Policy-as-code in CI evaluates planned changes against rules and blocks violations before deployment.",
@@ -3286,7 +3286,7 @@
     "options": [
      "Delete the public repository and continue using the exposed key until the next scheduled rotation cycle.",
      "Delete the service account immediately, without first investigating what the exposed key had been used for.",
-     "Rotate the key next quarter and monitor for any unauthorized use of the exposed key in the meantime, as needed.",
+     "Rotate the key next quarter and monitor for any unauthorized use of the exposed key in the meantime,.",
      "Disable the exposed key, audit usage logs, remediate changes, move to keyless auth, block key creation."
     ],
     "correct_index": 3,
@@ -5656,7 +5656,7 @@
     ],
     "question": "A company is cutting over its core database from on-premises to Cloud SQL for a weekend. Leadership insists on the ability to roll back to on-premises within hours if serious problems appear in the first days, without losing transactions made in the cloud. What should the architect include in the plan?",
     "options": [
-     "Delete the on-premises database immediately after confirming that the cutover was successful in production.",
+     "Delete the on-premises database immediately after confirming that the cutover was successful.",
      "Take one backup before cutover and restore it on-premises if serious problems appear in the first days.",
      "Set up reverse replication from Cloud SQL to on-premises, and define rollback criteria and procedures.",
      "Run both databases independently and reconcile any differences between them manually after the first week."
@@ -6662,7 +6662,7 @@
     "options": [
      "VM uptime percentage and the number of deployments per day or per week for each service owner.",
      "The four golden signals: latency, traffic, errors, and saturation for the primary dashboard.",
-     "Only CPU utilization across all VMs and containers running the user-facing API service in production.",
+     "Only CPU utilization across all VMs and containers running the user-facing API service.",
      "Daily cloud cost and the number of log entries generated per hour by the application."
     ],
     "correct_index": 1,

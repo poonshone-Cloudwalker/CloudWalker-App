@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-key-and-rationale-fixes",
- "packVersion": "2026.12.34",
+ "packVersion": "2026.12.82",
  "title": "Answer-key and rationale fixes (11 questions)",
  "publishedAt": "2026-12-06",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "573d8ad982fed724ba48b7e8d14cf9915dde5154256c4d5de3666f17ea78fe2b"
+  "value": "6ffb64193643639053e678e23961e0c15e41858688e7117abc5523c735f7b593"
  },
  "content": {
   "exams": [],
@@ -25,7 +25,7 @@
     "question": "A multinational's legal team distinguishes \"data residency\" from \"data sovereignty\" when planning an AI deployment. Which statement is correct?",
     "options": [
      "They mean the same thing in the plans of a multinational company",
-     "Residency is about which country's laws apply; sovereignty is about where data is stored in practice.",
+     "Residency is about which country's laws apply; sovereignty is about where data is stored.",
      "Residency is about where data is stored; sovereignty is about which country's laws govern it",
      "Neither concept applies to AI workloads of a multinational company"
     ],
@@ -287,8 +287,8 @@
     "options": [
      "`gcloud compute instances create api-01 --zone=us-central1-a --machine-type=e2-standard-4 --image=debian-12 --no-address`",
      "`gcloud compute instances create api-01 --zone=us-central1-a --machine-type=e2-standard-4 --image-family=debian-12 --image-project=debian-cloud --no-address`",
-     "`gcloud compute instances create api-01 --region=us-central1 --machine-type=e2-standard-4 --image-family=debian-12 --image-project=debian-cloud --no-address` overall.",
-     "`gcloud compute instances create api-01 --zone=us-central1-a --image-family=debian-12 --image-project=debian-cloud --network-tier=STANDARD --no-address` overall."
+     "`gcloud compute instances create api-01 --region=us-central1 --machine-type=e2-standard-4 --image-family=debian-12 --image-project=debian-cloud --no-address`.",
+     "`gcloud compute instances create api-01 --zone=us-central1-a --image-family=debian-12 --image-project=debian-cloud --network-tier=STANDARD --no-address`."
     ],
     "correct_index": 1,
     "correct_rationale": "Using `--image-family` with `--image-project` selects the latest image in the family, and `--no-address` prevents an external IP.",
@@ -318,7 +318,7 @@
      "Committed use for the steady app, Spot for the interruptible job, on-demand for the tests.",
      "Spot VMs for all three of the workloads, to get the lowest price.",
      "Committed use discounts for all three of the workloads, for the same term.",
-     "On-demand for the steady app, committed use for the nightly job, Spot for tests in the project."
+     "On-demand for the steady app, committed use for the nightly job, Spot for tests."
     ],
     "correct_index": 0,
     "correct_rationale": "Commitments fit predictable long-term use, Spot VMs fit fault-tolerant work that can be interrupted, and sustained use discounts reward eligible VMs that run for much of the month without any commitment.",
@@ -351,10 +351,10 @@
     ],
     "question": "A finance team set a Cloud Billing budget of $10,000 for a development project with an alert at 100%. Spending reached $14,000 anyway, because a script created far more virtual machines than intended. The team assumed the budget would stop the spending. What should they understand?",
     "options": [
-     "Budgets automatically shut down all of the resources at 100% in the project as a result across the setup.",
+     "Budgets automatically shut down all of the resources at 100%, so the project was already switched off.",
      "Budgets only alert and don't cap spending; quotas limit how many resources a project can use.",
-     "Quotas send the cost alerts, while budgets limit the number of VMs as a result across the setup.",
-     "Neither budgets nor quotas can help to control the cloud usage in that case for the team at that point."
+     "Quotas send the cost alerts, while budgets limit the number of VMs that a project is able to create.",
+     "Neither budgets nor quotas can help to control the cloud usage, so only manual reviews are of any use."
     ],
     "correct_index": 1,
     "correct_rationale": "Budgets track spending and notify people (and can trigger automation), but on their own they don't stop resources, while quotas put a hard ceiling on resource consumption.",
@@ -390,8 +390,8 @@
     "question": "A PCI workload's VMs must not send traffic to the internet, but they must reach internal services in `10.0.0.0/8` and Google APIs via `private.googleapis.com`. The engineer wants a firewall-based control. Which set of egress rules meets the requirement?",
     "options": [
      "Deny egress `0.0.0.0/0` at 65000; allow egress to `10.0.0.0/8` and `199.36.153.8/30` at 1000.",
-     "Allow egress to `10.0.0.0/8` at 65000; deny egress `0.0.0.0/0` at 1000 for the workload overall.",
-     "Deny egress `0.0.0.0/0` at 1000; allow egress to `10.0.0.0/8` and `199.36.153.8/30` at 65000 overall.",
+     "Allow egress to `10.0.0.0/8` at 65000; deny egress `0.0.0.0/0` at 1000 for the workload.",
+     "Deny egress `0.0.0.0/0` at 1000; allow egress to `10.0.0.0/8` and `199.36.153.8/30` at 65000.",
      "Rely on the implied egress deny rule and add allow rules for `10.0.0.0/8` only."
     ],
     "correct_index": 0,

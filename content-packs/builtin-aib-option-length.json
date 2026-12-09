@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-aib-option-length",
- "packVersion": "2026.11.19",
+ "packVersion": "2026.12.60",
  "title": "AIB-C01 answer-length fix (147 questions)",
  "publishedAt": "2026-11-18",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "e87184d18ff82774ccc161db56ee7a3a636f883805fde58698db662c77e5fb2d"
+  "value": "ea662f77c07fe2dfab7af3f31c617cb347fc1176561814f200ec63ebe21de2b7"
  },
  "content": {
   "exams": [],
@@ -24,7 +24,7 @@
     "tags": [],
     "question": "A bank wants to discover natural groups among its customers based on spending behavior. It has no predefined segments and no labels. Which approach should the data team use?",
     "options": [
-     "Supervised classification, which learns from labeled examples of segments overall.",
+     "Supervised classification, which learns from labeled examples of segments.",
      "Regression, which predicts a number from the past data of customers",
      "Fine-tuning a foundation model on the data of the bank",
      "Unsupervised learning (clustering), which finds groups without any labels"
@@ -61,8 +61,8 @@
     "options": [
      "Unstructured data, which has no fixed schema or format",
      "Structured data, which sits in rows and columns of tables",
-     "Time-series data, which is a series of values over time",
-     "Labeled data, where each record has a known answer overall."
+     "Time-series data, which is a series of values",
+     "Labeled data, where each record has a known answer."
     ],
     "correct_index": 0,
     "correct_rationale": "Audio, free text, and scanned documents don't fit neatly into rows and columns, so they're unstructured.",
@@ -131,8 +131,8 @@
     "options": [
      "Overfitting: the model memorized the training data and doesn't generalize",
      "Underfitting: the model is too simple to learn the patterns",
-     "Hallucination: the model is inventing leads that don't exist in production.",
-     "Inference latency: the model is responding too slowly to the sales team overall."
+     "Hallucination: the model is inventing leads that don't exist.",
+     "Inference latency: the model is responding too slowly to the sales team."
     ],
     "correct_index": 0,
     "correct_rationale": "High accuracy on training data combined with much lower accuracy on unseen data is the classic sign of overfitting.",
@@ -164,8 +164,8 @@
     "tags": [],
     "question": "A card issuer's fraud team maintains more than 2,000 hand-written rules. Fraudsters change tactics weekly, and the rules can't keep up. Why is machine learning a better fit here?",
     "options": [
-     "ML removes the need for any human fraud analysts on the team in production.",
-     "ML guarantees that the issuer will have zero fraud losses",
+     "ML removes the need for any human fraud analysts on the team at the issuer",
+     "ML guarantees that the issuer will have zero fraud losses from then on",
      "ML is always cheaper to run than a set of rules",
      "ML learns complex, changing patterns that are impractical to code by hand"
     ],
@@ -200,9 +200,9 @@
     "question": "A hotel chain receives 30,000 online reviews a month and wants to know whether guests feel positive or negative about cleanliness, staff, and price. Which AI capability fits?",
     "options": [
      "Natural language processing (sentiment analysis) of the reviews",
-     "Computer vision, which analyzes the photos that guests post overall.",
-     "Anomaly detection on the sensor data from the hotels for the team.",
-     "Reinforcement learning, where an agent learns from rewards overall."
+     "Computer vision, which analyzes the photos that guests post.",
+     "Anomaly detection on the sensor data from the hotels.",
+     "Reinforcement learning, where an agent learns from rewards."
     ],
     "correct_index": 0,
     "correct_rationale": "Sentiment analysis is an NLP task that classifies the emotional tone of text, and it can be broken down by topic.",
@@ -234,10 +234,10 @@
     "tags": [],
     "question": "A lender wants to automate approvals for small-business loans. Regulators require the lender to give every declined applicant specific reasons for the decision. Which consideration should most influence the choice of solution?",
     "options": [
-     "Choose whichever model has the highest accuracy, however it decides in every region.",
+     "Choose whichever model has the highest accuracy, however it reaches its decisions",
      "Use a generative AI model to write persuasive rejection letters",
      "Prioritize explainability, with an interpretable model or rules for each decision",
-     "Avoid documenting the model's logic to protect intellectual property in production."
+     "Avoid documenting the model's logic to protect the lender's intellectual property"
     ],
     "correct_index": 2,
     "correct_rationale": "When decisions affect people and regulators require reasons, explainability is a hard requirement.",
@@ -304,10 +304,10 @@
     "tags": [],
     "question": "A COO asks how an \"AI agent\" differs from the FAQ chatbot already on the company website. Which answer is most accurate?",
     "options": [
-     "An agent is a chatbot with a more natural-sounding voice across the subscriptions.",
-     "An agent only works with structured data, while chatbots use text for the team.",
+     "An agent is a chatbot with a more natural-sounding voice and a longer memory",
+     "An agent only works with structured data, while chatbots use free-form text",
      "An agent plans multi-step tasks and takes actions in other systems with tools",
-     "An agent is a chatbot that never needs any human oversight for the application."
+     "An agent is a chatbot that never needs any human oversight or approval steps"
     ],
     "correct_index": 2,
     "correct_rationale": "The defining traits of an agent are a goal, the ability to plan steps, and tool use.",
@@ -340,9 +340,9 @@
     "question": "A retailer is deploying a customer-service agent that can issue refunds. Leadership wants speed but is worried about large mistakes. Which design best balances value and risk?",
     "options": [
      "Let the agent refund up to a set limit, and require human approval above it",
-     "Let the agent issue any refund on its own to maximize the speed for the team.",
-     "Require human approval for every refund, even the $3 ones for the application.",
-     "Don't allow agents near financial actions under any circumstances by default."
+     "Let the agent issue any refund on its own to maximize the speed.",
+     "Require human approval for every refund, even the $3 ones.",
+     "Don't allow agents near financial actions under any circumstances."
     ],
     "correct_index": 0,
     "correct_rationale": "Matching how much the agent can do alone to the risk of the action is the core agent-governance principle.",
@@ -374,9 +374,9 @@
     "tags": [],
     "question": "A sales assistant agent must check live inventory in the company's ERP system before it quotes delivery dates. What capability makes this possible?",
     "options": [
-     "A larger context window for the model of the sales assistant at this stage.",
+     "A larger context window for the model of the sales assistant.",
      "Fine-tuning the model on the inventory data of last year",
-     "A higher temperature setting for the model of the assistant in the near term.",
+     "A higher temperature setting for the model of the assistant.",
      "Tool use (function calling) through an approved API to the ERP system"
     ],
     "correct_index": 3,
@@ -409,10 +409,10 @@
     "tags": [],
     "question": "An email-triage agent can read incoming messages and send emails on staff's behalf. A security review finds that a malicious incoming email could contain hidden instructions telling the agent to forward confidential files outside the company. Which response best addresses this risk?",
     "options": [
-     "Raise the model's temperature so it ignores any instructions inside of emails for this team.",
-     "Shut down all of the AI use across the entire company at once",
+     "Raise the model's temperature so it ignores any instructions hidden inside of emails",
+     "Shut down all of the AI use across the entire company until the review is done",
      "Limit permissions, add guardrails, and require approval before sensitive data is sent out",
-     "Fine-tune the model on more examples of the emails of the staff"
+     "Fine-tune the model on more examples of the emails of the staff to spot the attacks"
     ],
     "correct_index": 2,
     "correct_rationale": "This is prompt injection, which is especially dangerous for agents that can take actions.",
@@ -444,9 +444,9 @@
     "tags": [],
     "question": "An HR team wants employees to get instant answers about the benefits handbook. Nothing in the process needs to be changed in other systems. A vendor proposes an autonomous multi-agent platform. What should an AI business strategist recommend?",
     "options": [
-     "Accept the multi-agent platform, because agents are the newest technology throughout the organization overall.",
-     "Build a custom foundation model for the HR team throughout the organization across the subscriptions overall.",
-     "Use rule-based automation, because AI can't answer questions throughout the organization for the application.",
+     "Accept the multi-agent platform, because agents are the newest technology and will scale later",
+     "Build a custom foundation model for the HR team that is trained on the benefits handbook",
+     "Use rule-based automation, because AI can't answer questions about a handbook reliably",
      "Start with a simpler assistant grounded in the handbook (RAG), and add agents only if actions are needed"
     ],
     "correct_index": 3,
@@ -479,10 +479,10 @@
     "tags": [],
     "question": "A travel company's booking agent will remember each customer's seat and meal preferences across future conversations. Which business consideration does this memory feature raise most directly?",
     "options": [
-     "The need for a larger GPU cluster to store the preferences of customers by default.",
+     "The need for a larger GPU cluster to store the preferences of customers.",
      "Data privacy, consent, and retention policies for the stored customer information",
-     "Switching to unsupervised learning for the booking agent of the company by default.",
-     "Removing the need for a privacy notice on the booking site across the subscriptions."
+     "Switching to unsupervised learning for the booking agent.",
+     "Removing the need for a privacy notice on the booking site."
     ],
     "correct_index": 1,
     "correct_rationale": "Agent memory is stored personal data.",
@@ -515,9 +515,9 @@
     "question": "A manufacturer's procurement agent will negotiate routine reorders directly with suppliers' AI agents. What should leadership define before allowing this agent-to-agent interaction?",
     "options": [
      "Authority limits, escalation rules, and who is accountable for the agreed outcomes",
-     "Nothing, because agents that negotiate with agents carry no business risk as a result.",
+     "Nothing, because agents that negotiate with agents carry no business risk.",
      "Only the temperature setting of the model that the agent uses",
-     "A policy that suppliers must use the same AI vendor as the manufacturer over time in practice."
+     "A policy that suppliers must use the same AI vendor as the manufacturer."
     ],
     "correct_index": 0,
     "correct_rationale": "When agents act for the business with outside parties, governance has to define what the agent may commit to, when a person takes over, and who owns the result.",
@@ -549,10 +549,10 @@
     "tags": [],
     "question": "A marketing team's generative AI drafts are too formal and don't follow the brand's style. What should the team try first?",
     "options": [
-     "Fine-tune a model on 10,000 documents that the brand has published as needed.",
+     "Fine-tune a model on 10,000 documents that the brand has published.",
      "Improve the prompts with tone instructions, brand rules, and sample outputs",
      "Build a custom model from scratch just for the marketing team",
-     "Abandon generative AI for marketing work until the tools improve for the team."
+     "Abandon generative AI for marketing work until the tools improve."
     ],
     "correct_index": 1,
     "correct_rationale": "Prompt engineering is the cheapest and fastest way to customize a model, so it comes first.",
@@ -584,9 +584,9 @@
     "tags": [],
     "question": "A legal-ops team pastes an entire 200-page contract into every question it asks a generative AI tool, and the monthly bill is far higher than expected. The service charges per input and output token. Which change would cut cost the most while keeping answers useful?",
     "options": [
-     "Ask longer, more detailed questions about the contract each time by default.",
-     "Switch to a larger model that costs more for each token",
-     "Raise the temperature setting so that the answers get shorter",
+     "Ask longer, more detailed questions about the contract each time it is used",
+     "Switch to a larger model that costs more for each token but reads faster",
+     "Raise the temperature setting so that the answers get shorter and cost less",
      "Send only the relevant sections, for example retrieved with RAG, each time"
     ],
     "correct_index": 3,
@@ -620,9 +620,9 @@
     "question": "A field-service company wants technicians to ask questions about a 600-page equipment manual. The manual is longer than the model's context window. What is the most practical approach?",
     "options": [
      "Use RAG to retrieve and send only the manual sections that are relevant",
-     "Wait for a model that has an unlimited context window for the application.",
-     "Shorten the manual to 20 pages so that it fits in the model for the team.",
-     "Train a new foundation model on the manual from scratch for the application."
+     "Wait for a model that has an unlimited context window before starting",
+     "Shorten the manual to 20 pages so that it fits in the model's context window",
+     "Train a new foundation model on the manual from scratch for the technicians"
     ],
     "correct_index": 0,
     "correct_rationale": "The context window caps how much text a model can consider at once.",
@@ -654,10 +654,10 @@
     "tags": [],
     "question": "A bank's internal assistant must answer staff questions about lending policies. The policies change weekly, and compliance requires every answer to show which policy document it came from. Which approach fits best?",
     "options": [
-     "Fine-tune the model on the policies every week of the year for the application.",
+     "Fine-tune the model on the policies every week of the year.",
      "Use a general model that has no access to the policies",
      "Use retrieval-augmented generation over the current policies, with citations",
-     "Use continued pre-training on textbooks about the banking industry by default."
+     "Use continued pre-training on textbooks about the banking industry."
     ],
     "correct_index": 2,
     "correct_rationale": "RAG pulls current documents at question time, so updates take effect without retraining, and answers can cite their sources, which compliance needs.",
@@ -724,10 +724,10 @@
     "tags": [],
     "question": "A sales team complains that the company's generative AI assistant \"doesn't know\" about a product launched last month and asks IT to \"fix the bug.\" What is the most accurate explanation and fix?",
     "options": [
-     "The model is broken and must be replaced with a model from another vendor across the subscriptions.",
+     "The model is broken and must be replaced with a model from another vendor right away",
      "The training data ends before the launch; supply current product facts with RAG or the prompt",
-     "The context window is too large, so the model ignored the product",
-     "The model has drifted, so it must be retrained from scratch every month"
+     "The context window is too large, so the model ignored the new product launch entirely",
+     "The model has drifted, so it must be retrained from scratch every single month"
     ],
     "correct_index": 1,
     "correct_rationale": "Foundation models know only what was in their training data up to a cutoff date.",
@@ -760,9 +760,9 @@
     "question": "A subscription company's churn model was accurate at launch. Over nine months, after a competitor entered the market, its predictions became steadily less reliable, even though no one changed the model. What is happening, and what's the right response?",
     "options": [
      "Model drift; monitor performance against a baseline and retrain on recent data",
-     "Hallucination; add a content filter to the output of the model for the application.",
-     "Overfitting; delete the training data of the model throughout the organization overall.",
-     "Prompt injection; block external inputs to the model throughout the organization."
+     "Hallucination; add a content filter to the output of the model to block wrong answers",
+     "Overfitting; delete the training data of the model and train again on the same set",
+     "Prompt injection; block external inputs to the model from the customer's accounts"
     ],
     "correct_index": 0,
     "correct_rationale": "Model drift is performance decay as the real world moves away from the training data.",
@@ -794,9 +794,9 @@
     "tags": [],
     "question": "An internal audit finds employees pasting customer contracts into free, personal generative AI websites to summarize them. What is the most effective response?",
     "options": [
-     "Ignore it, because the employees are being productive with the tools throughout the organization.",
-     "Fire the employees who pasted the customer contracts into the sites throughout the organization.",
-     "Block all AI websites for good and stop discussing the topic of AI",
+     "Ignore it, because the employees are being productive with the tools they found",
+     "Fire the employees who pasted the customer contracts into the sites without approval",
+     "Block all AI websites for good and stop discussing the topic of AI with employees",
      "Provide an approved enterprise AI tool, an acceptable use policy, and data training for staff"
     ],
     "correct_index": 3,
@@ -829,10 +829,10 @@
     "tags": [],
     "question": "Agents using an internal knowledge assistant can rate answers with a thumbs up or down and type in corrections. How does this feature create business value over time?",
     "options": [
-     "It replaces the need for any governance of the AI assistant at all in this case for the company.",
+     "It replaces the need for any governance of the AI assistant at all in the company",
      "It creates a feedback loop showing where prompts, documents, or retrieval need work",
-     "It retrains the foundation model automatically every single night for this team as a result.",
-     "It lowers the token price that the assistant is charged each month at this stage in the near term."
+     "It retrains the foundation model automatically every single night from the corrections",
+     "It lowers the token price that the assistant is charged each month by the provider"
     ],
     "correct_index": 1,
     "correct_rationale": "User feedback shows where the system fails, for example missing or outdated documents or weak prompts, so the team can prioritize fixes and measure improvement.",
@@ -864,10 +864,10 @@
     "tags": [],
     "question": "A new Chief AI Officer suspects many departments are using AI tools that haven't been approved, but no one knows which tools or what data they touch. What should come first?",
     "options": [
-     "Publish a strict policy that bans all unapproved tools immediately overall.",
+     "Publish a strict policy that bans all unapproved tools immediately.",
      "Buy an enterprise license for one tool and make everyone switch tomorrow",
      "Discover and catalog the AI tools in use, their data, and their owners",
-     "Wait for a data incident to show which of the tools are risky as needed."
+     "Wait for a data incident to show which of the tools are risky."
     ],
     "correct_index": 2,
     "correct_rationale": "You can't govern what you can't see.",
@@ -899,9 +899,9 @@
     "tags": [],
     "question": "A company's marketing assistant suddenly writes noticeably different copy. The cause: the model provider released a new model version, and the application automatically switched to it. Which practice would have prevented the surprise?",
     "options": [
-     "Using a higher temperature setting for the model throughout the organization overall.",
-     "Turning off all of the monitoring of the application throughout the organization overall.",
-     "Switching to rule-based automation for the marketing copy throughout the organization.",
+     "Using a higher temperature setting for the model to make the copy more consistent",
+     "Turning off all of the monitoring of the application so that no alerts are raised",
+     "Switching to rule-based automation for the marketing copy, with fixed templates only",
      "Pinning a model version and testing new versions on test cases before adopting them"
     ],
     "correct_index": 3,
@@ -935,9 +935,9 @@
     "question": "A regional bank's board asks leadership for an AI strategy. Where should the strategy start?",
     "options": [
      "With the bank's business goals and biggest problems, then where AI can move outcomes",
-     "With a list of the newest foundation models on the market throughout the organization.",
-     "With copying the AI projects that a competitor has announced across the subscriptions.",
-     "With buying GPUs so that the bank is ready for anything"
+     "With a list of the newest foundation models on the market and their benchmark scores",
+     "With copying the AI projects that a competitor has announced in its press releases",
+     "With buying GPUs so that the bank is ready for anything the board might ask for"
     ],
     "correct_index": 0,
     "correct_rationale": "Good AI strategy is business strategy first: start from goals such as growth, cost, risk, or customer experience, and work back to AI opportunities.",
@@ -1004,9 +1004,9 @@
     "tags": [],
     "question": "A 300-person logistics firm has no data scientists and a modest IT budget. It wants to use AI to reduce invoice processing time and improve customer email response. Which strategic approach best fits its resources?",
     "options": [
-     "Hire a 15-person ML research team to build proprietary models throughout the organization overall.",
-     "Train its own foundation model to create a competitive moat throughout the organization overall.",
-     "Postpone AI until the firm can afford a data science team throughout the organization overall.",
+     "Hire a 15-person ML research team to build proprietary models for each of the workflows",
+     "Train its own foundation model to create a competitive moat in logistics software",
+     "Postpone AI until the firm can afford a data science team of its own to build it",
      "Favor managed AI services and ready-made solutions, building only where it differentiates"
     ],
     "correct_index": 3,
@@ -1040,9 +1040,9 @@
     "question": "A retailer's AI steering committee has approved eight initiatives. All eight are multi-year, high-risk transformation bets, and none are expected to show results within 12 months. What is the main strategic concern?",
     "options": [
      "The portfolio lacks quick wins that build momentum, prove value, and keep sponsors",
-     "There are too few initiatives in the portfolio of the retailer across the subscriptions.",
-     "High-risk bets should never be funded by any company throughout the organization overall.",
-     "Results within 12 months are impossible with AI for retail across the subscriptions."
+     "There are too few initiatives in the retailer's portfolio to cover every department",
+     "High-risk bets should never be funded by any company that has to report to a board",
+     "Results within 12 months are impossible with AI for retail businesses of any size"
     ],
     "correct_index": 0,
     "correct_rationale": "A healthy AI portfolio balances quick wins, which show early value and build skills and credibility, with strategic bets for long-term advantage.",
@@ -1074,10 +1074,10 @@
     "tags": [],
     "question": "Procurement approvals at a manufacturer take 15 days. Analysis shows each request passes through five sequential sign-offs, three of which duplicate checks already done. A vendor proposes an AI agent to \"speed up approvals.\" What should the strategist recommend first?",
     "options": [
-     "Deploy the AI agent across all five of the sign-offs throughout the organization overall.",
+     "Deploy the AI agent across all five of the sign-offs to speed up each of the steps",
      "Redesign the process to remove redundant steps, then see if AI adds value to the rest",
-     "Fine-tune a model on the past approval emails of the firm throughout the organization overall.",
-     "Add a sixth AI review step to improve the quality of the checks across the subscriptions."
+     "Fine-tune a model on the past approval emails of the firm to predict each decision",
+     "Add a sixth AI review step to improve the quality of the checks that come before it"
     ],
     "correct_index": 1,
     "correct_rationale": "Automating a broken process just makes waste faster.",
@@ -1144,8 +1144,8 @@
     "tags": [],
     "question": "Which element is most essential to include when an AI initiative is approved as part of the strategy?",
     "options": [
-     "The name of the foundation model that the team will use for the work at this stage.",
-     "The vendor's marketing materials that describe the product features in the near term.",
+     "The name of the foundation model that the team will use for the work.",
+     "The vendor's marketing materials that describe the product features.",
      "A guarantee of 100% accuracy that the vendor puts in writing",
      "A measurable outcome with KPIs, a baseline, and an accountable business owner"
     ],
@@ -1214,10 +1214,10 @@
     "tags": [],
     "question": "A company wrote a detailed three-year AI strategy two years ago and hasn't revisited it. Since then, model capabilities have improved dramatically, prices have dropped, and two of its planned custom builds are now available as low-cost managed services. What does this situation show?",
     "options": [
-     "Strategies should never be written down by a company throughout the organization by default.",
-     "The original strategy was correct and must be followed to the end throughout the organization.",
+     "Strategies should never be written down by a company, since they go out of date too fast",
+     "The original strategy was correct and must be followed to the end of the three years",
      "AI strategy is a living plan, reviewed regularly so that priorities and investments adjust",
-     "The company should stop using AI until the market stabilizes throughout the organization overall."
+     "The company should stop using AI until the market stabilizes and prices stop falling"
     ],
     "correct_index": 2,
     "correct_rationale": "The AI landscape moves fast, so strategy needs regular reviews (for example quarterly) to reprioritize, switch builds to buys, and reallocate funding.",
@@ -1251,7 +1251,7 @@
     "options": [
      "Option 1, because the highest possible value always goes first",
      "Option 2, because it pairs solid value with high feasibility and low risk",
-     "Neither option, until every piece of the company's data is perfect in the near term.",
+     "Neither option, until every piece of the company's data is perfect.",
      "Both options at once, with an equal amount of funding for each"
     ],
     "correct_index": 1,
@@ -1284,7 +1284,7 @@
     "tags": [],
     "question": "An HR team proposes AI to automatically screen out job applicants. The projected time savings are large. How should this use case be evaluated compared with an AI tool that drafts job descriptions?",
     "options": [
-     "Identically to the other case, since both are HR use cases of the company",
+     "Identically to the other case, since both are HR use cases handled by the same team",
      "Approve the screening tool first, because it saves the most time",
      "Reject both of the proposals, because HR data is sensitive by nature",
      "Treat screening as higher risk: require bias testing, explainability, and human review"
@@ -1320,7 +1320,7 @@
     "question": "A transformation office plots candidate AI use cases on a value-versus-feasibility matrix. Which quadrant holds the \"quick wins\" to pursue first?",
     "options": [
      "High value and high feasibility",
-     "High value and low feasibility in practice.",
+     "High value and low feasibility.",
      "Low value and high feasibility",
      "Low value and low feasibility"
     ],
@@ -1354,10 +1354,10 @@
     "tags": [],
     "question": "A two-week proof of concept shows that a generative AI model can draft accurate responses to warranty claims using the company's data. What is the most appropriate next step?",
     "options": [
-     "Roll out to all 2,000 service agents next Monday throughout the organization for the team.",
+     "Roll out to all 2,000 service agents next Monday while the results are still fresh",
      "Run a pilot with a limited group of real users, measuring agreed KPIs against a baseline",
-     "Declare success and close the project right away throughout the organization for the team.",
-     "Start a second proof of concept with a different model throughout the organization overall."
+     "Declare success and close the project right away since the proof of concept worked",
+     "Start a second proof of concept with a different model to compare the draft quality"
     ],
     "correct_index": 1,
     "correct_rationale": "A proof of concept proves technical feasibility (\"can it work?\").",
@@ -1459,10 +1459,10 @@
     "tags": [],
     "question": "A pilot of AI-assisted patient triage is meeting all its quality and value targets. However, the national regulator has announced new guidance for AI in triage, due in four months, and the requirements aren't yet known. What is the most sensible portfolio decision?",
     "options": [
-     "Terminate the initiative permanently and archive the work across the subscriptions.",
-     "Scale nationwide immediately, before the new rules arrive across the subscriptions.",
+     "Terminate the initiative permanently and archive the work until the rules are known",
+     "Scale nationwide immediately, before the new rules arrive in four months' time",
      "Pause scaling, keep the pilot's learnings, and resume once the guidance is clear",
-     "Ignore the regulator, because the pilot is working well throughout the organization."
+     "Ignore the regulator, because the pilot is working well and meeting every target"
     ],
     "correct_index": 2,
     "correct_rationale": "Portfolio decisions include scale, iterate, *pause*, and stop.",
@@ -1529,10 +1529,10 @@
     "tags": [],
     "question": "Which is the best-defined AI use case statement?",
     "options": [
-     "\"Use AI in finance, so that the whole department becomes more modern this year.\" in practice in this case.",
+     "\"Use AI in finance, so that the whole department becomes more modern and efficient this year.\"",
      "\"Help payables clerks extract invoice data, cutting handling time from 9 to 3 minutes in six months.\"",
      "\"Deploy the most advanced model that is available on the market this year.\"",
-     "\"Make operations smarter with generative AI, in every one of the departments.\" for the company at this stage."
+     "\"Make operations smarter with generative AI, in every one of the departments of the business.\""
     ],
     "correct_index": 1,
     "correct_rationale": "A good use case names the users, the problem, and a measurable outcome with a baseline, a target, and a timeframe.",
@@ -1564,9 +1564,9 @@
     "tags": [],
     "question": "Over two years, a company has launched 14 AI pilots. Each impressed at demo day, but none reached production. Interviews show the pilots had no named business owners, no agreed success criteria, and no budget or plan for production. What best describes the problem and the fix?",
     "options": [
-     "Model quality; switch to a larger foundation model for the next round for this team as a result.",
-     "Too few pilots; launch 20 more pilots in the next year over time in practice in this case.",
-     "The technology isn't ready; wait another two years before trying again in the near term.",
+     "Model quality; switch to a larger foundation model for the next round of pilots",
+     "Too few pilots; launch 20 more pilots in the next year to raise the odds of success",
+     "The technology isn't ready; wait another two years before trying again with new pilots",
      "Pilot purgatory; require an owner, success criteria, and a funded path to production"
     ],
     "correct_index": 3,
@@ -1600,9 +1600,9 @@
     "question": "A company ranks AI use cases with a weighted scorecard covering value, feasibility, strategic fit, and risk. A proposal to use AI to set individual insurance premiums automatically, with no human review, scores highest overall. But the legal team rates its compliance risk as \"unacceptable\" under current regulations. What should happen?",
     "options": [
      "Approve it, because it has the highest total score on the scorecard",
-     "Average the legal concern into the score and proceed if it still ranks first",
+     "Average the legal concern into the score and proceed if the proposal still ranks first",
      "Don't approve it as is; treat unacceptable risk as a gate and redesign it with human review",
-     "Hide the legal rating from the steering committee, to keep the ranking simple for the company."
+     "Hide the legal rating from the steering committee, to keep the ranking simple for them"
     ],
     "correct_index": 2,
     "correct_rationale": "Some criteria act as gates rather than weights.",
@@ -1635,9 +1635,9 @@
     "question": "A specialty insurer has 30 years of proprietary claims and underwriting data. Its pricing accuracy is its main competitive advantage, and it has an experienced data science team. It wants AI to improve risk pricing. Which approach fits best?",
     "options": [
      "Build a custom solution on a managed ML platform using its proprietary data",
-     "Buy the same off-the-shelf pricing tool that its competitors use for the team.",
-     "Avoid AI to protect its data from exposure throughout the organization overall.",
-     "Let a vendor own both the pricing model and the data across the subscriptions."
+     "Buy the same off-the-shelf pricing tool that all of its competitors already use",
+     "Avoid AI to protect its data from exposure to any outside platform or provider",
+     "Let a vendor own both the pricing model and the data in exchange for a lower price"
     ],
     "correct_index": 0,
     "correct_rationale": "Build when the capability is a core differentiator, the company has unique data, and it has the skills.",
@@ -1669,9 +1669,9 @@
     "tags": [],
     "question": "A regional retailer wants a generative AI shopping assistant in production within four months for the holiday season. It has strong product data but no in-house AI experience, and hiring would take six months. What's the best approach?",
     "options": [
-     "Wait until the hiring of the new technical team is complete first in this case for the company.",
+     "Wait until the hiring of the new technical team is complete first.",
      "Build it with the existing web team, who would learn as they go",
-     "Cancel the initiative for this holiday season and revisit it next year over time in practice.",
+     "Cancel the initiative for this holiday season and revisit it next year.",
      "Partner with an experienced AWS Partner, with knowledge transfer to build skills"
     ],
     "correct_index": 3,
@@ -1707,7 +1707,7 @@
      "Pure buy: use a generic consumer chatbot for the research of the firm",
      "Pure build: train its own large language model on the case library",
      "Hybrid: managed models (such as Amazon Bedrock) plus its own retrieval layer",
-     "Pure partner: outsource all of the legal research to an outside vendor at this stage."
+     "Pure partner: outsource all of the legal research to an outside vendor."
     ],
     "correct_index": 2,
     "correct_rationale": "The hybrid approach is common: buy or rent the commodity layer (foundation models) and build the differentiating layer (proprietary data, RAG, workflow, user experience).",
@@ -1739,10 +1739,10 @@
     "tags": [],
     "question": "Option 1, building in-house, has an estimated development cost of $150,000. Option 2, a SaaS subscription, costs $90,000 a year. The CFO is leaning toward building because \"$150,000 once is cheaper than $90,000 every year.\" What should the analysis compare?",
     "options": [
-     "Only the upfront price tags of the two options in the table",
+     "Only the upfront price tags of the two options in the table, without later costs",
      "Total cost of ownership over the lifetime: hosting, maintenance, staff, and upgrades",
-     "Only the discount that the vendor has offered to the company at this stage in the near term.",
-     "Which of the two options sounds more innovative to the board for this team as a result."
+     "Only the discount that the vendor has offered to the company in the first contract year",
+     "Which of the two options sounds more innovative to the board of directors this year"
     ],
     "correct_index": 1,
     "correct_rationale": "Build costs continue well after launch: infrastructure, maintenance engineers, model updates, security, and monitoring.",
@@ -1774,9 +1774,9 @@
     "tags": [],
     "question": "A company is concerned that committing to a single model provider will leave it stuck if better or cheaper models appear. Which strategy best reduces this lock-in risk?",
     "options": [
-     "Sign a 10-year exclusive contract with one provider for the best discount in every region.",
-     "Avoid all generative AI until the market consolidates throughout the organization overall.",
-     "Build every model in-house to avoid having any vendors throughout the organization overall.",
+     "Sign a 10-year exclusive contract with one provider for the best discount on usage",
+     "Avoid all generative AI until the market consolidates around a single winning vendor",
+     "Build every model in-house to avoid having any vendors, including the cloud provider",
      "Use a platform with a choice of models, and keep data, prompts, and evaluations portable"
     ],
     "correct_index": 3,
@@ -1809,10 +1809,10 @@
     "tags": [],
     "question": "A bank learns that a competitor will launch an AI-powered mortgage pre-approval experience in three months. Building a comparable solution internally would take 12 months. A proven vendor solution can be integrated in about 10 weeks and meets the bank's compliance requirements. Which factor most favors buying here?",
     "options": [
-     "Buying is always cheaper than building for the bank",
-     "Vendors never have security issues in their products across the subscriptions.",
+     "Buying is always cheaper than building for the bank over the life of the solution",
+     "Vendors never have security issues in their products, so buying removes the risk",
      "Time to value: buying lets the bank answer the competitive threat in time",
-     "Building would give the bank more control over everything for the application."
+     "Building would give the bank more control over everything, even if it takes longer"
     ],
     "correct_index": 2,
     "correct_rationale": "When speed matters competitively and a compliant solution exists, time to value can decide build vs.",
@@ -1914,10 +1914,10 @@
     "tags": [],
     "question": "Three months into a sales-copilot rollout, revenue impact can't be measured yet. Which metric is the best *leading* indicator that the initiative is on track?",
     "options": [
-     "Annual revenue growth of the whole company across the subscriptions.",
-     "End-of-year profit margin of the business unit for the application.",
+     "Annual revenue growth of the whole company across all business lines",
+     "End-of-year profit margin of the business unit that owns the copilot",
      "Weekly active usage of the copilot among the target sales reps",
-     "Three-year customer lifetime value of the accounts for the team."
+     "Three-year customer lifetime value of the accounts the reps manage"
     ],
     "correct_index": 2,
     "correct_rationale": "Leading indicators, such as adoption, usage, and user satisfaction, give early signals.",
@@ -1986,7 +1986,7 @@
     "options": [
      "Credit all 8% to the AI, since it launched in the same month",
      "Run an A/B test: compare a random group seeing AI recommendations with a control group",
-     "Ask customers whether they noticed the AI recommendations when they shopped for the company.",
+     "Ask customers whether they noticed the AI recommendations when they shopped.",
      "Credit none of it to the AI, since the attribution is impossible"
     ],
     "correct_index": 1,
@@ -2019,10 +2019,10 @@
     "tags": [],
     "question": "A data science team reports to the executive committee that the new fraud model's F1 score improved from 0.71 to 0.84. Executives ask, \"So what?\" Which KPI would communicate value best?",
     "options": [
-     "Precision and recall reported to four decimal places throughout the organization overall.",
-     "The number of parameters in the model throughout the organization for the application.",
+     "Precision and recall reported to four decimal places for each of the model versions",
+     "The number of parameters in the model and how many features it uses in total",
      "Fraud losses avoided each month and fewer legitimate transactions wrongly declined",
-     "Training time in GPU hours throughout the organization across the subscriptions overall."
+     "Training time in GPU hours and the cost of the compute used for each experiment"
     ],
     "correct_index": 2,
     "correct_rationale": "Executives need business KPIs: money saved, customer friction reduced, risk lowered.",
@@ -2054,8 +2054,8 @@
     "tags": [],
     "question": "A startup is piloting a generative AI feature. It has no idea whether usage will be 1,000 or 100,000 requests a month. Which pricing approach best fits this stage?",
     "options": [
-     "A multi-year capacity commitment for the generative AI feature in the near term.",
-     "Buying dedicated GPUs upfront for the generative AI feature for this team.",
+     "A multi-year capacity commitment for the generative AI feature.",
+     "Buying dedicated GPUs upfront for the generative AI feature.",
      "Seat-based licenses for every possible user of the feature",
      "Consumption-based (on-demand) pricing, paying per token or per request"
     ],
@@ -2124,10 +2124,10 @@
     "tags": [],
     "question": "Each night, a bank needs to summarize 200,000 archived documents for a compliance review. Results are needed by the next morning, not in real time. Which approach most reduces cost?",
     "options": [
-     "Real-time on-demand calls, one document at a time through the endpoint over time in practice.",
+     "Real-time on-demand calls, one document at a time through the endpoint, all night",
      "Batch inference, which processes requests in bulk at a lower price for supported models",
-     "The largest available model for every single one of the documents",
-     "A higher temperature setting for the compliance summaries of the bank"
+     "The largest available model for every single one of the documents, to maximize quality",
+     "A higher temperature setting for the compliance summaries of the bank to cut cost"
     ],
     "correct_index": 1,
     "correct_rationale": "For large jobs that aren't urgent, batch inference is far cheaper.",
@@ -2159,10 +2159,10 @@
     "tags": [],
     "question": "A retailer uses the largest, most capable foundation model to classify customer emails into five categories. An evaluation shows a much smaller model reaches the same accuracy on this task at a fraction of the cost per request. What should the retailer do?",
     "options": [
-     "Keep the largest model, because a bigger model is always safer for the application.",
-     "Use both of the models on every one of the emails throughout the organization overall.",
+     "Keep the largest model, because a bigger model is always safer for the customers",
+     "Use both of the models on every one of the emails and compare the two answers",
      "Right-size: switch this task to the smaller model, and keep monitoring quality",
-     "Stop classifying the emails of the customers altogether across the subscriptions."
+     "Stop classifying the emails of the customers altogether and route them all to staff"
     ],
     "correct_index": 2,
     "correct_rationale": "Choosing the smallest model that meets the quality bar is one of the biggest generative AI cost levers.",
@@ -2195,7 +2195,7 @@
     "question": "After launch, a CFO wants to see actual month-by-month AWS spending on the company's generative AI projects, with trends and breakdowns by project. Which tool fits best?",
     "options": [
      "AWS Pricing Calculator, which estimates the cost of planned workloads",
-     "AWS Marketplace, where the company buys third-party software overall.",
+     "AWS Marketplace, where the company buys third-party software.",
      "Amazon SageMaker AI, which builds and trains ML models",
      "AWS Cost Explorer, with cost allocation tags for each project"
     ],
@@ -2264,10 +2264,10 @@
     "tags": [],
     "question": "Every competitor in an industry can access the same leading foundation models through cloud platforms. Where is a company's *durable* AI competitive advantage most likely to come from?",
     "options": [
-     "Being the only company that uses a specific public model throughout the organization in every region.",
+     "Being the only company that uses a specific public model across all of its products and teams",
      "Proprietary data, deep workflow integration, and customer experience that rivals can't copy easily",
-     "Spending the most money on the fees for model usage throughout the organization for the application.",
-     "Announcing its AI projects before its competitors do throughout the organization for the application."
+     "Spending the most money on the fees for model usage so that rivals cannot match the scale",
+     "Announcing its AI projects before its competitors do, to win the market's attention first"
     ],
     "correct_index": 1,
     "correct_rationale": "Foundation models are increasingly a commodity anyone can rent.",
@@ -2334,7 +2334,7 @@
     "tags": [],
     "question": "An agricultural-equipment maker starts selling farmers a subscription service that uses AI on sensor data from their machines to predict crop yields and recommend planting schedules. Which kind of AI value does this represent?",
     "options": [
-     "Back-office cost reduction, through fewer manual tasks for the staff over time.",
+     "Back-office cost reduction, through fewer manual tasks for the staff.",
      "Employee productivity, through faster work by the staff of the maker",
      "Data cleanup, through better quality of the sensor records",
      "Business model innovation: a new revenue stream built on AI and data"
@@ -2370,9 +2370,9 @@
     "question": "A mid-market manufacturer is deciding whether to be first in its industry to deploy AI-generated supplier contract summaries, a useful but non-core back-office capability. Proven solutions are emerging fast. What's the most sensible stance?",
     "options": [
      "Fast follower: adopt proven tools once they mature, and save effort for what differentiates",
-     "First mover at any cost, building a custom solution for the summaries right now at this stage.",
-     "Never adopt it, because back-office AI has no value to a manufacturer",
-     "Wait ten years until the technology reaches full maturity for everyone in the near term for this team."
+     "First mover at any cost, building a custom solution for the summaries right now from scratch",
+     "Never adopt it, because back-office AI has no value to a manufacturer of any size",
+     "Wait ten years until the technology reaches full maturity for everyone in the industry"
     ],
     "correct_index": 0,
     "correct_rationale": "For non-core capabilities, being a fast follower lowers risk and cost while still capturing value.",
@@ -2439,10 +2439,10 @@
     "tags": [],
     "question": "A retail chain's regional managers set inventory levels by gut feel. Leadership deploys an AI tool that shows demand forecasts, what-if scenarios, and recommended stock levels, while managers still make the final call. How does AI create value here?",
     "options": [
-     "By replacing all of the regional managers of the chain across the subscriptions.",
-     "By eliminating the need to hold any inventory in stores across the subscriptions.",
+     "By replacing all of the regional managers of the chain with automated ordering",
+     "By eliminating the need to hold any inventory in stores at any time of year",
      "By improving the quality and speed of human decisions with better information",
-     "By lowering the cloud costs of the retail chain throughout the organization overall."
+     "By lowering the cloud costs of the retail chain through smaller compute bills"
     ],
     "correct_index": 2,
     "correct_rationale": "Better decision-making is a core AI value lever.",
@@ -2474,7 +2474,7 @@
     "tags": [],
     "question": "A competitor announces a flashy AI avatar for its mobile app. The CEO asks the team to \"build the same thing by next quarter.\" What's the strategist's best response?",
     "options": [
-     "Build an identical avatar immediately, to keep up with the competitor in practice.",
+     "Build an identical avatar immediately, to keep up with the competitor.",
      "Ignore all of the competitor's moves for good and never respond",
      "Copy the competitor's entire AI roadmap over the course of a year",
      "Check real customer needs and strategy fit, then follow, differentiate, or skip"
@@ -2509,10 +2509,10 @@
     "tags": [],
     "question": "A software company's AI self-service assistant resolves most customer issues. That reduces demand for its paid \"premium support\" tier, a meaningful revenue line. How should leadership evaluate the initiative?",
     "options": [
-     "Cancel the assistant to protect the revenue of the premium support tier",
+     "Cancel the assistant to protect the revenue of the premium support tier at all costs",
      "Assess the net impact: lost support revenue against better satisfaction, retention, and costs",
-     "Hide the assistant from the premium customers of the company",
-     "Raise the prices of the premium support tier to compensate for it"
+     "Hide the assistant from the premium customers so that they keep paying for support",
+     "Raise the prices of the premium support tier to compensate for the lost demand"
     ],
     "correct_index": 1,
     "correct_rationale": "AI can cannibalize existing revenue.",
@@ -2545,7 +2545,7 @@
     "question": "A logistics company insists that operators must be able to override its AI dispatch system's decisions and shut it down immediately if it misbehaves. Which responsible AI dimension does this requirement address?",
     "options": [
      "Fairness, which means similar treatment of similar groups",
-     "Explainability, which means the reasons for a decision are clear overall.",
+     "Explainability, which means the reasons for a decision are clear.",
      "Controllability, which means humans can override or stop the system",
      "Veracity, which means the outputs are true and correct"
     ],
@@ -2579,10 +2579,10 @@
     "tags": [],
     "question": "An insurance chatbot works well in testing. In production, it gives wrong answers when customers make typos, use slang, or ask unusual multi-part questions. Which responsible AI dimension needs strengthening?",
     "options": [
-     "Transparency, which means being open about how the system works for the application.",
+     "Transparency, which means being open about how the system works and what it can do",
      "Veracity and robustness, which means correct, reliable behavior on messy inputs",
-     "Fairness, which means similar treatment of similar groups across the subscriptions.",
-     "Governance, which means the policies and oversight of the system in every region."
+     "Fairness, which means similar treatment of similar groups of customers and applicants",
+     "Governance, which means the policies and oversight of the system across its lifecycle"
     ],
     "correct_index": 1,
     "correct_rationale": "Veracity and robustness mean producing correct outputs even with unexpected, noisy, or adversarial inputs.",
@@ -2615,9 +2615,9 @@
     "question": "A marketing team wants to send full customer records, including names, addresses, birth dates, and purchase histories, to a generative AI model to write campaign copy. The copy only needs general segment preferences. What responsible AI practice applies?",
     "options": [
      "Data minimization: send only the data that the task needs, and mask personal details",
-     "Send everything, since more data always improves the output of a model in practice in this case.",
-     "Send the data to as many models as possible and compare the results",
-     "Skip the campaign entirely and drop the project for the marketing team for the company."
+     "Send everything, since more data always improves the output of a model in every case",
+     "Send the data to as many models as possible and compare the results for quality",
+     "Skip the campaign entirely and drop the project for the marketing team this quarter"
     ],
     "correct_index": 0,
     "correct_rationale": "Privacy and security include using only the minimum data needed.",
@@ -2649,10 +2649,10 @@
     "tags": [],
     "question": "For a regulated small-business lending decision, the data science team presents two models. One is a complex model with 2% higher accuracy but limited interpretability. The other is an interpretable model whose decision factors can be clearly explained. Regulators require specific reasons for every decline. Which choice best reflects responsible AI leadership?",
     "options": [
-     "The complex model, because the accuracy of a model always wins in the end at this stage.",
-     "Deploy both of the models and let the customers choose between them for this team as a result.",
+     "The complex model, because the accuracy of a model always wins in the end for the bank",
+     "Deploy both of the models and let the customers choose between them at application",
      "The interpretable model, accepting a small accuracy cost to meet explainability rules",
-     "Neither model, so the lender stops lending to small businesses altogether in the near term."
+     "Neither model, so the lender stops lending to small businesses altogether this year"
     ],
     "correct_index": 2,
     "correct_rationale": "Responsible AI often means weighing trade-offs openly, such as accuracy against explainability.",
@@ -2719,10 +2719,10 @@
     "tags": [],
     "question": "On a previous AI project, legal and security reviewed the solution only one week before launch. They found serious issues, and the launch slipped four months. What practice would prevent this next time?",
     "options": [
-     "Skip the legal and security reviews to protect the timelines for the application.",
-     "Have legal and security review the solution only after the launch in every region.",
+     "Skip the legal and security reviews to protect the timelines of the next launch",
+     "Have legal and security review the solution only after the launch has gone live",
      "Governance by design: involve legal, security, risk, and privacy from the start",
-     "Hire more developers so that the team can move faster throughout the organization."
+     "Hire more developers so that the team can move faster through the final weeks"
     ],
     "correct_index": 2,
     "correct_rationale": "Building governance in from the start catches issues when they're cheap to fix, and it often speeds delivery overall.",
@@ -2789,9 +2789,9 @@
     "tags": [],
     "question": "Why should an organization maintain an AI inventory, also called an AI registry?",
     "options": [
-     "To count how many GPUs the organization owns in its data centers as a result over time.",
-     "To list the favorite AI websites of the employees of the company in practice in this case.",
-     "To replace the need for any AI policy at all in the company",
+     "To count how many GPUs the organization owns in its data centers and cloud accounts",
+     "To list the favorite AI websites of the employees for the next training course",
+     "To replace the need for any AI policy at all in the company, since it lists every tool",
      "To keep a central record of each AI system: owner, purpose, data, risk, and status"
     ],
     "correct_index": 3,
@@ -2824,10 +2824,10 @@
     "tags": [],
     "question": "A business team wants to understand a model's intended uses, limitations, performance characteristics, and responsible AI considerations before adopting it. Which documentation is designed for this?",
     "options": [
-     "An invoice from the vendor of the model throughout the organization.",
+     "An invoice from the vendor of the model that lists the usage charges and the price",
      "A model card (AWS publishes AI Service Cards for its AI services)",
-     "A marketing brochure from the vendor of the model for the application.",
-     "A source-code repository for the model throughout the organization."
+     "A marketing brochure from the vendor of the model that lists its main features",
+     "A source-code repository for the model that holds its training scripts and weights"
     ],
     "correct_index": 1,
     "correct_rationale": "Model cards and AWS AI Service Cards document intended use, limitations, performance, and responsible AI design, which supports transparency and informed adoption.",
@@ -2860,7 +2860,7 @@
     "question": "An AI system wrongly denies a batch of legitimate warranty claims. In the post-incident review, the business, data science, and vendor teams each say \"the AI made the decision.\" What governance gap does this reveal?",
     "options": [
      "The model needs more parameters to make fewer mistakes in the future",
-     "The vendor should be solely responsible for the outcomes of the system for this team.",
+     "The vendor should be solely responsible for the outcomes of the system.",
      "No clearly named accountable owner existed for the outcomes of the AI system",
      "AI decisions can never be audited by anyone at the company"
     ],
@@ -2929,9 +2929,9 @@
     "tags": [],
     "question": "An internal review finds that a pricing model \"replaced\" two years ago is still quietly running inside an old reporting app. It's making outdated recommendations that some managers still use. Which governance gap does this reveal?",
     "options": [
-     "Too much documentation of the AI systems that the company runs",
-     "Models that are too small for the workloads that the company has",
-     "Excessive human oversight of the AI systems of the company",
+     "Too much documentation of the AI systems that the company runs across its departments",
+     "Models that are too small for the workloads that the company has to serve each day",
+     "Excessive human oversight of the AI systems, which keeps old models running for too long",
      "Governance that doesn't cover the full lifecycle, including formal retirement of AI systems"
     ],
     "correct_index": 3,
@@ -2964,10 +2964,10 @@
     "tags": [],
     "question": "A bank applies the \"three lines of defense\" model to AI. Which role does the *second* line play?",
     "options": [
-     "Building and operating the AI systems day to day for the business in practice in this case.",
-     "Independent assurance through internal audit of the controls and processes as a result over time.",
+     "Building and operating the AI systems day to day for the business units that use them",
+     "Independent assurance through internal audit of the controls and processes of the first line",
      "Risk and compliance oversight: setting AI risk policies and challenging the first line",
-     "Selling AI products to the customers of the bank in the market"
+     "Selling AI products to the customers of the bank in the market and tracking revenue"
     ],
     "correct_index": 2,
     "correct_rationale": "The first line, the business and its delivery teams, owns and manages the risk.",
@@ -3000,9 +3000,9 @@
     "question": "Under a risk-tiered AI regulation such as the EU AI Act, which use is most likely to be classified as *high-risk* and subject to strict requirements?",
     "options": [
      "An AI system that screens job applicants or evaluates creditworthiness",
-     "A spam filter for the internal email of a company across the subscriptions.",
-     "An AI that suggests songs for a playlist throughout the organization overall.",
-     "A grammar checker for marketing drafts of a company for the application."
+     "A spam filter for the internal email of a company that blocks unwanted messages",
+     "An AI that suggests songs for a playlist based on the listener's earlier choices",
+     "A grammar checker for marketing drafts of a company that fixes the spelling errors"
     ],
     "correct_index": 0,
     "correct_rationale": "Risk-tiered regulation puts AI that affects people's access to jobs, credit, education, or essential services in the high-risk category.",
@@ -3069,10 +3069,10 @@
     "tags": [],
     "question": "Which of the following is AWS's responsibility, not the customer's, when a company uses Amazon Bedrock?",
     "options": [
-     "Writing the acceptable use policy of the company for the use of AI",
+     "Writing the acceptable use policy of the company for the use of AI by its employees",
      "Securing the infrastructure and managed service that host and run the foundation models",
-     "Deciding which employees may access the customer data of the company",
-     "Reviewing the AI outputs before they are sent to the customers"
+     "Deciding which employees may access the customer data that the application sends",
+     "Reviewing the AI outputs before they are sent out to customers, as a final quality check"
     ],
     "correct_index": 1,
     "correct_rationale": "AWS is responsible for the security *of* the cloud, including the infrastructure and managed service behind Bedrock.",
@@ -3139,9 +3139,9 @@
     "tags": [],
     "question": "A utility company collected customers' usage data for billing. The marketing team now wants to use the same data to train an AI model that predicts which customers will buy solar panels. What should happen first?",
     "options": [
-     "Use the data immediately, since the company already has it throughout the organization overall.",
-     "Delete all of the billing data of the customers throughout the organization for the application.",
-     "Buy external data instead, without any review throughout the organization across the subscriptions.",
+     "Use the data immediately, since the company already has it and owns the billing records",
+     "Delete all of the billing data of the customers and start collecting new data again",
+     "Buy external data instead, without any review of its source or the consent behind it",
      "Ask legal and privacy if the new purpose fits the original consent, and get consent if needed"
     ],
     "correct_index": 3,
@@ -3209,10 +3209,10 @@
     "tags": [],
     "question": "Employees ask which company information they may use with the approved AI assistant. The company labels data as Public, Internal, Confidential, and Restricted. What's the most effective way to guide them?",
     "options": [
-     "Allow all of the data in all of the AI tools that the company has approved for this team.",
+     "Allow all of the data in all of the AI tools that the company has approved.",
      "Tie the AI policy to data classes, say which fit which tools, and train staff",
      "Ban all of the data from all of the AI tools that the company has approved",
-     "Let each employee decide case by case, without any guidance from the company in the near term."
+     "Let each employee decide case by case, without any guidance from the company."
     ],
     "correct_index": 1,
     "correct_rationale": "Linking AI use to existing data classification gives clear, scalable rules.",
@@ -3244,10 +3244,10 @@
     "tags": [],
     "question": "A European insurer wants AI to fully automate decisions on whether to pay claims, with no human involvement. Privacy regulation gives individuals rights regarding decisions based solely on automated processing that significantly affect them. What design best supports compliance?",
     "options": [
-     "Fully automate the decisions and don't tell the customers about it throughout the organization overall.",
-     "Abandon all of the AI use in claims at the insurer throughout the organization across the subscriptions.",
+     "Fully automate the decisions and don't tell the customers about it or about their rights",
+     "Abandon all of the AI use in claims at the insurer and return to manual processing only",
      "Provide human review for significant decisions, explain the logic, and let customers contest outcomes",
-     "Move the data to another country to avoid the regulation throughout the organization for the application."
+     "Move the data to another country to avoid the regulation that protects the customers"
     ],
     "correct_index": 2,
     "correct_rationale": "GDPR-style rules on automated decisions point toward human involvement, transparency about the logic, and a way for people to challenge outcomes.",
@@ -3315,9 +3315,9 @@
     "question": "A company trains a résumé-screening model on 10 years of past hiring decisions. Historically, most hires came from a narrow set of universities and backgrounds. What risk is most likely?",
     "options": [
      "Historical bias: the model learns past patterns and unfairly disadvantages qualified candidates",
-     "Hallucination of fake résumés by the screening model of the company",
-     "Lower cloud costs for the human resources department of the company",
-     "Prompt injection by applicants who write hidden text in their résumés"
+     "Hallucination of fake résumés by the screening model when it scores the applicants",
+     "Lower cloud costs for the human resources department as the model screens the résumés",
+     "Prompt injection by applicants who write hidden text in their résumés to rank higher"
     ],
     "correct_index": 0,
     "correct_rationale": "Models learn from historical decisions, including their biases.",
@@ -3349,7 +3349,7 @@
     "tags": [],
     "question": "A marketing team uses an image-generation tool to create campaign visuals. Legal worries that some outputs may closely resemble copyrighted characters or another brand's trademarks. Which approach best manages this intellectual property risk?",
     "options": [
-     "Use any generated image, since the outputs of AI can't infringe any rights in this case.",
+     "Use any generated image, since the outputs of AI can't infringe any rights.",
      "Ban all of the generative AI use in marketing for good, in every campaign",
      "Use approved tools with IP indemnity, plus human legal review before publishing",
      "Add a watermark that says AI-generated and then publish every one of them"
@@ -3384,10 +3384,10 @@
     "tags": [],
     "question": "An attacker secretly inserts manipulated records into data that will be used to train a company's fraud model, so that certain fraudulent patterns are learned as \"safe.\" What is this attack called?",
     "options": [
-     "Hallucination, in which the model makes up facts for the team.",
+     "Hallucination, in which the model makes up facts.",
      "Data poisoning, in which attackers corrupt the training data",
-     "Model drift, in which performance falls as the world changes overall.",
-     "Overfitting, in which a model memorizes its training data overall."
+     "Model drift, in which performance falls as the world changes.",
+     "Overfitting, in which a model memorizes its training data."
     ],
     "correct_index": 1,
     "correct_rationale": "Data poisoning corrupts training data to manipulate model behavior.",
@@ -3419,9 +3419,9 @@
     "tags": [],
     "question": "After a year with an AI underwriting assistant, reviewers approve its recommendations 99% of the time, often within seconds and without opening the supporting documents. Several costly errors have slipped through. What risk is this?",
     "options": [
-     "Data drift, in which the input data changes over time throughout the organization.",
-     "Prompt injection, in which hidden text hijacks the model across the subscriptions.",
-     "Underfitting, in which a model is too simple to learn",
+     "Data drift, in which the input data changes over time and the model gets less accurate",
+     "Prompt injection, in which hidden text hijacks the model and changes its recommendations",
+     "Underfitting, in which a model is too simple to learn the patterns of the applications",
      "Automation bias (over-reliance), where humans trust AI output without scrutiny"
     ],
     "correct_index": 3,
@@ -3457,7 +3457,7 @@
      "Model drift; retrain the assistant every month with the newest data",
      "Data poisoning; delete the training data of the assistant and start over",
      "Jailbreaking; strengthen guardrails, monitor for abuse, and update defenses",
-     "Overfitting; switch the assistant to a smaller model that has fewer rules in practice."
+     "Overfitting; switch the assistant to a smaller model that has fewer rules."
     ],
     "correct_index": 2,
     "correct_rationale": "Jailbreaks trick a model into bypassing its safety instructions.",
@@ -3490,9 +3490,9 @@
     "question": "Engineers at a manufacturer paste proprietary source code and chip designs into a free public chatbot to get debugging help. What's the primary risk?",
     "options": [
      "Confidential data leaking outside the company's control, with a possible loss of trade secrets",
-     "Hallucinated comments in the code that the chatbot writes throughout the organization as needed.",
-     "Higher GPU costs for the company that owns the designs throughout the organization for the team.",
-     "Model drift in the chatbot over the coming months throughout the organization for the application."
+     "Hallucinated comments in the code that the chatbot writes into the debugging suggestions",
+     "Higher GPU costs for the company that owns the designs when the chatbot is used often",
+     "Model drift in the chatbot over the coming months as the provider updates its model"
     ],
     "correct_index": 0,
     "correct_rationale": "Sending confidential IP to unapproved public tools can expose it beyond the company's control, depending on the provider's terms.",
@@ -3524,9 +3524,9 @@
     "tags": [],
     "question": "After applying guardrails, grounding, and human review to a marketing content assistant, a small *residual* risk of occasional off-brand phrasing remains. The business considers this tolerable. What's the correct governance step?",
     "options": [
-     "Hide the residual risk from the leadership of the company",
-     "Keep adding more controls until the risk is exactly zero",
-     "Cancel the project, because some residual risk still remains",
+     "Hide the residual risk from the leadership of the company so that the launch can go ahead",
+     "Keep adding more controls until the risk is exactly zero, however long it takes to do so",
+     "Cancel the project, because some residual risk still remains after all of the controls",
      "Have the accountable owner formally accept the residual risk, log it, and keep monitoring"
     ],
     "correct_index": 3,
@@ -3559,10 +3559,10 @@
     "tags": [],
     "question": "A company proposes an AI feature that would infer customers' health conditions from their shopping patterns to target ads. Legal and ethics reviews conclude the privacy and reputational risks can't be reduced to an acceptable level. Which risk treatment fits best?",
     "options": [
-     "Accept the risk and launch the feature quietly in the coming quarter",
+     "Accept the risk and launch the feature quietly in the coming quarter without any announcement",
      "Avoid the risk by not building the feature; redirect effort to lower-risk personalization",
-     "Transfer the risk entirely by buying a policy of insurance for the feature as a result over time.",
-     "Mitigate it by adding a small disclaimer to the privacy policy of the company for this team."
+     "Transfer the risk entirely by buying a policy of insurance for the feature and its fines",
+     "Mitigate it by adding a small disclaimer to the privacy policy about the inferred data"
     ],
     "correct_index": 1,
     "correct_rationale": "When a risk can't be brought within tolerance, avoiding it, by not doing the activity, is the right treatment.",
@@ -3595,7 +3595,7 @@
     "question": "A hospital is deploying AI that suggests possible diagnoses from imaging. Which oversight model is appropriate?",
     "options": [
      "Human-in-the-loop: a qualified clinician reviews and makes every diagnostic decision",
-     "Human-out-of-the-loop: the diagnosis of the AI goes directly to the patients in practice.",
+     "Human-out-of-the-loop: the diagnosis of the AI goes directly to the patients.",
      "No oversight once the accuracy passes 90% in testing at the hospital",
      "Oversight only when the patients complain about the results they receive"
     ],
@@ -3664,10 +3664,10 @@
     "tags": [],
     "question": "An insurance chatbot answers routine policy questions well but sometimes gets complex claims disputes wrong. What design best balances automation and safety?",
     "options": [
-     "Remove the chatbot entirely from the website of the insurer throughout the organization.",
+     "Remove the chatbot entirely from the website of the insurer and send every question to staff",
      "Set escalation rules so low-confidence answers and sensitive topics go to human agents",
-     "Raise the temperature so that the chatbot tries harder on disputes across the subscriptions.",
-     "Let the chatbot handle everything and review a sample once a year across the subscriptions."
+     "Raise the temperature so that the chatbot tries harder on disputes and gives longer replies",
+     "Let the chatbot handle everything and review a sample once a year for any quality problems"
     ],
     "correct_index": 1,
     "correct_rationale": "Escalation paths triggered by confidence scores, topic detection, or customer requests let AI handle routine volume while people handle complex or sensitive cases.",
@@ -3699,8 +3699,8 @@
     "tags": [],
     "question": "A bank's customer assistant must never give personalized investment advice, must block abusive language, and must mask account numbers in its responses. Which Amazon Bedrock capability is designed to enforce these rules across applications?",
     "options": [
-     "Amazon Bedrock Knowledge Bases, which connect models to company data in the near term.",
-     "Provisioned Throughput, which reserves dedicated model capacity for this team.",
+     "Amazon Bedrock Knowledge Bases, which connect models to company data.",
+     "Provisioned Throughput, which reserves dedicated model capacity.",
      "Amazon Bedrock Guardrails: denied topics, content filters, and PII filters",
      "AWS Cost Explorer, which shows the spending on AWS services"
     ],
@@ -3735,9 +3735,9 @@
     "question": "A retailer's new AI pricing engine starts setting obviously wrong prices on popular products during a holiday weekend. What safeguard should already have been in place?",
     "options": [
      "A kill switch and rollback plan to disable the AI and revert to old pricing rules",
-     "A larger model that makes fewer mistakes in the prices that it sets",
-     "More marketing about the AI pricing engine of the retailer on holidays as a result over time.",
-     "Removing all of the monitoring, to reduce the noise over the weekend"
+     "A larger model that makes fewer mistakes in the prices that it sets during the holiday rush",
+     "More marketing about the AI pricing engine of the retailer on holidays to explain the prices",
+     "Removing all of the monitoring, to reduce the noise over the weekend and the alerts to staff"
     ],
     "correct_index": 0,
     "correct_rationale": "Controllability includes the ability to stop and roll back AI quickly, with a tested fallback process.",
@@ -3769,9 +3769,9 @@
     "tags": [],
     "question": "A generative AI tool drafts 50,000 customer emails a month, and reviewing every one isn't feasible. How should the company maintain quality oversight?",
     "options": [
-     "Review none of the emails, since AI is reliable enough for this job",
-     "Review all 50,000 of the emails by hand each month, one by one",
-     "Stop using AI for the emails of the customers of the company",
+     "Review none of the emails, since AI is reliable enough for this job and the volume is high",
+     "Review all 50,000 of the emails by hand each month, one by one, before they are sent out",
+     "Stop using AI for the emails of the customers and go back to writing them all by hand",
      "Regularly review a meaningful sample with automated checks, and sample more if issues appear"
     ],
     "correct_index": 3,
@@ -3804,10 +3804,10 @@
     "tags": [],
     "question": "Before committing $5 million to an enterprise AI program, a CEO wants to understand whether the organization is prepared. What should be assessed?",
     "options": [
-     "Only the IT infrastructure of the organization throughout the organization in production.",
+     "Only the IT infrastructure of the organization, such as its servers and its networks",
      "Readiness across strategy, people, processes, data, technology, culture, and governance",
-     "Only the size of the budget of the program throughout the organization for the application.",
-     "Only the announcements of the competitors about AI throughout the organization as needed."
+     "Only the size of the budget of the program and the cost of the cloud services for it",
+     "Only the announcements of the competitors about AI, since they show where the market is going"
     ],
     "correct_index": 1,
     "correct_rationale": "AI readiness is multidimensional.",
@@ -3875,9 +3875,9 @@
     "question": "A readiness assessment shows a retailer has strong data but no one with experience evaluating generative AI outputs, managing AI vendors, or running AI products. What are the main ways to close this capability gap?",
     "options": [
      "Combine options: train staff, hire key roles, and partner with knowledge transfer",
-     "Ignore it, since the technology will manage itself over the coming years for this team.",
+     "Ignore it, since the technology will manage itself over the coming years.",
      "Only hire new people, and only after the program has finished entirely",
-     "Outsource all of the AI decision-making of the retailer for good, to a vendor in the near term."
+     "Outsource all of the AI decision-making of the retailer for good, to a vendor."
     ],
     "correct_index": 0,
     "correct_rationale": "Capability gaps are usually closed with a mix of upskilling, targeted hiring, and partnering, often at the same time, while building internal ownership.",
@@ -3944,10 +3944,10 @@
     "tags": [],
     "question": "After assessing current AI capabilities against the target state needed for its strategy, a company has a list of gaps in skills, data platforms, and governance. What should it do with this gap analysis?",
     "options": [
-     "File it away for the annual report of the company throughout the organization across the subscriptions.",
-     "Close every one of the gaps before starting any AI use case throughout the organization in every region.",
+     "File it away for the annual report so that the board can read it at the year end",
+     "Close every one of the gaps before starting any AI use case, however long that may take",
      "Turn it into a sequenced roadmap that addresses foundational gaps alongside early, feasible use cases",
-     "Share it only with the IT department of the company throughout the organization across the subscriptions."
+     "Share it only with the IT department, which then decides what to fund on its own"
     ],
     "correct_index": 2,
     "correct_rationale": "Gap analysis feeds the roadmap.",
@@ -4014,10 +4014,10 @@
     "tags": [],
     "question": "A telecom company wants AI to predict which customers will cancel. Customer profiles live in the CRM, billing history in a separate finance system, and support tickets in a third tool, and the systems don't share customer IDs. What's the main readiness problem?",
     "options": [
-     "The foundation model is too small for the customer data of the company",
+     "The foundation model is too small for the customer data and needs far more parameters",
      "Data silos prevent a unified customer view; the data must be integrated and matched first",
-     "The company has too much data for a prediction model to use",
-     "The cloud Region that the company has chosen is the wrong one"
+     "The company has too much data for a prediction model to use, so it must delete most of it",
+     "The cloud Region that the company has chosen is the wrong one for training the model"
     ],
     "correct_index": 1,
     "correct_rationale": "Data silos are one of the most common blockers to AI value.",
@@ -4049,10 +4049,10 @@
     "tags": [],
     "question": "Three AI projects at a retailer keep failing because product attributes are inconsistent and outdated. When asked who maintains product data, each department points to another. What foundational step addresses the root cause?",
     "options": [
-     "Buy a larger AI model that can handle the messy data throughout the organization by default.",
-     "Have each AI project clean the product data separately throughout the organization.",
+     "Buy a larger AI model that can handle the messy data without any cleaning or ownership",
+     "Have each AI project clean the product data separately in its own copy of the data",
      "Assign clear data ownership and stewardship, with accountable owners and quality standards",
-     "Stop using the product data in AI altogether throughout the organization for the application."
+     "Stop using the product data in AI altogether and rely on the staff's own spreadsheets"
     ],
     "correct_index": 2,
     "correct_rationale": "Without ownership, data quality decays and every project pays to clean the same data again.",
@@ -4085,9 +4085,9 @@
     "question": "Analysts at an insurer spend weeks finding out which data sets exist, what fields mean, and whether the data can be trusted before every AI project. What would help most?",
     "options": [
      "A data catalog: a searchable inventory of data assets with owners and quality notes",
-     "More printed spreadsheets of the data sets for the analysts to read at this stage in the near term.",
-     "A larger context window for the model that the analysts already use",
-     "Asking the IT department to email the data sets on request each time in this case for the company."
+     "More printed spreadsheets of the data sets for the analysts to read and keep on their desks",
+     "A larger context window for the model that the analysts already use to read the data",
+     "Asking the IT department to email the data sets on request each time an analyst needs one"
     ],
     "correct_index": 0,
     "correct_rationale": "A data catalog makes data discoverable, understandable, and trustworthy, cutting the time it takes to start AI work.",
@@ -4156,8 +4156,8 @@
     "options": [
      "Launch now; the model will work out which of the versions is correct",
      "Curate the sources: archive outdated and duplicate files, and assign content owners",
-     "Raise the temperature of the model to handle the ambiguity in the files for the company.",
-     "Fine-tune the model on all of the documents, including the drafts of them in this case."
+     "Raise the temperature of the model to handle the ambiguity in the files.",
+     "Fine-tune the model on all of the documents, including the drafts of them."
     ],
     "correct_index": 1,
     "correct_rationale": "RAG answers are only as good as the documents retrieved.",
@@ -4189,10 +4189,10 @@
     "tags": [],
     "question": "A retailer wants AI to adjust promotions daily based on stock levels, but inventory data is loaded into its analytics platform only once a quarter. Which data-quality dimension is the problem?",
     "options": [
-     "Accuracy, which means the data is correct",
-     "Completeness, which means no values are missing for the team.",
+     "Accuracy, which means the data is correct and matches the real-world values",
+     "Completeness, which means no values are missing from any of the records or fields",
      "Timeliness (freshness), which means the data is up to date",
-     "Uniqueness, which means records are not duplicated."
+     "Uniqueness, which means records are not duplicated anywhere in the inventory table"
     ],
     "correct_index": 2,
     "correct_rationale": "Timeliness means data is current enough for its purpose.",
@@ -4329,10 +4329,10 @@
     "tags": [],
     "question": "Research on AI programs consistently identifies one role as among the strongest predictors of success. Which role is it, and what does it do?",
     "options": [
-     "An external vendor who writes all of the code for the initiative",
-     "A junior analyst who documents the meetings of the project team",
+     "An external vendor who writes all of the code for the initiative and runs the pilot alone",
+     "A junior analyst who documents the meetings of the project team and keeps the action list",
      "An executive sponsor who champions the work, secures funding, and removes roadblocks",
-     "A help-desk agent who answers the questions of the users every day as a result over time."
+     "A help-desk agent who answers the questions of the users every day after the launch"
     ],
     "correct_index": 2,
     "correct_rationale": "Executive sponsors give AI programs authority, resources, cross-functional alignment, and visible commitment, which are critical for overcoming resistance and scaling.",
@@ -4364,9 +4364,9 @@
     "tags": [],
     "question": "After an AI document-processing tool is announced, back-office staff fear for their jobs. Some quietly avoid using it. What's the most effective leadership response?",
     "options": [
-     "Require usage of the tool and monitor every keystroke of the staff",
-     "Say nothing and hope that the fear of the staff fades over time",
-     "Promise that no role will ever change, even though that isn't true",
+     "Require usage of the tool and monitor every keystroke of the staff to prove they use it",
+     "Say nothing and hope that the fear of the staff fades once they see the tool working",
+     "Promise that no role will ever change, even though that isn't true for some of the tasks",
      "Communicate openly how roles will change, involve staff in the redesign, and offer reskilling"
     ],
     "correct_index": 3,
@@ -4400,9 +4400,9 @@
     "question": "A global company wants adoption of its new AI assistant to spread across 40 offices. A central training team alone can't reach everyone effectively. Which approach helps most?",
     "options": [
      "An AI champions network: trained staff in each team who model usage and share feedback",
-     "A single company-wide email announcement from the chief executive to all for this team as a result.",
-     "A mandate with penalties for the staff who do not use the tool at all",
-     "Waiting for the employees to discover the tool by themselves over time over time in practice."
+     "A single company-wide email announcement from the chief executive to all of the 40 offices",
+     "A mandate with penalties for the staff who do not use the tool at all within the first month",
+     "Waiting for the employees to discover the tool by themselves and tell their colleagues"
     ],
     "correct_index": 0,
     "correct_rationale": "Peer champions inside teams spread practical know-how, build credibility, and surface feedback, and peer influence often beats top-down mandates.",
@@ -4434,10 +4434,10 @@
     "tags": [],
     "question": "A company is designing an AI literacy program for 8,000 employees. Which approach is most effective?",
     "options": [
-     "The same three-day technical course for every one of the employees",
-     "Training only for the data scientists and engineers of the company",
+     "The same three-day technical course for every one of the employees, whatever their role",
+     "Training only for the data scientists and engineers, who build and run the AI tools",
      "Role-based paths: baseline literacy for all, risk for leaders, deeper skills for builders",
-     "A one-hour video for all of the employees with no follow-up"
+     "A one-hour video for all of the employees with no follow-up and no role-specific content"
     ],
     "correct_index": 2,
     "correct_rationale": "Different roles need different depths.",
@@ -4469,9 +4469,9 @@
     "tags": [],
     "question": "An IT team built an AI scheduling tool for field technicians without talking to them. At launch, technicians found it ignored real constraints such as traffic patterns and parts availability, and adoption collapsed. What would have prevented this?",
     "options": [
-     "A bigger launch event for the new tool with the technicians",
-     "A more advanced model for the scheduling tool of the company",
-     "Mandatory use of the tool that is enforced by the managers",
+     "A bigger launch event for the new tool with the technicians and a talk by the executives",
+     "A more advanced model for the scheduling tool that uses the latest traffic and map data",
+     "Mandatory use of the tool that is enforced by the managers, with weekly usage reports",
      "Involving end users early in discovery, design, and pilots so the tool fits their work"
     ],
     "correct_index": 3,
@@ -4504,9 +4504,9 @@
     "tags": [],
     "question": "A company will roll out generative AI tools to all employees over six months. What should its communication plan emphasize?",
     "options": [
-     "A single announcement on the launch day only, sent by email to all staff at this stage.",
+     "A single announcement on the launch day only, sent by email to all staff.",
      "Regular, honest updates by audience: why, what it means, and how support works",
-     "Communication only to the senior leadership of the company in a briefing in the near term.",
+     "Communication only to the senior leadership of the company in a briefing.",
      "Technical details of the model architecture for all of the employees"
     ],
     "correct_index": 1,
@@ -4575,9 +4575,9 @@
     "question": "In an AI initiative, who should play the product owner role, and what's its main responsibility?",
     "options": [
      "A business leader accountable for the product's value, who prioritizes and decides trade-offs",
-     "The vendor's account manager, who works to maximize license sales for the vendor over time in practice.",
-     "The newest member of the team, who takes the notes in the meetings",
-     "The infrastructure engineer, who chooses the sizes of the servers for it"
+     "The vendor's account manager, who works to maximize license sales for the vendor each quarter",
+     "The newest member of the team, who takes the notes in the meetings and tracks the actions",
+     "The infrastructure engineer, who chooses the sizes of the servers for the AI workloads"
     ],
     "correct_index": 0,
     "correct_rationale": "A product owner from the business keeps the AI work tied to outcomes, prioritizes the backlog, and makes value trade-offs.",
@@ -4609,9 +4609,9 @@
     "tags": [],
     "question": "Three months after buying 2,000 licenses for an AI assistant, usage data shows only 400 people use it weekly. What's the most effective next step?",
     "options": [
-     "Cancel the program immediately and ask the vendor for a refund",
-     "Buy 2,000 more licenses to increase the visibility of the tool",
-     "Assume that the other 1,600 people will start to use it eventually over time in practice.",
+     "Cancel the program immediately and ask the vendor for a refund of all of the licenses",
+     "Buy 2,000 more licenses to increase the visibility of the tool across the company",
+     "Assume that the other 1,600 people will start to use it eventually without any extra help",
      "Find the barriers through interviews and usage data, then offer targeted training"
     ],
     "correct_index": 3,
@@ -4644,10 +4644,10 @@
     "tags": [],
     "question": "A successful pilot of an AI claims assistant in one region is approved for scaling to 12 regions. Which rollout approach best manages risk?",
     "options": [
-     "Launch in all 12 regions on the same day to save time and effort as a result.",
+     "Launch in all 12 regions on the same day to save time and effort.",
      "A phased rollout in waves, using the lessons of each wave before the next",
      "Roll out only to the region of the CEO and keep it there forever",
-     "Restart from a new proof of concept in each one of the 12 regions for this team."
+     "Restart from a new proof of concept in each one of the 12 regions."
     ],
     "correct_index": 1,
     "correct_rationale": "Phased rollouts limit the damage if issues arise and allow learning and adjustment between waves.",
@@ -4679,10 +4679,10 @@
     "tags": [],
     "question": "A pilot AI tool ran well for 50 users on a team-managed setup with no formal support. Leadership wants it available to 5,000 employees next month. What must be addressed before scaling?",
     "options": [
-     "Nothing at all, since the pilot worked well for the 50 users of the team",
-     "Only the colors of the user interface of the tool of the team",
+     "Nothing at all, since the pilot worked well for the 50 users and the tool is the same",
+     "Only the colors of the user interface of the tool and the logo on the login page",
      "Production readiness: security, access controls, monitoring, support, and scale testing",
-     "A new marketing name for the tool of the company before the launch"
+     "A new marketing name for the tool of the company before the launch to the 5,000 people"
     ],
     "correct_index": 2,
     "correct_rationale": "A pilot isn't production.",
@@ -4715,9 +4715,9 @@
     "question": "A bank's AI team notices each new generative AI use case takes four months, mostly because it rebuilds data connectors, guardrails, and evaluation tests from scratch. What would most speed up scaling?",
     "options": [
      "A shared AI platform of reusable parts: model access, guardrails, templates, and evaluations",
-     "Hiring more people to rebuild the same components faster for each use case over time in practice.",
-     "Skipping the guardrails and the evaluation for the new use cases of the bank for this team as a result.",
-     "Limiting the bank to one AI use case at a time for the whole year"
+     "Hiring more people to rebuild the same components faster for each use case on the list",
+     "Skipping the guardrails and the evaluation for the new use cases of the bank to save time",
+     "Limiting the bank to one AI use case at a time for the whole year to avoid the rework"
     ],
     "correct_index": 0,
     "correct_rationale": "Reusable platforms lower the cost and time of each new use case and keep governance consistent.",
@@ -4749,9 +4749,9 @@
     "tags": [],
     "question": "A large company wants AI expertise and standards set centrally, while business units build and own their own use cases close to their customers. Which operating model is this?",
     "options": [
-     "Fully centralized, with all of the work done by one central team at this stage in the near term.",
-     "Fully decentralized, with each business unit working on its own for this team as a result over time.",
-     "Outsourced, with all of the AI work done by an outside vendor in practice in this case for the company.",
+     "Fully centralized, with all of the work done by one central team for every business unit",
+     "Fully decentralized, with each business unit working on its own and setting its own standards",
+     "Outsourced, with all of the AI work done by an outside vendor under a long-term contract",
      "Hub-and-spoke (federated): a central hub sets standards, and spokes deliver in the units"
     ],
     "correct_index": 3,
@@ -4786,8 +4786,8 @@
     "options": [
      "Make the 18-month plan 36 months long, to be on the safe side",
      "An iterative approach: short cycles, measured outcomes, feedback, and adjustment",
-     "Wait for the AI technology to stop changing before the project starts for the company.",
-     "Launch a minimal version of the solution with no measurement of the results in this case."
+     "Wait for the AI technology to stop changing before the project starts.",
+     "Launch a minimal version of the solution with no measurement of the results."
     ],
     "correct_index": 1,
     "correct_rationale": "Iterative delivery reduces risk, delivers value sooner, and adapts to fast-moving technology and user feedback.",
@@ -4889,9 +4889,9 @@
     "tags": [],
     "question": "A US retailer's AI product-recommendation engine succeeded domestically. The company wants to scale it to the EU and Japan next quarter. Beyond technical deployment, what must be reassessed?",
     "options": [
-     "Nothing, because the model already works well in the United States in practice in this case.",
-     "Only the currency format of the prices of the products on the site",
-     "Only the server capacity in the new regions of the company",
+     "Nothing, because the model already works well in the United States and customers are similar",
+     "Only the currency format of the prices of the products on the site and the shipping rates",
+     "Only the server capacity in the new regions and the number of requests it must handle",
      "Regulation, privacy, data residency, consent, language, and fit of the training data"
     ],
     "correct_index": 3,
@@ -4925,9 +4925,9 @@
     "question": "What's the main purpose of an AI Center of Excellence (CoE)?",
     "options": [
      "To set standards, share reusable assets, build skills, and help teams adopt AI safely",
-     "To personally approve and build every one of the AI projects in the company in the near term.",
+     "To personally approve and build every one of the AI projects in the company.",
      "To replace all of the decision-making of the business units about AI",
-     "To manage the IT hardware that is used in the offices of the company"
+     "To manage the IT hardware that is used in the offices"
     ],
     "correct_index": 0,
     "correct_rationale": "An AI CoE speeds up and standardizes adoption through expertise, guidance, enablement, and reusable assets.",
@@ -5029,9 +5029,9 @@
     "tags": [],
     "question": "The board asks the Chief AI Officer for a quarterly view of whether the enterprise AI program is working. Which set of program-level metrics is most appropriate?",
     "options": [
-     "The number of AI-related meetings that were held during the quarter in the near term for this team.",
-     "The number of AI vendors that the company has contacted this year as a result over time in practice.",
-     "The total GPU hours consumed, with no other context for the board",
+     "The number of AI-related meetings that were held during the quarter and who attended them",
+     "The number of AI vendors that the company has contacted this year and the demos it saw",
+     "The total GPU hours consumed, with no other context for the board about value or risk",
      "Value against targets, use cases in production, adoption, risk trends, and capability progress"
     ],
     "correct_index": 3,
@@ -5099,10 +5099,10 @@
     "tags": [],
     "question": "A company's innovation funnel shows that out of 120 AI ideas submitted last year, 30 became proofs of concept, 10 became pilots, and 4 scaled to production with measurable value. How should leadership read this?",
     "options": [
-     "The program has failed, because most of the ideas didn't scale up in practice in this case.",
-     "Only 4 ideas should have been submitted by the staff in the year for the company at this stage.",
+     "The program has failed, because most of the ideas didn't scale up to production",
+     "Only 4 ideas should have been submitted by the staff in the year, to save review time",
      "A healthy funnel: many ideas, disciplined filtering, early stops, and focus on winners",
-     "Every one of the ideas should have been scaled to production in the near term for this team."
+     "Every one of the ideas should have been scaled to production, whatever its early results"
     ],
     "correct_index": 2,
     "correct_rationale": "A healthy AI portfolio deliberately stops most ideas early and cheaply, and puts investment into the few that prove value.",
@@ -5134,10 +5134,10 @@
     "tags": [],
     "question": "After a successful AI launch, the project team was disbanded and no one was assigned to the solution. Eighteen months later, usage and value have quietly eroded. What does sustaining AI value require?",
     "options": [
-     "A new launch event every year for the solution and its users",
+     "A new launch event every year for the solution and its users to renew their interest",
      "Ongoing ownership: an accountable owner, support, value monitoring, and user reinforcement",
-     "Removing the metrics of the solution so that the decline isn't visible as a result over time.",
-     "A larger initial project budget for the solution at the start"
+     "Removing the metrics of the solution so that the decline isn't visible to the executives",
+     "A larger initial project budget for the solution at the start, to cover later changes"
     ],
     "correct_index": 1,
     "correct_rationale": "Value lasts only with continued ownership, monitoring, and reinforcement, the \"Reinforcement\" step in change models such as ADKAR.",

@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "aws-sap-c03-practice",
- "packVersion": "2026.12.32",
+ "packVersion": "2026.12.79",
  "title": "AWS Certified Solutions Architect - Professional (SAP-C03) practice pack",
  "publishedAt": "2026-11-10",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "a474b7b92ecc48126c35b46043d2ca1a03d304a53fb19e2cc7b5dbb8e92ffc73"
+  "value": "b6d6e2dc96481d367f8976617086ff9adf12a646aaa7fe9f27daccf909a4fac2"
  },
  "content": {
   "exams": [
@@ -5405,7 +5405,7 @@
      "Use a capacity provider strategy with FARGATE as the base and a weighted share on FARGATE_SPOT for the remaining service tasks.",
      "Move the service to an EC2 Auto Scaling group of Spot Instances registered with the cluster as an Auto Scaling capacity provider.",
      "Run the service on FARGATE_SPOT alone so that each task uses spare capacity and restarts after each interruption.",
-     "Run the service on FARGATE alone and buy a Compute Savings Plan so the steady regular capacity costs less over time."
+     "Run the service on FARGATE alone and buy a Compute Savings Plan so the steady regular capacity costs less."
     ],
     "correct_index": 0,
     "correct_rationale": "A Fargate capacity provider strategy can mix Fargate and Fargate Spot, with a base on Fargate and the rest weighted to Fargate Spot.",
@@ -6158,7 +6158,7 @@
     ],
     "question": "A streaming service wants to switch on a new recommendation feature for customers gradually. The application already runs in production on Amazon ECS. The team must change the feature setting in production without building and redeploying the application. The change must roll out gradually with automatic rollback if a CloudWatch alarm fires during the rollout. Which solution should the solutions architect recommend?",
     "options": [
-     "Store the setting in an S3 object that the application polls, and edit the object when the team wants to switch the feature on in production.",
+     "Store the setting in an S3 object that the application polls, and edit the object when the team wants to switch the feature on.",
      "Store the feature setting in AWS AppConfig and switch it on in production for the whole fleet at once, then switch it off by hand if errors rise.",
      "Add the setting to the container image as an environment variable and roll out a new ECS deployment with a circuit breaker.",
      "Store the setting as an AWS AppConfig feature flag and deploy it with a gradual deployment strategy tied to a CloudWatch alarm."

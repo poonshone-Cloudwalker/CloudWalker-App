@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-sy701-option-length",
- "packVersion": "2026.11.20",
+ "packVersion": "2026.12.61",
  "title": "SY0-701 answer-length fix (90 questions)",
  "publishedAt": "2026-11-18",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "b0ed2a10a8c26bca60cff878380bda777fdb06002283bf7359f60b5f7b5e5a22"
+  "value": "a19021a68e36e607133f0920eeb4932f419882f4db5a2eaf138064e734047b04"
  },
  "content": {
   "exams": [],
@@ -28,8 +28,8 @@
     "question": "A security manager is classifying the organization's controls by category. Which pair consists of two operational controls?",
     "options": [
      "Security awareness training from HR and configuration management by system administrators",
-     "A web application firewall and an intrusion detection system that watch the network overall.",
-     "The information security policy and the annual risk assessment that the company performs overall.",
+     "A web application firewall and an intrusion detection system that watch the network.",
+     "The information security policy and the annual risk assessment that the company performs.",
      "Full-disk encryption and multifactor authentication on all of the workstations"
     ],
     "correct_index": 0,
@@ -64,10 +64,10 @@
     "tags": [],
     "question": "A finance department needs to be able to prove that a specific manager approved each wire transfer, so that the manager can't later claim the approval came from someone else. Which concept and mechanism meet this need?",
     "options": [
-     "Confidentiality, by encrypting each approval message throughout the organization.",
-     "Availability, by running redundant approval servers throughout the organization overall.",
+     "Confidentiality, by encrypting each approval message so that only the finance team can read it",
+     "Availability, by running redundant approval servers so the approval system is always reachable",
      "Non-repudiation, through digital signatures made with the manager's private key",
-     "Authorization, by role-based access control on the approval system in production."
+     "Authorization, by role-based access control on the approval system, limiting who can approve"
     ],
     "correct_index": 2,
     "correct_rationale": "Non-repudiation provides proof of origin, and a digital signature created with a private key only that manager holds ties the approval to them.",
@@ -139,9 +139,9 @@
     "question": "After an outage, auditors ask who changed a firewall configuration file, what exactly was changed, and when. The team needs a way to answer this quickly in the future and to roll back to any earlier configuration. What should the team implement?",
     "options": [
      "Version control for the configuration files, which logs who changed what and when",
-     "Application allow listing, which limits the software that may run on the firewall overall.",
+     "Application allow listing, which limits the software that may run on the firewall.",
      "A documented change owner, who is named for each of the changes",
-     "A standard operating procedure that explains the steps of each change for the team."
+     "A standard operating procedure that explains the steps of each change."
     ],
     "correct_index": 0,
     "correct_rationale": "Version control records every change with author, time, and content, and allows reverting to earlier versions.",
@@ -218,9 +218,9 @@
     "question": "A company needs one TLS certificate that will work for www.example.com, shop.example.com, mail.example.com, and any subdomains it adds later. Which type of certificate fits best?",
     "options": [
      "A wildcard certificate for *.example.com that covers each of the subdomains",
-     "A self-signed certificate that the company creates and signs by itself overall.",
-     "A code-signing certificate that is used to sign software releases by default.",
-     "A root CA certificate that sits at the top of a trust chain for the application."
+     "A self-signed certificate that the company creates and signs by itself.",
+     "A code-signing certificate that is used to sign software releases.",
+     "A root CA certificate that sits at the top of a trust chain."
     ],
     "correct_index": 0,
     "correct_rationale": "A wildcard certificate secures every first-level subdomain of a domain, including ones added later.",
@@ -256,8 +256,8 @@
     ],
     "question": "Which statement correctly describes asymmetric encryption used to send a confidential message?",
     "options": [
-     "The sender encrypts with their own private key, and anyone can decrypt with their public key overall.",
-     "Both parties use the same secret key to encrypt and to decrypt the message across the subscriptions.",
+     "The sender encrypts with their own private key, and anyone can decrypt with their public key.",
+     "Both parties use the same secret key to encrypt and to decrypt the message.",
      "The sender encrypts with the recipient's public key; only the recipient's private key decrypts it.",
      "The message is hashed, so it can't be read by anyone who receives it."
     ],
@@ -371,9 +371,9 @@
     "question": "Which attribute best explains why insider threats are often harder to detect than external attackers?",
     "options": [
      "Insiders already have legitimate access and knowledge of internal systems and processes.",
-     "Insiders always have more funding than the external groups that attack the company overall.",
-     "Insiders are usually backed by nation-states that give them their orders for the application.",
-     "Insiders rely mainly on zero-day exploits to get into the internal systems in every region."
+     "Insiders always have more funding than the external groups that attack the company.",
+     "Insiders are usually backed by nation-states that give them their orders.",
+     "Insiders rely mainly on zero-day exploits to get into the internal systems."
     ],
     "correct_index": 0,
     "correct_rationale": "Because insiders use legitimate credentials and know where valuable data lives, their activity can look like normal work.",
@@ -408,7 +408,7 @@
     ],
     "question": "Attackers want into a regional power utility but can't get past its email filtering. They compromise an industry association website that the utility's engineers visit regularly and plant malicious code that infects visitors from the utility's IP range. What type of attack is this?",
     "options": [
-     "Phishing, which sends deceptive emails to the staff of the utility overall.",
+     "Phishing, which sends deceptive emails to the staff of the utility.",
      "Pretexting, which invents a false story to gain the trust of a victim",
      "Impersonation, which poses as a trusted person or an organization",
      "A watering hole attack, which infects a site that the targets visit"
@@ -599,7 +599,7 @@
     "question": "An attacker posts a comment on a support forum that contains hidden JavaScript. Every user who views the thread has the script run in their browser, which sends their session cookie to the attacker's server. What vulnerability does the forum have?",
     "options": [
      "SQL injection, which inserts database commands into a form field",
-     "Cross-site request forgery, which makes a browser send unwanted requests overall.",
+     "Cross-site request forgery, which makes a browser send unwanted requests.",
      "Stored cross-site scripting (XSS), where the script is saved on the server",
      "A race condition, which depends on the timing of two operations"
     ],
@@ -792,7 +792,7 @@
     ],
     "question": "An attacker captures a user's NTLM password hash from a compromised workstation and uses it to authenticate to a file server, without ever learning the user's actual password. What type of attack is this?",
     "options": [
-     "Password spraying, which tries a few common passwords on many accounts overall.",
+     "Password spraying, which tries a few common passwords on many accounts.",
      "Credential replay (pass-the-hash), which reuses a captured hash to log in",
      "A downgrade attack, which forces a system to use a weaker protocol",
      "RFID cloning, which copies the data of an access card"
@@ -830,9 +830,9 @@
     "question": "A retailer moves its point-of-sale terminals onto their own VLAN, separated from the guest Wi-Fi and the corporate office network, with a firewall allowing only the traffic the payment processor needs. Which mitigation is this?",
     "options": [
      "Network segmentation, which separates systems into isolated zones",
-     "Decommissioning, which retires systems that are no longer in use overall.",
+     "Decommissioning, which retires systems that are no longer in use.",
      "Encryption, which makes the data unreadable without a key.",
-     "Monitoring, which collects and reviews the logs of the network overall."
+     "Monitoring, which collects and reviews the logs of the network."
     ],
     "correct_index": 0,
     "correct_rationale": "Segmentation divides the network into zones with controlled traffic between them, limiting how far an attacker can move and reducing compliance scope.",
@@ -866,10 +866,10 @@
     ],
     "question": "An administrator is preparing a new Linux web server for production. Which set of actions best represents system hardening?",
     "options": [
-     "Adding extra monitoring tools, enabling every service, and keeping the vendor's default passwords for the team.",
+     "Adding extra monitoring tools, enabling every service, and keeping the vendor's default passwords.",
      "Removing unneeded software, disabling unused ports, changing default passwords, and enabling a host firewall",
-     "Placing the server in the DMZ and leaving its settings at the defaults of the vendor across the subscriptions.",
-     "Taking a full backup and listing the server in the asset inventory of the company"
+     "Placing the server in the DMZ and leaving its settings at the defaults of the vendor.",
+     "Taking a full backup and listing the server in the asset inventory"
     ],
     "correct_index": 1,
     "correct_rationale": "Hardening reduces the attack surface by removing what isn't needed, closing unused ports and services, replacing default credentials, and adding host protections.",
@@ -903,7 +903,7 @@
     ],
     "question": "A company is retiring storage arrays that held customer records. The drives are cryptographically erased and then physically shredded, the arrays are removed from the asset inventory, and their management certificates are revoked. What process is this?",
     "options": [
-     "Isolation, which separates a system from the rest of the network overall.",
+     "Isolation, which separates a system from the rest of the network.",
      "Patching, which fixes the known flaws in software with an update",
      "Decommissioning, which retires assets securely and removes their data",
      "Segmentation, which divides a network into separate zones"
@@ -979,9 +979,9 @@
     ],
     "question": "After a hardening project, administrators find that servers gradually drift back to insecure settings as people make manual changes. The company deploys a tool that continuously checks each server against the approved baseline and automatically reverts unauthorized changes. Which mitigation is this?",
     "options": [
-     "Monitoring only, which reports on the drift but does not fix it by default.",
+     "Monitoring only, which reports on the drift but does not fix it.",
      "Least privilege, which gives users only the access that they need.",
-     "Decommissioning, which retires systems that are no longer in use as needed.",
+     "Decommissioning, which retires systems that are no longer in use.",
      "Configuration enforcement, which reverts systems to the approved baseline"
     ],
     "correct_index": 3,
@@ -1017,7 +1017,7 @@
     "question": "An organization moves its email to a software-as-a-service (SaaS) provider. Which security responsibility remains with the organization?",
     "options": [
      "Patching the application servers that run the email service",
-     "The physical security of the data center that hosts the service overall.",
+     "The physical security of the data center that hosts the service.",
      "Maintaining the hypervisor that runs the provider's virtual machines",
      "Managing user accounts, access permissions, and how data is shared"
     ],
@@ -1054,10 +1054,10 @@
     ],
     "question": "A cloud team stops building environments by clicking through the console. Instead, it defines networks, firewall rules, and servers in version-controlled templates that are reviewed and scanned before deployment. What is the main security benefit of this infrastructure-as-code (IaC) approach?",
     "options": [
-     "It removes the need for any kind of access control on the cloud",
-     "It guarantees that no vulnerabilities exist in the code of the team",
+     "It removes the need for any kind of access control on the cloud, since the code is the control",
+     "It guarantees that no vulnerabilities exist in the code that builds the environments",
      "Environments become consistent, reviewable, and repeatable, which reduces drift",
-     "It makes the infrastructure physically isolated from other customers for the team."
+     "It makes the infrastructure physically isolated from the other customers of the cloud provider"
     ],
     "correct_index": 2,
     "correct_rationale": "IaC makes configuration consistent, auditable, and testable before deployment, reducing human error and drift.",
@@ -1092,10 +1092,10 @@
     ],
     "question": "A team moves its image-processing job to serverless functions. Which security responsibility does the team still own?",
     "options": [
-     "Patching the underlying server operating system of the function hosts overall.",
+     "Patching the underlying server operating system of the function hosts.",
      "Securing the function code, its dependencies, and its granted permissions",
-     "The physical security of the hosts that run the functions for the application.",
-     "Capacity planning for the servers that run the functions for the application."
+     "The physical security of the hosts that run the functions.",
+     "Capacity planning for the servers that run the functions."
     ],
     "correct_index": 1,
     "correct_rationale": "With serverless, the provider manages servers, operating systems, and scaling, but the customer remains responsible for application code, third-party libraries, and the identity and permissions each function uses.",
@@ -1293,10 +1293,10 @@
     ],
     "question": "A company wants every device that plugs into a wall jack to authenticate before it gets network access. The switch should pass credentials to a RADIUS server using EAP and only open the port once authentication succeeds. What should be implemented?",
     "options": [
-     "Port mirroring, which copies the traffic of a port to a monitor overall.",
+     "Port mirroring, which copies the traffic of a port to a monitor.",
      "IEEE 802.1X, port-based network access control with a RADIUS server",
      "MAC flooding protection, which limits the addresses that a port learns",
-     "Spanning Tree Protocol, which prevents loops in switched networks overall."
+     "Spanning Tree Protocol, which prevents loops in switched networks."
     ],
     "correct_index": 1,
     "correct_rationale": "802.1X makes the switch an authenticator that relays EAP credentials to a RADIUS server and grants access only after authentication succeeds.",
@@ -1336,8 +1336,8 @@
     "question": "A security team needs a perimeter firewall that can identify applications regardless of the port they use, write rules based on user identity, and include intrusion prevention, all in one device. Which firewall type fits?",
     "options": [
      "A next-generation firewall (NGFW) with application and user awareness",
-     "A stateless packet filter that checks only the headers of each packet overall.",
-     "A web application firewall that protects the web apps from attacks overall.",
+     "A stateless packet filter that checks only the headers of each packet.",
+     "A web application firewall that protects the web apps from attacks.",
      "A forward proxy that fetches web content for internal users"
     ],
     "correct_index": 0,
@@ -1378,7 +1378,7 @@
     ],
     "question": "A team wants visibility into suspicious traffic on a busy trading network, but must not add latency or risk blocking legitimate trades. Which deployment fits these requirements?",
     "options": [
-     "An inline IPS set to fail-closed, which blocks traffic when it fails overall.",
+     "An inline IPS set to fail-closed, which blocks traffic when it fails.",
      "An inline IPS set to fail-open, which passes traffic when it fails",
      "A passive IDS that gets a copy of the traffic from a tap or SPAN port",
      "A WAF in blocking mode, which drops requests that match its rules"
@@ -1459,9 +1459,9 @@
     "question": "A company operates only in the United States and Canada. To reduce risk, it configures its cloud admin portal to reject sign-in attempts that come from IP addresses in any other country. Which data protection method is this?",
     "options": [
      "Geographic restrictions, which block sign-ins from outside approved countries",
-     "Hashing, which turns data into a fixed-length digest throughout the organization.",
-     "Segmentation, which splits a network into isolated zones across the subscriptions.",
-     "Obfuscation, which hides the meaning of data or code throughout the organization."
+     "Hashing, which turns data into a fixed-length digest that cannot be reversed to the original",
+     "Segmentation, which splits a network into isolated zones with firewall rules between each zone",
+     "Obfuscation, which hides the meaning of data or code so that it is harder for people to read"
     ],
     "correct_index": 0,
     "correct_rationale": "Geographic restrictions limit access based on where a request appears to come from.",
@@ -1574,9 +1574,9 @@
     "question": "A company's primary and backup data centers are 25 miles apart on the same coastline. A risk review notes that a single hurricane could disable both. Which resilience concept addresses this weakness?",
     "options": [
      "Platform diversity, which uses different operating systems and vendors",
-     "Clustering, which groups servers so that they work as one by default.",
+     "Clustering, which groups servers so that they work as one.",
      "Geographic dispersion, which places sites far apart from each other",
-     "Journaling, which records changes to help recover a file system overall."
+     "Journaling, which records changes to help recover a file system."
     ],
     "correct_index": 2,
     "correct_rationale": "Geographic dispersion places sites far enough apart that one regional disaster can't take out both.",
@@ -1613,9 +1613,9 @@
     ],
     "question": "During a two-day outage, recovery stalls overnight because only one engineer knows how to restore the core database, and she's exhausted. Which resilience practice failed?",
     "options": [
-     "Platform diversity, which uses different operating systems and vendors in production.",
-     "Geographic dispersion, which places sites far apart from each other",
-     "Infrastructure capacity planning for the servers and the network links in production.",
+     "Platform diversity, which uses different operating systems and vendors so one flaw cannot hit all",
+     "Geographic dispersion, which places sites far apart from each other so one disaster cannot hit both",
+     "Infrastructure capacity planning, which sizes the servers and the network links for peak demand",
      "Capacity planning for people, such as cross-training and extended-incident staffing"
     ],
     "correct_index": 3,
@@ -1653,7 +1653,7 @@
     "options": [
      "More replication targets, which copy the corrupted data to more places",
      "Point-in-time snapshots or backups taken before the faulty update",
-     "A faster network link between the two sites of the company",
+     "A faster network link between the two sites",
      "Adding a load balancer in front of the database servers"
     ],
     "correct_index": 1,
@@ -1690,7 +1690,7 @@
     ],
     "question": "Before installing access points in a new warehouse, the network team walks the building with measuring tools to record signal strength and interference. It then produces a map showing coverage and dead zones. What is this activity?",
     "options": [
-     "War driving, which maps wireless networks while driving by overall.",
+     "War driving, which maps wireless networks while driving by.",
      "A wireless site survey with heat maps of the signal strength",
      "A penetration test, which tries to break into the network",
      "A packet capture, which records the traffic on the network"
@@ -1762,10 +1762,10 @@
     "tags": [],
     "question": "A development team wants to find flaws such as hard-coded passwords and unsafe input handling by analyzing source code during the build, without running the application. What technique is this?",
     "options": [
-     "Dynamic analysis, which tests the program while it runs for the application.",
+     "Dynamic analysis, which tests the program while it runs.",
      "Static code analysis, which inspects the source code without running it",
-     "Sandboxing, which runs untrusted code in an isolated space in production.",
-     "Penetration testing, which simulates attacks on a running system overall."
+     "Sandboxing, which runs untrusted code in an isolated space.",
+     "Penetration testing, which simulates attacks on a running system."
     ],
     "correct_index": 1,
     "correct_rationale": "Static analysis (SAST) examines source or compiled code without executing it, so problems are caught early in the pipeline.",
@@ -1836,7 +1836,7 @@
     "options": [
      "Physical destruction by shredding, which leaves the drives unusable",
      "Sanitization, such as cryptographic erase or a secure overwrite",
-     "Deleting the files and emptying the recycle bin on each laptop overall.",
+     "Deleting the files and emptying the recycle bin on each laptop.",
      "Reformatting the drives with a quick format before reissue"
     ],
     "correct_index": 1,
@@ -1875,9 +1875,9 @@
     "question": "A company keeps buying network cameras that later turn out to lack firmware updates and encryption. At what stage of the asset lifecycle is it best to make sure new devices meet security requirements?",
     "options": [
      "During acquisition, by setting security requirements before the purchase",
-     "During disposal, when the old cameras are retired",
-     "After the first security incident, when the problem shows in every region.",
-     "During the annual audit, when the assets are counted"
+     "During disposal, when the old cameras are retired and their stored data is wiped from them",
+     "After the first security incident, when the weak firmware and missing encryption show up as a problem",
+     "During the annual audit, when the assets are counted and compared with the inventory records"
     ],
     "correct_index": 0,
     "correct_rationale": "Building security requirements into procurement prevents insecure assets from entering the environment, which is cheaper than fixing them afterward.",
@@ -1916,9 +1916,9 @@
     "question": "A scan reports two findings: a CVSS 9.8 vulnerability on an isolated lab server with no network connectivity and no sensitive data, and a CVSS 6.5 vulnerability on an internet-facing server that processes card payments. Which should normally be fixed first, and why?",
     "options": [
      "The 9.8 finding, because the highest CVSS base score always comes first",
-     "Neither, since both should be accepted as risks by the business overall.",
+     "Neither, since both should be accepted as risks by the business.",
      "The 6.5 finding, since its exposure makes it the greater real risk",
-     "The 9.8 finding, because lab systems are the most valuable ones overall."
+     "The 9.8 finding, because lab systems are the most valuable ones."
     ],
     "correct_index": 2,
     "correct_rationale": "Prioritization should weigh exposure, asset value, and environmental variables, not just the base score.",
@@ -1952,10 +1952,10 @@
     ],
     "question": "Scans of Windows servers show very few missing patches, but a manual check finds many. The scanner was only probing network services from outside. What change would make the results more accurate?",
     "options": [
-     "Scanning less often, which cuts down the load on the servers across the subscriptions.",
+     "Scanning less often, which cuts down the load on the servers and avoids slow response",
      "Running credentialed scans so that the scanner can inspect the installed software",
-     "Scanning only from the internet, outside of the firewall",
-     "Switching to a passive network sniffer on the server subnet across the subscriptions."
+     "Scanning only from the internet, outside the firewall, to see what an outside attacker sees",
+     "Switching to a passive network sniffer on the server subnet that watches the traffic between hosts"
     ],
     "correct_index": 1,
     "correct_rationale": "Credentialed scans log in to the system and see installed packages, patches, and settings, which greatly reduces false negatives.",
@@ -1992,7 +1992,7 @@
      "Risk transfer through insurance, which covers the financial loss",
      "A formal exception with compensating controls until the patch is certified",
      "Rescanning the instrument controller once every week",
-     "Ignoring the vulnerability until the vendor finishes the certification overall."
+     "Ignoring the vulnerability until the vendor finishes the certification."
     ],
     "correct_index": 1,
     "correct_rationale": "An exception (or exemption) formally accepts a vulnerability for a defined period with documented approval, compensating controls, and a review date.",
@@ -2065,9 +2065,9 @@
     "question": "After applying all reasonable controls, the board decides to buy cyber insurance to cover the remaining financial impact of a possible ransomware attack. Which response does this represent?",
     "options": [
      "Transferring the risk to an insurer through a policy",
-     "Avoiding the risk by stopping the business activity overall.",
+     "Avoiding the risk by stopping the business activity.",
      "Mitigating the risk with network segmentation and backups",
-     "Granting an exception that accepts the risk for now overall."
+     "Granting an exception that accepts the risk for now."
     ],
     "correct_index": 0,
     "correct_rationale": "Insurance transfers the financial consequences of a risk to another party, though it doesn't stop the attack itself.",
@@ -2146,9 +2146,9 @@
     "question": "The SOC receives hundreds of alerts every night from a legitimate backup job that a rule flags as \"mass file access.\" Analysts have started ignoring the queue. What should the team do?",
     "options": [
      "Tune the alert by excluding the known backup account or adjusting thresholds",
-     "Archive the logs so that the alerts stop reaching the analysts",
-     "Quarantine the backup server so that it cannot trigger the rule in production.",
-     "Turn off log aggregation so that fewer alerts are created"
+     "Archive the logs so that the alerts stop reaching the analysts and the queue is cleared each night",
+     "Quarantine the backup server so that it cannot trigger the rule, and run the backups by hand",
+     "Turn off log aggregation so that fewer alerts are created and the analysts see less noise"
     ],
     "correct_index": 0,
     "correct_rationale": "Alert tuning reduces false positives so real alerts get attention, which addresses alert fatigue.",
@@ -2229,9 +2229,9 @@
     "question": "The team wants to monitor printers, storage appliances, and network switches, which can't run third-party software. Which monitoring approach fits these devices?",
     "options": [
      "Agentless monitoring through SNMP, syslog, or the vendor APIs",
-     "Installing an EDR agent on each of the devices",
-     "Agent-based antivirus on each of the appliances in every region.",
-     "No monitoring at all, since appliances are secure by default overall."
+     "Installing an EDR agent on each of the devices to report events",
+     "Agent-based antivirus on each appliance, with daily signature updates",
+     "No monitoring at all, since appliances are secure by design"
     ],
     "correct_index": 0,
     "correct_rationale": "Agentless monitoring collects data remotely when software can't be installed.",
@@ -2300,10 +2300,10 @@
     ],
     "question": "A company is publishing a public-facing web server and wants it isolated from the internal network, so that a compromise of the web server doesn't give direct access to internal systems. Where should the server go?",
     "options": [
-     "On the internal user VLAN, next to the staff computers",
+     "On the internal user VLAN, next to the staff computers, with a host firewall on the server",
      "In a screened subnet (DMZ) between the external and internal firewalls",
-     "Directly on the internet with no firewall in front of it",
-     "On the same segment as the domain controllers of the company by default."
+     "Directly on the internet with no firewall in front of it, so that visitors can reach it quickly",
+     "On the same segment as the domain controllers, so that it can authenticate against them fast"
     ],
     "correct_index": 1,
     "correct_rationale": "A screened subnet hosts public services in a separate zone with firewall rules controlling traffic to the internet and to the internal network.",
@@ -2344,7 +2344,7 @@
      "An agent-based web filter that is installed on each device",
      "A web application firewall that protects the company web servers",
      "DNS filtering at the resolvers of the organization, which covers every device",
-     "Data loss prevention, which stops sensitive data from leaving the company overall."
+     "Data loss prevention, which stops sensitive data from leaving the company."
     ],
     "correct_index": 2,
     "correct_rationale": "DNS filtering blocks lookups of malicious domains for every device that uses the organization's resolvers, with no agent needed.",
@@ -2382,8 +2382,8 @@
     ],
     "question": "A company already publishes SPF and signs outgoing mail with DKIM. It now wants receiving servers to reject messages claiming to be from its domain that fail those checks, and it wants reports on who is sending mail as its domain. What should it add?",
     "options": [
-     "Another SPF record for the domain of the company",
-     "A longer DKIM key for the outgoing mail of the company",
+     "Another SPF record for the domain",
+     "A longer DKIM key for the outgoing mail",
      "An MX record that names the mail servers of the domain",
      "A DMARC record with p=reject and reporting addresses"
     ],
@@ -2424,10 +2424,10 @@
     ],
     "question": "A security team wants an alert whenever critical operating system binaries or the files in the web server's document root are modified, because attackers often plant web shells or tamper with system files. What should be deployed?",
     "options": [
-     "A web content filter, which blocks categories of websites overall.",
+     "A web content filter, which blocks categories of websites.",
      "Network access control, which checks devices before they connect",
      "File integrity monitoring (FIM), which alerts when files change",
-     "User behavior analytics, which spots unusual actions by users overall."
+     "User behavior analytics, which spots unusual actions by users."
     ],
     "correct_index": 2,
     "correct_rationale": "FIM compares files against known-good hashes and alerts on unauthorized changes.",
@@ -2464,8 +2464,8 @@
     "options": [
      "Content categorization with category-based block rules for the sites",
      "A manually maintained list of URLs that the staff update",
-     "DMARC, which protects the domain of the district from spoofed mail overall.",
-     "File integrity monitoring, which alerts when files are changed overall."
+     "DMARC, which protects the domain of the district from spoofed mail.",
+     "File integrity monitoring, which alerts when files are changed."
     ],
     "correct_index": 0,
     "correct_rationale": "Content categorization uses vendor-maintained classifications and reputation data so whole categories can be blocked at once.",
@@ -2540,10 +2540,10 @@
     ],
     "question": "A bank's policy allows access to loan files only when the user is in the Lending department, the device is company-managed, the request comes during business hours, and the file's classification is no higher than the user's clearance. Which access control model evaluates rules like these?",
     "options": [
-     "Role-based access control (RBAC), which grants access by job role for the application.",
-     "Discretionary access control (DAC), where the owner sets the access in every region.",
+     "Role-based access control (RBAC), which grants access by job role and has no device or time check",
+     "Discretionary access control (DAC), where the owner of each file sets the access for the others",
      "Attribute-based access control (ABAC), which uses attributes like device and time",
-     "Mandatory access control (MAC), which uses labels set by the system in every region."
+     "Mandatory access control (MAC), which uses sensitivity labels that the system assigns to each file"
     ],
     "correct_index": 2,
     "correct_rationale": "ABAC makes decisions by evaluating attributes of the user, resource, device, and environment, such as time of day, together.",
@@ -2578,10 +2578,10 @@
     "tags": [],
     "question": "Domain administrators currently know the passwords of powerful accounts and use them whenever they like. The company wants admins to check out credentials from a vault only for approved tasks, have the passwords rotated automatically afterward, and have sessions recorded. Which solution fits?",
     "options": [
-     "Single sign-on, which gives one login for many applications in production.",
+     "Single sign-on, which gives one login for many applications but does not vault admin passwords",
      "Privileged access management (PAM) with vaulting and just-in-time access",
-     "Federation, which trusts identities from another organization for the team.",
-     "A personal password manager that each admin uses alone"
+     "Federation, which trusts identities from another organization but does not control admin accounts",
+     "A personal password manager that each admin uses alone, with no approval or session recording"
     ],
     "correct_index": 1,
     "correct_rationale": "PAM tools vault privileged credentials, grant just-in-time or ephemeral access, rotate secrets, and record sessions.",
@@ -2655,10 +2655,10 @@
     ],
     "question": "An engineer writes one large, undocumented script that provisions every account, firewall rule, and server in the company. Then the engineer leaves. Which automation consideration does this situation illustrate most?",
     "options": [
-     "Employee retention, which is a benefit of the approach",
-     "Faster reaction time to the changes in the business",
+     "Employee retention, since the one engineer who wrote the script becomes essential to the company",
+     "Faster reaction time to changes in the business, since one script can be edited at any moment",
      "Complexity, technical debt, a single point of failure, and weak supportability",
-     "Enforcement of baselines on the accounts and servers of the company"
+     "Enforcement of baselines on the accounts and servers, because a single script applies them all"
     ],
     "correct_index": 2,
     "correct_rationale": "Automation brings its own risks: complex, undocumented tooling creates technical debt and a single point of failure that nobody else can support.",
@@ -2692,7 +2692,7 @@
     ],
     "question": "Two weeks after a phishing-driven incident is resolved, the response team meets with IT and HR to review what happened, what worked, and what to change in email filtering and training. Which phase of incident response is this?",
     "options": [
-     "Recovery, which restores the systems to normal operation overall.",
+     "Recovery, which restores the systems to normal operation.",
      "Lessons learned, which reviews what worked and what to change",
      "Containment, which limits the spread of the incident",
      "Preparation, which readies the team and tools before an incident"
@@ -2732,10 +2732,10 @@
     ],
     "question": "After a breach through an unpatched VPN appliance, investigators find the patch had been released months earlier. Nobody applied it because the appliance wasn't in the asset inventory used for patching. Identifying this underlying process gap is an example of what?",
     "options": [
-     "Containment, which limits the spread of the incident overall.",
+     "Containment, which limits the spread of the incident.",
      "Root cause analysis, which finds why the incident happened",
-     "E-discovery, which collects data for legal cases by default.",
-     "Threat hunting, which searches for hidden threats as needed."
+     "E-discovery, which collects data for legal cases.",
+     "Threat hunting, which searches for hidden threats."
     ],
     "correct_index": 1,
     "correct_rationale": "Root cause analysis looks past the immediate technical cause (the missing patch) to the underlying reason (the incomplete inventory), so the fix prevents recurrence.",
@@ -2809,7 +2809,7 @@
     "tags": [],
     "question": "Investigators know a compromised server made an unusual outbound connection. To determine exactly what data was sent, they need the contents of the transmitted traffic, not just its source, destination, and size. Which data source is required?",
     "options": [
-     "NetFlow records, which show who talked to whom and how much overall.",
+     "NetFlow records, which show who talked to whom and how much.",
      "Firewall allow logs, which show the connections that were permitted",
      "SNMP traps, which report the status of network devices",
      "A packet capture of the traffic, which holds the contents sent"
@@ -2849,9 +2849,9 @@
     "question": "After a web server is compromised through a known exploit, leadership asks whether the vulnerability had been detected before the attack and how long it had gone unremediated. Which data source answers this most directly?",
     "options": [
      "Historical vulnerability scan reports for that server of the company",
-     "The current SIEM dashboard, which shows the live alerts",
-     "Packet captures from the day of the attack on the server",
-     "The CPU utilization graph of the server over the past week by default."
+     "The current SIEM dashboard, which shows the live alerts and not the earlier scan results",
+     "Packet captures from the day of the attack on the server, which show the exploit traffic only",
+     "The CPU utilization graph of the server over the past week, which shows load and not weaknesses"
     ],
     "correct_index": 0,
     "correct_rationale": "Past scan reports show when the vulnerability first appeared and whether it stayed open, which supports the investigation and root cause analysis.",
@@ -2889,10 +2889,10 @@
     ],
     "question": "Database administrators run nightly backups, apply the access permissions the data owner has approved, and maintain encryption on the CRM database. Which role are they performing?",
     "options": [
-     "Data owner, who is accountable for the data and approves access overall.",
-     "Data controller, who decides why and how personal data is used overall.",
+     "Data owner, who is accountable for the data and approves access.",
+     "Data controller, who decides why and how personal data is used.",
      "Data custodian (steward), who handles the technical care of the data",
-     "Data subject, who is the person that the data describes in production."
+     "Data subject, who is the person that the data describes."
     ],
     "correct_index": 2,
     "correct_rationale": "Custodians, or stewards, handle the day-to-day care of data, carrying out protections as the owner directs.",
@@ -2927,8 +2927,8 @@
     "question": "In a global conglomerate, each regional business unit writes and enforces its own security policies, with little central oversight. The result is inconsistent controls across regions. Which governance structure does this describe?",
     "options": [
      "Centralized governance, where one team sets the policies for everyone",
-     "Board oversight, where directors review the risks of the company",
-     "A government entity that regulates the security of the company",
+     "Board oversight, where directors review the risks",
+     "A government entity that regulates the security",
      "Decentralized governance, where each unit sets its own policies"
     ],
     "correct_index": 3,
@@ -3039,10 +3039,10 @@
     ],
     "question": "A merchant repeatedly fails its PCI DSS assessments and doesn't fix the findings. Which consequence is it most likely to face?",
     "options": [
-     "Automatic immunity from all of the future audits for the application.",
+     "Automatic immunity from all of the future audits, because the findings are already on record",
      "Fines and a possible loss of the ability to process card payments",
-     "A lower cyber insurance premium for the merchant for the application.",
-     "Exemption from the breach notification laws across the subscriptions."
+     "A lower cyber insurance premium for the merchant, since the assessors have documented the risk",
+     "Exemption from the breach notification laws, because the merchant is already under review"
     ],
     "correct_index": 1,
     "correct_rationale": "Non-compliance can lead to fines, sanctions, contract penalties, reputational damage, and the loss of a license or privilege, here the ability to accept cards.",
@@ -3077,7 +3077,7 @@
     "question": "A European customer asks an online retailer to delete all personal data it holds about her. To comply, the retailer must find her data across its CRM, order systems, backups, and marketing tools. Which privacy right is she exercising?",
     "options": [
      "Data portability, the right to receive data in a usable format",
-     "Data sovereignty, where data follows the laws of its location overall.",
+     "Data sovereignty, where data follows the laws of its location.",
      "The right to be forgotten (right to erasure) of personal data",
      "Legal hold, which preserves data that may be needed in a case"
     ],
@@ -3115,9 +3115,9 @@
     "question": "Every January, each employee must sign a statement confirming they've read and agree to follow the acceptable use and information security policies, and HR stores the records. What is this compliance practice?",
     "options": [
      "Attestation and acknowledgment of the policies by each employee",
-     "An external audit of the controls by an independent firm overall.",
-     "A penetration test of the systems of the company",
-     "Vendor monitoring of the third parties of the company"
+     "An external audit of the controls by an independent firm.",
+     "A penetration test of the systems",
+     "Vendor monitoring of the third parties"
     ],
     "correct_index": 0,
     "correct_rationale": "Attestation and acknowledgment record that people have read and accepted policies, which supports compliance monitoring and accountability.",
@@ -3149,10 +3149,10 @@
     "tags": [],
     "question": "To meet privacy obligations, a company needs a maintained record of what personal data it collects, where it's stored, who can access it, and how long it's kept. What is this record?",
     "options": [
-     "A risk register, which lists the risks and their owners overall.",
+     "A risk register, which lists the risks and their owners.",
      "A data inventory with retention details for the personal data",
-     "Chain of custody, which tracks the handling of evidence overall.",
-     "A service level agreement with the cloud provider for the team."
+     "Chain of custody, which tracks the handling of evidence.",
+     "A service level agreement with the cloud provider."
     ],
     "correct_index": 1,
     "correct_rationale": "A data inventory maps personal data and its retention, which is essential for answering data subject requests and proving compliance.",
@@ -3187,10 +3187,10 @@
     ],
     "question": "At the start of an engagement, testers collect employee names from LinkedIn, find subdomains in public certificate transparency logs, and read the company's job postings to learn its technologies. They don't send any traffic to the company's systems. What phase is this?",
     "options": [
-     "Active reconnaissance, which probes the systems of the target directly overall.",
+     "Active reconnaissance, which probes the systems of the target directly.",
      "Exploitation, which uses a flaw to get into the systems",
      "Passive reconnaissance, which uses public sources without touching the target",
-     "Lateral movement, which spreads from one system to another for the application."
+     "Lateral movement, which spreads from one system to another."
     ],
     "correct_index": 2,
     "correct_rationale": "Passive reconnaissance gathers information from public sources without interacting with the target's systems.",
@@ -3265,9 +3265,9 @@
     "question": "Instead of running separate exercises, the company's attack simulation team and its SOC work side by side. The attackers run techniques one at a time while the defenders tune detections in real time, and they share findings throughout. What type of penetration testing is this?",
     "options": [
      "Integrated testing, where offense and defense work together side by side",
-     "Offensive testing only, where the red team works alone",
-     "Defensive testing only, where the blue team works alone",
-     "Physical penetration testing of the buildings and the doors in production."
+     "Offensive testing only, where the red team works alone and reports its findings after the test",
+     "Defensive testing only, where the blue team works alone to tune its detection and response",
+     "Physical penetration testing of the buildings and the doors, with badges and locks tested"
     ],
     "correct_index": 0,
     "correct_rationale": "Integrated testing (often called purple teaming) combines offensive and defensive work to improve detection and response together.",
@@ -3299,8 +3299,8 @@
     "tags": [],
     "question": "A company runs monthly simulated phishing campaigns. Which result best shows that its security awareness program is working?",
     "options": [
-     "More employees click the links, but fewer of them report the emails overall.",
-     "The number of campaigns per month goes down over the year in production.",
+     "More employees click the links, but fewer of them report the emails.",
+     "The number of campaigns per month goes down over the year.",
      "Training completion stays the same while the clicks rise",
      "Click rates fall while the share of reports of suspicious emails rises"
     ],
@@ -3335,9 +3335,9 @@
     "question": "Awareness training covers removable media and cables. Which guidance best fits this topic?",
     "options": [
      "Don't plug in unexpected USB drives or cables; hand them to IT or security",
-     "Use any free charging kiosk at an airport to save the battery in production.",
-     "Copy work files to personal USB drives so that you have a backup by default.",
-     "Plug unknown USB drives into a coworker's computer to check them by default."
+     "Use any free charging kiosk at an airport to save the battery of your phone while you travel",
+     "Copy work files to personal USB drives so that you have a backup if the laptop is lost",
+     "Plug unknown USB drives into a coworker's computer to check them before using them yourself"
     ],
     "correct_index": 0,
     "correct_rationale": "Unknown USB drives and cables can carry malware or keystroke-injection payloads, so they should be reported rather than used.",
@@ -3374,10 +3374,10 @@
     ],
     "question": "Many employees now work from coffee shops and shared workspaces. Which training topic best addresses the risks of this setting?",
     "options": [
-     "Data center physical access procedures for the staff of the company",
-     "Firewall rule review for the network team of the company",
+     "Data center physical access procedures for the staff, such as badge use and visitor escorts",
+     "Firewall rule review for the network team, including change tickets and rule expiry dates",
      "Hybrid and remote work security: privacy screens, VPN use, locked devices, and quiet talk",
-     "Change management approvals for the production systems of the company"
+     "Change management approvals for the production systems, including the review board's sign-off"
     ],
     "correct_index": 2,
     "correct_rationale": "Remote work training covers shoulder surfing, untrusted networks, unattended devices, and overheard conversations.",
