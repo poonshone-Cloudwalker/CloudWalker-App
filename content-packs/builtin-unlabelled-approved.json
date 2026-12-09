@@ -1,0 +1,3439 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "builtin-unlabelled-approved",
+ "packVersion": "2026.12.43",
+ "title": "Review status for original built-in questions (117 questions)",
+ "publishedAt": "2026-12-08",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "2e0189f878980f94131457b0d768ce4f0c039b87b35843c45d278778d2fb769f"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "aws-saa-c03-113",
+    "source_id": "AWS-113",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "subdomain": "3.1 Compute",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "EC2"
+    ],
+    "tags": [
+     "data-analytics"
+    ],
+    "question": "A company runs a self-managed in-memory caching and analytics engine on EC2 that needs a very high ratio of memory to vCPU (about 8 GiB per vCPU) for large datasets held in RAM. CPU usage is moderate. Which EC2 instance family should the solutions architect recommend?",
+    "options": [
+     "Compute optimized (C family).",
+     "Memory optimized (R family).",
+     "Storage optimized (I family).",
+     "Burstable (T family)."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Memory-optimized R instances provide high memory per vCPU for in-memory workloads.",
+    "distractor_summary": "Compute-optimized instances favor CPU, storage-optimized instances favor local disk I/O, and burstable instances suit low baseline CPU workloads with smaller memory.",
+    "section": 27,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "aws-saa-c03-114",
+    "source_id": "AWS-114",
+    "exam_code": "SAA-C03",
+    "domain": "3. Design High-Performing Architectures",
+    "subdomain": "3.1 Compute",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A media company runs video transcoding jobs that are CPU-bound, with modest memory needs and no GPU requirement. The company wants the best performance per dollar for sustained high CPU use. Which instance family should the solutions architect choose?",
+    "options": [
+     "Memory optimized (X family).",
+     "Burstable (T family) with standard credits.",
+     "Storage optimized (D family).",
+     "Compute optimized (C family)."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Compute-optimized instances offer high-performance processors and a favorable price for sustained CPU-intensive work.",
+    "distractor_summary": "X instances optimize for very large memory, burstable instances throttle when credits run out, and D instances optimize for dense local HDD storage.",
+    "section": 27,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "aws-saa-c03-163",
+    "source_id": "AWS-163",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Glacier",
+     "Amazon S3"
+    ],
+    "tags": [
+     "cost-optimization",
+     "storage"
+    ],
+    "question": "A hospital stores medical images that are accessed about once per quarter, but when a doctor requests one, it must be available within milliseconds. The images must be retained for years. Which S3 storage class is most cost-effective?",
+    "options": [
+     "S3 Glacier Instant Retrieval.",
+     "S3 Standard.",
+     "S3 Glacier Flexible Retrieval.",
+     "S3 Glacier Deep Archive."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Glacier Instant Retrieval offers low storage cost for rarely accessed data with millisecond retrieval.",
+    "distractor_summary": "Standard costs more for infrequent access, and Flexible Retrieval and Deep Archive require minutes to hours to retrieve.",
+    "section": 28,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "aws-saa-c03-164",
+    "source_id": "AWS-164",
+    "exam_code": "SAA-C03",
+    "domain": "4. Design Cost-Optimized Architectures",
+    "subdomain": "4.1 Cost-optimized storage",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Glacier",
+     "EBS",
+     "Amazon S3"
+    ],
+    "tags": [
+     "governance",
+     "cost-optimization",
+     "storage",
+     "risk-compliance"
+    ],
+    "question": "A bank must retain 2 PB of scanned transaction records for 10 years for regulatory reasons. The records are almost never accessed, and when auditors request them, a retrieval time of up to 48 hours is acceptable. What is the lowest-cost storage option?",
+    "options": [
+     "S3 Standard-IA.",
+     "S3 Glacier Instant Retrieval.",
+     "S3 Glacier Deep Archive.",
+     "EBS Cold HDD (sc1) volumes."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Deep Archive is the lowest-cost S3 storage class for long-term retention, with retrievals within 12 hours (standard) or 48 hours (bulk).",
+    "distractor_summary": "Standard-IA and Instant Retrieval cost more for data that's almost never accessed, and EBS volumes are far more expensive for archival storage.",
+    "section": 28,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-001",
+    "source_id": "SEC-001",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.1 Compare and contrast various types of security controls",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "data-analytics"
+    ],
+    "question": "A warehouse posts large signs at every entrance stating that the premises are under 24-hour video surveillance. The cameras record to a server, but no one watches the feeds live. What is the primary control type of the signs?",
+    "options": [
+     "Deterrent",
+     "Detective",
+     "Corrective",
+     "Compensating"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The signs are meant to discourage someone from attempting an intrusion in the first place, which makes them a deterrent control.",
+    "distractor_summary": "The recorded footage could serve a detective purpose after the fact, but the signs themselves detect nothing, correct nothing, and don't stand in for a missing control.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-002",
+    "source_id": "SEC-002",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.1 Compare and contrast various types of security controls",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "MFA"
+    ],
+    "tags": [
+     "observability"
+    ],
+    "question": "A hospital runs a legacy imaging system that can't support multifactor authentication. Until the system is replaced next year, the security team places it on an isolated VLAN with strict access control lists and adds detailed logging of every connection. How should these measures be classified?",
+    "options": [
+     "Preventive controls that fully satisfy the MFA requirement",
+     "Directive controls",
+     "Compensating controls",
+     "Deterrent controls"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Compensating controls are alternative measures used when the required control can't be implemented, reducing risk to an acceptable level in the meantime.",
+    "distractor_summary": "Isolation and extra logging don't fully replace MFA, they aren't policies telling people what to do, and their main purpose isn't discouragement.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-003",
+    "source_id": "SEC-003",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.1 Compare and contrast various types of security controls",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "Which of the following is an example of a managerial control?",
+    "options": [
+     "A next-generation firewall rule set",
+     "A quarterly risk assessment process",
+     "A security guard at the front desk",
+     "Endpoint antivirus software"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Managerial (administrative) controls focus on oversight, planning, and risk management, such as risk assessments and security policies.",
+    "distractor_summary": "Firewalls and antivirus are technical controls, and a guard is a physical or operational control carried out by a person.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-004",
+    "source_id": "SEC-004",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.1 Compare and contrast various types of security controls",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "disaster-recovery",
+     "cryptography"
+    ],
+    "question": "After a ransomware attack encrypts several file servers, the administrators wipe the affected systems and restore them from last night's offline backups. What type of control is the restoration?",
+    "options": [
+     "Detective",
+     "Deterrent",
+     "Preventive",
+     "Corrective"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Corrective controls restore systems to normal operation after an incident has occurred, which is exactly what restoring from backups does.",
+    "distractor_summary": "Detective controls identify incidents, deterrents discourage them, and preventive controls stop them from happening.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-005",
+    "source_id": "SEC-005",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.1 Compare and contrast various types of security controls",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "A company's acceptable use policy states that employees must lock their workstations whenever they step away from their desks. What control type does this policy statement represent?",
+    "options": [
+     "Technical preventive",
+     "Directive",
+     "Detective",
+     "Compensating"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Directive controls tell people what they must or must not do, typically through policies, procedures, and standards.",
+    "distractor_summary": "The policy doesn't technically enforce the lock (an automatic screen-lock setting would), it doesn't detect anything, and it isn't standing in for a missing control.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-007",
+    "source_id": "SEC-007",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.2 Summarize fundamental security concepts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "An attacker intercepts a payment file sent between two banks and changes the destination account number before it arrives. Which element of the CIA triad was violated?",
+    "options": [
+     "Confidentiality",
+     "Availability",
+     "Non-repudiation",
+     "Integrity"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Integrity ensures data isn't altered in an unauthorized way, and changing the account number is unauthorized modification.",
+    "distractor_summary": "Confidentiality concerns disclosure, availability concerns access to the data or service, and non-repudiation isn't part of the CIA triad.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-009",
+    "source_id": "SEC-009",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.2 Summarize fundamental security concepts",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "zero trust"
+    ],
+    "tags": [
+     "iam",
+     "security",
+     "risk-compliance"
+    ],
+    "question": "A company is implementing a zero trust architecture. When a user requests access to a finance application, one component evaluates the request against policy, using the user's identity, device health, and threat intelligence, and decides whether to allow it. Which component makes this decision?",
+    "options": [
+     "Policy engine",
+     "Policy enforcement point",
+     "Implicit trust zone",
+     "Subject"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In the zero trust control plane, the policy engine evaluates requests against policy and decides whether to grant access, and the policy administrator then communicates that decision.",
+    "distractor_summary": "The policy enforcement point sits in the data plane and carries out the decision, the implicit trust zone is the area behind the enforcement point, and the subject is the user or system making the request.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-010",
+    "source_id": "SEC-010",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.2 Summarize fundamental security concepts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "observability",
+     "storage"
+    ],
+    "question": "A security analyst places a file named \"2026_Executive_Salaries.xlsx\" on a file share. No legitimate user has any reason to open it, and any access to it triggers an alert. What is this deception technique called?",
+    "options": [
+     "Honeypot",
+     "Honeyfile",
+     "Honeynet",
+     "Honeytoken"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A honeyfile is a decoy file designed to attract attackers and alert defenders when someone accesses it.",
+    "distractor_summary": "A honeypot is a decoy system, a honeynet is a network of decoy systems, and a honeytoken is fake data, such as a credential or record, planted to detect its use.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-011",
+    "source_id": "SEC-011",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.2 Summarize fundamental security concepts",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A new CISO compares the organization's existing security controls against the target profile it wants to achieve under the NIST Cybersecurity Framework, listing the controls that are missing or immature. What is this activity?",
+    "options": [
+     "Penetration test",
+     "Risk transfer",
+     "Vulnerability scan",
+     "Gap analysis"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A gap analysis compares the current state against a desired state or framework to identify what's missing.",
+    "distractor_summary": "Penetration tests and vulnerability scans look for exploitable technical weaknesses, and risk transfer shifts risk to another party, such as an insurer.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-012",
+    "source_id": "SEC-012",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.2 Summarize fundamental security concepts",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "VPN"
+    ],
+    "tags": [
+     "hybrid-connectivity",
+     "observability",
+     "cryptography"
+    ],
+    "question": "A user signs in to a VPN with a password and a hardware token, is granted access only to the engineering file servers, and the VPN concentrator logs how long the session lasted and how much data was transferred. Which part of AAA does the logging represent?",
+    "options": [
+     "Authentication",
+     "Authorization",
+     "Accounting",
+     "Identification"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Accounting tracks what a user did, such as session duration and data transferred, for auditing.",
+    "distractor_summary": "Authentication verified the user with the password and token, authorization limited access to the engineering servers, and identification is the claim of identity (the username) that precedes authentication.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-013",
+    "source_id": "SEC-013",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.3 Explain the importance of change management processes",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "networking",
+     "governance"
+    ],
+    "question": "An approved firmware upgrade to the core switches fails halfway through the maintenance window, leaving the network unstable. The team has no documented steps for returning the switches to their previous state, so the outage runs into business hours. Which element of change management was missing?",
+    "options": [
+     "Impact analysis",
+     "Stakeholder list",
+     "Backout plan",
+     "Standard operating procedure"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A backout plan documents how to reverse a change and restore the previous state if the change fails.",
+    "distractor_summary": "Impact analysis predicts effects before the change, a stakeholder list identifies who is affected, and an SOP covers routine repeatable tasks rather than recovery from this specific change.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-014",
+    "source_id": "SEC-014",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.3 Explain the importance of change management processes",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "databases",
+     "risk-compliance"
+    ],
+    "question": "Before the change advisory board approves a patch to the payroll database, the requester documents which applications and users will be affected, the risks of applying the patch, and the risks of not applying it. What is this step?",
+    "options": [
+     "Impact analysis",
+     "Backout plan",
+     "Version control",
+     "Maintenance window"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Impact analysis evaluates how a change affects systems, users, and risk, including the risk of not making the change, so approvers can make an informed decision.",
+    "distractor_summary": "A backout plan covers reversal, version control tracks changes to files, and a maintenance window is when the change is scheduled.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-016",
+    "source_id": "SEC-016",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.3 Explain the importance of change management processes",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "TLS"
+    ],
+    "tags": [],
+    "question": "During review of a proposed TLS library upgrade on an API server, an engineer discovers that a billing service and a reporting job both load the same library and haven't been tested with the new version. Which technical implication of change management does this finding relate to most directly?",
+    "options": [
+     "Restricted activities",
+     "Downtime",
+     "Allow list",
+     "Dependencies"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Dependencies are other systems or components that rely on the item being changed and may break as a result, so they must be identified and tested.",
+    "distractor_summary": "Restricted activities limit what can be done during a change, downtime concerns service interruption, and an allow list controls which software may run.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-018",
+    "source_id": "SEC-018",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "TPM",
+     "HSM"
+    ],
+    "tags": [
+     "cryptography"
+    ],
+    "question": "A company is building an internal certificate authority. It needs to generate and store the CA's private signing key in dedicated, tamper-resistant hardware that performs cryptographic operations without ever exposing the key, and that can serve many applications. What should it use?",
+    "options": [
+     "Trusted Platform Module (TPM)",
+     "Secure enclave",
+     "A software key store on the CA server",
+     "Hardware security module (HSM)"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An HSM is a dedicated, tamper-resistant device or appliance designed to generate, store, and use keys for high-value services like certificate authorities.",
+    "distractor_summary": "A TPM is a chip tied to a single device, a secure enclave is a protected area within a processor, and a software key store doesn't offer hardware protection.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-019",
+    "source_id": "SEC-019",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security",
+     "databases",
+     "cryptography"
+    ],
+    "question": "An attacker steals a database of password hashes and uses precomputed rainbow tables to crack many of them quickly, because several users share the same password and therefore the same hash. What should the developers add so that identical passwords produce different hashes and rainbow tables become ineffective?",
+    "options": [
+     "Key stretching",
+     "Salting",
+     "Tokenization",
+     "Steganography"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A salt is a unique random value added to each password before hashing, so identical passwords produce different hashes and precomputed tables don't match.",
+    "distractor_summary": "Key stretching slows down each guess and is a useful addition, but it doesn't by itself make identical passwords hash differently. Tokenization replaces data with tokens, and steganography hides data inside other files.",
+    "section": 30,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-021",
+    "source_id": "SEC-021",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Diffie-Hellman"
+    ],
+    "tags": [
+     "networking",
+     "security",
+     "observability",
+     "cryptography"
+    ],
+    "question": "Two branch offices need to agree on a shared symmetric session key over the internet. They have no pre-shared secret, and anyone could be watching the traffic. Which technique lets them derive the same key without ever sending it across the network?",
+    "options": [
+     "Hashing the key with SHA-256 before sending it",
+     "Diffie-Hellman key exchange, such as ECDHE",
+     "Steganography",
+     "Salting the key"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Diffie-Hellman lets two parties each compute the same secret from exchanged public values, so the key itself never crosses the network; the ephemeral variant also provides forward secrecy.",
+    "distractor_summary": "A hash can't be turned back into a usable key, steganography only hides data, and salting is used for password storage.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-022",
+    "source_id": "SEC-022",
+    "exam_code": "SY0-701",
+    "domain": "1. General Security Concepts",
+    "subdomain": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "databases",
+     "risk-compliance"
+    ],
+    "question": "An online retailer wants to reduce its PCI DSS scope. It replaces stored card numbers in its order database with random values that have no mathematical relationship to the originals. The real numbers are kept only in a separate, highly protected vault that maps each value back to its card. Which technique is this?",
+    "options": [
+     "Hashing",
+     "Masking",
+     "AES encryption",
+     "Tokenization"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Tokenization substitutes sensitive data with tokens that can only be mapped back through a secure vault, removing real card data from most systems.",
+    "distractor_summary": "Hashing is one-way with no lookup back to the original, masking hides part of the value on display, and encrypted data is mathematically derived from the original and still in scope.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-025",
+    "source_id": "SEC-025",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.1 Compare and contrast common threat actors and motivations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "networking",
+     "security",
+     "risk-compliance"
+    ],
+    "question": "A defense contractor finds that an attacker has quietly been inside its network for 14 months. The attacker used a custom zero-day exploit and exfiltrated engineering designs in small amounts to avoid detection. Which threat actor is most likely responsible?",
+    "options": [
+     "Hacktivist",
+     "Unskilled attacker",
+     "Nation-state",
+     "Insider threat"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Long-term stealth, custom zero-days, and theft of defense designs point to a well-funded nation-state actor (an advanced persistent threat) motivated by espionage.",
+    "distractor_summary": "Hacktivists seek publicity, unskilled attackers use existing tools noisily, and nothing suggests the attacker started with internal access.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-026",
+    "source_id": "SEC-026",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.1 Compare and contrast common threat actors and motivations",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "A chemical company's website is defaced with a message condemning its environmental record, and the group responsible posts a manifesto on social media. Which threat actor fits best?",
+    "options": [
+     "Hacktivist",
+     "Organized crime",
+     "Shadow IT",
+     "Nation-state"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Hacktivists attack to promote a political or philosophical cause and usually seek publicity.",
+    "distractor_summary": "Organized crime is driven by money, shadow IT is unauthorized technology use by employees, and nation-states typically avoid public attribution.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-027",
+    "source_id": "SEC-027",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.1 Compare and contrast common threat actors and motivations",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "To work faster, a marketing team signs up for an unapproved file-sharing service with a company credit card and uploads customer contact lists to it. IT and security are unaware of the service. What is this an example of?",
+    "options": [
+     "An insider threat motivated by revenge",
+     "A hacktivist campaign",
+     "Organized crime",
+     "Shadow IT"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Shadow IT is the use of technology without the knowledge or approval of IT, which creates unmanaged risk even when the intent is harmless.",
+    "distractor_summary": "There's no malicious motive here, so revenge, hacktivism, and organized crime don't fit.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-028",
+    "source_id": "SEC-028",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.1 Compare and contrast common threat actors and motivations",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "cryptography"
+    ],
+    "question": "A ransomware group encrypts a hospital's systems, demands payment in cryptocurrency, and offers a \"customer support\" chat to help victims pay. It runs affiliate programs much like a business. What is this group's primary motivation?",
+    "options": [
+     "Philosophical or political beliefs",
+     "Financial gain",
+     "Espionage",
+     "Revenge"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Organized criminal groups running ransomware operate like businesses, and their goal is money.",
+    "distractor_summary": "There's no political message, no intelligence collection, and no personal grievance against the victim.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-032",
+    "source_id": "SEC-032",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.2 Explain common threat vectors and attack surfaces",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "Employees receive text messages claiming a package couldn't be delivered, with a link to \"reschedule delivery\" that leads to a page requesting their corporate login. What type of attack is this?",
+    "options": [
+     "Vishing",
+     "Whaling",
+     "Smishing",
+     "Typosquatting"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Smishing is phishing delivered by SMS text message.",
+    "distractor_summary": "Vishing uses voice calls, whaling targets senior executives, and typosquatting relies on look-alike domain names that users type by mistake.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-033",
+    "source_id": "SEC-033",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.2 Explain common threat vectors and attack surfaces",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "An attacker registers \"micr0soft-support.com\" and \"rnicrosoft.com\", hoping users who mistype or misread the real domain will land on credential-harvesting pages. What is this technique?",
+    "options": [
+     "Typosquatting",
+     "Watering hole attack",
+     "Business email compromise",
+     "Pretexting"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Typosquatting registers domains that resemble legitimate ones to catch typing or reading mistakes.",
+    "distractor_summary": "A watering hole compromises a site victims already visit, BEC uses compromised or spoofed business email to commit fraud, and pretexting is an invented scenario used to manipulate someone.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-035",
+    "source_id": "SEC-035",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.2 Explain common threat vectors and attack surfaces",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "MFA"
+    ],
+    "tags": [
+     "iam",
+     "migration"
+    ],
+    "question": "A caller claims to be from the IT help desk and explains that the company is \"migrating mailboxes tonight.\" He asks the employee to read back the MFA code that's about to arrive so the account won't be locked. Which social engineering technique is he relying on most?",
+    "options": [
+     "Watering hole attack",
+     "Pretexting",
+     "Typosquatting",
+     "Smishing"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Pretexting creates a believable invented scenario (here a mailbox migration) to persuade the victim to hand over information.",
+    "distractor_summary": "It's delivered by phone, which also makes it vishing, but it isn't a compromised website, a look-alike domain, or a text message.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-036",
+    "source_id": "SEC-036",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.2 Explain common threat vectors and attack surfaces",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "governance"
+    ],
+    "question": "During a security assessment, testers leave USB drives labeled \"Q3 Layoffs – Confidential\" in the company parking lot. Several employees plug them into their workstations. Which threat vector is being tested?",
+    "options": [
+     "Unsecure wired network",
+     "Message-based",
+     "Removable device",
+     "Supply chain"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Dropping infected USB drives exploits removable devices as a threat vector and relies on curiosity (baiting).",
+    "distractor_summary": "It isn't delivered over a network or through messages, and it doesn't involve a vendor or supplier.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-039",
+    "source_id": "SEC-039",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.2 Explain common threat vectors and attack surfaces",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "An internet-wide scan finds hundreds of a company's IP cameras exposing their web interface, many still accepting the manufacturer's username \"admin\" and password \"admin\". Which attack surface does this describe most precisely?",
+    "options": [
+     "Open service ports",
+     "Unsupported systems",
+     "Default credentials",
+     "Image-based vectors"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The decisive weakness is the unchanged manufacturer credentials, which let anyone log in.",
+    "distractor_summary": "Open ports make the interface reachable but aren't the core problem, nothing says the cameras are unsupported, and image-based vectors hide malicious code in image files.",
+    "section": 32,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-042",
+    "source_id": "SEC-042",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.3 Explain various types of vulnerabilities",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "databases"
+    ],
+    "question": "A tester enters `' OR '1'='1' --` into the username field of a login page and is logged in as the first user in the database without a valid password. Which vulnerability does this demonstrate?",
+    "options": [
+     "SQL injection",
+     "Cross-site scripting",
+     "Directory traversal",
+     "Buffer overflow"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The input changes the logic of the database query because the application builds SQL from unsanitized input; parameterized queries prevent this.",
+    "distractor_summary": "XSS runs script in other users' browsers, directory traversal reaches files outside the web root, and a buffer overflow writes past allocated memory.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-045",
+    "source_id": "SEC-045",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.3 Explain various types of vulnerabilities",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "disaster-recovery",
+     "databases",
+     "storage"
+    ],
+    "question": "A researcher discovers that a company's cloud storage bucket of database backups can be listed and downloaded by anyone on the internet. The storage service itself has no software flaw. What type of vulnerability is this?",
+    "options": [
+     "Misconfiguration",
+     "Zero-day",
+     "Cryptographic",
+     "Hardware supply chain"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Public access to the bucket is a configuration mistake by the customer, not a flaw in the provider's software, and it's one of the most common causes of cloud data exposure.",
+    "distractor_summary": "There's no unknown software bug, weak algorithm, or compromised hardware.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-046",
+    "source_id": "SEC-046",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.3 Explain various types of vulnerabilities",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPN"
+    ],
+    "tags": [
+     "hybrid-connectivity",
+     "security",
+     "risk-compliance"
+    ],
+    "question": "Attackers begin exploiting a flaw in a popular VPN appliance before the vendor knows it exists. No patch or official workaround is available. How is this vulnerability classified?",
+    "options": [
+     "Legacy",
+     "End-of-life",
+     "Zero-day",
+     "Misconfiguration"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A zero-day vulnerability is unknown to the vendor, or has no fix available, when it's exploited.",
+    "distractor_summary": "The appliance is current and supported, so it isn't legacy or end-of-life, and the issue is a code flaw rather than a configuration error.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-048",
+    "source_id": "SEC-048",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.3 Explain various types of vulnerabilities",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [],
+    "question": "An employee installs a \"free premium\" version of a paid app on her company-managed Android phone by downloading an APK file from a third-party website instead of the official app store. What is this practice called?",
+    "options": [
+     "Jailbreaking",
+     "Side loading",
+     "Bluesnarfing",
+     "A malicious update"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Side loading installs apps from outside the official store, bypassing its security vetting.",
+    "distractor_summary": "Jailbreaking removes the operating system's built-in restrictions (rooting is the Android equivalent), bluesnarfing steals data over Bluetooth, and a malicious update comes through a legitimate update channel.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-050",
+    "source_id": "SEC-050",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.3 Explain various types of vulnerabilities",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "An attacker sends input longer than a program's fixed-size memory area, overwriting adjacent memory, including the function's return address, so that execution jumps to the attacker's code. What is this vulnerability?",
+    "options": [
+     "Buffer overflow",
+     "Race condition",
+     "Cross-site scripting",
+     "Privilege escalation"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A buffer overflow writes data past the end of allocated memory and can redirect execution; bounds checking and memory protections such as ASLR and DEP reduce the risk.",
+    "distractor_summary": "Privilege escalation may be the result of an exploit, but it isn't the vulnerability itself.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-051",
+    "source_id": "SEC-051",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "A user downloads a \"free PDF converter\" that works as advertised but also quietly installs a remote access tool, giving the attacker control of the laptop. What type of malware is this?",
+    "options": [
+     "Worm",
+     "Trojan",
+     "Logic bomb",
+     "Rootkit"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A trojan disguises itself as legitimate software to trick users into installing it.",
+    "distractor_summary": "A worm spreads by itself, a logic bomb waits for a trigger condition, and a rootkit hides its presence with deep system access.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-052",
+    "source_id": "SEC-052",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "networking",
+     "security"
+    ],
+    "question": "Within an hour, malware spreads from one unpatched server to 400 others across the network by exploiting a remote file-sharing vulnerability, with no user clicking or opening anything. Which type of malware is this?",
+    "options": [
+     "Virus",
+     "Trojan",
+     "Spyware",
+     "Worm"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Worms replicate across networks on their own by exploiting vulnerabilities, without user interaction.",
+    "distractor_summary": "Viruses need a user to run an infected file, trojans rely on being installed, and spyware focuses on collecting information.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-053",
+    "source_id": "SEC-053",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "storage"
+    ],
+    "question": "Incident responders find a server that is sending data to an unknown host, yet the operating system's process list and file listings show nothing unusual. When they boot the disk from trusted external media, they find modified kernel drivers. Which malware is most likely present?",
+    "options": [
+     "Rootkit",
+     "Keylogger",
+     "Bloatware",
+     "Adware"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Rootkits gain deep, often kernel-level, access and hide processes, files, and connections from the running operating system, which is why offline analysis exposed them.",
+    "distractor_summary": "Keyloggers record keystrokes, bloatware is unwanted preinstalled software, and adware shows advertisements.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-054",
+    "source_id": "SEC-054",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "iam",
+     "security",
+     "observability"
+    ],
+    "question": "The identity provider logs a successful sign-in to an employee's account from Chicago at 09:02, followed by another from Singapore at 09:20. Which indicator of malicious activity is this?",
+    "options": [
+     "Account lockout",
+     "Resource inaccessibility",
+     "Impossible travel",
+     "Out-of-cycle logging"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Impossible travel flags sign-ins from locations too far apart to reach in the time between them, which suggests stolen credentials.",
+    "distractor_summary": "Lockouts follow repeated failures, resource inaccessibility means systems can't be reached, and out-of-cycle logging is log activity at unusual times.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-055",
+    "source_id": "SEC-055",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security",
+     "observability"
+    ],
+    "question": "Over two days, the authentication logs show a single failed login for each of 3,000 different accounts. Every attempt uses the password \"Autumn2026!\", and the attempts are spread out to stay below the lockout threshold. Which attack is this?",
+    "options": [
+     "Brute force",
+     "Password spraying",
+     "Birthday attack",
+     "Credential replay"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Password spraying tries one or a few common passwords against many accounts, avoiding the lockouts that many guesses against one account would trigger.",
+    "distractor_summary": "Brute force tries many passwords against one account, a birthday attack targets hash collisions, and credential replay reuses captured credentials or tokens.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-057",
+    "source_id": "SEC-057",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "networking",
+     "security",
+     "observability"
+    ],
+    "question": "The web application firewall logs show requests such as `GET /download?file=../../../../etc/passwd`. What is the attacker attempting?",
+    "options": [
+     "SQL injection",
+     "Cross-site scripting",
+     "Directory traversal",
+     "Buffer overflow"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Directory traversal uses \"../\" sequences to climb out of the web directory and read files elsewhere on the server.",
+    "distractor_summary": "There's no SQL, no script for a browser to run, and nothing aimed at overflowing memory.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-058",
+    "source_id": "SEC-058",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "TLS"
+    ],
+    "tags": [
+     "networking",
+     "security"
+    ],
+    "question": "On a public network, an attacker interferes with the TLS handshake so that a client and server that both support TLS 1.3 end up negotiating an older protocol version with weak ciphers, which the attacker can then break. Which attack is this?",
+    "options": [
+     "Downgrade attack",
+     "Collision attack",
+     "Birthday attack",
+     "Replay attack"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A downgrade attack forces systems onto an older, weaker protocol or cipher; disabling legacy protocols on servers prevents it.",
+    "distractor_summary": "Collision and birthday attacks target hash functions, and replay attacks resend captured traffic.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-059",
+    "source_id": "SEC-059",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.4 Analyze indicators of malicious activity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "observability"
+    ],
+    "question": "While investigating a suspected intrusion, an analyst notices that the domain controller's security event log has no entries at all between 01:10 and 04:30, although the server was running and normally logs hundreds of events an hour. What indicator is this?",
+    "options": [
+     "Blocked content",
+     "Resource consumption",
+     "Concurrent session usage",
+     "Missing logs"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An unexplained gap in logs from a running system often means an attacker cleared or stopped logging to hide activity.",
+    "distractor_summary": "Blocked content means security tools stopped something, resource consumption is unusual CPU, memory, or bandwidth use, and concurrent sessions are the same account active in several places at once.",
+    "section": 33,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-061",
+    "source_id": "SEC-061",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.5 Explain the purpose of mitigation techniques",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "IDS"
+    ],
+    "tags": [],
+    "question": "A hotel's self-check-in kiosks should run only the check-in application. Security wants to block every other program from executing, including malware nobody has seen before. Which mitigation fits best?",
+    "options": [
+     "Antivirus with up-to-date signatures",
+     "An application deny list",
+     "Application allow listing",
+     "A host-based intrusion detection system"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "An allow list permits only approved applications to run and blocks everything else, including unknown malware, which suits single-purpose systems.",
+    "distractor_summary": "Signatures and deny lists only stop known-bad software, and an IDS detects activity rather than preventing execution.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-063",
+    "source_id": "SEC-063",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.5 Explain the purpose of mitigation techniques",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "EDR"
+    ],
+    "tags": [
+     "networking",
+     "incident-response"
+    ],
+    "question": "The EDR console shows ransomware behavior on a finance laptop. The responder immediately cuts the laptop off from the network but leaves it powered on so memory can be captured for forensics. Which mitigation technique is this?",
+    "options": [
+     "Patching",
+     "Decommissioning",
+     "Configuration enforcement",
+     "Isolation"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Isolation separates a compromised system to stop the threat spreading while preserving evidence.",
+    "distractor_summary": "Patching fixes vulnerabilities, decommissioning permanently retires assets, and configuration enforcement keeps systems at an approved baseline.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-064",
+    "source_id": "SEC-064",
+    "exam_code": "SY0-701",
+    "domain": "2. Threats, Vulnerabilities, and Mitigations",
+    "subdomain": "2.5 Explain the purpose of mitigation techniques",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "iam",
+     "governance",
+     "risk-compliance"
+    ],
+    "question": "An audit finds that help desk technicians are members of the Domain Admins group, even though their only privileged task is resetting user passwords. Security creates a delegated role that allows password resets only. Which principle is being applied?",
+    "options": [
+     "Job rotation",
+     "Least privilege",
+     "Implicit trust",
+     "Mandatory vacation"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Least privilege grants only the access needed to perform a job, which reduces the damage from mistakes or compromised accounts.",
+    "distractor_summary": "Job rotation and mandatory vacations help uncover fraud, and implicit trust is the opposite of a least-privilege, zero-trust approach.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-069",
+    "source_id": "SEC-069",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [],
+    "question": "A company runs its web application on virtual machines in a public cloud infrastructure-as-a-service (IaaS) offering. Under the cloud responsibility matrix, who is responsible for patching the operating systems on those VMs?",
+    "options": [
+     "The customer",
+     "The cloud provider",
+     "The hypervisor vendor",
+     "Nobody, because the cloud patches VMs automatically"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In IaaS, the provider secures the physical infrastructure and hypervisor, while the customer manages the guest operating system, applications, data, and access.",
+    "distractor_summary": "The provider doesn't patch customers' guest OS images.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-074",
+    "source_id": "SEC-074",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "networking"
+    ],
+    "question": "A nuclear plant's safety control system must have no network connection at all to the corporate network or the internet. Software updates are carried in on controlled, scanned media. What architecture is this?",
+    "options": [
+     "Air-gapped network",
+     "Logical segmentation with VLANs",
+     "Software-defined networking",
+     "Hybrid cloud"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "An air gap physically isolates a system from other networks.",
+    "distractor_summary": "VLANs and SDN provide logical separation over shared hardware, and hybrid cloud connects on-premises systems to the cloud.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-075",
+    "source_id": "SEC-075",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.1 Compare and contrast security implications of architecture models",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "networking"
+    ],
+    "question": "A data center adopts software-defined networking (SDN). A central controller programs forwarding behavior on all switches and applies segmentation policies. From a security perspective, which component becomes the highest-value target?",
+    "options": [
+     "The individual switch ports",
+     "The patch panels",
+     "The SDN controller, which runs the control plane",
+     "The data-plane forwarding tables on a single switch"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SDN centralizes control, so compromising the controller can change traffic and security policy across the entire network.",
+    "distractor_summary": "It needs strong access control, hardening, and redundancy. Individual ports or switches affect much less.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-079",
+    "source_id": "SEC-079",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "IPS"
+    ],
+    "tags": [
+     "networking",
+     "governance"
+    ],
+    "question": "An inline intrusion prevention system protects the network segment that holds cardholder data. Policy says that if the IPS fails, no traffic may pass uninspected into that segment, even if this causes an outage. How should the IPS be configured to fail?",
+    "options": [
+     "Fail-open",
+     "As a passive tap",
+     "Fail-closed",
+     "As a monitor-only sensor"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Fail-closed blocks traffic when the device fails, putting security ahead of availability.",
+    "distractor_summary": "Fail-open would let traffic through uninspected, and passive taps or monitor-only sensors aren't inline, so they couldn't block anything even when working.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-080",
+    "source_id": "SEC-080",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "IDS"
+    ],
+    "tags": [
+     "high-availability",
+     "observability",
+     "databases"
+    ],
+    "question": "Administrators may manage production database servers only by first connecting to a single hardened, closely monitored host in the management zone, and then connecting from there to the servers. What is this intermediary host?",
+    "options": [
+     "Forward proxy",
+     "Load balancer",
+     "IDS sensor",
+     "Jump server"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A jump server (jump box) is a hardened, audited entry point for administering systems in a secure zone.",
+    "distractor_summary": "A forward proxy brokers outbound web traffic, a load balancer distributes requests, and an IDS sensor watches traffic.",
+    "section": 36,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-085",
+    "source_id": "SEC-085",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPN",
+     "SD-WAN"
+    ],
+    "tags": [
+     "hybrid-connectivity"
+    ],
+    "question": "Policy requires that all traffic from remote employees' laptops, including general web browsing, pass through the company's security inspection stack while they're connected. Which VPN configuration meets this requirement?",
+    "options": [
+     "Split-tunnel VPN",
+     "SD-WAN",
+     "Jump server",
+     "Full-tunnel VPN"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A full tunnel sends all traffic, including internet-bound traffic, through the corporate VPN for inspection.",
+    "distractor_summary": "A split tunnel sends only corporate-bound traffic through the VPN and lets other traffic go straight to the internet. SD-WAN connects sites, and a jump server is for administration.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-087",
+    "source_id": "SEC-087",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "SD-WAN"
+    ],
+    "tags": [
+     "networking"
+    ],
+    "question": "A retail chain wants each store to use a mix of broadband, LTE, and MPLS links. Application traffic should be routed dynamically over the best available link, with policies managed from one central console. Which technology fits?",
+    "options": [
+     "MPLS only",
+     "Jump server",
+     "SD-WAN",
+     "A forward proxy at each store"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SD-WAN abstracts multiple WAN links and steers traffic by application policy from a central controller.",
+    "distractor_summary": "MPLS alone doesn't use broadband or LTE dynamically, a jump server is for administration, and proxies broker web traffic.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-088",
+    "source_id": "SEC-088",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.2 Apply security principles to secure enterprise infrastructure",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "CASB",
+     "zero trust",
+     "SASE",
+     "SD-WAN",
+     "VPN",
+     "UTM"
+    ],
+    "tags": [
+     "networking"
+    ],
+    "question": "A company with many remote workers and small branches wants secure web gateway, CASB, zero trust network access, and firewall-as-a-service delivered from cloud points of presence close to users, rather than backhauling traffic to headquarters. What architecture is this?",
+    "options": [
+     "Secure access service edge (SASE)",
+     "SD-WAN alone",
+     "A unified threat management appliance at headquarters",
+     "Site-to-site VPN"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "SASE combines networking with cloud-delivered security services such as SWG, CASB, ZTNA, and FWaaS at the edge, close to users.",
+    "distractor_summary": "SD-WAN handles connectivity without the full security stack, while a headquarters UTM or site-to-site VPN requires backhauling traffic.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-089",
+    "source_id": "SEC-089",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "governance"
+    ],
+    "question": "A beverage company's flagship product depends on a secret recipe that gives it a competitive advantage and is known only to a few employees. How is this data best classified by type?",
+    "options": [
+     "Regulated data",
+     "Public data",
+     "Trade secret",
+     "Financial data"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A trade secret is confidential business information that provides a competitive advantage and is protected by keeping it secret.",
+    "distractor_summary": "It isn't governed by a specific regulation, isn't public, and isn't financial information.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-090",
+    "source_id": "SEC-090",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "TLS"
+    ],
+    "tags": [
+     "security",
+     "cryptography"
+    ],
+    "question": "Which data state is the hardest to protect with traditional encryption, because the data must be decrypted so the CPU can process it?",
+    "options": [
+     "Data in use",
+     "Data at rest",
+     "Data in transit",
+     "Archived data"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Data in use sits in memory and CPU registers in decrypted form while it's processed; technologies such as secure enclaves and confidential computing address this.",
+    "distractor_summary": "Data at rest and data in transit are routinely protected with storage encryption and TLS.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-091",
+    "source_id": "SEC-091",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A US company collects data from customers in Germany. Its legal team says the data is subject to EU law, which affects where it can be stored and who can access it, no matter where the company is headquartered. Which concept is the legal team describing?",
+    "options": [
+     "Geolocation",
+     "Data masking",
+     "Data classification",
+     "Data sovereignty"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Data sovereignty means data is subject to the laws of the country or region where it is collected or stored.",
+    "distractor_summary": "Geolocation identifies where a user or device is, masking hides parts of data, and classification labels data by sensitivity.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-092",
+    "source_id": "SEC-092",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "iam"
+    ],
+    "question": "Call center agents need to confirm a caller's identity, but their screen should show only the last four digits of the customer's Social Security number, for example `***-**-6789`. Which method is this?",
+    "options": [
+     "Tokenization",
+     "Data masking",
+     "Hashing",
+     "Steganography"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Masking hides part of the data when it's displayed so users see only what they need.",
+    "distractor_summary": "Tokenization replaces the whole value with a token, hashing produces a one-way digest, and steganography hides data inside other files.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-093",
+    "source_id": "SEC-093",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [],
+    "question": "Marketing produces a product brochure that will be posted on the company's public website and handed out at trade shows. Which data classification is appropriate?",
+    "options": [
+     "Confidential",
+     "Public",
+     "Restricted",
+     "Critical"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Information intended for anyone to see, with no harm from disclosure, is public.",
+    "distractor_summary": "Confidential and restricted data require access controls, and critical data is essential to operations.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-094",
+    "source_id": "SEC-094",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "A clinic stores patient diagnoses and treatment histories that are subject to HIPAA, which imposes specific legal requirements on how the data is protected and disclosed. What type of data is this?",
+    "options": [
+     "Public data",
+     "Trade secret",
+     "Regulated data",
+     "Intellectual property"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Regulated data is governed by laws or regulations, such as HIPAA for health information or PCI DSS for card data, that dictate how it must be handled.",
+    "distractor_summary": "It isn't public, and it isn't a business secret or intellectual property.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-096",
+    "source_id": "SEC-096",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.3 Compare and contrast concepts and strategies to protect data",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "incident-response"
+    ],
+    "question": "A digital forensics team copies a suspect's hard drive. Later, in court, it must prove that the copy hasn't changed since it was acquired. Which method should it use when acquiring the image and again before presenting it?",
+    "options": [
+     "Encryption",
+     "Tokenization",
+     "Data masking",
+     "Hashing"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Hashing the image at acquisition and again later shows integrity: matching hashes prove nothing changed.",
+    "distractor_summary": "Encryption protects confidentiality, while tokenization and masking hide sensitive values.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-097",
+    "source_id": "SEC-097",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "networking",
+     "disaster-recovery"
+    ],
+    "question": "A company needs a recovery site that can be operational within about a day. The site will have power, networking, and servers already in place, but data must be restored from the most recent backups before operations resume. Which site type is this?",
+    "options": [
+     "Hot site",
+     "Cold site",
+     "Mobile site",
+     "Warm site"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A warm site has infrastructure and hardware ready but needs current data loaded, so recovery takes hours to days.",
+    "distractor_summary": "A hot site has live, replicated data and can take over almost immediately, while a cold site has only space and power, with equipment still to be installed.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-099",
+    "source_id": "SEC-099",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "incident-response"
+    ],
+    "question": "The incident response and IT leaders meet in a conference room and talk through how they would respond to a scenario in which the primary data center floods. They don't touch any systems. What type of test is this?",
+    "options": [
+     "Failover test",
+     "Parallel processing",
+     "Tabletop exercise",
+     "Full interruption test"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A tabletop exercise is a discussion-based walkthrough of a scenario that tests plans and roles without affecting systems.",
+    "distractor_summary": "Failover and full interruption tests actually switch or stop systems, and parallel processing runs systems at the recovery site alongside production.",
+    "section": 37,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-102",
+    "source_id": "SEC-102",
+    "exam_code": "SY0-701",
+    "domain": "3. Security Architecture",
+    "subdomain": "3.4 Explain the importance of resilience and recovery",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "UPS"
+    ],
+    "tags": [],
+    "question": "A data center has a diesel generator that takes about 45 seconds to start and stabilize after a utility power failure. What keeps the servers running without interruption during that gap?",
+    "options": [
+     "An uninterruptible power supply (UPS)",
+     "A second generator of the same type",
+     "A basic power distribution unit (PDU)",
+     "A hot site"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A UPS supplies battery power instantly when utility power fails, bridging the gap until the generator takes the load.",
+    "distractor_summary": "A second generator would have the same start-up delay, a basic PDU only distributes power, and a hot site is a separate facility.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-106",
+    "source_id": "SEC-106",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "RADIUS",
+     "WPA3",
+     "802.1X"
+    ],
+    "tags": [],
+    "question": "A company wants employees to authenticate to its Wi-Fi with their own corporate credentials through RADIUS, so access can be revoked per user, rather than everyone sharing a passphrase. Which configuration fits?",
+    "options": [
+     "WPA2-Personal with a pre-shared key",
+     "WEP",
+     "WPA3-Personal with a shared passphrase",
+     "WPA3-Enterprise with 802.1X"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Enterprise mode uses 802.1X with RADIUS so each user authenticates individually, and WPA3 adds stronger protections.",
+    "distractor_summary": "Personal modes rely on a shared passphrase, and WEP is broken.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-108",
+    "source_id": "SEC-108",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "NAC",
+     "DLP",
+     "MDM",
+     "SIEM"
+    ],
+    "tags": [
+     "security",
+     "cryptography"
+    ],
+    "question": "An executive loses a company tablet in an airport. Security needs to remotely wipe it, and it wants to require a passcode and encryption on all mobile devices going forward. Which solution provides these capabilities?",
+    "options": [
+     "Network access control (NAC)",
+     "Data loss prevention (DLP)",
+     "Mobile device management (MDM)",
+     "Security information and event management (SIEM)"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "MDM enforces policies such as passcodes and encryption and can lock or wipe devices remotely.",
+    "distractor_summary": "NAC controls network admission, DLP stops sensitive data leaving, and SIEM aggregates and analyzes logs.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-111",
+    "source_id": "SEC-111",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.1 Apply common security techniques to computing resources",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "The email gateway receives an attachment it hasn't seen before. Before delivering it, the gateway opens the file in an isolated virtual environment and watches whether it tries to contact external servers or change system files. What technique is this?",
+    "options": [
+     "Code signing",
+     "Input validation",
+     "Static code analysis",
+     "Sandboxing"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Sandboxing runs untrusted content in an isolated environment to observe its behavior safely.",
+    "distractor_summary": "Code signing proves who published software, input validation checks data entering an application, and static analysis reviews code without running it.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-113",
+    "source_id": "SEC-113",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.2 Explain the security implications of hardware, software, and data asset management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "risk-compliance",
+     "cryptography"
+    ],
+    "question": "A hospital hires a vendor to destroy old drives that held patient records. Auditors will later want documented proof that each drive was destroyed. What should the hospital get from the vendor?",
+    "options": [
+     "A data retention policy",
+     "A chain of custody form for an incident",
+     "A vulnerability scan report",
+     "A certificate of destruction"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A certificate of destruction documents which media were destroyed, when, and how, providing evidence for audits.",
+    "distractor_summary": "A retention policy defines how long data is kept, chain of custody tracks evidence in investigations, and scan reports cover vulnerabilities.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-115",
+    "source_id": "SEC-115",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.2 Explain the security implications of hardware, software, and data asset management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "Regulations require a company to keep financial transaction records for seven years and then securely delete them. Which policy governs this?",
+    "options": [
+     "Acceptable use policy",
+     "Change management policy",
+     "Data retention policy",
+     "Incident response policy"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A data retention policy defines how long each type of data is kept and how it's disposed of afterward.",
+    "distractor_summary": "The other policies cover acceptable behavior, changes to systems, and responding to incidents.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-118",
+    "source_id": "SEC-118",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.3 Explain activities associated with vulnerability management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security",
+     "risk-compliance"
+    ],
+    "question": "A vulnerability scanner flags a critical Apache flaw based on the version string in the server banner. On investigation, the analyst confirms the vendor backported the fix into that package, so the server isn't actually vulnerable. What is the scan finding?",
+    "options": [
+     "A false negative",
+     "A true positive",
+     "A zero-day",
+     "A false positive"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A false positive reports a vulnerability that doesn't actually exist; confirmation is part of vulnerability analysis.",
+    "distractor_summary": "A false negative misses a real vulnerability, a true positive is a correct finding, and a zero-day has no available fix.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-120",
+    "source_id": "SEC-120",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.3 Explain activities associated with vulnerability management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [],
+    "question": "A software company publishes rules that let outside researchers test its products, explains how to report findings safely, and pays rewards based on severity. What is this program?",
+    "options": [
+     "A bug bounty program",
+     "A penetration test",
+     "A threat intelligence feed",
+     "A system audit"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A bug bounty program invites outside researchers to find and responsibly disclose vulnerabilities in exchange for rewards.",
+    "distractor_summary": "A penetration test is a contracted, scoped engagement, threat feeds share information about threats, and audits check compliance.",
+    "section": 40,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-127",
+    "source_id": "SEC-127",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.4 Explain security alerting and monitoring concepts and tools",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "NetFlow"
+    ],
+    "tags": [],
+    "question": "An analyst needs to see which internal hosts talked to which external IP addresses, when, and how much data moved, without storing the full contents of every packet. Which data source fits?",
+    "options": [
+     "Full packet capture",
+     "NetFlow",
+     "SNMP traps",
+     "Application debug logs"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "NetFlow records flow metadata (source, destination, ports, timing, and volume) without payloads, which is efficient for spotting exfiltration and unusual connections.",
+    "distractor_summary": "Packet capture stores full contents, SNMP traps report device events, and debug logs cover one application.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-128",
+    "source_id": "SEC-128",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.4 Explain security alerting and monitoring concepts and tools",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "EDR",
+     "NAC",
+     "DLP",
+     "WAF"
+    ],
+    "tags": [
+     "governance"
+    ],
+    "question": "A company wants to detect and block emails and uploads that contain customer credit card numbers or files labeled \"Confidential\" before they leave the organization. Which tool fits?",
+    "options": [
+     "Endpoint detection and response (EDR)",
+     "Network access control (NAC)",
+     "Data loss prevention (DLP)",
+     "Web application firewall (WAF)"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DLP inspects content leaving through email, web, or endpoints and blocks or alerts on sensitive data.",
+    "distractor_summary": "EDR focuses on endpoint threats, NAC controls network admission, and a WAF protects web applications from incoming attacks.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-133",
+    "source_id": "SEC-133",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.5 Modify enterprise capabilities to enhance security",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "SPF",
+     "DKIM",
+     "DMARC"
+    ],
+    "tags": [
+     "networking"
+    ],
+    "question": "Attackers are sending phishing emails that appear to come from @example.com through servers the company doesn't control. Which DNS record lets receiving mail servers check whether the sending server is authorized to send mail for the domain?",
+    "options": [
+     "SPF (Sender Policy Framework)",
+     "DKIM (DomainKeys Identified Mail)",
+     "DMARC (Domain-based Message Authentication, Reporting, and Conformance)",
+     "S/MIME"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "SPF publishes the list of servers authorized to send for a domain.",
+    "distractor_summary": "DKIM signs messages to prove they weren't altered, DMARC sets the policy for failures and enables reporting, and S/MIME signs or encrypts individual messages for end users.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-136",
+    "source_id": "SEC-136",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.5 Modify enterprise capabilities to enhance security",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "SELinux",
+     "Group Policy",
+     "NAC"
+    ],
+    "tags": [],
+    "question": "In a Windows Active Directory environment, an administrator needs to enforce a minimum password length and disable USB storage on all workstations from one central place. Which tool fits?",
+    "options": [
+     "SELinux",
+     "Group Policy",
+     "A web filter",
+     "NAC"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Group Policy Objects apply security settings centrally to Windows computers and users in a domain.",
+    "distractor_summary": "SELinux provides mandatory access control on Linux, a web filter controls browsing, and NAC controls network admission.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-138",
+    "source_id": "SEC-138",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.6 Implement and maintain identity and access management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "LDAP",
+     "Kerberos",
+     "SAML",
+     "RADIUS"
+    ],
+    "tags": [
+     "iam"
+    ],
+    "question": "Employees sign in once to the corporate identity provider and are then logged in to several SaaS applications. The identity provider sends each application a signed XML assertion stating who the user is. Which standard is this?",
+    "options": [
+     "LDAP",
+     "Kerberos",
+     "SAML",
+     "RADIUS"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "SAML provides federated single sign-on using signed XML assertions from an identity provider to service providers.",
+    "distractor_summary": "LDAP is a directory protocol, Kerberos is ticket-based authentication within a domain, and RADIUS handles network access authentication.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-139",
+    "source_id": "SEC-139",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.6 Implement and maintain identity and access management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "SAML",
+     "LDAP",
+     "Kerberos",
+     "OAuth"
+    ],
+    "tags": [
+     "iam",
+     "cryptography"
+    ],
+    "question": "A scheduling app asks a user for permission to read their calendar in a cloud email service. The user approves on the provider's own page, and the app receives a limited access token without ever seeing the user's password. Which framework is this?",
+    "options": [
+     "SAML",
+     "LDAP",
+     "Kerberos",
+     "OAuth"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "OAuth provides delegated authorization: an app gets a scoped token to act on the user's behalf without receiving their credentials.",
+    "distractor_summary": "SAML focuses on federated authentication for single sign-on, while LDAP and Kerberos are directory and domain authentication protocols.",
+    "section": 41,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-142",
+    "source_id": "SEC-142",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.6 Implement and maintain identity and access management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "RBAC"
+    ],
+    "tags": [
+     "governance"
+    ],
+    "question": "In a defense agency's system, every document is labeled Confidential, Secret, or Top Secret, and every user has a clearance level. Users can't change a document's label or share it with someone who lacks the clearance, even if they created the document. Which model is this?",
+    "options": [
+     "Mandatory access control (MAC)",
+     "Discretionary access control (DAC)",
+     "Role-based access control (RBAC)",
+     "Rule-based access control"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "In MAC, the system enforces access based on classification labels and clearances, and users can't override it.",
+    "distractor_summary": "In DAC, owners control access, RBAC grants access by job role, and rule-based control applies rules such as firewall ACLs or time windows.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-143",
+    "source_id": "SEC-143",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.6 Implement and maintain identity and access management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "ABAC"
+    ],
+    "tags": [
+     "governance",
+     "storage"
+    ],
+    "question": "On a team file share, the person who creates a folder decides who else can read or edit it and can grant access to any colleague. Which access control model is this?",
+    "options": [
+     "Mandatory access control",
+     "Attribute-based access control",
+     "Rule-based access control",
+     "Discretionary access control"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "In DAC, the owner of a resource decides who gets access.",
+    "distractor_summary": "MAC is enforced by labels the owner can't change, ABAC evaluates attributes, and rule-based control applies centrally defined rules.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-144",
+    "source_id": "SEC-144",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.6 Implement and maintain identity and access management",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "MFA"
+    ],
+    "tags": [],
+    "question": "Which combination is true multifactor authentication?",
+    "options": [
+     "A password and a PIN",
+     "A password and a hardware security key",
+     "A fingerprint and a face scan",
+     "A password and the answer to a security question"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "MFA requires factors from different categories; a password (something you know) plus a hardware key (something you have) qualifies.",
+    "distractor_summary": "A password with a PIN or a security question uses only \"something you know,\" and two biometrics are both \"something you are.\"",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-149",
+    "source_id": "SEC-149",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.7 Explain the importance of automation and orchestration",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "storage",
+     "devops",
+     "risk-compliance"
+    ],
+    "question": "A cloud platform team adds an automated policy check to the deployment pipeline. It blocks any storage bucket configured for public access and any VM with an open SSH port to the internet before they're created. What is this automation called?",
+    "options": [
+     "Ticket creation",
+     "Continuous integration",
+     "Guardrails",
+     "Escalation"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Guardrails are automated controls that stop insecure configurations before they're deployed while still letting teams move fast.",
+    "distractor_summary": "Ticket creation and escalation handle workflow, and continuous integration builds and tests code.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-151",
+    "source_id": "SEC-151",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.8 Explain appropriate incident response activities",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "security"
+    ],
+    "question": "After isolating compromised servers, responders delete the attacker's web shells, remove the accounts the attacker created, and patch the vulnerability that was exploited. Which phase is this?",
+    "options": [
+     "Detection",
+     "Recovery",
+     "Lessons learned",
+     "Eradication"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Eradication removes the threat and its root cause from the environment.",
+    "distractor_summary": "Detection identifies the incident, recovery returns systems to normal operation and monitors them, and lessons learned comes last.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-152",
+    "source_id": "SEC-152",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.8 Explain appropriate incident response activities",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "incident-response"
+    ],
+    "question": "Which sequence correctly lists the incident response phases in the order used by CompTIA?",
+    "options": [
+     "Preparation, detection, analysis, containment, eradication, recovery, lessons learned",
+     "Detection, preparation, eradication, containment, analysis, recovery, lessons learned",
+     "Preparation, containment, detection, analysis, recovery, eradication, lessons learned",
+     "Analysis, detection, preparation, recovery, containment, eradication, lessons learned"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "You prepare, detect and analyze the incident, contain it, eradicate the threat, recover systems, and then capture lessons learned.",
+    "distractor_summary": "The other orders put containment before detection or recovery before eradication, which doesn't work in practice.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-153",
+    "source_id": "SEC-153",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.8 Explain appropriate incident response activities",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "incident-response"
+    ],
+    "question": "A forensic analyst collects a laptop believed to have been used in fraud. She records every person who handles it, when, and why, from the moment of seizure until it's presented in court. What is this documentation?",
+    "options": [
+     "Chain of custody",
+     "Legal hold",
+     "E-discovery",
+     "Root cause analysis"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Chain of custody documents evidence handling so its integrity can be defended in court.",
+    "distractor_summary": "A legal hold preserves data for litigation, e-discovery is the process of finding and producing electronic evidence, and RCA identifies why an incident happened.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-154",
+    "source_id": "SEC-154",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.8 Explain appropriate incident response activities",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "cost-optimization"
+    ],
+    "question": "The legal department learns that a former employee is likely to sue. It instructs IT to suspend automatic deletion of that employee's email and files and to preserve all related records. What is this instruction called?",
+    "options": [
+     "Data retention policy",
+     "Chain of custody",
+     "Legal hold",
+     "Decommissioning"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A legal hold requires preserving relevant data when litigation is reasonably expected, overriding normal deletion schedules.",
+    "distractor_summary": "A retention policy sets normal timelines, chain of custody tracks evidence handling, and decommissioning retires assets.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-155",
+    "source_id": "SEC-155",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.8 Explain appropriate incident response activities",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "networking",
+     "security",
+     "observability"
+    ],
+    "question": "With no alert having fired, an analyst forms a hypothesis that attackers might be using PowerShell to download tools. She searches endpoint telemetry across the company for encoded PowerShell commands that make network connections. What is this activity?",
+    "options": [
+     "Vulnerability scanning",
+     "Alert tuning",
+     "A tabletop exercise",
+     "Threat hunting"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Threat hunting proactively searches for threats that existing tools haven't detected, often starting from a hypothesis based on attacker techniques.",
+    "distractor_summary": "Vulnerability scanning finds weaknesses, alert tuning adjusts detections, and tabletop exercises rehearse response plans.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-159",
+    "source_id": "SEC-159",
+    "exam_code": "SY0-701",
+    "domain": "4. Security Operations",
+    "subdomain": "4.9 Use data sources to support an investigation",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "SPF",
+     "DKIM",
+     "DMARC"
+    ],
+    "tags": [],
+    "question": "An analyst investigating a suspicious invoice email needs to know which mail servers actually relayed it and whether it passed SPF, DKIM, and DMARC checks. Where will this information be?",
+    "options": [
+     "A packet capture from the analyst's own workstation",
+     "Firewall connection logs",
+     "The email's metadata in its message headers",
+     "The vulnerability scanner's database"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Email headers are metadata recording the relay path and authentication results.",
+    "distractor_summary": "A local packet capture wouldn't show the earlier relays, firewall logs show connections without message-level details, and scanners don't analyze email.",
+    "section": 42,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-161",
+    "source_id": "SEC-161",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.1 Summarize elements of effective security governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "AES-256"
+    ],
+    "tags": [
+     "security",
+     "storage",
+     "cryptography"
+    ],
+    "question": "A company document states: \"All company laptops must use full-disk encryption with AES-256, and recovery keys must be escrowed in the central key management system.\" What type of governance document is this?",
+    "options": [
+     "Policy",
+     "Standard",
+     "Procedure",
+     "Guideline"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "A standard sets specific, mandatory requirements, such as an algorithm and key length, that support a broader policy.",
+    "distractor_summary": "A policy states high-level intent (for example, \"sensitive data must be protected\"), a procedure gives step-by-step instructions, and a guideline is a recommendation.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-162",
+    "source_id": "SEC-162",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.1 Summarize elements of effective security governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "MFA"
+    ],
+    "tags": [
+     "iam"
+    ],
+    "question": "The IT team follows a numbered checklist for every new hire: create the directory account, assign groups by role, enroll MFA, issue a laptop, and confirm completion in the ticket. What type of document is this?",
+    "options": [
+     "Policy",
+     "Guideline",
+     "Standard",
+     "Procedure"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A procedure gives the step-by-step instructions for carrying out a task consistently, such as onboarding.",
+    "distractor_summary": "Policies set intent, guidelines recommend, and standards define specific mandatory requirements.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-163",
+    "source_id": "SEC-163",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.1 Summarize elements of effective security governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "iam"
+    ],
+    "question": "The vice president of sales is accountable for the customer CRM data. She decides its classification and approves who may access it. Which data role does she hold?",
+    "options": [
+     "Data owner",
+     "Data custodian",
+     "Data processor",
+     "Data subject"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The data owner is the senior person accountable for a data set, including its classification and access approvals.",
+    "distractor_summary": "Custodians implement the technical protections, processors handle data on another organization's behalf, and data subjects are the people the data describes.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-165",
+    "source_id": "SEC-165",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.1 Summarize elements of effective security governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "iam",
+     "risk-compliance"
+    ],
+    "question": "A company hires a payroll service to calculate and pay employee salaries. Under GDPR-style privacy law, the company decides what employee data is used and why, and the payroll service handles the data only on the company's instructions. What is the payroll service's role?",
+    "options": [
+     "Data controller",
+     "Data owner",
+     "Data processor",
+     "Data subject"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A processor handles personal data on behalf of, and as instructed by, the controller; here the company is the controller.",
+    "distractor_summary": "The payroll service doesn't decide the purposes of processing, isn't the internal accountable owner, and isn't the person the data describes.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-166",
+    "source_id": "SEC-166",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.1 Summarize elements of effective security governance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [],
+    "question": "The security team publishes a document suggesting that employees use a passphrase of four or more random words. It explains this is recommended practice but not a mandatory rule. What type of document is this?",
+    "options": [
+     "Guideline",
+     "Standard",
+     "Policy",
+     "Procedure"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Guidelines are recommendations that help people follow policies and standards but aren't mandatory.",
+    "distractor_summary": "Standards and policies are required, and procedures are step-by-step instructions.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-168",
+    "source_id": "SEC-168",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A server's asset value is $200,000. A flood would destroy 25% of its value (the exposure factor). What is the single loss expectancy (SLE)?",
+    "options": [
+     "$25,000",
+     "$50,000",
+     "$200,000",
+     "$800,000"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "SLE = asset value × exposure factor = $200,000 × 0.25 = $50,000.",
+    "distractor_summary": "The other figures misapply the formula: $800,000 multiplies instead of taking a percentage, and $200,000 ignores the exposure factor.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-169",
+    "source_id": "SEC-169",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "The same flood has a single loss expectancy of $50,000 and is expected to happen once every two years, so the annualized rate of occurrence (ARO) is 0.5. What is the annualized loss expectancy (ALE)?",
+    "options": [
+     "$100,000",
+     "$50,000",
+     "$12,500",
+     "$25,000"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "ALE = SLE × ARO = $50,000 × 0.5 = $25,000 per year.",
+    "distractor_summary": "ALE helps decide whether a control is worth its annual cost; for example, a $40,000-per-year control wouldn't be justified on this risk alone.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-170",
+    "source_id": "SEC-170",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "cost-optimization",
+     "risk-compliance"
+    ],
+    "question": "A risk committee rates each risk as High, Medium, or Low for likelihood and impact and plots them on a heat map, without assigning dollar values. What type of risk analysis is this?",
+    "options": [
+     "Qualitative",
+     "Quantitative",
+     "Annualized loss analysis",
+     "Exposure factor analysis"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Qualitative analysis uses descriptive ratings and relative rankings.",
+    "distractor_summary": "Quantitative analysis assigns numbers such as SLE, ARO, and ALE, and exposure factor is one input to those calculations.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-171",
+    "source_id": "SEC-171",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "A CISO wants one central record of all identified risks, showing each risk's owner, likelihood, impact, chosen treatment, key risk indicators, and current status. What is this document?",
+    "options": [
+     "Business impact analysis",
+     "Service level agreement",
+     "Risk register",
+     "Memorandum of understanding"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A risk register tracks identified risks with owners, ratings, treatments, indicators, and status over time.",
+    "distractor_summary": "A BIA determines how critical business functions are and their recovery targets, an SLA defines service commitments, and an MOU records an informal agreement between parties.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-172",
+    "source_id": "SEC-172",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "A startup's board states that it's willing to take significant risks, such as launching products quickly with fewer controls, to capture market share. Which risk appetite does this describe?",
+    "options": [
+     "Conservative",
+     "Expansionary",
+     "Neutral",
+     "Risk avoidance"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "An expansionary risk appetite accepts higher risk to pursue growth.",
+    "distractor_summary": "A conservative appetite minimizes risk, a neutral one balances the two, and avoidance is a treatment for a specific risk rather than an appetite.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-173",
+    "source_id": "SEC-173",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "observability",
+     "risk-compliance"
+    ],
+    "question": "After assessing the legal and security risks of storing customers' biometric data, a company decides to discontinue the fingerprint login feature entirely. Which risk management strategy is this?",
+    "options": [
+     "Transfer",
+     "Accept",
+     "Mitigate",
+     "Avoid"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Avoidance eliminates a risk by stopping the activity that creates it.",
+    "distractor_summary": "Transfer shifts the impact to another party, acceptance keeps the risk as it is, and mitigation reduces it with controls.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-174",
+    "source_id": "SEC-174",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "governance",
+     "disaster-recovery",
+     "observability"
+    ],
+    "question": "A business impact analysis concludes that the online ordering system must be back in service within four hours of an outage, or the company will suffer unacceptable losses. Which metric is this?",
+    "options": [
+     "Recovery time objective (RTO)",
+     "Recovery point objective (RPO)",
+     "Mean time between failures (MTBF)",
+     "Mean time to repair (MTTR)"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "RTO is the maximum acceptable time to restore a service after disruption.",
+    "distractor_summary": "RPO is the maximum acceptable data loss measured in time, MTBF is the average operating time between failures, and MTTR is the average time to repair.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-176",
+    "source_id": "SEC-176",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.2 Explain elements of the risk management process",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "observability",
+     "risk-compliance"
+    ],
+    "question": "A storage vendor's datasheet says a drive model averages 1.2 million hours of operation before it fails. Which metric is this?",
+    "options": [
+     "MTTR",
+     "MTBF",
+     "RTO",
+     "ARO"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Mean time between failures measures average operating time before failure, an indicator of reliability.",
+    "distractor_summary": "MTTR is repair time, RTO is a recovery target, and ARO is how often a risk event is expected per year.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-177",
+    "source_id": "SEC-177",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "governance",
+     "risk-compliance"
+    ],
+    "question": "Before signing with a SaaS provider that will hold customer data, a company wants a contractual guarantee that it can inspect the provider's security controls, or have a third party do so, if concerns arise. What clause should it negotiate?",
+    "options": [
+     "Non-compete clause",
+     "Termination for convenience",
+     "Right-to-audit clause",
+     "Force majeure clause"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A right-to-audit clause gives the customer the contractual right to audit the vendor's controls, directly or through a third party.",
+    "distractor_summary": "Non-compete, termination, and force majeure clauses address other contractual matters.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-178",
+    "source_id": "SEC-178",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "high-availability",
+     "cost-optimization",
+     "incident-response",
+     "risk-compliance"
+    ],
+    "question": "A hosting contract commits the provider to 99.9% monthly uptime and a four-hour response time for critical incidents, with service credits if it misses either target. What type of agreement contains these commitments?",
+    "options": [
+     "Service level agreement (SLA)",
+     "Memorandum of understanding (MOU)",
+     "Non-disclosure agreement (NDA)",
+     "Business partners agreement (BPA)"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "An SLA defines measurable service levels and the remedies if they're missed.",
+    "distractor_summary": "An MOU expresses informal intent, an NDA protects confidential information, and a BPA sets out how business partners operate together.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-179",
+    "source_id": "SEC-179",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "networking",
+     "risk-compliance"
+    ],
+    "question": "Before a vendor reviews a company's network diagrams and security architecture during a sales evaluation, the company requires a signed agreement that prohibits the vendor from disclosing that information. Which agreement is this?",
+    "options": [
+     "Memorandum of understanding (MOU)",
+     "Business partners agreement (BPA)",
+     "Statement of work (SOW)",
+     "Non-disclosure agreement (NDA)"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "An NDA legally protects confidential information shared between parties.",
+    "distractor_summary": "An MOU states intent, a BPA governs a business partnership, and an SOW defines a project's scope and deliverables.",
+    "section": 43,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-181",
+    "source_id": "SEC-181",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "SOC 2"
+    ],
+    "tags": [
+     "observability",
+     "risk-compliance"
+    ],
+    "question": "Six months after onboarding a payroll vendor, a company reviews the vendor's latest SOC 2 report every year, tracks its external security rating, and watches the news for breaches involving it. What is this activity?",
+    "options": [
+     "Vendor selection",
+     "Due diligence before contract signing",
+     "Writing rules of engagement",
+     "Ongoing vendor monitoring"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Vendor monitoring continues throughout the relationship, because a vendor's risk changes over time.",
+    "distractor_summary": "Selection and pre-contract due diligence happen before onboarding, and rules of engagement define the scope of security testing.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-182",
+    "source_id": "SEC-182",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "During vendor selection for a managed security service, it emerges that the procurement lead's brother is a co-owner of one of the bidders. What should the evaluation process identify and address?",
+    "options": [
+     "A conflict of interest",
+     "A service level breach",
+     "A right-to-audit issue",
+     "A memorandum of understanding"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A personal relationship that could bias a selection decision is a conflict of interest.",
+    "distractor_summary": "It should be disclosed, and the person removed from the decision, as part of due diligence. There's no service level, audit clause, or MOU involved yet.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-186",
+    "source_id": "SEC-186",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.4 Summarize elements of effective security compliance",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [],
+    "tags": [
+     "risk-compliance"
+    ],
+    "question": "A company patches systems promptly, trains staff, and keeps its controls working, acting as a reasonable organization would to protect customer data. Separately, it investigated risks thoroughly before choosing those controls. Which term describes the ongoing responsible implementation of the controls?",
+    "options": [
+     "Due diligence",
+     "Attestation",
+     "Risk transference",
+     "Due care"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Due care is acting responsibly to implement and maintain appropriate protections; due diligence is the research and assessment that informs those choices.",
+    "distractor_summary": "A common shortcut: due diligence is \"doing your homework,\" due care is \"doing the right thing\" on an ongoing basis. Attestation confirms policy acceptance, and transference shifts risk to another party.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-187",
+    "source_id": "SEC-187",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.4 Summarize elements of effective security compliance",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "security",
+     "high-availability",
+     "risk-compliance"
+    ],
+    "question": "A regional bank must submit an annual certification of its cybersecurity program to the state financial regulator, signed by a senior officer. What type of compliance reporting is this?",
+    "options": [
+     "Internal compliance reporting",
+     "A self-assessment only",
+     "External compliance reporting",
+     "A tabletop exercise"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Reporting to a regulator or other outside authority is external compliance reporting.",
+    "distractor_summary": "Internal reporting goes to management or the board, a self-assessment may feed the certification but isn't the submission itself, and tabletop exercises test response plans.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-189",
+    "source_id": "SEC-189",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.5 Explain types and purposes of audits and assessments",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [],
+    "tags": [
+     "networking",
+     "security"
+    ],
+    "question": "A company hires testers to simulate an outside attacker. They're given only the company's name, with no network diagrams, credentials, or system details. What type of penetration test is this?",
+    "options": [
+     "Known environment",
+     "Unknown environment",
+     "Partially known environment",
+     "Defensive test"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "In an unknown environment (black box) test, testers start with little or no information, much like a real external attacker.",
+    "distractor_summary": "A known environment test provides full details, a partially known test provides some, and a defensive test focuses on detection and response.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-190",
+    "source_id": "SEC-190",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.5 Explain types and purposes of audits and assessments",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "cost-optimization"
+    ],
+    "question": "To use the testing budget efficiently, a company gives testers its external IP ranges and one standard employee account, but no architecture documents or source code. What type of test is this?",
+    "options": [
+     "Partially known environment",
+     "Known environment",
+     "Unknown environment",
+     "Passive reconnaissance only"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A partially known environment (gray box) test provides limited information, such as IP ranges or a user account, so testers spend less time on discovery.",
+    "distractor_summary": "A known environment test shares everything, an unknown one shares nothing, and passive reconnaissance is just one phase of testing.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-191",
+    "source_id": "SEC-191",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.5 Explain types and purposes of audits and assessments",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "Before a penetration test begins, the company and the testing firm sign a document defining which systems are in scope, permitted testing hours, techniques that aren't allowed (such as denial of service), and emergency contacts. What is this document?",
+    "options": [
+     "Non-disclosure agreement",
+     "Service level agreement",
+     "Business partners agreement",
+     "Rules of engagement"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Rules of engagement set the boundaries and logistics of a test and provide authorization, protecting both parties.",
+    "distractor_summary": "An NDA covers confidentiality, an SLA sets service levels, and a BPA governs a partnership.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "comptia-secplus-196",
+    "source_id": "SEC-196",
+    "exam_code": "SY0-701",
+    "domain": "5. Security Program Management and Oversight",
+    "subdomain": "5.6 Implement security awareness practices",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "DLP"
+    ],
+    "tags": [],
+    "question": "An employee accidentally sends a spreadsheet of customer records to the wrong external recipient because the email client auto-completed a similar name. How should this behavior be categorized for awareness training?",
+    "options": [
+     "Risky behavior done deliberately",
+     "Unintentional behavior",
+     "Unexpected behavior signalling a compromised account",
+     "Malicious insider activity"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "This was an honest mistake, an unintentional behavior that training and controls such as recipient warnings and DLP can reduce.",
+    "distractor_summary": "Nothing suggests deliberate risk-taking, account compromise, or malicious intent.",
+    "section": 44,
+    "difficulty_source": "provided",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pca-034",
+    "source_id": "PCA-034",
+    "exam_code": "PCA",
+    "domain": "1. Designing and Planning a Cloud Solution Architecture",
+    "subdomain": "1.3 Designing for high availability and disaster recovery",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [
+     "governance",
+     "disaster-recovery"
+    ],
+    "question": "During DR planning, a business stakeholder states: \"After an outage, we can tolerate losing at most 15 minutes of orders, and the site must be back online within 2 hours.\" How should the architect express these requirements?",
+    "options": [
+     "RTO = 15 minutes, RPO = 2 hours.",
+     "SLA = 15 minutes, SLO = 2 hours.",
+     "MTTR = 15 minutes, MTBF = 2 hours.",
+     "RPO = 15 minutes, RTO = 2 hours."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The recovery point objective is the maximum acceptable data loss measured in time, and the recovery time objective is the maximum acceptable time to restore service.",
+    "distractor_summary": "SLAs, SLOs, MTTR, and MTBF describe different reliability measures.",
+    "section": 11,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pca-125",
+    "source_id": "PCA-125",
+    "exam_code": "PCA",
+    "domain": "4. Analyzing and Optimizing Technical and Business Processes",
+    "subdomain": "4.1 Analyzing business processes",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [],
+    "tags": [],
+    "question": "A product manager asks how much downtime per 30-day month is allowed by a 99.9% availability target. What's the closest answer?",
+    "options": [
+     "About 4.3 minutes.",
+     "About 43 minutes.",
+     "About 7.2 hours.",
+     "About 1 minute."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "0.1% of 30 days (43,200 minutes) is about 43.2 minutes.",
+    "distractor_summary": "About 4.3 minutes corresponds to 99.99%, and 7.2 hours corresponds to 99%.",
+    "section": 14,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pcne-043",
+    "source_id": "PCNE-043",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "containers"
+    ],
+    "question": "A company is creating a GKE Standard cluster with the default maximum of 110 Pods per node and expects to scale to 500 nodes. What is the smallest Pod secondary range that supports this scale?",
+    "options": [
+     "`/17`",
+     "`/16`",
+     "`/14`",
+     "`/15`"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With 110 max Pods per node, GKE assigns each node a `/24` (256 addresses), so 500 nodes need 128,000 addresses; a `/15` provides 131,072.",
+    "distractor_summary": "A `/16` supports only 256 nodes, a `/17` supports 128, and a `/14` works but wastes address space.",
+    "section": 0,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pcne-044",
+    "source_id": "PCNE-044",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "containers"
+    ],
+    "question": "A platform team runs lightweight workloads with at most 30 Pods per node, so it sets the cluster's maximum Pods per node to 32. It plans for up to 1,000 nodes. What Pod secondary range should it allocate?",
+    "options": [
+     "`/14`",
+     "`/16`",
+     "`/18`",
+     "`/20`"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "GKE allocates a per-node block twice the maximum Pods rounded up to a power of two, so 32 max Pods yields a `/26` (64 addresses); 1,000 nodes × 64 = 64,000 addresses, which fits in a `/16` (65,536).",
+    "distractor_summary": "A `/18` supports 256 nodes, a `/20` only 64, and a `/14` is four times more than needed.",
+    "section": 0,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pcne-050",
+    "source_id": "PCNE-050",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "networking",
+     "containers"
+    ],
+    "question": "A team is designing the node subnet (primary range) for a GKE Standard cluster that must scale to 1,000 nodes. What is the smallest primary range that supports this?",
+    "options": [
+     "`/22`",
+     "`/23`",
+     "`/24`",
+     "`/21`"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "A `/22` has 1,024 addresses, and after Google reserves four per subnet, 1,020 are usable for nodes.",
+    "distractor_summary": "A `/23` has 508 usable addresses and a `/24` has 252, while a `/21` works but is larger than needed.",
+    "section": 0,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   },
+   {
+    "id": "gcp-pcne-087",
+    "source_id": "PCNE-087",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "VPC",
+     "VPC firewall rules",
+     "Firewall policies"
+    ],
+    "tags": [
+     "networking",
+     "risk-compliance"
+    ],
+    "question": "A VPC has both legacy VPC firewall rules and an associated global network firewall policy, and the network's firewall policy enforcement order is at its default setting. An organization-level hierarchical policy uses `goto_next` for all traffic. In which order are rules evaluated for a VM in that VPC?",
+    "options": [
+     "Global network firewall policy, then VPC firewall rules, then hierarchical policy.",
+     "VPC firewall rules, then hierarchical policy, then global network firewall policy.",
+     "Hierarchical policy, then global network firewall policy, then VPC firewall rules.",
+     "Hierarchical policy, then VPC firewall rules, then global network firewall policy."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Hierarchical policies are always evaluated first, and with the default enforcement order (`AFTER_CLASSIC_FIREWALL`), VPC firewall rules are evaluated before the global network firewall policy, followed by any regional network firewall policy.",
+    "distractor_summary": "The order between VPC rules and network policies can be switched with the enforcement-order setting.",
+    "section": 1,
+    "difficulty_source": "inferred",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08",
+    "origin": "reserve"
+   }
+  ],
+  "lessons": [],
+  "labs": [],
+  "examProfiles": []
+ }
+}
