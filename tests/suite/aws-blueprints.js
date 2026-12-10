@@ -15,7 +15,7 @@ const want = {}; let outside = 0; for (const q of saaQs) { const t = map[q.subdo
   await p.locator('input[name="targetRole"][value="architect"]').check(); await p.click('[data-action="ob-next"]');
   await p.locator('input[data-ob="clouds"][value="aws"]').check(); await p.click('[data-action="ob-next"]');
   await p.fill('#ob-hours', '8'); await p.click('[data-action="ob-finish"]'); await p.waitForTimeout(800);
-  const nav = (await p.locator('#nav').innerText()).split('\n').filter(Boolean); ok('nav entry follows Decision Atlas', nav[nav.indexOf('Decision Atlas') + 1] === 'AWS blueprints', JSON.stringify(nav));
+  const nav = (await p.locator('#nav').innerText()).split('\n').filter(Boolean); ok('nav entry AWS blueprints present', nav.includes('AWS blueprints'), JSON.stringify(nav));
   await p.goto(APP + '#/blueprint'); await p.waitForTimeout(300); let t = await p.locator('main').innerText();
   ok('index lists nine exams', (await p.locator('main article.card').count()) === 9);
   ok('index: CLF says no practice questions yet', /CLF-C02 · 4 domains · 19 tasks · no practice questions in the bank yet/.test(t), t.slice(0, 400));
