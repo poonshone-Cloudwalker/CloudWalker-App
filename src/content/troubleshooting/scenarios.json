@@ -1,0 +1,1580 @@
+{
+ "format": "cloudwalker-troubleshooting",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "aws-ssh-fail",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SOA-C03"
+   ],
+   "topic": "Networking",
+   "title": "A developer cannot SSH into an EC2 instance",
+   "minutes": 10,
+   "ticket": {
+    "from": "Priya, backend developer",
+    "when": "This morning",
+    "changed": "Nothing that she knows of. It worked last week."
+   },
+   "checks": [
+    {
+     "id": "sg",
+     "label": "Security group inbound rules"
+    },
+    {
+     "id": "route",
+     "label": "Subnet route table"
+    },
+    {
+     "id": "key",
+     "label": "Key pair and file permissions"
+    },
+    {
+     "id": "status",
+     "label": "Instance status checks"
+    },
+    {
+     "id": "ip",
+     "label": "Public IP address"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-sg",
+     "label": "The security group does not allow SSH from her address",
+     "no": "The inbound rules would be missing port 22 or her address."
+    },
+    {
+     "id": "c-key",
+     "label": "She is using the wrong key pair",
+     "no": "You would see \"Permission denied (publickey)\" and a different key name."
+    },
+    {
+     "id": "c-route",
+     "label": "The subnet has no route to the internet",
+     "no": "The route table would show no internet gateway route."
+    },
+    {
+     "id": "c-down",
+     "label": "The instance is not running properly",
+     "no": "Status checks would be failing."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-sg",
+     "label": "Add an inbound rule for TCP 22 from her IP address",
+     "why_not": ""
+    },
+    {
+     "id": "f-key",
+     "label": "Use the key pair the instance was launched with",
+     "why_not": ""
+    },
+    {
+     "id": "f-route",
+     "label": "Add a 0.0.0.0/0 route to the internet gateway",
+     "why_not": ""
+    },
+    {
+     "id": "f-reboot",
+     "label": "Reboot the instance",
+     "why_not": "Rebooting does not change networking rules or keys, so the same problem would come back."
+    },
+    {
+     "id": "f-open",
+     "label": "Allow SSH from 0.0.0.0/0 (anywhere)",
+     "why_not": "That would fix this, but exposes the server to the whole internet. Fix it with her own address instead."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-sg",
+     "fix": "f-sg",
+     "symptom": "Connection timed out",
+     "ev": {
+      "sg": "Inbound rules: HTTP (80) from 0.0.0.0/0. There is no rule for SSH (22).",
+      "route": "0.0.0.0/0 → igw-0a1b2c (active). Looks fine.",
+      "key": "Key pair: dev-key. File permissions: -r-------- (correct).",
+      "status": "System status: ok. Instance status: ok (2/2 passed).",
+      "ip": "Public IPv4: 198.51.100.24 (assigned)."
+     },
+     "quickest": [
+      "sg"
+     ],
+     "root": "The security group had no inbound rule for SSH.",
+     "next": "Read the error first: \"timed out\" usually means traffic is blocked on the way, so start with the security group."
+    },
+    {
+     "id": "v2",
+     "cause": "c-key",
+     "fix": "f-key",
+     "symptom": "Permission denied (publickey)",
+     "ev": {
+      "sg": "Inbound rules: SSH (22) from 203.0.113.25/32. Looks fine.",
+      "route": "0.0.0.0/0 → igw-0a1b2c (active). Looks fine.",
+      "key": "Instance launched with key pair: prod-key. She is using: dev-key.",
+      "status": "System status: ok. Instance status: ok (2/2 passed).",
+      "ip": "Public IPv4: 198.51.100.24 (assigned)."
+     },
+     "quickest": [
+      "key"
+     ],
+     "root": "She used a different key pair than the one the instance was launched with.",
+     "next": "\"Permission denied (publickey)\" means the connection worked and the key was refused. Go straight to the key."
+    },
+    {
+     "id": "v3",
+     "cause": "c-route",
+     "fix": "f-route",
+     "symptom": "Connection timed out",
+     "ev": {
+      "sg": "Inbound rules: SSH (22) from 203.0.113.25/32. Looks fine.",
+      "route": "10.0.0.0/16 → local. There is no route to an internet gateway.",
+      "key": "Key pair: dev-key. File permissions: -r-------- (correct).",
+      "status": "System status: ok. Instance status: ok (2/2 passed).",
+      "ip": "Public IPv4: 198.51.100.24 (assigned)."
+     },
+     "quickest": [
+      "sg",
+      "route"
+     ],
+     "root": "The subnet had no route to the internet gateway.",
+     "next": "When the security group is correct and it still times out, check the path to the instance: the route table."
+    }
+   ],
+   "interview": {
+    "prompt": "Explain how you would work out why SSH is failing, and what you would check first.",
+    "model": "Start with the error. A timeout points to the network path (security group, route table, network ACL, public address). Permission denied points to the key or user. Then check the cheapest, most common cause first, usually the security group, and change one thing at a time."
+   },
+   "docLinks": [
+    {
+     "title": "Security group rules",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules.html"
+    },
+    {
+     "title": "Troubleshoot connecting to your instance",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-ssh-fail",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Networking",
+   "title": "A developer cannot SSH into a Compute Engine VM",
+   "minutes": 10,
+   "ticket": {
+    "from": "Mateo, data engineer",
+    "when": "Since yesterday afternoon",
+    "changed": "The VM was recreated from a template."
+   },
+   "checks": [
+    {
+     "id": "fw",
+     "label": "VPC firewall rules"
+    },
+    {
+     "id": "os",
+     "label": "OS Login and IAM roles"
+    },
+    {
+     "id": "vm",
+     "label": "VM status"
+    },
+    {
+     "id": "ip",
+     "label": "External IP address"
+    },
+    {
+     "id": "keys",
+     "label": "SSH keys in metadata"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-fw",
+     "label": "No firewall rule allows SSH",
+     "no": "The firewall list would be missing tcp:22."
+    },
+    {
+     "id": "c-os",
+     "label": "He lacks the IAM role needed for OS Login",
+     "no": "Access would work only if he has an OS Login role."
+    },
+    {
+     "id": "c-noip",
+     "label": "The VM has no external IP and he is connecting from outside",
+     "no": "The VM would show no external address."
+    },
+    {
+     "id": "c-vm",
+     "label": "The VM is stopped or unhealthy",
+     "no": "The VM status would not be Running."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-fw",
+     "label": "Create an ingress rule for tcp:22 from his IP to the VM",
+     "why_not": ""
+    },
+    {
+     "id": "f-os",
+     "label": "Grant him the OS Login role (for example roles/compute.osLogin)",
+     "why_not": ""
+    },
+    {
+     "id": "f-iap",
+     "label": "Connect through an IAP tunnel, or add an external IP",
+     "why_not": ""
+    },
+    {
+     "id": "f-start",
+     "label": "Start the VM",
+     "why_not": "The VM is already running, so starting it changes nothing."
+    },
+    {
+     "id": "f-owner",
+     "label": "Make him Owner of the project",
+     "why_not": "That fixes access, but it gives him far more power than he needs."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-fw",
+     "fix": "f-fw",
+     "symptom": "Connection timed out",
+     "ev": {
+      "fw": "Ingress rules: allow tcp:80 from 0.0.0.0/0. No rule for tcp:22.",
+      "os": "mateo@example.com has roles/compute.osLogin.",
+      "vm": "Status: Running.",
+      "ip": "External IP: 203.0.113.50.",
+      "keys": "enable-oslogin: TRUE (project metadata)."
+     },
+     "quickest": [
+      "fw"
+     ],
+     "root": "No ingress firewall rule allowed tcp:22.",
+     "next": "A timeout points to the network. The firewall is the first place to look."
+    },
+    {
+     "id": "v2",
+     "cause": "c-os",
+     "fix": "f-os",
+     "symptom": "Permission denied (publickey)",
+     "ev": {
+      "fw": "Ingress: allow tcp:22 from 203.0.113.25/32.",
+      "os": "mateo@example.com has no OS Login role on this project.",
+      "vm": "Status: Running.",
+      "ip": "External IP: 203.0.113.50.",
+      "keys": "enable-oslogin: TRUE. Metadata keys are ignored when OS Login is on."
+     },
+     "quickest": [
+      "os"
+     ],
+     "root": "OS Login was on, but he had no OS Login role.",
+     "next": "A \"permission denied\" means the network worked. Check who he is allowed to be."
+    },
+    {
+     "id": "v3",
+     "cause": "c-noip",
+     "fix": "f-iap",
+     "symptom": "Connection timed out",
+     "ev": {
+      "fw": "Ingress: allow tcp:22 from 203.0.113.25/32.",
+      "os": "mateo@example.com has roles/compute.osLogin.",
+      "vm": "Status: Running.",
+      "ip": "External IP: none (internal 10.128.0.4 only).",
+      "keys": "enable-oslogin: TRUE."
+     },
+     "quickest": [
+      "ip"
+     ],
+     "root": "The VM had no external IP, so it was not reachable from outside.",
+     "next": "Check whether the VM can be reached at all before debugging rules."
+    }
+   ],
+   "interview": {
+    "prompt": "Walk me through how you would diagnose a VM you cannot SSH into.",
+    "model": "Read the error, then work along the path: is the VM running, can traffic reach it (external IP or tunnel), does a firewall allow the port, and is the person allowed in (OS Login roles or keys). Change one thing at a time and keep access as narrow as possible."
+   },
+   "docLinks": [
+    {
+     "title": "Troubleshooting SSH",
+     "url": "https://cloud.google.com/compute/docs/troubleshooting/troubleshooting-ssh"
+    },
+    {
+     "title": "OS Login",
+     "url": "https://cloud.google.com/compute/docs/oslogin"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-site-down",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SOA-C03"
+   ],
+   "topic": "Networking",
+   "title": "A website is unreachable",
+   "minutes": 10,
+   "ticket": {
+    "from": "Support desk",
+    "when": "Reports started 20 minutes ago",
+    "changed": "A new version of the site was deployed this morning."
+   },
+   "checks": [
+    {
+     "id": "dns",
+     "label": "DNS record"
+    },
+    {
+     "id": "lb",
+     "label": "Load balancer target health"
+    },
+    {
+     "id": "sg",
+     "label": "Security group on the web servers"
+    },
+    {
+     "id": "app",
+     "label": "Application logs"
+    },
+    {
+     "id": "cert",
+     "label": "HTTPS certificate"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-dns",
+     "label": "The DNS record points at the wrong place",
+     "no": "The name would resolve to an unexpected address."
+    },
+    {
+     "id": "c-health",
+     "label": "The load balancer thinks every server is unhealthy",
+     "no": "The target health page would show unhealthy targets."
+    },
+    {
+     "id": "c-sg",
+     "label": "The servers block the load balancer",
+     "no": "The server security group would not allow the load balancer."
+    },
+    {
+     "id": "c-app",
+     "label": "The application is crashing",
+     "no": "The logs would show errors or restarts."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-dns",
+     "label": "Point the record at the load balancer",
+     "why_not": ""
+    },
+    {
+     "id": "f-health",
+     "label": "Fix the health check path or the failing endpoint",
+     "why_not": ""
+    },
+    {
+     "id": "f-sg",
+     "label": "Allow the load balancer security group on the server port",
+     "why_not": ""
+    },
+    {
+     "id": "f-scale",
+     "label": "Add more servers",
+     "why_not": "More servers would not help if none of them pass the health check or can be reached."
+    },
+    {
+     "id": "f-cache",
+     "label": "Clear the browser cache",
+     "why_not": "This affects one person, not everyone, so it cannot be the cause."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-dns",
+     "fix": "f-dns",
+     "symptom": "Browsers show \"site can't be reached\"",
+     "ev": {
+      "dns": "www.example.com → 192.0.2.77 (an old address). The load balancer is at 198.51.100.9.",
+      "lb": "Targets: 2 healthy.",
+      "sg": "Inbound: 80 from the load balancer. Looks fine.",
+      "app": "No errors in the last hour.",
+      "cert": "Valid until next March."
+     },
+     "quickest": [
+      "dns"
+     ],
+     "root": "The DNS record still pointed at an old address.",
+     "next": "If healthy servers cannot be reached by name, check what the name points at."
+    },
+    {
+     "id": "v2",
+     "cause": "c-health",
+     "fix": "f-health",
+     "symptom": "Browsers show a 503 error",
+     "ev": {
+      "dns": "www.example.com → load balancer (correct).",
+      "lb": "Targets: 0 healthy, 2 unhealthy. Health check path /health returns 404.",
+      "sg": "Inbound: 80 from the load balancer. Looks fine.",
+      "app": "The new version removed the /health route.",
+      "cert": "Valid until next March."
+     },
+     "quickest": [
+      "lb"
+     ],
+     "root": "The new release removed the /health endpoint, so every server failed its health check.",
+     "next": "A 503 from a load balancer often means no healthy targets. Check target health first."
+    },
+    {
+     "id": "v3",
+     "cause": "c-sg",
+     "fix": "f-sg",
+     "symptom": "Browsers wait and then time out",
+     "ev": {
+      "dns": "www.example.com → load balancer (correct).",
+      "lb": "Targets: 2 unhealthy. Reason: request timed out.",
+      "sg": "Inbound: 22 from the office. There is no rule for port 80 from the load balancer.",
+      "app": "No errors in the last hour.",
+      "cert": "Valid until next March."
+     },
+     "quickest": [
+      "lb",
+      "sg"
+     ],
+     "root": "The servers' security group no longer allowed the load balancer.",
+     "next": "When health checks time out, check whether the load balancer is allowed to reach the servers."
+    }
+   ],
+   "interview": {
+    "prompt": "A website that worked this morning is now down. How do you find the cause?",
+    "model": "Follow the request path from the user: DNS, then the load balancer, then its health checks, then the servers and their network rules, then the application. Ask what changed recently, and use the error (not found, 503, timeout) to choose where to start."
+   },
+   "docLinks": [
+    {
+     "title": "Troubleshoot your Application Load Balancer",
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-s3-denied",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SOA-C03"
+   ],
+   "topic": "IAM",
+   "title": "\"Access denied\" when reading a file from S3",
+   "minutes": 10,
+   "ticket": {
+    "from": "Dana, analyst",
+    "when": "Just now",
+    "changed": "She started using a new role this week."
+   },
+   "checks": [
+    {
+     "id": "iam",
+     "label": "Her role's permissions"
+    },
+    {
+     "id": "bucket",
+     "label": "Bucket policy"
+    },
+    {
+     "id": "kms",
+     "label": "Encryption key policy"
+    },
+    {
+     "id": "obj",
+     "label": "The object and its location"
+    },
+    {
+     "id": "trail",
+     "label": "CloudTrail event"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-iam",
+     "label": "Her role does not allow the action",
+     "no": "The role policy would be missing s3:GetObject for this bucket."
+    },
+    {
+     "id": "c-bucket",
+     "label": "The bucket policy explicitly denies her",
+     "no": "The bucket policy would contain a Deny that matches her."
+    },
+    {
+     "id": "c-kms",
+     "label": "She cannot use the encryption key",
+     "no": "The error would mention KMS and kms:Decrypt."
+    },
+    {
+     "id": "c-missing",
+     "label": "The file does not exist",
+     "no": "The error would be \"NoSuchKey\", not access denied."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-iam",
+     "label": "Add s3:GetObject for the bucket to her role",
+     "why_not": ""
+    },
+    {
+     "id": "f-bucket",
+     "label": "Remove or narrow the Deny in the bucket policy",
+     "why_not": ""
+    },
+    {
+     "id": "f-kms",
+     "label": "Allow her role to use the key (kms:Decrypt)",
+     "why_not": ""
+    },
+    {
+     "id": "f-admin",
+     "label": "Give her AdministratorAccess",
+     "why_not": "That works, but it is far broader than reading one file needs."
+    },
+    {
+     "id": "f-public",
+     "label": "Make the bucket public",
+     "why_not": "That exposes everyone's data and is never the right fix for one person."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-iam",
+     "fix": "f-iam",
+     "symptom": "An error occurred (AccessDenied) when calling GetObject",
+     "ev": {
+      "iam": "Allowed: s3:ListBucket on reports-bucket. No s3:GetObject.",
+      "bucket": "No statements that mention her role.",
+      "kms": "Not used by this bucket.",
+      "obj": "reports-bucket/2026/q3.csv exists.",
+      "trail": "GetObject denied: no identity-based policy allows the action."
+     },
+     "quickest": [
+      "iam"
+     ],
+     "root": "Her role could list the bucket but had no s3:GetObject.",
+     "next": "Read the CloudTrail reason or the error text; it often says which policy type is missing."
+    },
+    {
+     "id": "v2",
+     "cause": "c-bucket",
+     "fix": "f-bucket",
+     "symptom": "An error occurred (AccessDenied) when calling GetObject",
+     "ev": {
+      "iam": "Allowed: s3:GetObject on reports-bucket/*.",
+      "bucket": "Deny s3:* unless aws:SourceVpce equals vpce-0abc (she is connecting from her laptop).",
+      "kms": "Not used by this bucket.",
+      "obj": "reports-bucket/2026/q3.csv exists.",
+      "trail": "GetObject denied: explicit deny in a resource-based policy."
+     },
+     "quickest": [
+      "trail"
+     ],
+     "root": "The bucket policy denied access from outside the approved VPC endpoint.",
+     "next": "An explicit deny always wins over any allow. Look for deny statements."
+    },
+    {
+     "id": "v3",
+     "cause": "c-kms",
+     "fix": "f-kms",
+     "symptom": "An error occurred (AccessDenied) ... KMS.AccessDeniedException",
+     "ev": {
+      "iam": "Allowed: s3:GetObject on reports-bucket/*.",
+      "bucket": "No statements that mention her role.",
+      "kms": "Key policy allows the data team role. Her role is not listed.",
+      "obj": "Encrypted with a customer-managed KMS key.",
+      "trail": "Decrypt denied for her role on key 1234abcd."
+     },
+     "quickest": [
+      "kms"
+     ],
+     "root": "The file was encrypted with a key she was not allowed to use.",
+     "next": "If the error mentions KMS, the problem is the key, not the bucket."
+    }
+   ],
+   "interview": {
+    "prompt": "How would you investigate an \"access denied\" error on a cloud storage object?",
+    "model": "Read the error and the audit log first. Then check the identity policy (is the action allowed), the resource policy (is there a deny), and the encryption key permissions. An explicit deny beats any allow. Grant only the specific permission that is missing."
+   },
+   "docLinks": [
+    {
+     "title": "Troubleshoot access denied errors in Amazon S3",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-vm-no-internet",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "Networking",
+   "title": "A VM cannot reach the internet",
+   "minutes": 10,
+   "ticket": {
+    "from": "Operations",
+    "when": "After a network change last night",
+    "changed": "The network team changed some routing."
+   },
+   "checks": [
+    {
+     "id": "nsg",
+     "label": "Outbound NSG rules"
+    },
+    {
+     "id": "route",
+     "label": "Effective routes"
+    },
+    {
+     "id": "nat",
+     "label": "Public IP or NAT gateway"
+    },
+    {
+     "id": "dns",
+     "label": "DNS resolution"
+    },
+    {
+     "id": "fw",
+     "label": "Firewall appliance health"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-nsg",
+     "label": "An outbound rule blocks internet traffic",
+     "no": "The NSG would show a Deny to the Internet."
+    },
+    {
+     "id": "c-udr",
+     "label": "A user-defined route sends traffic to an appliance that is down",
+     "no": "Effective routes would show a next hop that is not working."
+    },
+    {
+     "id": "c-dns",
+     "label": "DNS is failing",
+     "no": "Names would not resolve but IP addresses would still work."
+    },
+    {
+     "id": "c-nat",
+     "label": "The VM has no outbound path",
+     "no": "There would be no public IP, NAT gateway or load balancer outbound rule."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-nsg",
+     "label": "Remove or reorder the outbound Deny rule",
+     "why_not": ""
+    },
+    {
+     "id": "f-udr",
+     "label": "Fix the route or bring the appliance back",
+     "why_not": ""
+    },
+    {
+     "id": "f-dns",
+     "label": "Point the VM at working DNS servers",
+     "why_not": ""
+    },
+    {
+     "id": "f-nat",
+     "label": "Attach a NAT gateway or public IP",
+     "why_not": "The VM already has a working outbound path here. The problem is a rule, a route or DNS."
+    },
+    {
+     "id": "f-restart",
+     "label": "Restart the VM",
+     "why_not": "A restart does not change rules, routes or DNS, so the problem would return."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-nsg",
+     "fix": "f-nsg",
+     "symptom": "curl: (28) Connection timed out",
+     "ev": {
+      "nsg": "Priority 200: Deny outbound, destination Internet, any port. (Added last night.)",
+      "route": "0.0.0.0/0 → Internet (default).",
+      "nat": "Public IP: 20.50.1.10.",
+      "dns": "Resolves names correctly.",
+      "fw": "Not in use."
+     },
+     "quickest": [
+      "nsg"
+     ],
+     "root": "A new outbound Deny rule blocked the internet.",
+     "next": "Compare the symptom with what changed: a network team change often means a rule or a route."
+    },
+    {
+     "id": "v2",
+     "cause": "c-udr",
+     "fix": "f-udr",
+     "symptom": "curl: (28) Connection timed out",
+     "ev": {
+      "nsg": "Outbound: allow internet (default). Looks fine.",
+      "route": "0.0.0.0/0 → Virtual appliance 10.0.2.4 (user-defined route).",
+      "nat": "Public IP: 20.50.1.10.",
+      "dns": "Resolves names correctly.",
+      "fw": "10.0.2.4: VM stopped (deallocated)."
+     },
+     "quickest": [
+      "route",
+      "fw"
+     ],
+     "root": "A route sent all traffic to a firewall appliance that was stopped.",
+     "next": "Effective routes show where packets really go. Always read them when routing changed."
+    },
+    {
+     "id": "v3",
+     "cause": "c-dns",
+     "fix": "f-dns",
+     "symptom": "curl: (6) Could not resolve host",
+     "ev": {
+      "nsg": "Outbound: allow internet (default). Looks fine.",
+      "route": "0.0.0.0/0 → Internet (default).",
+      "nat": "Public IP: 20.50.1.10.",
+      "dns": "DNS server 10.0.9.9 does not respond. Ping 8.8.8.8 works.",
+      "fw": "Not in use."
+     },
+     "quickest": [
+      "dns"
+     ],
+     "root": "The VM used a DNS server that no longer answered.",
+     "next": "\"Could not resolve host\" is a name problem, not a connection problem. Test an IP address to tell them apart."
+    }
+   ],
+   "interview": {
+    "prompt": "A VM suddenly cannot reach the internet. How do you narrow it down?",
+    "model": "Separate name problems from connection problems by testing an IP address. Then follow the path out: the VM firewall, network security group, route table (the effective routes), any appliance or NAT gateway, and finally the internet. Start with whatever changed most recently."
+   },
+   "docLinks": [
+    {
+     "title": "Network security groups",
+     "url": "https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview"
+    },
+    {
+     "title": "Troubleshoot outbound connections",
+     "url": "https://learn.microsoft.com/azure/virtual-network/troubleshoot-outbound-connection"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-bill-spike",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Cost",
+   "title": "The bill suddenly doubled",
+   "minutes": 10,
+   "ticket": {
+    "from": "Finance",
+    "when": "The monthly report",
+    "changed": "Nobody has made a big change."
+   },
+   "checks": [
+    {
+     "id": "breakdown",
+     "label": "Cost breakdown by service"
+    },
+    {
+     "id": "compute",
+     "label": "Running VMs"
+    },
+    {
+     "id": "egress",
+     "label": "Network egress"
+    },
+    {
+     "id": "bq",
+     "label": "BigQuery usage"
+    },
+    {
+     "id": "labels",
+     "label": "Costs by label"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-vm",
+     "label": "A large VM was left running",
+     "no": "The VM list would show an expensive machine running for days."
+    },
+    {
+     "id": "c-egress",
+     "label": "Data is being sent out to the internet",
+     "no": "The network line would be the one that grew."
+    },
+    {
+     "id": "c-bq",
+     "label": "A query is scanning huge tables repeatedly",
+     "no": "The BigQuery line would have grown, with large bytes processed."
+    },
+    {
+     "id": "c-price",
+     "label": "The provider raised prices",
+     "no": "Usage and prices would be the same as last month."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-vm",
+     "label": "Stop or delete the unused VM and set a budget alert",
+     "why_not": ""
+    },
+    {
+     "id": "f-egress",
+     "label": "Find the source of the transfers, then cache or move the data closer",
+     "why_not": ""
+    },
+    {
+     "id": "f-bq",
+     "label": "Partition and filter the tables, and cap bytes billed per query",
+     "why_not": ""
+    },
+    {
+     "id": "f-ignore",
+     "label": "Ignore it until next month",
+     "why_not": "Costs would keep rising, and the cause would stay hidden."
+    },
+    {
+     "id": "f-quota",
+     "label": "Lower the project quota to zero",
+     "why_not": "That would stop all work, not just the waste."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-vm",
+     "fix": "f-vm",
+     "symptom": "Spend is up 120%",
+     "ev": {
+      "breakdown": "Compute Engine: +$1,900. Everything else is flat.",
+      "compute": "a2-highgpu-1g \"ml-test\": running for 19 days, no CPU activity.",
+      "egress": "Normal.",
+      "bq": "Normal.",
+      "labels": "Label owner=ml-team on the large VM."
+     },
+     "quickest": [
+      "breakdown",
+      "compute"
+     ],
+     "root": "A large GPU VM was left running after testing.",
+     "next": "Start with the cost breakdown to find which line grew, then follow that line."
+    },
+    {
+     "id": "v2",
+     "cause": "c-egress",
+     "fix": "f-egress",
+     "symptom": "Spend is up 80%",
+     "ev": {
+      "breakdown": "Networking: +$1,100. Everything else is flat.",
+      "compute": "Normal.",
+      "egress": "1.4 TB a day to the internet from bucket \"public-assets\" since the 3rd.",
+      "bq": "Normal.",
+      "labels": "Label app=website on the bucket."
+     },
+     "quickest": [
+      "breakdown",
+      "egress"
+     ],
+     "root": "A popular file in a public bucket generated heavy outbound traffic.",
+     "next": "If networking grew, look at who is downloading what, and consider a CDN."
+    },
+    {
+     "id": "v3",
+     "cause": "c-bq",
+     "fix": "f-bq",
+     "symptom": "Spend is up 150%",
+     "ev": {
+      "breakdown": "BigQuery: +$2,400. Everything else is flat.",
+      "compute": "Normal.",
+      "egress": "Normal.",
+      "bq": "A dashboard runs SELECT * on a 9 TB table every 5 minutes.",
+      "labels": "Label team=analytics on the dataset."
+     },
+     "quickest": [
+      "breakdown",
+      "bq"
+     ],
+     "root": "A dashboard scanned a huge table over and over.",
+     "next": "On-demand BigQuery pricing is based on bytes processed, so look for wide queries."
+    }
+   ],
+   "interview": {
+    "prompt": "The cloud bill doubled. What do you do?",
+    "model": "Find which service line grew, then drill into that service by resource, label and time. Decide whether it is waste, growth, or a price change. Fix the cause, then add a budget alert so it is caught earlier next time."
+   },
+   "docLinks": [
+    {
+     "title": "Cloud Billing reports",
+     "url": "https://cloud.google.com/billing/docs/reports"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-slow-app",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SOA-C03"
+   ],
+   "topic": "Operations",
+   "title": "The application has become very slow",
+   "minutes": 10,
+   "ticket": {
+    "from": "Product manager",
+    "when": "For the last two hours",
+    "changed": "Traffic is higher than usual because of a promotion."
+   },
+   "checks": [
+    {
+     "id": "web",
+     "label": "Web server CPU and credits"
+    },
+    {
+     "id": "db",
+     "label": "Database CPU and connections"
+    },
+    {
+     "id": "cache",
+     "label": "Cache hit rate"
+    },
+    {
+     "id": "lb",
+     "label": "Load balancer latency"
+    },
+    {
+     "id": "logs",
+     "label": "Application logs"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-credits",
+     "label": "The server ran out of burst CPU credits",
+     "no": "CPU credit balance would be at zero."
+    },
+    {
+     "id": "c-db",
+     "label": "The database is overloaded",
+     "no": "Database CPU would be very high."
+    },
+    {
+     "id": "c-cache",
+     "label": "The cache is not helping",
+     "no": "The hit rate would be very low."
+    },
+    {
+     "id": "c-network",
+     "label": "The network is dropping packets",
+     "no": "The load balancer would show errors, not just slowness."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-credits",
+     "label": "Move to a larger or non-burstable instance type, or scale out",
+     "why_not": ""
+    },
+    {
+     "id": "f-db",
+     "label": "Add an index or scale the database, after finding the slow query",
+     "why_not": ""
+    },
+    {
+     "id": "f-cache",
+     "label": "Fix the cache keys or size so it is used",
+     "why_not": ""
+    },
+    {
+     "id": "f-restart",
+     "label": "Reboot everything",
+     "why_not": "It may help for a few minutes, but the cause remains."
+    },
+    {
+     "id": "f-ignore",
+     "label": "Wait for the promotion to end",
+     "why_not": "Users are affected now, and it will happen again."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-credits",
+     "fix": "f-credits",
+     "symptom": "Pages take 8 to 12 seconds",
+     "ev": {
+      "web": "CPU 100%. CPU credit balance: 0 (since 11:10).",
+      "db": "CPU 18%. 40 connections.",
+      "cache": "Hit rate 94%.",
+      "lb": "Target response time: 9.4 s.",
+      "logs": "No errors."
+     },
+     "quickest": [
+      "web"
+     ],
+     "root": "A burstable instance used up its CPU credits.",
+     "next": "Check the busiest tier first: compare CPU on each layer."
+    },
+    {
+     "id": "v2",
+     "cause": "c-db",
+     "fix": "f-db",
+     "symptom": "Pages take 8 to 12 seconds",
+     "ev": {
+      "web": "CPU 22%. Credit balance healthy.",
+      "db": "CPU 98%. One query runs 600 times a minute and takes 4 s.",
+      "cache": "Hit rate 92%.",
+      "lb": "Target response time: 9.1 s.",
+      "logs": "Slow query log: SELECT * FROM orders WHERE customer_id = ... (no index)."
+     },
+     "quickest": [
+      "db"
+     ],
+     "root": "A missing index made a hot query scan the whole table.",
+     "next": "The slowest layer is usually the database. Look for one query doing most of the work."
+    },
+    {
+     "id": "v3",
+     "cause": "c-cache",
+     "fix": "f-cache",
+     "symptom": "Pages take 4 to 6 seconds",
+     "ev": {
+      "web": "CPU 55%. Credit balance healthy.",
+      "db": "CPU 85%.",
+      "cache": "Hit rate 3%. Evictions: 40,000 a minute.",
+      "lb": "Target response time: 5.2 s.",
+      "logs": "Cache keys include a timestamp, so every request is a miss."
+     },
+     "quickest": [
+      "cache"
+     ],
+     "root": "Cache keys included a timestamp, so nothing was ever reused.",
+     "next": "A low hit rate pushes extra load onto the database. Check the cache before scaling the database."
+    }
+   ],
+   "interview": {
+    "prompt": "An application became slow under load. What is your approach?",
+    "model": "Measure before changing anything. Compare each layer (load balancer, web tier, cache, database) to find where time is spent, look at the slowest component for the specific cause (credits, queries, hit rate), fix that, and confirm with the same metrics."
+   },
+   "docLinks": [
+    {
+     "title": "Monitoring your instances using CloudWatch",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-cert-error",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "Security",
+   "title": "Browsers show a certificate warning",
+   "minutes": 8,
+   "ticket": {
+    "from": "Customer support",
+    "when": "Since 08:00",
+    "changed": "The team renewed the certificate last week."
+   },
+   "checks": [
+    {
+     "id": "expiry",
+     "label": "Certificate expiry date"
+    },
+    {
+     "id": "name",
+     "label": "Hostname on the certificate"
+    },
+    {
+     "id": "chain",
+     "label": "Certificate chain"
+    },
+    {
+     "id": "binding",
+     "label": "Which certificate is bound"
+    },
+    {
+     "id": "dns",
+     "label": "DNS name"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-expired",
+     "label": "The certificate has expired",
+     "no": "The expiry date would be in the past."
+    },
+    {
+     "id": "c-name",
+     "label": "The certificate is for a different hostname",
+     "no": "The names on the certificate would not include the site name."
+    },
+    {
+     "id": "c-chain",
+     "label": "The chain is incomplete",
+     "no": "Some clients would fail while others work."
+    },
+    {
+     "id": "c-bind",
+     "label": "The old certificate is still bound",
+     "no": "The bound certificate would not be the renewed one."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-renew",
+     "label": "Renew the certificate and bind it",
+     "why_not": ""
+    },
+    {
+     "id": "f-name",
+     "label": "Issue a certificate that includes the correct hostname",
+     "why_not": ""
+    },
+    {
+     "id": "f-chain",
+     "label": "Install the intermediate certificate",
+     "why_not": "The chain is complete here, so installing it again changes nothing."
+    },
+    {
+     "id": "f-bind",
+     "label": "Bind the renewed certificate to the site",
+     "why_not": ""
+    },
+    {
+     "id": "f-ignore",
+     "label": "Tell users to click through the warning",
+     "why_not": "That teaches people to ignore real attacks, and it does not fix anything."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-expired",
+     "fix": "f-renew",
+     "symptom": "NET::ERR_CERT_DATE_INVALID",
+     "ev": {
+      "expiry": "Not after: yesterday 23:59. (Expired.)",
+      "name": "Matches www.example.com.",
+      "chain": "Complete.",
+      "binding": "cert-2025 (the expired one).",
+      "dns": "www.example.com → app gateway."
+     },
+     "quickest": [
+      "expiry"
+     ],
+     "root": "The certificate expired and nobody renewed it in time.",
+     "next": "Read the browser error code: it names the exact problem."
+    },
+    {
+     "id": "v2",
+     "cause": "c-name",
+     "fix": "f-name",
+     "symptom": "NET::ERR_CERT_COMMON_NAME_INVALID",
+     "ev": {
+      "expiry": "Valid for 11 months.",
+      "name": "Issued to example.com only. The site is www.example.com.",
+      "chain": "Complete.",
+      "binding": "cert-2026 (renewed).",
+      "dns": "www.example.com → app gateway."
+     },
+     "quickest": [
+      "name"
+     ],
+     "root": "The new certificate covered example.com but not www.example.com.",
+     "next": "A name mismatch means the certificate is fine but for a different name."
+    },
+    {
+     "id": "v3",
+     "cause": "c-bind",
+     "fix": "f-bind",
+     "symptom": "NET::ERR_CERT_DATE_INVALID",
+     "ev": {
+      "expiry": "Renewed certificate cert-2026 is valid for 11 months.",
+      "name": "Matches www.example.com.",
+      "chain": "Complete.",
+      "binding": "The site still uses cert-2025. cert-2026 is not bound to any site.",
+      "dns": "www.example.com → app gateway."
+     },
+     "quickest": [
+      "binding"
+     ],
+     "root": "The renewed certificate was never attached to the site.",
+     "next": "A renewal is not finished until the new certificate is actually in use."
+    }
+   ],
+   "interview": {
+    "prompt": "Users report a certificate warning on your site. How do you diagnose it?",
+    "model": "Read the exact browser error. It tells you whether the problem is the date, the name or the chain. Then check the certificate, which certificate is actually bound to the site, and DNS. Fix it without asking users to bypass the warning."
+   },
+   "docLinks": [
+    {
+     "title": "Add and manage TLS/SSL certificates in App Service",
+     "url": "https://learn.microsoft.com/azure/app-service/configure-ssl-certificate"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-db-refused",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Databases",
+   "title": "An app cannot connect to Cloud SQL",
+   "minutes": 10,
+   "ticket": {
+    "from": "Backend team",
+    "when": "After a deployment",
+    "changed": "The app moved to a new Cloud Run service."
+   },
+   "checks": [
+    {
+     "id": "state",
+     "label": "Instance state"
+    },
+    {
+     "id": "net",
+     "label": "Authorized networks and private IP"
+    },
+    {
+     "id": "conn",
+     "label": "Connections in use"
+    },
+    {
+     "id": "creds",
+     "label": "User and password"
+    },
+    {
+     "id": "logs",
+     "label": "Instance logs"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-net",
+     "label": "The app's network is not allowed to connect",
+     "no": "The authorised networks or private connection would not include the app."
+    },
+    {
+     "id": "c-stopped",
+     "label": "The instance is stopped",
+     "no": "The state would not be Runnable."
+    },
+    {
+     "id": "c-maxconn",
+     "label": "The database ran out of connections",
+     "no": "Connections would be at the maximum."
+    },
+    {
+     "id": "c-creds",
+     "label": "The password is wrong",
+     "no": "Logs would say authentication failed."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-net",
+     "label": "Connect through the Cloud SQL connector or a private connection",
+     "why_not": ""
+    },
+    {
+     "id": "f-start",
+     "label": "Start the instance",
+     "why_not": "The instance is already running, so starting it changes nothing."
+    },
+    {
+     "id": "f-pool",
+     "label": "Use connection pooling and close idle connections",
+     "why_not": ""
+    },
+    {
+     "id": "f-creds",
+     "label": "Update the secret with the correct password",
+     "why_not": ""
+    },
+    {
+     "id": "f-allowall",
+     "label": "Authorize 0.0.0.0/0",
+     "why_not": "That opens the database to the whole internet. Use the connector or a private path."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-net",
+     "fix": "f-net",
+     "symptom": "Connection refused / timed out",
+     "ev": {
+      "state": "Runnable.",
+      "net": "Public IP only. Authorized networks: office range. The new service connects from changing Google addresses.",
+      "conn": "12 of 100.",
+      "creds": "Correct for this user.",
+      "logs": "No connection attempts logged."
+     },
+     "quickest": [
+      "net"
+     ],
+     "root": "The app connected over the public IP from addresses that were not authorised.",
+     "next": "If the database never sees the attempt, the path is blocked before it. Check networks first."
+    },
+    {
+     "id": "v2",
+     "cause": "c-maxconn",
+     "fix": "f-pool",
+     "symptom": "too many connections",
+     "ev": {
+      "state": "Runnable.",
+      "net": "Connector configured. Looks fine.",
+      "conn": "100 of 100. Most are idle for over 10 minutes.",
+      "creds": "Correct for this user.",
+      "logs": "FATAL: remaining connection slots are reserved."
+     },
+     "quickest": [
+      "conn"
+     ],
+     "root": "Each request opened a new connection and never closed it.",
+     "next": "When the error mentions connection limits, look at how many are in use and who holds them."
+    },
+    {
+     "id": "v3",
+     "cause": "c-creds",
+     "fix": "f-creds",
+     "symptom": "password authentication failed for user \"app\"",
+     "ev": {
+      "state": "Runnable.",
+      "net": "Connector configured. Looks fine.",
+      "conn": "4 of 100.",
+      "creds": "The secret was rotated yesterday. The new service still uses the old value.",
+      "logs": "FATAL: password authentication failed for user \"app\"."
+     },
+     "quickest": [
+      "logs"
+     ],
+     "root": "The password was rotated but the new service kept the old one.",
+     "next": "If the database answers and says authentication failed, the network is fine. Look at the credentials."
+    }
+   ],
+   "interview": {
+    "prompt": "Your application cannot connect to its database. What do you check?",
+    "model": "Decide whether the connection is refused before it reaches the database (network, firewall, instance state) or rejected after it arrives (credentials, connection limits). The error text and the database logs usually show which. Check the instance state first, then the network path, then credentials and limits."
+   },
+   "docLinks": [
+    {
+     "title": "Troubleshoot Cloud SQL connections",
+     "url": "https://cloud.google.com/sql/docs/mysql/diagnose-issues"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-expired-creds",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SOA-C03"
+   ],
+   "topic": "IAM",
+   "title": "The CLI says the token is expired",
+   "minutes": 8,
+   "ticket": {
+    "from": "Jo, platform engineer",
+    "when": "This morning",
+    "changed": "She changed laptops over the weekend."
+   },
+   "checks": [
+    {
+     "id": "who",
+     "label": "Which identity is being used"
+    },
+    {
+     "id": "profile",
+     "label": "Profile and region settings"
+    },
+    {
+     "id": "key",
+     "label": "Access key status"
+    },
+    {
+     "id": "time",
+     "label": "Session token expiry"
+    },
+    {
+     "id": "clock",
+     "label": "Computer clock"
+    }
+   ],
+   "causes": [
+    {
+     "id": "c-expired",
+     "label": "Her temporary session expired",
+     "no": "The token expiry would be in the past."
+    },
+    {
+     "id": "c-key",
+     "label": "Her access key was deactivated",
+     "no": "The key would show as Inactive."
+    },
+    {
+     "id": "c-profile",
+     "label": "She is using the wrong profile",
+     "no": "The identity would be another account or role."
+    },
+    {
+     "id": "c-clock",
+     "label": "Her computer clock is wrong",
+     "no": "Time would differ by minutes from real time."
+    }
+   ],
+   "fixes": [
+    {
+     "id": "f-login",
+     "label": "Sign in again to get new temporary credentials",
+     "why_not": ""
+    },
+    {
+     "id": "f-key",
+     "label": "Create a new access key and delete the inactive one",
+     "why_not": ""
+    },
+    {
+     "id": "f-profile",
+     "label": "Select the right profile",
+     "why_not": ""
+    },
+    {
+     "id": "f-clock",
+     "label": "Sync the computer clock",
+     "why_not": "The clock is correct here, so the time is not the problem."
+    },
+    {
+     "id": "f-admin",
+     "label": "Switch to the root user",
+     "why_not": "Root has unlimited power and should almost never be used for daily work."
+    }
+   ],
+   "variants": [
+    {
+     "id": "v1",
+     "cause": "c-expired",
+     "fix": "f-login",
+     "symptom": "ExpiredToken: The provided token has expired",
+     "ev": {
+      "who": "Cannot be shown: the call fails with ExpiredToken.",
+      "profile": "Profile prod-admin (single sign-on). Region eu-west-1.",
+      "key": "Not used. This profile uses temporary credentials.",
+      "time": "Session expired 08:12. Now 09:40.",
+      "clock": "Within one second of real time."
+     },
+     "quickest": [
+      "time"
+     ],
+     "root": "Her single sign-on session had expired.",
+     "next": "The error names the cause. Temporary credentials are meant to expire; sign in again."
+    },
+    {
+     "id": "v2",
+     "cause": "c-key",
+     "fix": "f-key",
+     "symptom": "InvalidClientTokenId: The security token included in the request is invalid",
+     "ev": {
+      "who": "Cannot be shown: the call fails.",
+      "profile": "Profile default (long-term access key). Region eu-west-1.",
+      "key": "AKIA…C3: Inactive (deactivated 3 days ago by the security team).",
+      "time": "Not used. This profile uses a long-term key.",
+      "clock": "Within one second of real time."
+     },
+     "quickest": [
+      "key"
+     ],
+     "root": "The access key had been deactivated.",
+     "next": "\"Invalid\" means the credential is unknown or disabled. Check the key status."
+    },
+    {
+     "id": "v3",
+     "cause": "c-profile",
+     "fix": "f-profile",
+     "symptom": "AccessDenied: not authorized to perform ec2:DescribeInstances",
+     "ev": {
+      "who": "Account 111122223333, role sandbox-readonly. The instances are in account 444455556666.",
+      "profile": "No profile set. The default profile points at the sandbox account.",
+      "key": "Active.",
+      "time": "Valid for 5 more hours.",
+      "clock": "Within one second of real time."
+     },
+     "quickest": [
+      "who"
+     ],
+     "root": "She was signed in to the wrong account.",
+     "next": "Check who you are signed in as before assuming you lack permission."
+    }
+   ],
+   "interview": {
+    "prompt": "A command-line tool says your credentials are invalid or expired. What do you do?",
+    "model": "Read the exact error: expired, invalid and access denied mean different things. Check which identity and account you are using, whether the credentials are temporary and past expiry, or long-term and still active, and whether the clock is right. Fix the specific cause and never use the root user for daily work."
+   },
+   "docLinks": [
+    {
+     "title": "Troubleshoot AWS CLI errors",
+     "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  }
+ ]
+}
