@@ -13,7 +13,7 @@ const U = '__CW_APP__'; const dir = path.join(__dirname, 'pquizcoach'); fs.rmSyn
 
   await p.click('#nav a[href="#/coach"]'); await p.waitForTimeout(300);
   await p.click('[data-action="coach-exam"][data-exam="CDL"]'); await p.click('[data-action="coach-kind"][data-kind="custom"]');
-  await p.fill('#cd-n', '10'); console.log('2 setup plan:', await p.locator('#cd-plan').innerText());
+  await p.fill('#cd-n', '10'); await p.uncheck('#ds-enabled'); console.log('2 setup plan:', await p.locator('#cd-plan').innerText());
   await p.click('[data-action="coach-start"]'); await p.waitForTimeout(400);
   console.log('3 run route:', await p.evaluate(() => location.hash), '| header:', (await p.locator('#cd-pos').innerText()), '| score starts:', await p.locator('#cd-score').innerText());
   console.log('  four option cards A-D:', await p.locator('.opt .key').allInnerTexts(), '| no feedback yet:', (await p.locator('#cd-feedback').count()) === 0);

@@ -115,6 +115,7 @@ function cdAnswer(i) {
   const d = cdData(); const k = q.exam_code + '||' + cdTag(q); const t = (d.tags[k] ||= { seen: 0, missed: 0, last: 0 });
   t.seen++; if (!correct) t.missed++; t.last = Date.now(); d.active = s;
   announce(correct ? 'Correct.' : `Incorrect. The correct answer is ${LETTERS[q.correct_index]}.`);
+  if (typeof dsOnAnswered === 'function') dsOnAnswered(s, q);
   cdSave(); render(); ($('#cd-next') || $('#cd-finish'))?.focus();
 }
 function cdNext() {
@@ -158,6 +159,7 @@ function cdSetupView() {
     ${u.kind === 'domain' ? `<label class="small muted" for="cd-domain" style="display:block;margin-top:12px">Domain</label><select id="cd-domain" data-input="coach-domain">${doms.map(x => `<option value="${esc(x)}" ${x === u.domain ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
     ${u.kind !== 'mock' ? `<label class="small muted" for="cd-n" style="display:block;margin-top:12px">Number of questions (5–100)</label><input id="cd-n" type="number" min="5" max="100" value="${u.n}" data-input="coach-n" inputmode="numeric" style="max-width:120px">` : ''}
     <p class="small muted" style="margin-top:12px" id="cd-plan">${esc(name(u.exam))}: ${len} question${len === 1 ? '' : 's'}${u.kind === 'mock' ? ' in the proportions of the exam blueprint' : ', new questions first'}.</p>
+    ${typeof dsSetupToggle === 'function' ? dsSetupToggle() : ''}
     <div class="row" style="margin-top:12px"><button class="btn primary" data-action="coach-start">Start</button></div></section>
   <section class="card" style="margin-top:16px" aria-labelledby="h-cd-hist"><h2 id="h-cd-hist">Your history for ${esc(u.exam)}</h2>
     ${hist.length ? `<ul class="fc-list">${hist.map(s => `<li><span>${esc(new Date(s.t).toLocaleDateString())}</span> <strong>${s.correct}/${s.total}</strong> <span class="chip">${pct(s.correct, s.total)}%</span> <span class="muted small">${esc(s.title)}</span></li>`).join('')}</ul>` : '<p class="small muted">No sessions yet.</p>'}
@@ -169,6 +171,8 @@ function cdRunView() {
   if (!s) return `<div class="page-head"><div><h1>Coach</h1></div></div>${emptyState('No session in progress', 'Start one from the Coach page.', '<a class="btn primary" href="#/coach">Open Coach</a>')}`;
   const id = s.ids[s.idx]; const q = Q(id); const resp = s.resp[id]; const done = s.ids.filter(x => s.resp[x]); const cor = done.filter(x => s.resp[x].correct).length;
   const last = s.idx >= s.ids.length - 1;
+  const dsSt = typeof dsStep === 'function' ? dsStep(s, q) : '';
+  if (dsSt === 'find') return dsFindView(s, q);
   const opts = q.options.map((o, i) => {
     let cls = '', verdict = ''; if (resp) { if (i === q.correct_index) { cls = 'correct'; verdict = 'Correct answer'; } else if (i === resp.choice) { cls = 'wrong'; verdict = 'Your pick'; } }
     return `<button class="opt ${cls}" data-action="coach-answer" data-i="${i}" ${resp ? 'disabled' : ''} aria-describedby="cd-qtext"><span class="key" aria-hidden="true">${LETTERS[i]}</span><span><span class="sr-only">Option ${LETTERS[i]}: </span>${cdRich(o, q.services)}</span><span class="verdict">${verdict}</span></button>`;
@@ -188,8 +192,10 @@ function cdRunView() {
   <div class="bar" style="margin-bottom:14px" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${s.ids.length}" aria-valuenow="${done.length}"><i style="width:${pct(done.length, s.ids.length)}%"></i></div>
   <article class="card qcard" aria-labelledby="cd-qtext">
     <p class="qtext" id="cd-qtext" tabindex="-1">${cdRich(q.question, q.services)}</p>
+    ${dsSt === 'pick' ? '<p class="small muted" style="margin:0 0 6px" id="ds-pick">Step 2 of 3 · Pick your answer</p>' : ''}
     <div class="options" role="group" aria-label="Answer options">${opts}</div>
     ${fb}
+    ${dsSt === 'reveal' ? dsRevealView(s, q) : ''}
     <div class="run-foot"><span class="spacer"></span>${resp ? (last ? '<button class="btn primary" id="cd-finish" data-action="coach-next">See results →</button>' : '<button class="btn primary" id="cd-next" data-action="coach-next">Next Question →</button>') : '<span class="small muted">Press <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">Enter</span> for next.</span>'}</div>
   </article>`;
 }
@@ -255,6 +261,7 @@ registerFeature({
 document.addEventListener('keydown', e => {
   const r = route(); if (r.name !== 'coach' || r.arg !== 'run' || !cdActive() || $('#dlg').open) return;
   if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (typeof dsBlocksAnswer === 'function' && dsBlocksAnswer(cdActive())) return;
   const k = e.key.toLowerCase(); const s = cdActive(); const answered = !!s.resp[s.ids[s.idx]];
   const i = 'abcd'.indexOf(k) >= 0 && k.length === 1 ? 'abcd'.indexOf(k) : '1234'.indexOf(k) >= 0 && k.length === 1 ? '1234'.indexOf(k) : -1;
   if (i >= 0) { e.preventDefault(); if (!answered) cdAnswer(i); }
