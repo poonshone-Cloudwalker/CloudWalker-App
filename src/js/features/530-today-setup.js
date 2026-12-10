@@ -97,6 +97,7 @@ VIEWS.home = () => {
     <div class="card-head"><h2 id="h-ts-path">Your study path</h2><a class="small" href="#/study-path">Full path</a></div>
     <ol class="ts-path-compact">${path.steps.map((s, i) => `<li class="${i === path.currentIdx ? 'current' : s.done ? 'done' : ''}"><span class="ts-n">${s.done ? '✓' : i + 1}</span><a href="${s.route}">${esc(s.title)}</a></li>`).join('')}</ol>
   </section>
+  ${(() => { const r = typeof rdSummaryLine === 'function' ? rdSummaryLine() : null; return r ? `<section class="card" style="margin-top:16px" aria-labelledby="h-ts-ready"><div class="card-head"><h2 id="h-ts-ready">Exam readiness</h2><a class="small" href="#/readiness">Open</a></div><p><strong>${esc(r.label)}</strong> for ${esc(r.exam)}: ${r.met} of ${r.total} checks met.</p></section>` : ''; })()}
   <section class="card" style="margin-top:16px" aria-labelledby="h-ts-habits">
     <div class="card-head"><h2 id="h-ts-habits">Daily goal</h2><a class="small" href="#/today">Edit goal</a></div>
     <p class="small">${st.todayMet ? 'Goal met today.' : Math.max(0, Math.ceil(g.value - cur)) + ' ' + (g.type === 'minutes' ? 'minutes' : 'cards') + ' to go.'} Streak: <strong>${st.streak} day${st.streak === 1 ? '' : 's'}</strong>.</p>
