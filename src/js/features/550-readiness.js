@@ -61,7 +61,7 @@ function rdInputs(code) {
   });
   const sims = S.progress.sessions.filter(s => s.mode === 'exam' && s.examCode === code && s.sim && s.total).sort((a, b) => a.ended - b.ended)
     .map(s => ({ pct: s.correct / s.total * 100, fresh: s.total ? 100 - (s.seenBefore || 0) / s.total * 100 : 0 }));
-  const drills = (typeof dlDoneCount === 'function' ? dlDoneCount() : 0) + (typeof tsDoneCount === 'function' ? tsDoneCount() : 0);
+  const drills = (typeof dlDoneCount === 'function' ? dlDoneCount() : 0) + (typeof tbDoneCount === 'function' ? tbDoneCount() : 0);
   const practiceHref = typeof VIEWS !== 'undefined' && VIEWS.drills ? '#/drills' : '#/study';
   return { domains, sims, drills, due: typeof reviewCount === 'function' ? reviewCount() : 0, thr: rdData().thr, practiceHref };
 }
