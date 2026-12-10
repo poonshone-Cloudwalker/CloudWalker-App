@@ -238,7 +238,12 @@ registerFeature({
     ];
     /* Preserve any routes we missed (from features registered after our list) */
     const known = new Set(newNav.map(([k]) => k));
-    for (const [k, l, g] of NAV) { if (!known.has(k)) newNav.push([k, l, g || 'Data']); }
+    /* Each one goes at the end of its own group, so a late feature does not start a second "Practice" or "Progress" section. */
+    for (const [k, l, g] of NAV) {
+      if (known.has(k)) continue; const grp = g || 'Data'; let at = -1;
+      for (let i = newNav.length - 1; i >= 0; i--) if (newNav[i][2] === grp) { at = i + 1; break; }
+      if (at < 0) newNav.push([k, l, grp]); else newNav.splice(at, 0, [k, l, grp]);
+    }
     NAV.length = 0; NAV.push(...newNav);
     /* Update bottom nav: 5 groups, each linking to its main route */
     BOTTOM.length = 0; BOTTOM.push(['home', 'Today'], ['study', 'Learn'], ['coach', 'Practice'], ['retention', 'Review'], ['analytics', 'Progress']);
