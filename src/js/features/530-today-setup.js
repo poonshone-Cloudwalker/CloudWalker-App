@@ -86,7 +86,7 @@ VIEWS.home = () => {
     <h2 id="h-ts-continue" class="sr-only">Continue</h2>
     <a class="btn primary ts-continue-btn" href="${cont.href}">${esc(cont.label)}</a>
     <div class="ts-secondary">
-      <a class="btn ts-sprint-btn" href="#/study" aria-label="Start a 5-minute sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-min sprint</a>
+      <a class="btn ts-sprint-btn" href="#/sprint" aria-label="Start a 5-minute sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-min sprint</a>
       <div class="ts-goal-mini" role="img" aria-label="Daily goal: ${Math.floor(cur)} of ${g.value} ${g.type === 'minutes' ? 'minutes' : 'cards'}">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-divider)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 26 * ringPct).toFixed(1)} ${(2 * Math.PI * 26).toFixed(1)}" transform="rotate(-90 32 32)"/></svg>
         <span>${Math.floor(cur)}<small>/${g.value}</small></span>
