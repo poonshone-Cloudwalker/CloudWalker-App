@@ -1,4 +1,5 @@
 <!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:* https: blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self' blob:">
 <!--
 ==============================================================================
  README · BluePrint CloudWalker Trainer V10
@@ -65,8 +66,9 @@
    and reviewStatus "draft" until a person reviews them (approved items need
    lastReviewed). Keep ids stable; retire with content.retired.
  · "Validate a file" gives a report; "Build pack" adds packVersion and the
-   SHA-256 checksum. Load it with "Load a pack file" or host it and use
-   "Check for content update". Nothing merges until you choose Merge.
+   SHA-256 checksum. Load it with "Load pack files" or host it and use
+   "Check for updates". Several packs can be loaded at once; nothing merges
+   until you choose Merge.
 
  RUN LOCALLY
  · Open the file in a browser: everything works offline from file://, except

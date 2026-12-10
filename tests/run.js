@@ -8,7 +8,7 @@
  * date, timers or random shuffles, so they only have to finish without page errors. */
 const fs = require('fs'), path = require('path'), http = require('http'), { spawn, execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..'), SUITE = path.join(__dirname, 'suite'), WORK = path.join(__dirname, '.work'), EXP = path.join(__dirname, 'expected');
-const SMOKE = ['backups-and-fast-close', 'onboarding-and-path', 'content-review', 'exam-formats-and-sim', 'exam-timer-and-ordering', 'lessons-and-foundations', 'ai-feedback-and-calibration', 'habits-and-calendar', 'practice-bank-packs', 'decision-atlas'];
+const SMOKE = ['backups-and-fast-close', 'onboarding-and-path', 'content-review', 'exam-formats-and-sim', 'exam-timer-and-ordering', 'lessons-and-foundations', 'ai-feedback-and-calibration', 'habits-and-calendar', 'practice-bank-packs', 'decision-atlas', 'atlas-review'];
 const args = process.argv.slice(2), update = args.includes('--update'), words = args.filter(a => !a.startsWith('--'));
 if (!args.includes('--no-build')) execFileSync('node', [path.join(ROOT, 'build.js')], { stdio: 'inherit' });
 const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/manifest.json'), 'utf8')); const DIST = path.join(ROOT, M.output);
@@ -18,7 +18,7 @@ fs.rmSync(WORK, { recursive: true, force: true }); fs.cpSync(path.join(__dirname
 const tests = fs.readdirSync(SUITE).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).filter(n => !words.length || words.some(w => n.includes(w))).sort();
 
 /* The hosted-PWA test needs the build served over http on port 8731 */
-const server = http.createServer((req, res) => { const p = decodeURIComponent(req.url.split('?')[0]); const f = path.join(path.dirname(DIST), p === '/' ? path.basename(DIST) : p); if (!f.startsWith(path.dirname(DIST)) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(res); });
+const server = http.createServer((req, res) => { const p = decodeURIComponent(req.url.split('?')[0]); const f = path.join(path.dirname(DIST), p === '/' ? path.basename(DIST) : p); if (!f.startsWith(path.dirname(DIST) + path.sep) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(res); });
 const run = name => new Promise(resolve => {
   const src = fs.readFileSync(path.join(SUITE, name + '.js'), 'utf8').split('__CW_APP__').join('file://' + DIST);
   const file = path.join(WORK, name + '.js'); fs.writeFileSync(file, src); let out = ''; const t0 = Date.now();

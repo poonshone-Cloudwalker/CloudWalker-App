@@ -1,5 +1,6 @@
 /* ------------------------------------------------------------------ Routing & chrome */
 const ICON = {
+  home: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   dashboard: '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',
   exams: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h7M9 15h7M9 7h3"/>',
   study: '<path d="M4 6c3-1.5 5.5-1.5 8 0v13c-2.5-1.5-5-1.5-8 0zM12 6c2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0"/>',
@@ -19,12 +20,13 @@ const ICON = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'
 };
 const NAV = [
-  ['dashboard', 'Command center', 'Command'], ['career', 'Career command', 'Command'],
-  ['certify', 'Certification overview', 'Certify'], ['exams', 'Exams', 'Certify'], ['study', 'Study', 'Certify'], ['exam', 'Exam mode', 'Certify'], ['retention', 'Retention engine', 'Certify'], ['review', 'Review', 'Certify'], ['library', 'Question library', 'Certify'], ['glossary', 'Glossary', 'Certify'], ['analytics', 'Analytics', 'Certify'],
-  ['lab', 'Architecture lab', 'Build'], ['adr', 'ADR studio', 'Build'], ['portfolio', 'Portfolio', 'Build'], ['outputs', 'Career outputs', 'Build'],
-  ['interview', 'Interview arena', 'Prove'],
-  ['settings', 'Settings & data', 'Data']];
-const BOTTOM = [['dashboard', 'Home'], ['retention', 'Review'], ['lab', 'Lab'], ['interview', 'Interview'], ['career', 'Career']];
+  ['home', 'Today', 'Today'],
+  ['study', 'Study', 'Learn'], ['lessons', 'Foundations & lessons', 'Learn'], ['flashcards', 'Flashcards', 'Learn'], ['glossary', 'Glossary', 'Learn'], ['atlas', 'Decision atlas', 'Learn'], ['library', 'Question library', 'Learn'], ['content', 'Content review', 'Learn'], ['exams', 'All exams', 'Learn'],
+  ['coach', 'Quiz coach', 'Practice'], ['exam', 'Exam simulation', 'Practice'], ['bootcamp', 'Bootcamp', 'Practice'], ['lab', 'Architecture lab', 'Practice'],
+  ['retention', 'Review queue', 'Review'], ['review', 'Incorrect & flagged', 'Review'],
+  ['dashboard', 'Overview', 'Progress'], ['certify', 'Certification overview', 'Progress'], ['analytics', 'Analytics', 'Progress'], ['today', 'Today & habits', 'Progress'], ['weekly', 'Weekly review', 'Progress'], ['path', 'Certification path', 'Progress'], ['plan', 'Study plan', 'Progress'], ['career', 'Career command', 'Progress'], ['calibration', 'Calibration & outcomes', 'Progress'], ['adr', 'ADR studio', 'Progress'], ['portfolio', 'Portfolio', 'Progress'], ['outputs', 'Career outputs', 'Progress'], ['interview', 'Interview arena', 'Progress'], ['blueprint', 'AWS blueprints', 'Progress'],
+  ['settings', 'Settings & data', 'Data'], ['install', 'Install & offline', 'Data'], ['packs', 'Content updates', 'Data'], ['about', 'About & privacy', 'Data']];
+const BOTTOM = [['home', 'Today'], ['study', 'Learn'], ['coach', 'Practice'], ['retention', 'Review'], ['analytics', 'Progress']];
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 function navCurrent(k, cur) {
   if (cur === k) return true;
@@ -46,7 +48,7 @@ function renderSessionMini() {
   const el = $('#sessionMini'); if (!el) return;
   el.innerHTML = s.answered ? `This session: <strong>${s.answered}</strong> answered, <strong>${pct(s.correct, s.answered)}%</strong> correct.<br>Current streak <strong>${s.streak}</strong>, best <strong>${s.best}</strong>.` : 'No questions answered yet this session.';
 }
-function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, ...rest] = h.split('/'); return { name: name || 'dashboard', arg: rest.join('/') }; }
+function route() { const h = location.hash.replace(/^#\/?/, ''); const [name, ...rest] = h.split('/'); return { name: name || 'home', arg: rest.join('/') }; }
 function go(name, arg) { const h = '#/' + name + (arg ? '/' + arg : ''); if (location.hash === h) render(); else location.hash = h; }
 function applyTheme() {
   document.documentElement.dataset.theme = S.ui.theme;
@@ -63,11 +65,16 @@ function closeNav() { $('#shell').classList.remove('nav-open'); $('#menuBtn').se
 
 const VIEWS = {};
 function render() {
-  const r = route(); const v = VIEWS[r.name] || VIEWS.dashboard;
+  const r = route(); const v = VIEWS[r.name] || VIEWS.home || VIEWS.dashboard;
   if (r.name !== 'run') clearInterval(timerHandle);
-  $('#main').innerHTML = `<div class="page">${chrome(r.name)}${v(r.arg)}${appFooter()}</div>`;
+  let body;
+  try { body = v(r.arg); } catch (e) {
+    console.error('View error:', e);
+    body = `<div class="card" style="border-color:var(--danger,#c00)"><h2>Something went wrong</h2><p class="small">This page failed to load. Try refreshing or going back to the <a href="#/dashboard">dashboard</a>.</p><p class="small muted">${esc(String(e?.message || e))}</p></div>`;
+  }
+  $('#main').innerHTML = `<div class="page">${chrome(r.name)}${body}${appFooter()}</div>`;
   renderNav(); closeNav();
-  document.title = (NAV.find(n => n[0] === r.name)?.[1] || (r.name === 'run' ? (S.runner?.title || 'Session') : r.name === 'results' ? 'Results' : 'Dashboard')) + ' · CloudWalker';
+  document.title = (NAV.find(n => n[0] === r.name)?.[1] || (r.name === 'run' ? (S.runner?.title || 'Session') : r.name === 'results' ? 'Results' : 'Today')) + ' · CloudWalker';
   if (r.name === 'run') tickTimer();
   afterRender();
 }

@@ -1,0 +1,1498 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-pcne-domain-rebalance",
+ "packVersion": "2026.12.120",
+ "title": "PCNE domain rebalance (21 new, 21 retired)",
+ "publishedAt": "2026-12-06",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "6e9c0e64f7cac248d7a0ff32a0ac47554d5826be6d9a4bbdd23f24b41d85fdd6"
+ },
+ "content": {
+  "exams": [],
+  "questions": [
+   {
+    "id": "gcp-pcne-301",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Shared VPC"
+    ],
+    "tags": [],
+    "question": "A central network team must control subnets, routes and firewall rules for 30 application teams, each working in its own project. What should the architect design?",
+    "options": [
+     "A Shared VPC host project, with each application team's project attached as a service project.",
+     "A separate VPC network in every project, connected by peering.",
+     "One project that every team uses for all of its resources.",
+     "A Cloud VPN tunnel between each pair of projects."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Shared VPC lets a host project own the network while service projects use its subnets, which centralizes control and keeps projects separate for billing and IAM.",
+    "distractor_summary": "Per-project VPCs with peering split network control, one shared project removes separation, and tunnels between projects add needless complexity.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-302",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [],
+    "question": "Five spoke VPC networks must communicate with each other. VPC Network Peering is not transitive, so a hub-and-spoke through one VPC does not work. What should the architect use?",
+    "options": [
+     "Network Connectivity Center with each VPC network added as a VPC spoke.",
+     "Peering from each spoke to a hub VPC, expecting transitive routing.",
+     "An external passthrough Network Load Balancer between the VPCs.",
+     "Cloud NAT in each spoke network."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Network Connectivity Center connects VPC spokes through a hub with full-mesh connectivity without relying on transitive peering.",
+    "distractor_summary": "Peering is not transitive, and load balancers and NAT do not provide VPC-to-VPC routing.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-303",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [],
+    "question": "A VPC network has subnets in three regions and one VPN in us-east1. On-premises hosts must reach subnets in all regions through that VPN. Which setting is needed?",
+    "options": [
+     "Regional dynamic routing mode on the VPC network.",
+     "A static route in each region with a lower priority.",
+     "A separate VPN gateway.",
+     "Global dynamic routing mode on the VPC network."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With global dynamic routing, Cloud Router advertises subnets from all regions and learns routes for use in all regions.",
+    "distractor_summary": "Regional mode limits routes to the Cloud Router's region, and extra routes or gateways add effort without the need.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-304",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.1 Design overall network architecture",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Private Service Connect"
+    ],
+    "tags": [],
+    "question": "A provider in another organization must offer an internal service to consumers whose VPC ranges overlap with the provider's. Which approach fits?",
+    "options": [
+     "VPC Network Peering between the provider and each consumer.",
+     "Private Service Connect, publishing the service through a service attachment.",
+     "A public IP address for the service with a firewall allow list.",
+     "A Shared VPC with all consumers as service projects."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Private Service Connect exposes services privately without requiring non-overlapping address ranges or peering.",
+    "distractor_summary": "Peering needs non-overlapping ranges, a public IP defeats the private design, and Shared VPC works only inside one organization.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-305",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [],
+    "question": "A production environment needs control over subnet ranges and regions, and must avoid ranges that overlap with on-premises networks. Which VPC mode should the architect choose?",
+    "options": [
+     "Custom mode, with planned subnet ranges.",
+     "Auto mode, which creates a subnet in each region.",
+     "The default network from a new project.",
+     "Legacy networks with a single global range."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Custom mode VPC networks let you decide which regions get subnets and which ranges they use.",
+    "distractor_summary": "Auto mode uses predefined ranges that can overlap with other networks, and legacy networks are no longer supported.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-306",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC Network Peering"
+    ],
+    "tags": [],
+    "question": "Two VPC networks that use the same 10.0.0.0/16 range must be connected. What is true?",
+    "options": [
+     "Peering works and Google Cloud translates the addresses.",
+     "Peering works if one network uses auto mode.",
+     "VPC Network Peering cannot be created while their subnet ranges overlap.",
+     "Peering works if a firewall allows all traffic."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Peered networks must not have overlapping subnet IP ranges, so one network needs readdressing or another connection method.",
+    "distractor_summary": "Peering does no address translation, and network mode or firewall rules do not remove the overlap restriction.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-307",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "VPC"
+    ],
+    "tags": [],
+    "question": "A subnet's primary range is nearly full. The team needs more addresses without recreating the subnet. What should the engineer do?",
+    "options": [
+     "Delete the subnet and create a new one with the same name.",
+     "Add a secondary range for the VM interfaces.",
+     "Expand the subnet's primary IPv4 range to a larger prefix.",
+     "Change the VPC to auto mode."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A subnet's primary range can be expanded in place to a larger prefix, but it cannot be shrunk.",
+    "distractor_summary": "Deleting a subnet in use disrupts it, and secondary ranges do not serve VM interfaces. Auto mode changes nothing here.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-308",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.2 Design VPC networks",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Private Service Connect"
+    ],
+    "tags": [],
+    "question": "The security team wants VMs to reach Google APIs through an internal IP address they choose, instead of the public virtual IPs. Which option fits?",
+    "options": [
+     "Private Google Access with the default routes only.",
+     "An external IP address on each VM.",
+     "A Private Service Connect endpoint for Google APIs.",
+     "A Cloud NAT gateway for all subnets."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A Private Service Connect endpoint gives Google APIs a private IP in your VPC that you select and can reach over hybrid links.",
+    "distractor_summary": "Private Google Access uses Google's virtual IPs, and external IPs or NAT use public paths.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-309",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Dedicated Interconnect"
+    ],
+    "tags": [],
+    "question": "A company needs a 99.99 percent availability SLA for connectivity to Google Cloud using Dedicated Interconnect. Which design is required?",
+    "options": [
+     "Two connections in one edge availability domain.",
+     "One 100 Gbps connection with LACP.",
+     "Four connections spread across two metropolitan areas, in two edge availability domains each.",
+     "Two connections in two metros attached to one VLAN."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The 99.99 percent topology uses redundant connections in two metropolitan areas, with each metro in separate edge availability domains.",
+    "distractor_summary": "A single metro or one connection cannot meet the 99.99 percent topology.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-310",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "HA VPN"
+    ],
+    "tags": [],
+    "question": "A company wants the highest SLA that HA VPN offers to an on-premises gateway. What must it configure?",
+    "options": [
+     "One tunnel with static routes to a single peer interface.",
+     "Two tunnels from the HA VPN gateway's interfaces to a peer gateway with two interfaces, using BGP.",
+     "Two tunnels that end on the same peer interface with no BGP.",
+     "A Classic VPN gateway with three tunnels."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "HA VPN gets its 99.99 percent SLA when both gateway interfaces are connected with tunnels to redundant peer interfaces and dynamic routing is used.",
+    "distractor_summary": "A single tunnel or a shared peer interface leaves a single point of failure, and Classic VPN has no such SLA.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-311",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Partner Interconnect"
+    ],
+    "tags": [],
+    "question": "A company is not in a colocation facility that connects to Google. It needs private connectivity of 2 Gbps. What should the architect choose?",
+    "options": [
+     "Dedicated Interconnect with a 10 Gbps circuit.",
+     "Direct Peering with Google.",
+     "Partner Interconnect through a supported service provider.",
+     "A Cloud CDN origin shield."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Partner Interconnect uses a service provider's network, so no colocation presence is needed and lower capacities are available.",
+    "distractor_summary": "Dedicated Interconnect requires colocation, Direct Peering does not reach VPC networks, and CDN is unrelated.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-312",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.3 Design resilient hybrid and multicloud connectivity",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cross-Cloud Interconnect"
+    ],
+    "tags": [],
+    "question": "A company wants high-bandwidth private connectivity between its Google Cloud VPC and its workloads in another cloud provider. Which service fits?",
+    "options": [
+     "Cloud CDN.",
+     "Cross-Cloud Interconnect.",
+     "Cloud NAT.",
+     "Traffic Director."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Cross-Cloud Interconnect provides direct physical links between Google Cloud and other clouds.",
+    "distractor_summary": "CDN caches content, NAT translates addresses, and Traffic Director manages service mesh traffic.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-313",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [],
+    "question": "A VPC-native cluster will have up to 500 nodes with the default of 110 Pods per node. How large must the Pod secondary range be at minimum?",
+    "options": [
+     "A /20 range, since each node needs 8 addresses.",
+     "A /24 range, shared by all nodes.",
+     "A /28 range, as used for the control plane.",
+     "A /15 range, since each node reserves a /24 block."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With 110 Pods per node, each node is given a /24 block, so 500 nodes need 500 blocks, and a /15 holds 512 of them.",
+    "distractor_summary": "The smaller ranges cannot hold 500 /24 blocks, and /28 is for the control plane.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-314",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [],
+    "question": "A cluster's Pod address space is limited. Nodes run at most 30 Pods in practice. What can the engineer set to use fewer addresses?",
+    "options": [
+     "A larger machine type for each node.",
+     "More nodes in each node pool.",
+     "A bigger Service secondary range.",
+     "A lower maximum Pods per node, such as 32, for the node pool."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Lowering max Pods per node makes each node reserve a smaller block, so the same range supports more nodes.",
+    "distractor_summary": "Machine size and node count do not shrink each node's reservation, and the Service range is separate.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-315",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "1. Designing and Planning a Google Cloud Network",
+    "domain_number": 1,
+    "subdomain": "1.4 Design IP addressing for GKE",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [],
+    "question": "A cluster will hold up to 4,000 ClusterIP Services. Which Service secondary range size is the smallest that works?",
+    "options": [
+     "A /22 range, which has 1,024 addresses.",
+     "A /24 range, which has 256 addresses.",
+     "A /28 range, which has 16 addresses.",
+     "A /20 range, which has 4,096 addresses."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "A /20 offers 4,096 addresses, enough for 4,000 Services. The smaller ranges run out.",
+    "distractor_summary": "A /22, /24 or /28 range holds far fewer than 4,000 addresses.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-316",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Interconnect"
+    ],
+    "tags": [],
+    "question": "After a Dedicated Interconnect connection is ready, which resource links it to a VPC network and exchanges BGP routes?",
+    "options": [
+     "A firewall policy on the Interconnect.",
+     "A VLAN attachment associated with a Cloud Router.",
+     "A Cloud NAT gateway on the attachment.",
+     "A static route to the on-premises range only."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "VLAN attachments connect the Interconnect to a VPC through a Cloud Router, which sets up BGP.",
+    "distractor_summary": "Firewall policies, NAT and static routes do not establish the BGP session.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-317",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.1 Cloud Interconnect",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Partner Interconnect"
+    ],
+    "tags": [],
+    "question": "A new Partner Interconnect attachment is created. What must the engineer give the service provider to activate it?",
+    "options": [
+     "The service account key of the project.",
+     "The pairing key shown for the attachment.",
+     "The VPC network's name only.",
+     "The external IP of the Cloud Router."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The pairing key identifies the attachment so the partner can provision the connection to it.",
+    "distractor_summary": "The other items do not identify the attachment to the partner.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-318",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.2 Site-to-site IPsec VPN",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "HA VPN",
+     "Cloud Router"
+    ],
+    "tags": [],
+    "question": "An engineer creates HA VPN tunnels to a peer device. Routes should be learned automatically when the on-premises network changes. What is needed?",
+    "options": [
+     "Static routes for each on-premises range.",
+     "A Cloud Router with a BGP session on each tunnel.",
+     "A route-based policy on the VPC.",
+     "A larger MTU on the tunnels."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "HA VPN requires dynamic routing, and Cloud Router exchanges routes over BGP so changes are learned automatically.",
+    "distractor_summary": "Static routes need manual updates, and policies or MTU do not exchange routes.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-319",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Router",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [],
+    "question": "On-premises traffic should prefer one of two Interconnect attachments to the same VPC. Which Cloud Router setting influences the preferred path?",
+    "options": [
+     "A higher MTU on the preferred attachment.",
+     "A different region for the other attachment.",
+     "A larger subnet in the preferred region.",
+     "A lower base route priority (MED) on the preferred attachment's BGP session."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Route priority, sent as MED, lets Google Cloud advertise a preferred path to on-premises, with lower values preferred.",
+    "distractor_summary": "MTU, region or subnet size do not change which path BGP prefers.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-320",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.3 Cloud Router",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Router"
+    ],
+    "tags": [],
+    "question": "Only two of the VPC's ten subnets should be reachable from on-premises. Which Cloud Router option fits?",
+    "options": [
+     "Default advertisements for all subnets.",
+     "A static route for each excluded subnet.",
+     "Custom route advertisements listing only those two ranges.",
+     "A firewall rule on each subnet that denies on-premises traffic."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Custom advertisement mode lets Cloud Router advertise a chosen set of ranges instead of all subnets.",
+    "distractor_summary": "The default mode advertises everything, and static routes or firewalls do not control what BGP advertises.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-321",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "4. Implementing Hybrid Network Interconnectivity",
+    "domain_number": 4,
+    "subdomain": "4.4 NCC hybrid networking",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Connectivity Center"
+    ],
+    "tags": [],
+    "question": "A company has branch offices connected to Google Cloud by VPN and Interconnect. It wants the offices to exchange data over Google's network. Which feature fits?",
+    "options": [
+     "Network Connectivity Center with hybrid spokes for site-to-site data transfer.",
+     "Cloud CDN with a custom origin.",
+     "Cloud NAT with a static IP address.",
+     "Cloud Armor with a security policy."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "NCC hybrid spokes connect on-premises sites to a hub, and sites can then exchange data across Google's backbone.",
+    "distractor_summary": "CDN, NAT and Cloud Armor do not connect sites together.",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-pcne-242",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "cost",
+     "obj-2-5j"
+    ],
+    "question": "Why does Cloud NGFW offer separate Essentials, Standard, and Enterprise tiers?",
+    "options": [
+     "To limit each project to only one firewall rule",
+     "To force every customer to pay for Layer 7 inspection",
+     "To make firewall rules apply only on weekends",
+     "To control which capabilities, and costs, are used"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The tier system gives granular control over security spending, so teams pay only for the capabilities they need.",
+    "distractor_rationales": [
+     "Tiers don't limit rule counts this way.",
+     "Essentials is offered at no cost.",
+     "Tiers aren't time-based.",
+     ""
+    ],
+    "distractor_summary": "Tiers let teams match capability to spending.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-241",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "enterprise",
+     "obj-2-5e"
+    ],
+    "question": "Security requires URL filtering and intrusion detection and prevention for traffic between VMs. Which Cloud NGFW tier is needed?",
+    "options": [
+     "Essentials",
+     "Standard",
+     "Enterprise",
+     "None, because VPC firewall rules do this"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Cloud NGFW Enterprise provides Layer 7 capabilities, including URL filtering, advanced malware sandboxing, and intrusion detection and prevention.",
+    "distractor_rationales": [
+     "Essentials has basic rules only.",
+     "Standard lacks Layer 7 inspection.",
+     "",
+     "VPC firewall rules don't inspect Layer 7."
+    ],
+    "distractor_summary": "Enterprise provides Layer 7 inspection.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-240",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "standard",
+     "obj-2-5j"
+    ],
+    "question": "A team needs firewall rules that allow egress only to specific domain names and block known-malicious IPs from threat intelligence, without Layer 7 inspection. Which tier fits?",
+    "options": [
+     "Cloud NGFW Standard",
+     "Cloud NGFW Essentials",
+     "Cloud NGFW Enterprise",
+     "No firewall tier supports this"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Cloud NGFW Standard extends Essentials with FQDN objects and threat intelligence. Enterprise adds Layer 7 capabilities.",
+    "distractor_rationales": [
+     "",
+     "Essentials lacks FQDN objects and threat intelligence.",
+     "Enterprise works but adds Layer 7 features that aren't needed.",
+     "Standard supports this."
+    ],
+    "distractor_summary": "Standard adds FQDN objects and threat intelligence.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-239",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.5 Cloud NGFW",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NGFW"
+    ],
+    "tags": [
+     "ngfw-tiers",
+     "essentials",
+     "obj-2-5j"
+    ],
+    "question": "What does the Cloud NGFW Essentials tier provide?",
+    "options": [
+     "URL filtering and intrusion prevention",
+     "FQDN objects and threat intelligence",
+     "Advanced malware sandboxing for files",
+     "IP, port, and protocol rules, at no cost"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Essentials is the foundational tier, with rules based on standard attributes such as IP ranges, ports, and protocols, offered at no cost.",
+    "distractor_rationales": [
+     "Those are Enterprise features.",
+     "Those are Standard features.",
+     "That's an Enterprise feature.",
+     ""
+    ],
+    "distractor_summary": "Essentials covers basic rules at no cost.",
+    "docLinks": [
+     {
+      "title": "Cloud NGFW overview | Cloud Next Generation Firewall | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/firewall/docs/about-firewalls"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-238",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "vpc-native",
+     "obj-2-4a"
+    ],
+    "question": "A team wants Pod IPs reachable directly from peered VPCs and on-premises, without per-node static routes. Which cluster type should it create?",
+    "options": [
+     "A routes-based cluster",
+     "A cluster in an auto mode VPC only",
+     "A VPC-native cluster",
+     "A cluster with no Pod range"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "VPC-native clusters use alias IPs, so Pod ranges are native to the VPC and can be reached across connected networks without custom static routes per node.",
+    "distractor_rationales": [
+     "Routes-based clusters rely on custom static routes.",
+     "VPC mode doesn't make clusters VPC-native.",
+     "",
+     "Pods always need addresses."
+    ],
+    "distractor_summary": "Use VPC-native clusters for routable Pod IPs.",
+    "docLinks": [
+     {
+      "title": "VPC-native clusters | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-237",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "dataplane-v2",
+     "obj-2-4f"
+    ],
+    "question": "How does GKE Dataplane V2 process packets?",
+    "options": [
+     "With iptables rules on each node",
+     "With eBPF programs in the kernel",
+     "With a separate VM appliance per cluster",
+     "With Cloud Router BGP sessions"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "GKE Dataplane V2 is implemented with eBPF, so packets are processed in the kernel using Kubernetes-aware programs rather than iptables.",
+    "distractor_rationales": [
+     "Dataplane V2 replaces iptables processing.",
+     "",
+     "No appliance VM is used.",
+     "BGP isn't packet processing."
+    ],
+    "distractor_summary": "Dataplane V2 uses eBPF.",
+    "docLinks": [
+     {
+      "title": "GKE Dataplane V2 | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/dataplane-v2"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-236",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "vpc-native",
+     "alias-ip",
+     "obj-2-4a"
+    ],
+    "question": "In an IPv4 VPC-native GKE cluster, how do Pods get IP addresses that are routable in the VPC?",
+    "options": [
+     "From alias IP address ranges on the subnet",
+     "From custom static routes per node",
+     "From public IPs assigned by Cloud NAT",
+     "From the on-premises DHCP server"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "VPC-native clusters use alias IP address ranges for Pods. Clusters that use custom static routes are called routes-based clusters.",
+    "distractor_rationales": [
+     "",
+     "That describes routes-based clusters.",
+     "Cloud NAT doesn't assign Pod IPs.",
+     "On-premises DHCP isn't involved."
+    ],
+    "distractor_summary": "VPC-native clusters use alias IP ranges.",
+    "docLinks": [
+     {
+      "title": "VPC-native clusters | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-235",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "GKE",
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dns",
+     "cloud-dns-gke",
+     "obj-2-4k"
+    ],
+    "question": "What changes when Cloud DNS is used as the DNS provider for a GKE cluster?",
+    "options": [
+     "Services can no longer be resolved at all",
+     "Cloud DNS manages the Service DNS records",
+     "Every Pod gets a public DNS name by default",
+     "kube-dns must still run on every node"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "With Cloud DNS for GKE, Cloud DNS manages records for Kubernetes Services; by default they're accessible only within the cluster.",
+    "distractor_rationales": [
+     "Services still resolve.",
+     "",
+     "Records are cluster-scoped by default.",
+     "Cloud DNS replaces the in-cluster provider."
+    ],
+    "distractor_summary": "Cloud DNS for GKE manages Service records.",
+    "docLinks": [
+     {
+      "title": "Use Cloud DNS for GKE | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cloud-dns"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-234",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "2. Implementing VPC Networks",
+    "domain_number": 2,
+    "subdomain": "2.4 GKE networking",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "GKE"
+    ],
+    "tags": [
+     "dns",
+     "nodelocal-dnscache",
+     "obj-2-4k"
+    ],
+    "question": "Applications in a busy GKE cluster see slow DNS lookups. Which add-on reduces DNS latency by caching on each node?",
+    "options": [
+     "Dataplane V2",
+     "Cloud NAT gateway",
+     "NodeLocal DNSCache",
+     "Cloud CDN cache"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "NodeLocal DNSCache runs a DNS cache on each node, reducing lookup latency.",
+    "distractor_rationales": [
+     "Dataplane V2 handles packet processing.",
+     "Cloud NAT handles egress.",
+     "",
+     "Cloud CDN caches web content."
+    ],
+    "distractor_summary": "NodeLocal DNSCache speeds DNS lookups.",
+    "docLinks": [
+     {
+      "title": "Set up NodeLocal DNSCache | GKE networking | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-272",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.6 Packet inspection",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Packet Mirroring"
+    ],
+    "tags": [
+     "filters",
+     "obj-3-6e"
+    ],
+    "question": "Packet Mirroring sends too much traffic to an IDS collector. The team cares only about TCP traffic to a database subnet. What should it configure?",
+    "options": [
+     "Mirroring filters by protocol and range",
+     "A larger collector VM, and nothing else",
+     "Cloud CDN in front of the collector",
+     "A DNS forwarding zone for the subnet"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Packet Mirroring filters can narrow mirrored traffic, such as by protocol and IP range, reducing bandwidth used by mirrored instances.",
+    "distractor_rationales": [
+     "",
+     "Bigger collectors don't reduce mirrored volume.",
+     "CDN isn't involved.",
+     "DNS doesn't affect mirroring."
+    ],
+    "distractor_summary": "Use mirroring filters to cut volume.",
+    "docLinks": [
+     {
+      "title": "Packet Mirroring | Virtual Private Cloud | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/vpc/docs/packet-mirroring"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-271",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.5 Internet egress",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "nat-ips",
+     "obj-3-5a"
+    ],
+    "question": "A team doesn't need fixed egress IPs and wants Cloud NAT to add or remove external IPs as the number of VMs and ports changes. Which option fits?",
+    "options": [
+     "Manual NAT IP address assignment",
+     "A static route to the internet gateway",
+     "An external IP address on every VM",
+     "Automatic NAT IP address allocation"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "With automatic allocation, Public NAT adds regional external IPs based on the tier, the number of VMs, and ports per VM, and removes them when no longer needed.",
+    "distractor_rationales": [
+     "Manual assignment uses fixed, reserved IPs.",
+     "A route alone doesn't translate addresses.",
+     "That bypasses NAT.",
+     ""
+    ],
+    "distractor_summary": "Automatic allocation scales NAT IPs as needed.",
+    "docLinks": [
+     {
+      "title": "IP addresses and ports | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/ports-and-addresses"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-270",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.5 Internet egress",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Cloud NAT"
+    ],
+    "tags": [
+     "port-allocation",
+     "obj-3-5b"
+    ],
+    "question": "What can be changed about a Cloud NAT gateway's port allocation method after creation?",
+    "options": [
+     "Nothing; the method is fixed forever",
+     "Switch between static and dynamic",
+     "Only by deleting the whole VPC",
+     "It changes automatically each hour"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "You choose static or dynamic port allocation when creating a Cloud NAT gateway, and you can change the method afterward.",
+    "distractor_rationales": [
+     "It can be changed.",
+     "",
+     "The VPC isn't deleted.",
+     "It doesn't change on its own."
+    ],
+    "distractor_summary": "NAT port allocation can switch between static and dynamic.",
+    "docLinks": [
+     {
+      "title": "IP addresses and ports | Cloud NAT | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/nat/docs/ports-and-addresses"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-269",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "records",
+     "obj-3-4a"
+    ],
+    "question": "An engineer needs to add an A record for `api.example.com` in a Cloud DNS managed zone named `example-zone`. Which command fits?",
+    "options": [
+     "gcloud dns record-sets create api.example.com. --zone=example-zone --type=A --rrdatas=IP",
+     "gcloud compute addresses create api --region=us-central1 --addresses=203.0.113.10",
+     "gcloud dns managed-zones delete example-zone --quiet --project=dns-prod",
+     "gcloud compute routes create api --destination-range=203.0.113.10/32 --network=default"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "`gcloud dns record-sets create` adds a record set, such as an A record, to a managed zone.",
+    "distractor_rationales": [
+     "",
+     "That reserves an IP address.",
+     "That deletes the zone.",
+     "That creates a route."
+    ],
+    "distractor_summary": "Add records with gcloud dns record-sets create.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-268",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "private-zone",
+     "obj-3-4f"
+    ],
+    "question": "Who can resolve records in a Cloud DNS private zone?",
+    "options": [
+     "Anyone on the internet who queries it",
+     "Only users holding the Owner role",
+     "Only clients in the same compute zone",
+     "Only clients in authorized VPC networks"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Private zones are visible only to the VPC networks you authorize.",
+    "distractor_rationales": [
+     "That's a public zone.",
+     "Resolution doesn't depend on IAM roles.",
+     "Compute zones aren't the scope.",
+     ""
+    ],
+    "distractor_summary": "Private zones serve only authorized VPCs.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-267",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "forwarding-zone",
+     "obj-3-4e"
+    ],
+    "question": "What does a Cloud DNS forwarding zone do?",
+    "options": [
+     "Stores DNS records for public websites",
+     "Signs every record with DNSSEC keys",
+     "Sends its queries to target name servers",
+     "Caches web content at Google's edge"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "A forwarding zone is a special private zone with forwarding targets instead of records, used for outbound DNS forwarding.",
+    "distractor_rationales": [
+     "That's a public zone.",
+     "DNSSEC is separate.",
+     "",
+     "That's Cloud CDN."
+    ],
+    "distractor_summary": "Forwarding zones send queries to target servers.",
+    "docLinks": [
+     {
+      "title": "DNS zones overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-266",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "migration",
+     "obj-3-4b"
+    ],
+    "question": "After updating the domain's name servers at the registrar to Cloud DNS, some users still reach the old DNS provider. What explains this?",
+    "options": [
+     "Cloud DNS has rejected the new zone",
+     "The registrar's old NS TTL hasn't expired",
+     "DNSSEC was turned on by default",
+     "The zone needs to be made private"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The TTL set by the registrar tells you how long to wait before the new name servers are used; until then, resolvers may use cached old records.",
+    "distractor_rationales": [
+     "The zone isn't rejected.",
+     "",
+     "DNSSEC isn't the cause.",
+     "Public domains use public zones."
+    ],
+    "distractor_summary": "Wait out the registrar's TTL after NS changes.",
+    "docLinks": [
+     {
+      "title": "Migrate to Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/migrating"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-265",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud DNS",
+     "Shared VPC"
+    ],
+    "tags": [
+     "cross-project-binding",
+     "obj-3-4g"
+    ],
+    "question": "In a Shared VPC, each service project team wants to own and manage its private DNS zone while the zone is still bound to the host project's network. What should be used?",
+    "options": [
+     "A public zone in each service project",
+     "A single zone owned only by the host project",
+     "Hosts files maintained on every VM",
+     "A zone with cross-project binding"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Cross-project binding lets a zone created in one project be bound to a VPC network in another project, such as a Shared VPC host network.",
+    "distractor_rationales": [
+     "Public zones expose records publicly.",
+     "That removes service-team ownership.",
+     "Hosts files don't scale.",
+     ""
+    ],
+    "distractor_summary": "Cross-project binding lets service projects own zones.",
+    "docLinks": [
+     {
+      "title": "Create a zone with cross-project binding | Cloud DNS | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/zones/cross-project-binding"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-264",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "3. Configuring Managed Network Services",
+    "domain_number": 3,
+    "subdomain": "3.4 Cloud DNS",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Cloud DNS"
+    ],
+    "tags": [
+     "dnssec",
+     "obj-3-4d"
+    ],
+    "question": "What does enabling DNSSEC on a public zone protect against?",
+    "options": [
+     "Slow page loads for users",
+     "High egress costs from DNS",
+     "Spoofed or tampered responses",
+     "Firewall rule misconfigurations"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "DNSSEC signs DNS records so resolvers can verify responses, protecting against spoofing and tampering.",
+    "distractor_rationales": [
+     "It doesn't improve speed.",
+     "It doesn't reduce costs.",
+     "",
+     "It doesn't check firewalls."
+    ],
+    "distractor_summary": "DNSSEC authenticates DNS responses.",
+    "docLinks": [
+     {
+      "title": "DNS Security Extensions (DNSSEC) overview | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/dns/docs/dnssec"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-300",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "connectivity-tests",
+     "change-validation",
+     "obj-5-3b"
+    ],
+    "question": "Before changing routes and firewall rules, an engineer wants to confirm that a critical path from an app VM to its database will still be allowed. What should they do?",
+    "options": [
+     "Make the change, then wait for user reports",
+     "Delete the database's firewall rules first",
+     "Turn off VPC Flow Logs during the change",
+     "Run a Connectivity Test before and after"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Connectivity Tests analyzes configuration along a path, so running it before and after a change confirms the path is still reachable.",
+    "distractor_rationales": [
+     "Waiting for users risks an outage.",
+     "That breaks the path.",
+     "That removes visibility.",
+     ""
+    ],
+    "distractor_summary": "Validate paths with Connectivity Tests.",
+    "docLinks": [
+     {
+      "title": "Connectivity Tests overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-299",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "flow-analyzer",
+     "obj-5-3f"
+    ],
+    "question": "A network team wants to understand top traffic flows from VPC Flow Logs without writing complex SQL. Which tool fits?",
+    "options": [
+     "Flow Analyzer",
+     "Cloud Shell",
+     "Firewall Insights",
+     "Cloud Router"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Flow Analyzer lets you understand VPC traffic flows without writing complex SQL queries over VPC Flow Logs.",
+    "distractor_rationales": [
+     "",
+     "Cloud Shell would need manual queries.",
+     "Firewall Insights analyzes rules.",
+     "Cloud Router manages BGP."
+    ],
+    "distractor_summary": "Flow Analyzer explores flows without SQL.",
+    "docLinks": [
+     {
+      "title": "Flow Analyzer overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/flow-analyzer/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   },
+   {
+    "id": "gcp-pcne-298",
+    "exam": "Google Cloud Professional Cloud Network Engineer",
+    "exam_code": "PCNE",
+    "domain": "5. Managing, Monitoring, and Troubleshooting Network Operations",
+    "domain_number": 5,
+    "subdomain": "5.3 Network Intelligence Center",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Network Intelligence Center"
+    ],
+    "tags": [
+     "firewall-insights",
+     "obj-5-3d"
+    ],
+    "question": "A security team wants to find firewall rules that never match any traffic so it can clean them up. Which tool helps?",
+    "options": [
+     "Firewall Insights",
+     "Flow Analyzer",
+     "Network Topology",
+     "Cloud NAT logs"
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Firewall Insights identifies rules with no hits, shadowed rules, and unused attributes such as IP ranges and ports.",
+    "distractor_rationales": [
+     "",
+     "Flow Analyzer studies traffic flows, not rule hits.",
+     "Topology maps networks.",
+     "NAT logs record NAT events."
+    ],
+    "distractor_summary": "Firewall Insights finds rules with no hits.",
+    "docLinks": [
+     {
+      "title": "Firewall Insights overview | Network Intelligence Center | Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview"
+     }
+    ],
+    "examGuideVersion": "Professional Cloud Network Engineer certification exam guide (official PDF, read 2026-12-02)",
+    "origin": "generated-practice",
+    "reviewStatus": "retired",
+    "qtype": "single"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1701 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "gcp-paa-practice",
+ "packVersion": "2026.12.133",
+ "title": "Google Cloud Professional Agentic Architect (PAA) practice pack",
+ "publishedAt": "2026-11-28",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "fd9c489a6772a99813825cf6fed6496c70f367acba2341113b955208ecec4cf4"
+ },
+ "content": {
+  "exams": [
+   {
+    "code": "PAA",
+    "name": "Google Cloud Professional Agentic Architect",
+    "vendor": "Google Cloud",
+    "tier": "professional",
+    "id_prefix": "gcp-paa",
+    "domain_weights": {
+     "1": 13,
+     "2": 17,
+     "3": 33,
+     "4": 22,
+     "5": 15
+    }
+   }
+  ],
+  "questions": [
+   {
+    "id": "gcp-paa-001",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "domain_number": 1,
+    "subdomain": "1.1 Configuring agentic workflows and behavior using low-code tools",
+    "question_type": "scenario",
+    "difficulty": "easy",
+    "services": [
+     "Workflow Builder",
+     "CX Agent Studio"
+    ],
+    "tags": [
+     "low-code",
+     "state-based-workflow"
+    ],
+    "question": "A support team wants a conversational agent with clear stages: verify the customer, look up the order, then offer a refund or replacement. The conversation must move between stages based on what the customer says, and a timeout or unexpected input must be handled gracefully. The team has no developers available. Which approach fits best?",
+    "options": [
+     "Build a state-based workflow with pages, transition routes, and event handlers in a low-code tool such as Workflow Builder or CX Agent Studio.",
+     "Write one long system prompt and hope the model follows the stages in order.",
+     "Build a custom agent in code with an open-source library and host it on a self-managed cluster, coding the stage logic and timeout handling yourself.",
+     "Fine-tune a model on past support transcripts so it learns the stages."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "State-based workflows use pages for stages, transition routes to move between them, and event handlers for unexpected events. That structure is what the exam guide describes for low-code agentic workflows, and it needs no code.",
+    "distractor_rationales": [
+     "",
+     "A single prompt has no explicit state, so stage order and error handling are not enforced.",
+     "Custom code works, but the team has no developers and the need is met by low-code tooling.",
+     "Fine-tuning changes model behavior in general; it does not give explicit stages, routes, or event handling."
+    ],
+    "distractor_summary": "Staged conversations with routing and error handling map to pages, transition routes, and event handlers.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-002",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "domain_number": 1,
+    "subdomain": "1.1 Configuring agentic workflows and behavior using low-code tools",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Workflow Builder",
+     "CX Agent Studio"
+    ],
+    "tags": [
+     "low-code",
+     "prompt-engineering",
+     "few-shot"
+    ],
+    "question": "An agent built in a low-code console labels incoming messages as billing, technical, or sales. Its labels are correct but the output format changes from reply to reply, which breaks the downstream system. The builder wants to fix this without writing code. What should the builder do?",
+    "options": [
+     "Add a second agent that reformats the first agent's replies into the required format on every request, and keep the original instructions unchanged.",
+     "Add a few worked input and output examples (few-shot) to the system instructions or prompt template that show the exact format.",
+     "Remove the system instructions so the model is not over-constrained.",
+     "Switch to a larger model and keep the instructions as they are."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Few-shot examples in the system instructions or an in-console prompt template show the model the exact format to follow. That is a low-code way to make output more consistent.",
+    "distractor_rationales": [
+     "A second agent adds cost and latency and treats a prompt problem as an architecture problem.",
+     "",
+     "Removing instructions makes format drift more likely, not less.",
+     "A larger model may still vary its format; the instructions do not show the target format."
+    ],
+    "distractor_summary": "Show the model the exact format with few-shot examples in the prompt template.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-003",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "domain_number": 1,
+    "subdomain": "1.1 Configuring agentic workflows and behavior using low-code tools",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "Workflow Builder",
+     "CX Agent Studio"
+    ],
+    "tags": [
+     "low-code",
+     "prompt-engineering",
+     "chain-of-thought"
+    ],
+    "question": "Which prompting technique asks the model to work through intermediate reasoning steps before it gives a final answer?",
+    "options": [
+     "Retrieval-augmented generation",
+     "Few-shot prompting",
+     "Chain-of-thought prompting",
+     "Temperature tuning"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Chain-of-thought prompting guides the model to reason step by step before answering. Few-shot prompting supplies worked examples instead, and the exam guide lists both as ways to guide agent behavior.",
+    "distractor_rationales": [
+     "Retrieval-augmented generation adds retrieved context; it does not ask for reasoning steps.",
+     "Few-shot prompting gives example inputs and outputs; it does not by itself request intermediate reasoning.",
+     "",
+     "Temperature changes randomness of sampling; it is not a prompting technique for reasoning steps."
+    ],
+    "distractor_summary": "Chain-of-thought means reasoning step by step before the answer.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-004",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "domain_number": 1,
+    "subdomain": "1.2 Connecting enterprise data to Gemini Enterprise",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Gemini Enterprise",
+     "Agent Search"
+    ],
+    "tags": [
+     "enterprise-data",
+     "grounding",
+     "security"
+    ],
+    "question": "A company wants an agent to answer employee questions from internal HR policy documents. The documents are proprietary and access is limited by group. What is the best way to give the agent this knowledge?",
+    "options": [
+     "Paste all the policy text into the agent's system prompt.",
+     "Train a new foundation model from scratch on the documents.",
+     "Publish the documents on a public website and let the agent search the open web so it always finds the current policy text.",
+     "Connect the agent to the document source through Gemini Enterprise and Agent Search so it queries the data securely."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide describes configuring agents to connect to and query enterprise proprietary data securely, for example through Gemini Enterprise and Agent Search. This keeps the data in its source and lets access controls apply.",
+    "distractor_rationales": [
+     "A prompt has size limits, goes stale, and exposes every document to every user.",
+     "Training a model from scratch is costly and does not honor per-group access or keep answers current.",
+     "Publishing proprietary policies publicly breaks the access requirement.",
+     ""
+    ],
+    "distractor_summary": "Connect to the data source securely instead of copying it into prompts.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-005",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "1. Building agents using low-code tools",
+    "domain_number": 1,
+    "subdomain": "1.2 Connecting enterprise data to Gemini Enterprise",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Gemini Enterprise",
+     "Agent Search"
+    ],
+    "tags": [
+     "enterprise-data",
+     "multimodal"
+    ],
+    "question": "A training team has product demo videos, recorded support calls, and diagrams. They want their agent to use this content as well as their written manuals. Which approach meets the need?",
+    "options": [
+     "Ingest and process the video, audio, and image content into the agentic workflow with multimodal handling, alongside the text.",
+     "Ignore non-text files because agents can only read text.",
+     "Ask staff to retype the video, call and diagram content into text documents before using the agent, and repeat this for every new recording.",
+     "Store the files in the agent's system prompt as raw bytes."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide includes ingesting and processing unstructured multimodal data such as videos, audio, and images into the agentic workflow. Multimodal models and processing make that content usable.",
+    "distractor_rationales": [
+     "",
+     "Agents can work with multimodal content, so ignoring it throws away useful knowledge.",
+     "Manual retyping is slow and loses information that the media carries.",
+     "Raw bytes in a prompt are not a practical or supported ingestion path."
+    ],
+    "distractor_summary": "Process unstructured multimodal data into the workflow rather than dropping it.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-006",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.1 Using coding agents effectively",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Antigravity",
+     "Claude Code on Google Cloud"
+    ],
+    "tags": [
+     "coding-agents",
+     "mcp",
+     "skills"
+    ],
+    "question": "A development team wants its coding agent to read tickets from the internal tracker and follow the team's coding conventions when it writes changes. What should the team configure?",
+    "options": [
+     "A separate human reviewer for every keystroke the agent makes, so the agent never needs access to the tracker or the conventions.",
+     "An MCP server for the ticketing system, a custom skill that encodes the conventions, and access to the tools the agent needs.",
+     "A new programming language that the agent already knows.",
+     "A bigger context window and nothing else."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guide lists configuring coding agents with Model Context Protocol (MCP) servers, custom skills, and tool access. MCP connects the agent to the tracker, and a skill captures repeatable conventions.",
+    "distractor_rationales": [
+     "Reviewing every keystroke removes the point of the agent; targeted review of changes is the usual control.",
+     "",
+     "Changing languages does not address tool access or conventions.",
+     "Context size does not connect the agent to the tracker or capture conventions."
+    ],
+    "distractor_summary": "Use MCP servers, custom skills, and tool access to equip a coding agent.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-007",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.1 Using coding agents effectively",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "GKE",
+     "Cloud Workstations",
+     "Antigravity"
+    ],
+    "tags": [
+     "coding-agents",
+     "sandbox",
+     "security"
+    ],
+    "question": "A coding agent will run commands and execute generated code against a repository. Security requires that mistakes cannot damage production systems or leak credentials. Where should the agent run?",
+    "options": [
+     "Anywhere, as long as the prompt says to be careful.",
+     "Directly on a production server so the agent sees real conditions and live data while it works.",
+     "Run it in a secure sandbox like GKE or Antigravity, with limited access.",
+     "On a developer laptop that holds production credentials."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide calls for using coding agents in secure sandboxes, and names GKE, Cloud Workstations, and Antigravity as examples. A sandbox limits what generated code and commands can reach.",
+    "distractor_rationales": [
+     "A prompt instruction is not a technical control.",
+     "Running on production risks outages and data exposure.",
+     "",
+     "Production credentials on a laptop give the agent far more access than it needs."
+    ],
+    "distractor_summary": "Isolate coding agents in a sandbox with limited access.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-008",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.1 Using coding agents effectively",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Antigravity"
+    ],
+    "tags": [
+     "coding-agents",
+     "code-quality",
+     "security"
+    ],
+    "question": "A team uses a coding agent to refactor a legacy module, speed up a slow function, and patch a known vulnerability in application code. What practice best reduces the risk of bad changes reaching production?",
+    "options": [
+     "Let the agent merge directly to the main branch to save time.",
+     "Disable tests because they slow the agent down.",
+     "Ask the agent to explain each change in a summary and treat a clear explanation as approval to deploy.",
+     "Have the agent propose changes, run tests, and send them to a person for review."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Using agents for refactoring, runtime optimization, and vulnerability patching is in scope, and a sound practice keeps tests and human review around the change. The agent speeds up the work without becoming the only control.",
+    "distractor_rationales": [
+     "Direct merges remove the review step that catches mistakes.",
+     "Tests are how regressions in refactors and fixes get caught.",
+     "An explanation is not evidence; running the tests and reviewing the diff are.",
+     ""
+    ],
+    "distractor_summary": "Keep tests and human review around agent-made changes.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-009",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.2 Customizing coding agents for enterprise workflows",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Antigravity"
+    ],
+    "tags": [
+     "coding-agents",
+     "rules",
+     "hooks"
+    ],
+    "question": "An enterprise wants every developer's coding agent to follow the same security rules and to run a lint check automatically after each file edit. Which customizations match these needs?",
+    "options": [
+     "Rules for the standing instructions and hooks for the automatic check after edits.",
+     "Subagents only, since each subagent carries its own rules and also runs the lint check after every edit.",
+     "A larger model for each developer.",
+     "A plugin that renames the agent."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide lists rules and hooks among the ways to customize coding agents in Antigravity. Rules carry standing guidance, and hooks run automatically at defined points such as after an edit.",
+    "distractor_rationales": [
+     "",
+     "Subagents split work among specialists; they do not replace standing rules or event-triggered checks.",
+     "Model size does not enforce a shared policy.",
+     "Renaming the agent does not enforce security rules or lint checks."
+    ],
+    "distractor_summary": "Use rules for standing guidance and hooks for automatic actions.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-010",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.2 Customizing coding agents for enterprise workflows",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Antigravity"
+    ],
+    "tags": [
+     "coding-agents",
+     "subagents"
+    ],
+    "question": "A large change needs separate focus areas: one specialist reviews security, another writes tests, and another updates documentation. The main coding agent should delegate to each. What should be created?",
+    "options": [
+     "One huge prompt covering every role.",
+     "Subagents, each with its own role and instructions.",
+     "A separate cloud project for each role, with its own billing and IAM boundaries.",
+     "A spreadsheet that lists the roles."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Subagents are listed in the guide as a customization for coding agents. Each has a focused role, so the main agent can delegate security review, testing, and documentation to separate specialists.",
+    "distractor_rationales": [
+     "One giant prompt blurs roles and is harder to maintain.",
+     "",
+     "Projects are a billing and permission boundary, not a way to delegate tasks.",
+     "A spreadsheet does not run or delegate work."
+    ],
+    "distractor_summary": "Subagents let a main agent delegate to focused specialists.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-011",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.2 Customizing coding agents for enterprise workflows",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Antigravity"
+    ],
+    "tags": [
+     "coding-agents",
+     "skills",
+     "plugins"
+    ],
+    "question": "The release team follows the same 12-step checklist for every release. They want the coding agent to load and follow it whenever someone asks for release help, and they want other teams to reuse it. What should they create?",
+    "options": [
+     "A separate wiki page holding the checklist, which each person is asked to read before requesting release help.",
+     "A one-time chat message that each person pastes in.",
+     "A custom skill, optionally packaged as a plugin, that holds the release procedure.",
+     "A hardcoded change to the agent's model weights."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Skills and plugins are listed in the guide for customizing coding agents. A skill captures a repeatable procedure the agent loads when relevant, and a plugin can package it for reuse across teams.",
+    "distractor_rationales": [
+     "An unconnected repository is never loaded by the agent.",
+     "Pasting a message by hand is not reusable or reliable.",
+     "",
+     "Model weights are not something a team edits for a procedure."
+    ],
+    "distractor_summary": "Package repeatable procedures as skills or plugins for reuse.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-012",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.2 Customizing coding agents for enterprise workflows",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "Antigravity",
+     "Agents CLI"
+    ],
+    "tags": [
+     "coding-agents",
+     "agents-cli"
+    ],
+    "question": "Which tool does the exam guide pair with Antigravity to build, scale, govern, and optimize deployed agents?",
+    "options": [
+     "Cloud Scheduler",
+     "BigQuery Data Transfer Service",
+     "Cloud Build triggers",
+     "Agents CLI"
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide states that Antigravity can be augmented with Agents CLI to build, scale, govern, and optimize deployed agents.",
+    "distractor_rationales": [
+     "Cloud Scheduler runs scheduled jobs.",
+     "BigQuery Data Transfer Service moves data into BigQuery.",
+     "Cloud Build runs builds and pipelines; the guide does not pair it with Antigravity for this purpose.",
+     ""
+    ],
+    "distractor_summary": "Agents CLI is the guide's named complement to Antigravity.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-013",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "2. Using coding agents for application development",
+    "domain_number": 2,
+    "subdomain": "2.1 Using coding agents effectively",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Antigravity",
+     "MCP"
+    ],
+    "tags": [
+     "coding-agents",
+     "mcp",
+     "least-privilege"
+    ],
+    "question": "A team connects a coding agent to a database MCP server so it can inspect schemas while it writes code. A reviewer worries about accidental data changes. What is the best design?",
+    "options": [
+     "Give the MCP server a read-only, least-privilege credential scoped to what the agent needs.",
+     "Give the MCP server a database administrator account so the agent is never blocked from any query.",
+     "Share a developer's personal credentials with the agent.",
+     "Let the agent create its own credentials."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Tool access for coding agents should follow least privilege. A read-only scoped credential lets the agent inspect schemas without being able to change data.",
+    "distractor_rationales": [
+     "",
+     "An administrator account allows destructive changes.",
+     "Personal credentials give the agent a person's full access and blur accountability.",
+     "Self-issued credentials undermine access control."
+    ],
+    "distractor_summary": "Grant coding-agent tools only the access they need.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-014",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.1 Designing and building agentic workflows in code",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gemini LLMs",
+     "Model Garden"
+    ],
+    "tags": [
+     "custom-agents",
+     "model-selection",
+     "cost"
+    ],
+    "question": "An agent classifies millions of short support tickets a day into a few fixed categories. Cost and latency matter, and the data must stay in a tightly controlled environment. Complex reasoning is rarely needed. Which model choice should the architect evaluate first?",
+    "options": [
+     "Use no model and write rules for every possible ticket.",
+     "Evaluate a smaller model suited to the narrow task, including self-hosted options, and keep a larger LLM for complex cases.",
+     "Always use the largest proprietary model for every ticket at any cost, since a bigger model is safest for accuracy and needs no evaluation.",
+     "Skip evaluation and choose by brand."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guide asks architects to weigh LLM versus SLM, self-hosted versus SaaS, and open-source versus proprietary models against cost, security, and agent architecture. A narrow, high-volume task often suits a smaller model, with a larger model for hard cases.",
+    "distractor_rationales": [
+     "Rules for every ticket do not scale and cannot handle varied language.",
+     "",
+     "The largest model costs more and adds latency for a simple task.",
+     "Choosing without evaluation ignores cost, security, and quality tradeoffs."
+    ],
+    "distractor_summary": "Match model size and hosting to the task, cost, and security needs.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-015",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.1 Designing and building agentic workflows in code",
+    "question_type": "concept",
+    "difficulty": "easy",
+    "services": [
+     "ADK"
+    ],
+    "tags": [
+     "custom-agents",
+     "adk"
+    ],
+    "question": "A developer wants to build a custom agent in code using an open-source library. Which library does the exam guide give as an example?",
+    "options": [
+     "Memorystore",
+     "Model Armor, a service that screens prompts and responses",
+     "Agent Development Kit (ADK)",
+     "Cloud Trace"
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide names Agent Development Kit (ADK) as an example open-source library for building custom agents.",
+    "distractor_rationales": [
+     "Memorystore is a managed in-memory data store.",
+     "Sensitive Data Protection finds and protects sensitive data.",
+     "",
+     "Cloud Trace is a tracing service for observability."
+    ],
+    "distractor_summary": "ADK is the guide's example library for custom agents.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-016",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.1 Designing and building agentic workflows in code",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Platform Memory Bank"
+    ],
+    "tags": [
+     "custom-agents",
+     "memory",
+     "sessions"
+    ],
+    "question": "A custom assistant should remember a user's stated preferences, such as preferred language and units, the next time that person starts a new conversation. Which capability is the best fit?",
+    "options": [
+     "Increase the model's output length.",
+     "Store each user's preferences in the shared system prompt so every future conversation sees them and the agent remembers each person.",
+     "Clear all history after each message.",
+     "Configure long-term memory, such as Agent Platform Memory Bank, instead of relying on a single session's history."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide lists configuring sessions and memory, with Agent Platform Memory Bank as an example. Managed sessions hold the state of one conversation, while a memory capability persists information across conversations.",
+    "distractor_rationales": [
+     "Output length has nothing to do with remembering across conversations.",
+     "A shared system prompt would apply one person's preferences to everyone.",
+     "Clearing history guarantees the assistant forgets.",
+     ""
+    ],
+    "distractor_summary": "Persist user information across conversations with a memory capability.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-017",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "RAG Engine",
+     "Vector Search"
+    ],
+    "tags": [
+     "custom-agents",
+     "rag",
+     "grounding"
+    ],
+    "question": "An agent invents details about the company's internal product specifications. The specifications change monthly and are stored in documents. What is the best fix?",
+    "options": [
+     "Add a retrieval-augmented generation (RAG) pipeline so the agent retrieves current spec passages and answers from them.",
+     "Retrain the base model every month.",
+     "Tell the model never to be wrong.",
+     "Raise the temperature so answers are more creative, which helps the model fill the gaps in the monthly specification documents."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "RAG pipelines retrieve relevant, current passages and ground the answer in them, which reduces invented details and handles frequently changing content. The guide lists designing and managing RAG pipelines and vector retrieval.",
+    "distractor_rationales": [
+     "",
+     "Monthly retraining is slow and costly compared with retrieving current documents.",
+     "An instruction does not give the model facts it does not have.",
+     "Higher temperature increases randomness and makes invented details more likely."
+    ],
+    "distractor_summary": "Ground answers in retrieved, current documents with RAG.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-018",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Vector Search",
+     "Agent Retrieval"
+    ],
+    "tags": [
+     "custom-agents",
+     "rag",
+     "reranking"
+    ],
+    "question": "A RAG agent returns several loosely related passages, and the best passage is often not at the top, so answers are vague. Recall is fine. What should the architect add?",
+    "options": [
+     "A smaller embedding dimension to speed up search.",
+     "A reranking step that reorders the retrieved passages by relevance to the question before they reach the model.",
+     "Add more unrelated documents to the index so a wider search brings extra passages to the model, even when relevance is lower.",
+     "A rule that deletes all long passages."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Reranking reorders retrieved candidates by relevance so the most useful passages go to the model first. The guide lists reranking alongside embeddings and similarity scoring as parts of retrieval design.",
+    "distractor_rationales": [
+     "A smaller embedding does not fix ordering and can hurt quality.",
+     "",
+     "More unrelated documents add noise.",
+     "Deleting long passages removes useful content without improving ranking."
+    ],
+    "distractor_summary": "Reranking improves the order of retrieved passages.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-019",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Vector Search"
+    ],
+    "tags": [
+     "custom-agents",
+     "rag",
+     "embeddings"
+    ],
+    "question": "Employees phrase questions in their own words, such as 'time off', while the policy documents say 'paid leave'. Exact keyword search misses many matches. Which retrieval approach handles this best?",
+    "options": [
+     "Keyword search with a hand-maintained synonym list that staff update for each new phrasing.",
+     "Exact string matching only.",
+     "Semantic retrieval using embeddings and vector similarity.",
+     "Sorting documents alphabetically."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Embeddings place text with similar meaning close together, so vector similarity finds relevant passages even when the wording differs. The guide lists embedding models and similarity scoring for vector retrieval.",
+    "distractor_rationales": [
+     "Forcing users to guess wording is a poor experience and does not solve the retrieval gap.",
+     "Exact matching is what failed in this scenario.",
+     "",
+     "Alphabetical order has no relation to meaning."
+    ],
+    "distractor_summary": "Embeddings find matches by meaning, not exact words.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-020",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Identity"
+    ],
+    "tags": [
+     "custom-agents",
+     "identity",
+     "least-privilege"
+    ],
+    "question": "A custom agent will read from one Cloud Storage bucket and write to one database. Security wants an audit trail that shows what the agent itself did, and wants its permissions limited to those two resources. What should the architect configure?",
+    "options": [
+     "Allow anonymous access to the resources.",
+     "Run it as the developer who built it.",
+     "Run the agent with a broad shared project-editor service account that other automation also uses.",
+     "Give the agent its own identity (Agent Identity) with only the permissions it needs."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Configuring agent permissions with Agent Identity gives the agent its own principal, so access can be limited to what it needs and actions can be attributed to it.",
+    "distractor_rationales": [
+     "Anonymous access removes accountability and control.",
+     "A developer's identity mixes agent actions with a person's and carries that person's access.",
+     "A shared administrator account is far broader than needed and blurs attribution.",
+     ""
+    ],
+    "distractor_summary": "Give each agent its own least-privilege identity.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-021",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "MCP servers",
+     "Agent Registry"
+    ],
+    "tags": [
+     "custom-agents",
+     "mcp",
+     "integration"
+    ],
+    "question": "An agent must call a third-party SaaS tool and an internal inventory API. The team wants a standard, reusable way to expose these as tools that other agents can also use. What should they use?",
+    "options": [
+     "Expose the capabilities through MCP servers, using Google Cloud MCP servers and Agent Registry where suitable.",
+     "Give the agent a person's authenticated browser session so it can use the SaaS tool and the internal API as that person would.",
+     "Hardcode each API call inside the prompt text.",
+     "Copy API responses into a spreadsheet by hand."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide describes using Google Cloud tools such as Agent Registry and MCP servers to configure prebuilt and custom capabilities, including servers that connect agents to third-party SaaS tools and remote servers.",
+    "distractor_rationales": [
+     "",
+     "A person's browser session is not a controlled or auditable way to give tool access.",
+     "Prompt text cannot call APIs and cannot be reused cleanly.",
+     "Manual copying is not an integration."
+    ],
+    "distractor_summary": "Expose tools through MCP servers for standard, reusable access.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-022",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.3 Orchestrating and coordinating agentic workflows",
+    "question_type": "concept",
+    "difficulty": "medium",
+    "services": [
+     "MCP",
+     "A2A"
+    ],
+    "tags": [
+     "custom-agents",
+     "protocols",
+     "a2a"
+    ],
+    "question": "Agents built by different teams, possibly with different frameworks, need to discover each other and collaborate on tasks. Which protocol is designed for agent-to-agent communication?",
+    "options": [
+     "SMTP",
+     "Agent2Agent (A2A)",
+     "Cloud DNS zone transfers",
+     "HTTP caching headers"
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guide lists agentic protocols such as A2A and MCP. A2A addresses communication between agents, while MCP connects agents to tools and data.",
+    "distractor_rationales": [
+     "SMTP carries email.",
+     "",
+     "Zone transfers copy DNS records.",
+     "HTTP caching headers manage cache behavior, not agent collaboration."
+    ],
+    "distractor_summary": "A2A is for agent-to-agent communication; MCP is for tools and data.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-023",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.3 Orchestrating and coordinating agentic workflows",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Runtime"
+    ],
+    "tags": [
+     "custom-agents",
+     "multi-agent",
+     "parallel"
+    ],
+    "question": "A research assistant must summarize five independent documents and then combine the summaries. The five summaries do not depend on each other and total time matters. Which multi-agent pattern fits the summarization step?",
+    "options": [
+     "Sequential agents, one document after another.",
+     "A single long-context agent that reads all five documents in one prompt",
+     "Parallel agents, one per document, running at once.",
+     "A manual process using email."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Independent subtasks can run at the same time, which cuts total time. The guide lists parallel, sequential, and graph workflows as ways to coordinate multiagent work.",
+    "distractor_rationales": [
+     "Sequential execution makes the total time the sum of all five.",
+     "A single agent can work, but it does not use the independence of the tasks to reduce latency.",
+     "",
+     "Email is not an orchestration pattern."
+    ],
+    "distractor_summary": "Independent subtasks suit parallel agents.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-024",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.3 Orchestrating and coordinating agentic workflows",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Runtime"
+    ],
+    "tags": [
+     "custom-agents",
+     "multi-agent",
+     "graph-workflow"
+    ],
+    "question": "A claims workflow routes each case to different specialists depending on its type, may loop back for missing information, and ends only when the case is complete. Which orchestration style best represents this?",
+    "options": [
+     "Parallel agents with no coordination.",
+     "A single prompt that says 'figure it out'.",
+     "A strict sequential chain of agents with a fixed order and no branching or backtracking.",
+     "A graph workflow with conditional routing and loops."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "Graph workflows model conditional branching and loops, which fits routing by case type and returning for missing data. The guide lists parallel, sequential, and graph workflows.",
+    "distractor_rationales": [
+     "Uncoordinated parallel agents do not route cases or track completion.",
+     "A single prompt gives no explicit control over routing or termination.",
+     "A strict chain cannot branch by type or loop back.",
+     ""
+    ],
+    "distractor_summary": "Branching and looping flows are graph workflows.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-025",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.3 Orchestrating and coordinating agentic workflows",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Registry",
+     "Agent Identity",
+     "Agent Runtime"
+    ],
+    "tags": [
+     "custom-agents",
+     "governance",
+     "discovery"
+    ],
+    "question": "Several teams have built agents, and nobody can tell which ones exist, who owns them, or which are approved for use. Which capability addresses discovery and governance of agents?",
+    "options": [
+     "Agent Registry, to register and discover agents and support governance.",
+     "Moving every agent into one shared project and asking that project's owner to track them by hand.",
+     "A shared spreadsheet that is updated occasionally.",
+     "Cloud Storage lifecycle rules."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide lists Agent Registry among the tools for coordinating agents and for governance. A registry gives one place to see which agents exist and apply policy.",
+    "distractor_rationales": [
+     "",
+     "Blocking deployment stops the business need instead of governing it.",
+     "A manually maintained spreadsheet goes stale and enforces nothing.",
+     "Lifecycle rules manage object storage retention."
+    ],
+    "distractor_summary": "A registry gives discovery and a governance point for agents.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-026",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "3. Developing custom agents",
+    "domain_number": 3,
+    "subdomain": "3.2 Integrating enterprise domain knowledge",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "MCP servers",
+     "Cloud SQL",
+     "Firestore"
+    ],
+    "tags": [
+     "custom-agents",
+     "integration",
+     "least-privilege"
+    ],
+    "question": "An agent needs to look up customer orders in a managed database. The team wants to avoid giving the agent a raw database credential with broad rights. What is the better design?",
+    "options": [
+     "Give the agent the database administrator password.",
+     "Build a custom integration layer, such as an MCP server, that exposes only the specific order lookups the agent needs.",
+     "Export the whole orders table into the prompt at the start of each session so the agent can answer any lookup without a database call.",
+     "Disable authentication on the database for the agent."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guide describes custom integration layers for managed databases. Exposing narrow, purpose-built operations through a tool layer limits what the agent can do and keeps credentials out of the agent.",
+    "distractor_rationales": [
+     "An administrator password gives the agent unlimited access.",
+     "",
+     "A full export in the prompt is impractical and exposes all data.",
+     "Disabling authentication removes protection for everyone."
+    ],
+    "distractor_summary": "Expose narrow operations through an integration layer, not raw credentials.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-027",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.1 Evaluating agents in development and in production",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "evaluation",
+     "golden-data",
+     "test-sets"
+    ],
+    "question": "A team is about to release an agent and wants a repeatable way to tell whether a change makes it better or worse. What should they build first?",
+    "options": [
+     "A list of competitor agents and their published feature sets to compare against before each release.",
+     "A larger production budget.",
+     "A test set of prompts with expected outcomes, including golden data and edge cases.",
+     "A slide deck describing the agent."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide includes creating test sets for agent evaluation, such as golden data, prompts, and edge cases. A fixed test set makes results comparable from one change to the next.",
+    "distractor_rationales": [
+     "Competitor lists do not test your agent.",
+     "Budget does not tell you whether the agent improved.",
+     "",
+     "A deck does not measure behavior."
+    ],
+    "distractor_summary": "Build a golden test set that includes edge cases.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-028",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.1 Evaluating agents in development and in production",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "ADK",
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "evaluation",
+     "continuous-evaluation",
+     "ci"
+    ],
+    "question": "After a prompt change, an agent silently began calling the wrong tool for some requests, and nobody noticed for weeks. How should the team catch this kind of regression earlier?",
+    "options": [
+     "Review a few conversations by hand each quarter.",
+     "Stop changing prompts forever.",
+     "Ask users to report wrong tool choices when they notice them, and have the team adjust the prompt after enough complaints have arrived over several months.",
+     "Create a continuous evaluation pipeline that scores the agent's tool execution against defined success criteria whenever it changes."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide lists continuous evaluation pipelines that assess an agent's tool execution against established success criteria. Running them on each change catches regressions like wrong tool calls before release.",
+    "distractor_rationales": [
+     "Occasional manual review misses most regressions.",
+     "Freezing prompts blocks improvement and does not address drift in other parts.",
+     "Waiting for user reports finds problems late and unevenly.",
+     ""
+    ],
+    "distractor_summary": "Automate evaluation of tool use against success criteria.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-029",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.1 Evaluating agents in development and in production",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "ADK"
+    ],
+    "tags": [
+     "evaluation",
+     "adk",
+     "evalset"
+    ],
+    "question": "A team built its agent with ADK and wants to evaluate response quality and retrieval quality against a golden dataset using tooling that comes with the framework. What should they use?",
+    "options": [
+     "ADK evaluation tooling with an evalset.",
+     "Cloud Logging log-based metrics that score each answer against the golden set",
+     "Manual spot checks only.",
+     "A VPC firewall rule."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide names ADK evaluation tooling (evalset) as an evaluation option, including evaluating an agentic system against a golden dataset for response and retrieval quality.",
+    "distractor_rationales": [
+     "",
+     "Log retention controls how long logs are stored, not agent quality.",
+     "Spot checks are not a repeatable evaluation against a golden dataset.",
+     "A firewall rule controls network traffic."
+    ],
+    "distractor_summary": "Use ADK's evaluation tooling with an evalset for golden-dataset checks.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-030",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.1 Evaluating agents in development and in production",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gen AI evaluation service"
+    ],
+    "tags": [
+     "evaluation",
+     "autorater"
+    ],
+    "question": "A company wants to judge whether its agent's answers follow a specific brand voice and escalation policy. Generic quality metrics do not capture this. What evaluation approach fits?",
+    "options": [
+     "Rely only on response length.",
+     "Build a custom autorater that scores answers against the company's own criteria.",
+     "Evaluate only latency.",
+     "Skip custom evaluation and rely on the model provider's generic benchmark scores to judge brand voice."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "When quality depends on organization-specific criteria, a custom autorater can score outputs against those criteria. The guide lists custom autoraters alongside ADK evaluation tooling and the Gen AI evaluation service.",
+    "distractor_rationales": [
+     "Length says nothing about voice or policy.",
+     "",
+     "Latency is a different property from answer quality.",
+     "Subjective criteria can still be evaluated with a well-defined rubric."
+    ],
+    "distractor_summary": "Custom criteria call for a custom autorater.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-031",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.2 Deploying and scaling production workloads",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Runtime",
+     "Cloud Run",
+     "GKE"
+    ],
+    "tags": [
+     "deployment",
+     "runtime-selection"
+    ],
+    "question": "A team has a new agent and wants managed hosting built for agents, with minimal infrastructure to operate. They do not need custom cluster control. Which runtime should they evaluate first?",
+    "options": [
+     "A spreadsheet macro.",
+     "A self-built Kubernetes cluster on virtual machines.",
+     "Agent Runtime.",
+     "A laptop in the office."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide lists Agent Runtime (formerly Agent Engine) among deployment options, alongside Cloud Run and GKE, to be chosen by use case, requirements, and cost. A managed agent runtime fits the low-operations requirement.",
+    "distractor_rationales": [
+     "A macro is not a runtime for agents.",
+     "A self-built cluster adds the operations burden the team wants to avoid.",
+     "",
+     "A laptop is not a production host."
+    ],
+    "distractor_summary": "Choose managed agent hosting when operations effort must be low.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-032",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.2 Deploying and scaling production workloads",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "GKE",
+     "Cloud Run",
+     "Agent Runtime"
+    ],
+    "tags": [
+     "deployment",
+     "runtime-selection",
+     "gke"
+    ],
+    "question": "An organization already runs a mature Kubernetes platform and needs the agent to run beside existing services with custom networking and fine-grained scheduling control. Which deployment option best fits these requirements?",
+    "options": [
+     "An email server.",
+     "A desktop scheduling tool.",
+     "Cloud Run, which abstracts away the nodes and scheduling control",
+     "Google Kubernetes Engine (GKE)."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "GKE gives control over networking and scheduling and fits teams that already operate Kubernetes. The guide lists GKE as one of the runtime options to select by requirements.",
+    "distractor_rationales": [
+     "An email server is not an agent runtime.",
+     "A desktop tool is not a production platform.",
+     "A website host does not run containerized agent services with this control.",
+     ""
+    ],
+    "distractor_summary": "Need deep platform control and existing Kubernetes? Choose GKE.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-033",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.2 Deploying and scaling production workloads",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Cloud Trace",
+     "Cloud Logging"
+    ],
+    "tags": [
+     "deployment",
+     "troubleshooting",
+     "reasoning-loops"
+    ],
+    "question": "In production, some requests never finish. Traces show the agent calling the same search tool repeatedly with almost identical queries. What problem is this, and what is a good first response?",
+    "options": [
+     "A reasoning loop; add a step limit or stop condition and refine the tool description and instructions so the agent knows when it has enough.",
+     "A network outage; request more bandwidth and add a load balancer in front of the search tool so that repeated queries are answered more quickly.",
+     "A billing error; close the account.",
+     "Data drift; delete the logs."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "Repeated near-identical tool calls with no progress are a reasoning loop, which the guide lists as an issue to troubleshoot. Stop conditions and clearer tool and instruction design usually break the loop.",
+    "distractor_rationales": [
+     "",
+     "A network outage would show errors or timeouts, not repeated reasoning calls.",
+     "Closing the account would end the service.",
+     "Deleting logs removes the evidence and does not fix the behavior."
+    ],
+    "distractor_summary": "Repeated identical tool calls signal a reasoning loop.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-034",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.2 Deploying and scaling production workloads",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Cloud Trace",
+     "Cloud Logging"
+    ],
+    "tags": [
+     "deployment",
+     "observability",
+     "latency"
+    ],
+    "question": "Users complain that an agent is slow. The agent reasons, calls several tools, and then answers. The team does not know which step is responsible. What should they use?",
+    "options": [
+     "Guesswork about which tool is slowest.",
+     "Tracing, such as Cloud Trace, to see time spent in each model and tool call.",
+     "Ask the agent to log its own estimate of how long each step took and trust those self-reported numbers.",
+     "Randomly replace the model."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "Distributed tracing shows where time goes across model calls and tool invocations, which lets the team find latency bottlenecks. The guide lists Cloud Logging and Cloud Trace for observability and troubleshooting tool invocation latency.",
+    "distractor_rationales": [
+     "Guessing wastes effort and may fix the wrong thing.",
+     "",
+     "The agent has no reliable view of its own infrastructure timing.",
+     "Replacing the model without data may not change the bottleneck."
+    ],
+    "distractor_summary": "Use traces to find the slow step.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-035",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "4. Evaluating and deploying agentic workflows",
+    "domain_number": 4,
+    "subdomain": "4.2 Deploying and scaling production workloads",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Gen AI evaluation service",
+     "Cloud Logging"
+    ],
+    "tags": [
+     "deployment",
+     "monitoring",
+     "hallucination",
+     "drift"
+    ],
+    "question": "Several months after launch, an agent's answers seem to be getting less accurate as the company's products and data change. How should the team monitor for this?",
+    "options": [
+     "Assume accuracy will hold as products and data change, because the model passed all of its quality checks before launch and was approved by the review board.",
+     "Turn off logging to reduce cost.",
+     "Continuously evaluate samples of production interactions against quality criteria, and monitor logs and traces for errors and hallucinations.",
+     "Wait until the annual audit."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "Agents drift as data, tools, and usage change. The guide includes monitoring and optimizing agents for performance, reliability, and cost, including finding logic errors, latency bottlenecks, and hallucinations. Ongoing evaluation of production samples plus logs and traces catches this.",
+    "distractor_rationales": [
+     "Accuracy is not guaranteed over time.",
+     "Turning off logging removes the signals needed to monitor.",
+     "",
+     "Annual checks are too slow for gradual decline."
+    ],
+    "distractor_summary": "Monitor production quality continuously, not once.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-036",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.1 Configuring agent security and governance",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Gateway",
+     "Agent Identity"
+    ],
+    "tags": [
+     "security",
+     "authentication",
+     "oauth"
+    ],
+    "question": "An agent must create calendar events on a user's behalf in a third-party service. The team wants the user to grant limited access, and wants no long-lived shared secret embedded in the agent. Which authentication approach fits?",
+    "options": [
+     "A single long-lived administrator API key shared by every user and stored in the agent configuration.",
+     "No authentication, since the agent is internal.",
+     "A shared password stored in the prompt.",
+     "OAuth 2.0 delegated authorization for the agent API calls."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide lists authentication and secure tool execution, with OAuth 2.0 for agent-to-tool API calls as an example. OAuth lets a user grant scoped access without sharing credentials.",
+    "distractor_rationales": [
+     "An administrator token for all users violates least privilege.",
+     "Unauthenticated calls give no control or audit.",
+     "Secrets in a prompt can leak and are broad and long-lived.",
+     ""
+    ],
+    "distractor_summary": "Use OAuth 2.0 for scoped, delegated tool access.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-037",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.1 Configuring agent security and governance",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Identity"
+    ],
+    "tags": [
+     "security",
+     "governance",
+     "pab"
+    ],
+    "question": "A security team wants an organization-level guardrail that limits which resources agent identities can ever access, even if a project owner grants broader permissions by mistake. What should they configure?",
+    "options": [
+     "Principal Access Boundary (PAB) policies using Agent Identity.",
+     "Organization policy constraints that limit the regions where agent workloads can be deployed.",
+     "A banner on the agent's chat window.",
+     "A longer password policy for human users."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide lists configuring Principal Access Boundary policies using Agent Identity. A boundary caps what a principal can access, regardless of other grants.",
+    "distractor_rationales": [
+     "",
+     "Machine size has no effect on access control.",
+     "A banner is a notice, not a control.",
+     "Human password rules do not limit what agent identities can reach."
+    ],
+    "distractor_summary": "PAB policies bound what an agent identity can access.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-038",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.1 Configuring agent security and governance",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Gateway"
+    ],
+    "tags": [
+     "security",
+     "governance",
+     "monitoring"
+    ],
+    "question": "A company wants one place to monitor the traffic that agents send and receive and to track which agents are active. Which capability is built for this?",
+    "options": [
+     "Cloud Storage Nearline.",
+     "Agent Gateway.",
+     "Email forwarding rules.",
+     "A static IP address for each developer."
+    ],
+    "correct_index": 1,
+    "correct_rationale": "The guide lists configuring Agent Gateway to monitor traffic and track agents, and to support guardrails and secure access.",
+    "distractor_rationales": [
+     "Nearline is a storage class for infrequently accessed data.",
+     "",
+     "Email rules are unrelated to agent traffic.",
+     "Static IP addresses do not monitor agent traffic."
+    ],
+    "distractor_summary": "Agent Gateway monitors and tracks agent traffic.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-039",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.2 Implementing secure agent behavior and execution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Model Armor"
+    ],
+    "tags": [
+     "security",
+     "guardrails",
+     "prompt-injection"
+    ],
+    "question": "A public-facing agent might receive prompts that try to override its instructions, and it must not return harmful or sensitive content. What should the architect add to screen inputs and outputs?",
+    "options": [
+     "A longer model name.",
+     "A faster internet connection.",
+     "Model Armor and other guardrails around prompts and responses.",
+     "Cloud Armor rules on the load balancer that block traffic from known malicious IP addresses."
+    ],
+    "correct_index": 2,
+    "correct_rationale": "The guide lists safety frameworks and guardrails, naming Model Armor, Agent Gateway, and human-in-the-loop as examples. Model Armor screens prompts and responses for risks such as prompt injection and unsafe content.",
+    "distractor_rationales": [
+     "A model's name has no effect on safety.",
+     "Bandwidth does not screen content.",
+     "",
+     "More agents do not add screening."
+    ],
+    "distractor_summary": "Screen prompts and responses with Model Armor guardrails.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-040",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.2 Implementing secure agent behavior and execution",
+    "question_type": "scenario",
+    "difficulty": "medium",
+    "services": [
+     "Agent Gateway"
+    ],
+    "tags": [
+     "security",
+     "guardrails",
+     "hitl"
+    ],
+    "question": "An agent can issue refunds. The company wants any refund above a set amount, and any deletion of customer data, to be approved by a person before it happens. What control is this?",
+    "options": [
+     "A longer system prompt that tells the agent to be careful with large refunds and customer deletions.",
+     "Removing logging.",
+     "Increased model temperature.",
+     "Human-in-the-loop (HITL) approval for high-impact actions."
+    ],
+    "correct_index": 3,
+    "correct_rationale": "The guide lists human-in-the-loop as a safety control. Requiring a person to approve high-impact actions limits the harm an agent can cause by mistake or manipulation.",
+    "distractor_rationales": [
+     "A prompt alone does not enforce approval.",
+     "Removing logging reduces auditability.",
+     "Temperature does not add approval.",
+     ""
+    ],
+    "distractor_summary": "High-impact actions need human approval.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   },
+   {
+    "id": "gcp-paa-041",
+    "exam": "Google Cloud Professional Agentic Architect",
+    "exam_code": "PAA",
+    "domain": "5. Securing and governing agentic workflows",
+    "domain_number": 5,
+    "subdomain": "5.2 Implementing secure agent behavior and execution",
+    "question_type": "scenario",
+    "difficulty": "hard",
+    "services": [
+     "Agent Gateway",
+     "Agent Registry"
+    ],
+    "tags": [
+     "security",
+     "identity-propagation",
+     "data-access"
+    ],
+    "question": "A manager's agent answers questions from company data. An employee asks it for salary data they are not allowed to see, and the agent returns it because the agent's own account has broad access. What design change prevents this?",
+    "options": [
+     "Configure secure data access with identity propagation so the agent acts with the requesting user's permissions.",
+     "Give the agent an even broader account so it can always answer, and add a note in the prompt asking it to withhold salary data.",
+     "Hide the question in a log.",
+     "Tell users not to ask."
+    ],
+    "correct_index": 0,
+    "correct_rationale": "The guide lists secure access to data and identity propagation, with Agent Gateway and Agent Registry as examples. Passing the user's identity through lets existing permissions decide what the agent may return.",
+    "distractor_rationales": [
+     "",
+     "A broader account makes the problem worse.",
+     "Hiding a log entry does not stop data exposure.",
+     "Telling users not to ask is not a control."
+    ],
+    "distractor_summary": "Propagate the user's identity so permissions still apply.",
+    "examGuideVersion": "Professional Agentic Architect exam guide, supplied by the user 2026-11-28",
+    "origin": "generated-practice",
+    "reviewStatus": "approved",
+    "qtype": "single",
+    "lastReviewed": "2026-12-08"
+   }
+  ],
+  "lessons": [],
+  "examProfiles": {
+   "PAA": {
+    "name": "Google Cloud Professional Agentic Architect",
+    "vendor": "Google Cloud",
+    "cloud": "gcp",
+    "level": "professional",
+    "codeIsOfficial": false,
+    "questions": null,
+    "questionRange": [
+     50,
+     60
+    ],
+    "durationMin": 120,
+    "passScore": null,
+    "scale": null,
+    "priceUSD": 200,
+    "status": "active",
+    "statusNote": "Two parts: a proctored multiple-choice exam, then hands-on labs in Google Skills if you pass.",
+    "domains": [
+     [
+      "Building agents using low-code tools",
+      13
+     ],
+     [
+      "Using coding agents for application development",
+      17
+     ],
+     [
+      "Developing custom agents",
+      33
+     ],
+     [
+      "Evaluating and deploying agentic workflows",
+      22
+     ],
+     [
+      "Securing and governing agentic workflows",
+      15
+     ]
+    ],
+    "sourceUrl": "https://cloud.google.com/learn/certification/agentic-architect",
+    "guideUrl": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf",
+    "lastVerified": "2026-11-28",
+    "verified": true
+   }
+  }
+ }
+}
