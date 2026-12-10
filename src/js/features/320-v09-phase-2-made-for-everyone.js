@@ -231,7 +231,7 @@ const storySourceLabel = () => { const l = bgLabel(); return l ? `${l} experienc
 /* ---------- Navigation */
 ICON.path = '<path d="M5 19c3 0 3-6 7-6s4-6 7-6"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="7" r="2"/>';
 ICON.plan = '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/>';
-NAV.splice(NAV.findIndex(n => n[0] === 'certify') + 1, 0, ['path', 'Certification path', 'Certify'], ['plan', 'Study plan', 'Certify']);
+NAV.splice(NAV.findIndex(n => n[0] === 'certify') + 1, 0, ['path', 'Certification path', 'Progress'], ['plan', 'Study plan', 'Progress']);
 
 /* ---------- Onboarding: five questions, skippable, editable later in Career → Profile */
 const OB_STEPS = ['Background', 'Experience', 'Target role', 'Cloud', 'Time and exam'];
@@ -456,7 +456,7 @@ document.addEventListener('click', e => {
     'ob-next': () => { S.ob.step = Math.min(OB_STEPS.length - 1, S.ob.step + 1); render(); $('#ob-h')?.focus(); },
     'ob-back': () => { S.ob.step = Math.max(0, S.ob.step - 1); render(); },
     'ob-finish': obFinish,
-    'ob-skip': () => { cwProfile().onboardingSkippedAt = Date.now(); S.ob = null; markDirty(); go('dashboard'); showStatus('Setup skipped. You can personalise any time from Career → Profile.'); },
+    'ob-skip': () => { cwProfile().onboardingSkippedAt = Date.now(); S.ob = null; markDirty(); go('home'); showStatus('Setup skipped. You can personalise any time from Today.'); },
     'p2-setup': () => { obStart(); go('welcome'); },
     'p2-later': () => { cwProfile().onboardingSkippedAt = Date.now(); markDirty(); render(); showStatus('Okay. You can run setup any time from Career → Profile.'); },
     'p2-target': () => { const p = cwProfile(); p.targetExam = d.v; p.focusExam = d.v; try { applyFocusDefaults(d.v); savePrefs(); } catch { /* optional */ } markDirty(); render(); showStatus(`${d.v} is now your target exam. Add a date in Study plan to get a week-by-week plan.`); },
@@ -468,7 +468,7 @@ document.addEventListener('click', e => {
 function p2AfterBoot() {
   cwProfile();
   const fresh = !Object.keys(S.progress.answers).length && !allArtifacts().length && !PERSIST.restoredFrom;
-  if (!onboarded() && fresh && ['', '#', '#/', '#/dashboard'].includes(location.hash)) { obStart(); location.hash = '#/welcome'; }
+  if (!onboarded() && fresh && ['', '#', '#/', '#/dashboard', '#/home'].includes(location.hash)) { obStart(); location.hash = '#/welcome'; }
 }
 
 

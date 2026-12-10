@@ -483,7 +483,7 @@ registerFeature({
       return atlasDetailView(id) + (atlasEntry(id) ? atlasSixStepBox() : '');
     },
   },
-  nav: [{ route: 'atlas', label: 'Decision Atlas', group: 'Certify', after: 'flashcards', icon: '<path d="M4 5h16v4H4zM4 11h7v8H4zM13 11h7v8h-7z"/>' }],
+  nav: [{ route: 'atlas', label: 'Decision Atlas', group: 'Learn', after: 'flashcards', icon: '<path d="M4 5h16v4H4zM4 11h7v8H4zM13 11h7v8h-7z"/>' }],
   actions: {
     'atlas-practice-start': (data) => { atlasBuildSession(data.id); go('atlas', data.id + '/practice'); },
     'atlas-practice-answer': (data) => { atlasAnswer(data.id, data.candidate); render(); $('#atlas-next')?.focus(); },

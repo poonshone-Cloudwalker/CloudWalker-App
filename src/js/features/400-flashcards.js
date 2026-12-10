@@ -146,7 +146,7 @@ registerFeature({
 @media (max-width:520px){.fc-grade-row{gap:10px}.fc-term{font-size:1.4rem}}
 @media (prefers-reduced-motion:no-preference){.fc-back{animation:fcIn .2s ease-out}@keyframes fcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}`,
   views: { flashcards: arg => arg === 'study' ? fcStudyView() : fcDeckView() },
-  nav: [{ route: 'flashcards', label: 'Flashcards', group: 'Certify', after: 'study', icon: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3H19a2 2 0 0 1 2 2v10.5a1.5 1.5 0 0 1-1.5 1.5H17"/>' }],
+  nav: [{ route: 'flashcards', label: 'Flashcards', group: 'Learn', after: 'study', icon: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3H19a2 2 0 0 1 2 2v10.5a1.5 1.5 0 0 1-1.5 1.5H17"/>' }],
   actions: {
     'flashcards-exam': data => { const d = fcData(); d.exam = data.exam || ''; d.domain = ''; d.updated = Date.now(); FC.session = null; markDirty(); persistSoon(SAVE_QUICK); render(); $(`[data-action="flashcards-exam"][data-exam="${CSS.escape(d.exam)}"]`)?.focus(); },
     'flashcards-start': () => { fcBuildSession(); go('flashcards', 'study'); },

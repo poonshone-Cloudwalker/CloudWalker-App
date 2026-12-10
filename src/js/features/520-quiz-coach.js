@@ -220,7 +220,7 @@ registerFeature({
   id: 'coach',
   css: `#cd-bar #cd-score{font-weight:600}#h-cd-dom ~ div .chip{white-space:nowrap}.qcard .explain .result-line{margin:0 0 6px}@media (max-width:520px){#cd-bar{padding:8px 12px}}`,
   views: { coach: arg => arg === 'run' ? cdRunView() : arg === 'summary' ? cdSummaryView() : cdSetupView() },
-  nav: [{ route: 'coach', label: 'Coach', group: 'Certify', after: 'flashcards', icon: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>' }],
+  nav: [{ route: 'coach', label: 'Quiz coach', group: 'Practice', after: 'flashcards', icon: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>' }],
   actions: {
     'coach-exam': data => { CD.ui.exam = data.exam; render(); $(`[data-action="coach-exam"][data-exam="${CSS.escape(data.exam)}"]`)?.focus(); },
     'coach-kind': data => { CD.ui.kind = data.kind; render(); $(`[data-action="coach-kind"][data-kind="${data.kind}"]`)?.focus(); },

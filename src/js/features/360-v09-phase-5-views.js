@@ -119,7 +119,7 @@ registerImportHook({ id: 'p5-lessons', order: 50, post: (r, { orig: data }) => {
 
 /* ---------- Chrome and events */
 ICON.lessons = '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>';
-(() => { const i = NAV.findIndex(n => n[0] === 'exams'); NAV.splice(i >= 0 ? i + 1 : NAV.length, 0, ['lessons', 'Lessons', 'Certify']); })();
+(() => { const i = NAV.findIndex(n => n[0] === 'exams'); NAV.splice(i >= 0 ? i + 1 : NAV.length, 0, ['lessons', 'Foundations & lessons', 'Learn']); })();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-action^="l5-"]'); if (!b) return; e.preventDefault(); const d = b.dataset;
   if (d.action === 'l5-check') p5StartCheck(d.id);

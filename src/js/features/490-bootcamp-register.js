@@ -58,7 +58,7 @@ registerFeature({
     if (a === 'tracker') return bcTrackerView(); if (a === 'portfolio') return bcPortfolioView(); if (a === 'recommend') return bcRecommendView(); if (a === 'guide') return bcGuideView();
     return bcDashboardView();
   } },
-  nav: [{ route: 'bootcamp', label: 'Bootcamp', group: 'Build', after: 'lab', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>' }],
+  nav: [{ route: 'bootcamp', label: 'Bootcamp', group: 'Practice', after: 'lab', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>' }],
   actions: {
     'bootcamp-filter': (d, el) => { if (!(d.k in BCUI.filters)) return; BCUI.filters[d.k] = d.v || ''; BCUI.filtersOpen = true; bcRerender(null); $(`[data-action="bootcamp-filter"][data-k="${CSS.escape(d.k)}"][data-v="${CSS.escape(d.v || '')}"]`)?.focus({ preventScroll: true }); },
     'bootcamp-filter-clear': () => { for (const k of Object.keys(BCUI.filters)) BCUI.filters[k] = ''; BCUI.filtersOpen = true; bcRerender(null); $('[data-action="bootcamp-filter"][data-k="vendor"][data-v=""]')?.focus({ preventScroll: true }); },
