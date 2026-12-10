@@ -17,7 +17,7 @@ const U = '__CW_APP__'; const dir = path.join(__dirname, 'preadiness'); fs.rmSyn
   console.log('6 honest wording present:', /guide, not a guarantee/.test(await p.locator('main').innerText()));
   await p.click('details summary'); await p.fill('input[data-k="sim"]', '85'); await p.fill('#rd-price', '125'); await p.waitForTimeout(2000);
   await p.goto(U + '#/home'); await p.waitForTimeout(300); if (await p.locator('[data-action="ts-skip-setup"]').count()) { await p.click('[data-action="ts-skip-setup"]'); await p.waitForTimeout(300); }
-  console.log('7 Today card:', (await p.locator('#h-ts-ready').count()) ? (await p.locator('#h-ts-ready').locator('xpath=..').innerText()).replace(/\s+/g, ' ') : 'missing (setup not finished)');
+  console.log('7 Today card:', (await p.locator('#h-ts-ready').count()) ? (await p.locator('#h-ts-ready').locator('xpath=../..').innerText()).replace(/\s+/g, ' ') : 'missing (setup not finished)');
   await p.goto(U + '#/readiness'); await p.waitForTimeout(300);
   await p.click('details summary'); console.log('8 rule edit kept:', await p.locator('input[data-k="sim"]').inputValue(), '| label shows 85:', /85%/.test(await p.locator('.rd-checks li').first().innerText()), '| price kept:', await p.locator('#rd-price').inputValue());
   await p.click('[data-action="ready-reset"]'); await p.waitForTimeout(200); console.log('9 reset restores 80:', await p.locator('input[data-k="sim"]').inputValue());
