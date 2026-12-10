@@ -47,10 +47,13 @@ function lessonView(id) {
   <article class="card les-article" aria-labelledby="h-les">
     <div class="qmeta"><span class="chip">${esc(isF ? 'Cloud foundations' : l.exam)}</span><span class="chip">${esc(l.domain)}</span>${rv === 'approved' ? '<span class="chip ok-chip">Reviewed</span>' : rv === 'needs-review' ? '<span class="chip warn-chip">Needs review</span>' : '<span class="chip warn-chip">Draft · generated practice</span>'}<span class="chip">${Math.ceil(lessonWords(l) / 200)} min read</span>${statusChip(id)}</div>
     <h1 id="h-les" style="margin-top:10px">${esc(l.title)}</h1>
+    ${typeof fvWhy === 'function' ? fvWhy(l) : ''}
     ${l.body.map(p => `<p>${esc(p)}</p>`).join('')}
+    ${typeof fvPicture === 'function' ? fvPicture(l) : ''}
     <h2>Key decisions</h2>
     <div class="cmp-wrap"><table class="les-dec"><thead><tr><th scope="col">Situation</th><th scope="col">Choose</th><th scope="col">Rather than</th></tr></thead><tbody>${l.decisions.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td><strong>${esc(b)}</strong></td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div>
     <h2>Common traps</h2><ul>${l.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    ${typeof fvExplain === 'function' ? fvExplain(l) : ''}
     ${subs.length ? `<h2>Sub-domains this lesson covers</h2><p class="small muted">From the question bank for this domain.</p><ul class="les-subs">${subs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
     ${terms.length ? `<h2>Key terms</h2><div class="row" style="gap:6px">${terms.map(t => `<a class="chip" href="#/glossary/term/${esc(t.id)}">${esc(t.term)}</a>`).join('')}</div>` : ''}
     <h2>Official documentation</h2>${links.length ? `<ul>${links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="small muted">Top-level vendor pages, checked on ${esc(VERIFIED_ON)}.</p>` : '<p class="small muted">No documentation link has been checked for this lesson yet, so none is shown. It is listed in Content review.</p>'}
