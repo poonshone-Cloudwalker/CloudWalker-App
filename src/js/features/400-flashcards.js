@@ -34,7 +34,15 @@ function fcData() {
   return d;
 }
 const fcName = code => FC_EXAM_NAMES[code] || examMetaFor(code)?.name || EXAM_PROFILES[code]?.name || code;
-function fcAllCards() { return (FLASHCARD_DECKS_SEED && FLASHCARD_DECKS_SEED.decks) || []; }
+function fcAllCards() {
+  const seed = (FLASHCARD_DECKS_SEED && FLASHCARD_DECKS_SEED.decks) || [];
+  const imported = (S.ws.flashcardImports && Array.isArray(S.ws.flashcardImports.decks)) ? S.ws.flashcardImports.decks : [];
+  if (!imported.length) return seed;
+  // Merge by id: imported decks override seed decks with the same id
+  const byId = new Map(seed.map(c => [c.id, c]));
+  for (const c of imported) byId.set(c.id, c);
+  return [...byId.values()];
+}
 // A deck counts as reviewed when every one of its cards is approved.
 function fcReviewed(exam) { const cs = fcCards(exam, ''); return cs.length > 0 && cs.every(c => c.status === 'approved'); }
 function fcExams() { const s = new Set(fcAllCards().map(c => c.exam_code)); return FC_EXAM_ORDER.filter(e => s.has(e)); }
@@ -102,6 +110,8 @@ function fcDeckView() {
     </div>
     <p class="small muted" style="margin-top:8px" id="fc-summary">${n.total} term${n.total === 1 ? '' : 's'} in this deck. ${n.due} due for review now, ${n.new} still new, ${n.learned} learned.</p>
     <div class="row" style="margin-top:12px">${ready ? `<button class="btn primary" data-action="flashcards-start">Study ${ready} card${ready === 1 ? '' : 's'}</button>` : `<p class="small" role="status">Nothing is due and there are no new terms in this deck. Come back later, or pick another deck.</p>`}</div></section>
+  ${fcImportHtml()}
+  ${fcImportPreviewHtml()}
   <section class="card" style="margin-top:16px" aria-labelledby="h-fc-list"><h2 id="h-fc-list">Terms in this deck</h2>
     ${cards.length ? `<ul class="fc-list">${cards.map(c => { const st = fcState(c.id, fcData().cards); return `<li data-fc-id="${esc(c.id)}"><span class="fc-term-li">${esc(c.term)}</span>${c.domain ? ` <span class="muted small">${esc(c.domain.replace(/^\d+\.\s*/, ''))}</span>` : ''} <span class="chip fc-st-${st}">${label[st]}</span>${fcDue(c.id) ? ' <span class="chip">Due</span>' : ''}</li>`; }).join('')}</ul>` : emptyState('No terms in this deck', 'Pick a certification deck above.')}</section>`;
 }
@@ -135,6 +145,70 @@ function fcStudyView() {
   </section>`;
 }
 
+/* ---------- Batch import of flashcard decks from URLs */
+const FC_DECK_FORMAT = 'cloudwalker-flashcard-decks';
+FC.importState = FC.importState || { urls: '', busy: false, preview: null };
+function fcValidateDeck(deck) {
+  const errs = [];
+  if (!deck || typeof deck !== 'object') return ['Not a JSON object.'];
+  if (deck.format !== FC_DECK_FORMAT) errs.push(`Expected format "${FC_DECK_FORMAT}".`);
+  if (!Array.isArray(deck.decks)) errs.push('Missing "decks" array.');
+  if (errs.length) return errs;
+  const seen = new Set();
+  for (const c of deck.decks) {
+    if (!c.id || typeof c.id !== 'string') { errs.push('A card is missing an id.'); continue; }
+    if (seen.has(c.id)) errs.push(`Duplicate id: ${c.id}`); seen.add(c.id);
+    if (!c.term || typeof c.term !== 'string') errs.push(`Card ${c.id}: missing "term".`);
+    if (!c.exam_code || typeof c.exam_code !== 'string') errs.push(`Card ${c.id}: missing "exam_code".`);
+    if (typeof c.definition !== 'string') errs.push(`Card ${c.id}: missing or invalid "definition".`);
+  }
+  return errs;
+}
+async function fcFetchDeck(url) {
+  if (!safeUrl(url)) throw new Error('Enter an https address.');
+  if (navigator.onLine === false) throw new Error('You are offline.');
+  let res; try { res = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); } catch { throw new Error('Could not download. Check the address and CORS.'); }
+  if (!res.ok) throw new Error(`Status ${res.status}.`);
+  const txt = await res.text(); if (txt.length > 10e6) throw new Error('File larger than 10 MB.');
+  try { return JSON.parse(txt); } catch { throw new Error('Not valid JSON.'); }
+}
+function fcImportPreviewHtml() {
+  const reps = FC.importState.preview; if (!reps || !reps.length) return '';
+  const good = reps.filter(r => r.ok);
+  const bad = reps.length - good.length;
+  if (reps.length === 1 && good.length) return fcImportSinglePreview(reps[0]);
+  return `<section class="card pk-batch" style="margin-top:16px" aria-labelledby="h-fc-imp-batch"><div class="card-head"><h2 id="h-fc-imp-batch" tabindex="-1">Preview: ${reps.length} deck file${reps.length === 1 ? '' : 's'}</h2><span class="chip ${bad ? 'warn-chip' : 'ok-chip'}">${good.length} of ${reps.length} ready</span></div>
+    <div class="cmp-wrap" style="margin-top:12px"><table><thead><tr><th scope="col">Source</th><th scope="col">Cards</th><th scope="col">Status</th></tr></thead><tbody>${reps.map(r => `<tr><td>${esc(r.src)}${r.errors.length ? `<div class="small muted">${esc(r.errors.join('; '))}</div>` : ''}</td><td class="num">${r.deck?.decks?.length || 0}</td><td class="small">${r.ok ? 'Ready' : 'Cannot merge'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:12px">${good.length ? '<button class="btn primary" data-action="flashcards-merge-import">Merge decks</button>' : ''}<button class="btn ghost" data-action="flashcards-cancel-import">Close</button></div></section>`;
+}
+function fcImportSinglePreview(rep) {
+  return `<section class="card pk-preview" style="margin-top:16px" aria-labelledby="h-fc-imp"><div class="card-head"><h2 id="h-fc-imp" tabindex="-1">Preview: ${esc(rep.deck?.decks?.length || 0)} cards from ${esc(rep.src)}</h2><span class="chip ${rep.ok ? 'ok-chip' : 'warn-chip'}">${rep.ok ? 'Ready' : 'Cannot merge'}</span></div>
+    ${rep.errors.length ? `<div class="notice notice-err" role="alert" style="margin-top:10px"><ul>${rep.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+    ${rep.ok && rep.deck?.decks?.length ? `<p class="small muted">${rep.deck.decks.length} card${rep.deck.decks.length === 1 ? '' : 's'} across ${new Set(rep.deck.decks.map(c => c.exam_code)).size} deck${new Set(rep.deck.decks.map(c => c.exam_code)).size === 1 ? '' : 's'}.</p>` : ''}
+    <div class="row" style="margin-top:12px">${rep.ok ? '<button class="btn primary" data-action="flashcards-merge-import">Merge into this app</button>' : ''}<button class="btn ghost" data-action="flashcards-cancel-import">Close</button></div></section>`;
+}
+function fcImportHtml() {
+  const st = FC.importState;
+  return `<section class="card" style="margin-top:16px" aria-labelledby="h-fc-imp-u"><h2 id="h-fc-imp-u">Import decks</h2>
+    <div class="field"><label for="fc-url">Deck addresses (https, one per line)</label><textarea id="fc-url" rows="2" placeholder="https://example.org/flashcards/decks.json" autocomplete="off" autocapitalize="none" spellcheck="false">${esc(st.urls || '')}</textarea></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-action="flashcards-check-import" ${st.busy ? 'disabled aria-busy="true"' : ''}>${st.busy ? 'Checking…' : 'Check for decks'}</button><button class="btn" data-action="flashcards-file-import">Load deck files…</button></div>
+    <p class="small muted" style="margin-top:8px">Paste one address per line, or choose several deck files at once. Each file uses the <code>${FC_DECK_FORMAT}</code> format. Imported decks appear alongside built-in decks and stay on this device.</p></section>`;
+}
+function fcMergeImport() {
+  const reps = (FC.importState.preview || []).filter(r => r.ok && r.deck?.decks?.length);
+  if (!reps.length) return;
+  const d = (S.ws.flashcardImports ||= { decks: [], updated: 0 });
+  const byId = new Map(d.decks.map(c => [c.id, c]));
+  let added = 0, updated = 0;
+  for (const rep of reps) for (const c of rep.deck.decks) {
+    if (byId.has(c.id)) updated++; else added++; byId.set(c.id, c);
+  }
+  d.decks = [...byId.values()]; d.updated = Date.now();
+  FC.importState.preview = null; FC.session = null;
+  markDirty(); persistSoon(SAVE_QUICK);
+  showStatus(`Imported ${added} new card${added === 1 ? '' : 's'}, updated ${updated}.`);
+}
+
 registerFeature({
   id: 'flashcards',
   css: `.fc-exams{gap:8px;flex-wrap:wrap}.fc-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.fc-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--color-divider)}.fc-term-li{font-weight:600}
@@ -153,6 +227,29 @@ registerFeature({
     'flashcards-flip': () => { if (!FC.session) return; FC.session.flipped = true; render(); $('#fc-back')?.focus(); },
     'flashcards-grade': data => { fcGrade(data.grade === 'got'); render(); ($('#fc-flip') || $('#h-fc-done') || $('main h1'))?.focus(); },
     'flashcards-again-session': () => { fcBuildSession(); render(); ($('#fc-flip') || $('main h1'))?.focus(); },
+    'flashcards-check-import': () => {
+      const urls = ($('#fc-url')?.value || '').split(/\s+/).map(s => s.trim()).filter(Boolean);
+      FC.importState.urls = urls.join('\n'); FC.importState.busy = true; render();
+      if (!urls.length) { FC.importState.busy = false; render(); showStatus('Enter at least one https address.'); return; }
+      Promise.all(urls.map(url => fcFetchDeck(url).then(deck => {
+        const errs = fcValidateDeck(deck); return { ok: !errs.length, src: url, deck, errors: errs };
+      }, err => ({ ok: false, src: url, deck: null, errors: [err.message] }))))
+        .then(reps => { FC.importState.busy = false; FC.importState.preview = reps; render(); (reps.length > 1 ? $('#h-fc-imp-batch') : $('#h-fc-imp'))?.focus(); });
+    },
+    'flashcards-file-import': () => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.multiple = true; i.className = 'sr-only';
+      i.addEventListener('change', async () => {
+        const fs = [...(i.files || [])]; i.remove(); if (!fs.length) return;
+        const reps = await Promise.all(fs.map(async f => {
+          let j; try { j = JSON.parse(await f.text()); } catch { return { ok: false, src: f.name, deck: null, errors: [`${f.name} is not valid JSON.`] }; }
+          const errs = fcValidateDeck(j); return { ok: !errs.length, src: f.name, deck: j, errors: errs };
+        }));
+        FC.importState.preview = reps; render(); (reps.length > 1 ? $('#h-fc-imp-batch') : $('#h-fc-imp'))?.focus();
+      });
+      document.body.append(i); i.click();
+    },
+    'flashcards-merge-import': () => { fcMergeImport(); render(); $('#h-fc-pick')?.focus(); },
+    'flashcards-cancel-import': () => { FC.importState.preview = null; render(); $('#h-fc-imp-u')?.focus(); },
   },
   inputs: {
     'flashcards-domain': (data, el) => { const d = fcData(); d.domain = el.value || ''; d.updated = Date.now(); FC.session = null; markDirty(); persistSoon(SAVE_QUICK); render(); $('#fc-domain')?.focus(); },
@@ -163,5 +260,8 @@ registerFeature({
     if (typeof x.exam === 'string' && (x.updated || 0) > (d.updated || 0)) d.exam = x.exam;
     if (typeof x.domain === 'string' && (x.updated || 0) > (d.updated || 0)) d.domain = x.domain;
     d.updated = Math.max(d.updated || 0, x.updated || 0); FC.session = null;
+    /* Merge imported flashcard decks from the workspace file */
+    const imp = w && w.flashcardImports;
+    if (imp && Array.isArray(imp.decks)) { const cur = S.ws.flashcardImports ||= { decks: [], updated: 0 }; const byId = new Map(cur.decks.map(c => [c.id, c])); for (const c of imp.decks) byId.set(c.id, c); cur.decks = [...byId.values()]; cur.updated = Math.max(cur.updated || 0, imp.updated || 0); }
   },
 });
