@@ -1,0 +1,1617 @@
+{
+ "format": "cloudwalker-triage",
+ "version": 1,
+ "cards": [
+  {
+   "id": "aws-c1",
+   "cloud": "AWS",
+   "topic": "Compute",
+   "prompt": "Run a small piece of code every time a file lands in a bucket. Traffic is unpredictable and often zero.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Lambda",
+     "when": "Short event-driven code, pay only when it runs."
+    },
+    {
+     "id": "b",
+     "label": "EC2",
+     "when": "Full servers you manage, billed while running."
+    },
+    {
+     "id": "c",
+     "label": "Elastic Beanstalk",
+     "when": "Deploy a web app and let AWS manage the servers."
+    },
+    {
+     "id": "d",
+     "label": "ECS on EC2",
+     "when": "Run containers on servers you manage."
+    }
+   ],
+   "answer": "a",
+   "why": "Event-driven, short and spiky work with long idle gaps is what Lambda is for. You pay per run, with no server to keep."
+  },
+  {
+   "id": "aws-c2",
+   "cloud": "AWS",
+   "topic": "Compute",
+   "prompt": "You must lift and shift an old application that needs a specific operating system and licence.",
+   "options": [
+    {
+     "id": "a",
+     "label": "EC2",
+     "when": "Full control of the OS and software."
+    },
+    {
+     "id": "b",
+     "label": "Lambda",
+     "when": "Short functions with a managed runtime."
+    },
+    {
+     "id": "c",
+     "label": "App Runner",
+     "when": "Managed web containers from source."
+    },
+    {
+     "id": "d",
+     "label": "Lightsail",
+     "when": "Simple fixed-price servers for small apps."
+    }
+   ],
+   "answer": "a",
+   "why": "An application that needs a specific OS and full control fits a virtual server."
+  },
+  {
+   "id": "aws-s1",
+   "cloud": "AWS",
+   "topic": "Storage",
+   "prompt": "Store millions of images that anyone can download and that rarely change.",
+   "options": [
+    {
+     "id": "a",
+     "label": "S3",
+     "when": "Object storage with huge scale."
+    },
+    {
+     "id": "b",
+     "label": "EBS",
+     "when": "Disk attached to one server."
+    },
+    {
+     "id": "c",
+     "label": "EFS",
+     "when": "Shared file system for many servers."
+    },
+    {
+     "id": "d",
+     "label": "Glacier Deep Archive",
+     "when": "Very cheap archive, slow to retrieve."
+    }
+   ],
+   "answer": "a",
+   "why": "Images are objects. S3 stores them cheaply, at any scale, and serves them over HTTPS."
+  },
+  {
+   "id": "aws-s2",
+   "cloud": "AWS",
+   "topic": "Storage",
+   "prompt": "Several Linux servers need to read and write the same folder at once.",
+   "options": [
+    {
+     "id": "a",
+     "label": "EFS",
+     "when": "Shared network file system."
+    },
+    {
+     "id": "b",
+     "label": "S3",
+     "when": "Object storage accessed by API."
+    },
+    {
+     "id": "c",
+     "label": "EBS",
+     "when": "Disk for a single instance at a time."
+    },
+    {
+     "id": "d",
+     "label": "Instance store",
+     "when": "Fast temporary disk, lost on stop."
+    }
+   ],
+   "answer": "a",
+   "why": "A shared folder needs a shared file system. EBS attaches to one instance, and S3 is not a folder."
+  },
+  {
+   "id": "aws-s3",
+   "cloud": "AWS",
+   "topic": "Storage",
+   "prompt": "Keep seven years of compliance records. They are almost never read.",
+   "options": [
+    {
+     "id": "a",
+     "label": "S3 Glacier Deep Archive",
+     "when": "Cheapest storage, retrieval takes hours."
+    },
+    {
+     "id": "b",
+     "label": "S3 Standard",
+     "when": "Instant access, higher price."
+    },
+    {
+     "id": "c",
+     "label": "EBS gp3",
+     "when": "Fast block disk."
+    },
+    {
+     "id": "d",
+     "label": "EFS Standard",
+     "when": "Shared file system, higher price."
+    }
+   ],
+   "answer": "a",
+   "why": "Rarely read, long retention: pay the least for storage and accept slow retrieval."
+  },
+  {
+   "id": "aws-d1",
+   "cloud": "AWS",
+   "topic": "Database",
+   "prompt": "An online shop needs a relational database with automatic backups and failover.",
+   "options": [
+    {
+     "id": "a",
+     "label": "RDS (Multi-AZ)",
+     "when": "Managed relational database with standby."
+    },
+    {
+     "id": "b",
+     "label": "DynamoDB",
+     "when": "Key-value and document store."
+    },
+    {
+     "id": "c",
+     "label": "Redshift",
+     "when": "Analytics warehouse."
+    },
+    {
+     "id": "d",
+     "label": "ElastiCache",
+     "when": "In-memory cache."
+    }
+   ],
+   "answer": "a",
+   "why": "Orders and customers are relational data. RDS gives backups and automatic failover without running servers."
+  },
+  {
+   "id": "aws-d2",
+   "cloud": "AWS",
+   "topic": "Database",
+   "prompt": "A game needs single-digit millisecond reads and writes by player ID, at any scale.",
+   "options": [
+    {
+     "id": "a",
+     "label": "DynamoDB",
+     "when": "Serverless key-value store with steady low latency."
+    },
+    {
+     "id": "b",
+     "label": "RDS",
+     "when": "Relational database that scales up, not out."
+    },
+    {
+     "id": "c",
+     "label": "Redshift",
+     "when": "Analytics on large data sets."
+    },
+    {
+     "id": "d",
+     "label": "S3",
+     "when": "Object storage."
+    }
+   ],
+   "answer": "a",
+   "why": "Access by key at huge scale with low latency is the DynamoDB use case."
+  },
+  {
+   "id": "aws-d3",
+   "cloud": "AWS",
+   "topic": "Database",
+   "prompt": "Analysts run heavy reports over billions of rows of history.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Redshift",
+     "when": "Columnar data warehouse for analytics."
+    },
+    {
+     "id": "b",
+     "label": "RDS",
+     "when": "Transactional database."
+    },
+    {
+     "id": "c",
+     "label": "DynamoDB",
+     "when": "Fast key lookups."
+    },
+    {
+     "id": "d",
+     "label": "ElastiCache",
+     "when": "Cache for hot data."
+    }
+   ],
+   "answer": "a",
+   "why": "Large analytical queries across many rows belong in a data warehouse, not a transactional database."
+  },
+  {
+   "id": "aws-n1",
+   "cloud": "AWS",
+   "topic": "Networking",
+   "prompt": "Instances in a private subnet must download updates but must not accept connections from the internet.",
+   "options": [
+    {
+     "id": "a",
+     "label": "NAT gateway",
+     "when": "Outbound-only internet access for private subnets."
+    },
+    {
+     "id": "b",
+     "label": "Internet gateway",
+     "when": "Two-way internet access for public subnets."
+    },
+    {
+     "id": "c",
+     "label": "VPC peering",
+     "when": "Private link between two VPCs."
+    },
+    {
+     "id": "d",
+     "label": "Direct Connect",
+     "when": "Private line from your site to AWS."
+    }
+   ],
+   "answer": "a",
+   "why": "A NAT gateway lets private instances start outbound connections but blocks inbound ones."
+  },
+  {
+   "id": "aws-n2",
+   "cloud": "AWS",
+   "topic": "Networking",
+   "prompt": "Send users to the nearest healthy region and fail over automatically.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Route 53 with latency or failover routing",
+     "when": "DNS that routes by latency and health."
+    },
+    {
+     "id": "b",
+     "label": "CloudFront",
+     "when": "CDN that caches content at the edge."
+    },
+    {
+     "id": "c",
+     "label": "Application Load Balancer",
+     "when": "Spreads traffic inside one region."
+    },
+    {
+     "id": "d",
+     "label": "VPN",
+     "when": "Encrypted link to your network."
+    }
+   ],
+   "answer": "a",
+   "why": "Choosing between regions is a DNS decision. A load balancer works inside one region, and a CDN caches content."
+  },
+  {
+   "id": "aws-m1",
+   "cloud": "AWS",
+   "topic": "Messaging",
+   "prompt": "Decouple an order service from a slow billing service so orders are never lost when billing is down.",
+   "options": [
+    {
+     "id": "a",
+     "label": "SQS",
+     "when": "Queue that holds messages until they are processed."
+    },
+    {
+     "id": "b",
+     "label": "SNS",
+     "when": "Fan out one message to many subscribers."
+    },
+    {
+     "id": "c",
+     "label": "Kinesis",
+     "when": "Stream of ordered records for real-time analytics."
+    },
+    {
+     "id": "d",
+     "label": "EventBridge",
+     "when": "Route events between services by rule."
+    }
+   ],
+   "answer": "a",
+   "why": "A queue buffers work while the consumer is down. SNS pushes immediately and does not hold messages for a slow consumer."
+  },
+  {
+   "id": "aws-m2",
+   "cloud": "AWS",
+   "topic": "Messaging",
+   "prompt": "One event must trigger an email, a mobile push and a queue for another system.",
+   "options": [
+    {
+     "id": "a",
+     "label": "SNS",
+     "when": "Publish once, deliver to many subscribers."
+    },
+    {
+     "id": "b",
+     "label": "SQS",
+     "when": "One queue, one consumer group."
+    },
+    {
+     "id": "c",
+     "label": "Kinesis",
+     "when": "Ordered stream for processing."
+    },
+    {
+     "id": "d",
+     "label": "Step Functions",
+     "when": "Orchestrate a workflow."
+    }
+   ],
+   "answer": "a",
+   "why": "Fan-out to many subscribers is publish and subscribe, which is SNS."
+  },
+  {
+   "id": "aws-i1",
+   "cloud": "AWS",
+   "topic": "Identity",
+   "prompt": "An application on an EC2 instance needs to read one S3 bucket. How should it get credentials?",
+   "options": [
+    {
+     "id": "a",
+     "label": "An IAM role attached to the instance",
+     "when": "Temporary credentials delivered automatically."
+    },
+    {
+     "id": "b",
+     "label": "An access key stored in the code",
+     "when": "Long-term secret that can leak."
+    },
+    {
+     "id": "c",
+     "label": "The root user",
+     "when": "Unlimited power, never for apps."
+    },
+    {
+     "id": "d",
+     "label": "An IAM user shared by the team",
+     "when": "Shared long-term credentials."
+    }
+   ],
+   "answer": "a",
+   "why": "Roles give temporary credentials with no secret to store or rotate."
+  },
+  {
+   "id": "aws-i2",
+   "cloud": "AWS",
+   "topic": "Identity",
+   "prompt": "You need to stop all accounts in the organisation from using a region you do not operate in.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Service control policy",
+     "when": "Organisation-wide guardrail on what accounts may do."
+    },
+    {
+     "id": "b",
+     "label": "IAM policy on each user",
+     "when": "Per-identity, easy to miss one."
+    },
+    {
+     "id": "c",
+     "label": "Security group",
+     "when": "Firewall for instances."
+    },
+    {
+     "id": "d",
+     "label": "Network ACL",
+     "when": "Stateless subnet filter."
+    }
+   ],
+   "answer": "a",
+   "why": "An SCP sets the maximum permissions for every account, whatever the account admins grant."
+  },
+  {
+   "id": "gcp-c1",
+   "cloud": "Google Cloud",
+   "topic": "Compute",
+   "prompt": "Run a containerised web service that scales to zero and you do not want to manage servers.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Cloud Run",
+     "when": "Serverless containers, scales to zero."
+    },
+    {
+     "id": "b",
+     "label": "Compute Engine",
+     "when": "Virtual machines you manage."
+    },
+    {
+     "id": "c",
+     "label": "GKE Standard",
+     "when": "Managed Kubernetes cluster you operate."
+    },
+    {
+     "id": "d",
+     "label": "App Engine flexible",
+     "when": "Managed platform on VMs."
+    }
+   ],
+   "answer": "a",
+   "why": "Cloud Run runs a container with no servers to manage and scales to zero when idle."
+  },
+  {
+   "id": "gcp-c2",
+   "cloud": "Google Cloud",
+   "topic": "Compute",
+   "prompt": "A company already runs many microservices on Kubernetes and wants a managed control plane.",
+   "options": [
+    {
+     "id": "a",
+     "label": "GKE",
+     "when": "Managed Kubernetes."
+    },
+    {
+     "id": "b",
+     "label": "Cloud Run",
+     "when": "Serverless containers without Kubernetes."
+    },
+    {
+     "id": "c",
+     "label": "Cloud Functions",
+     "when": "Single-purpose functions."
+    },
+    {
+     "id": "d",
+     "label": "Compute Engine",
+     "when": "Raw VMs."
+    }
+   ],
+   "answer": "a",
+   "why": "Existing Kubernetes workloads belong on GKE, which manages the control plane."
+  },
+  {
+   "id": "gcp-s1",
+   "cloud": "Google Cloud",
+   "topic": "Storage",
+   "prompt": "Store backups that are read about once a year and kept for ten years.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Cloud Storage Archive class",
+     "when": "Lowest storage price, higher access cost."
+    },
+    {
+     "id": "b",
+     "label": "Cloud Storage Standard",
+     "when": "Frequent access."
+    },
+    {
+     "id": "c",
+     "label": "Persistent Disk",
+     "when": "Block storage for VMs."
+    },
+    {
+     "id": "d",
+     "label": "Filestore",
+     "when": "Managed file shares."
+    }
+   ],
+   "answer": "a",
+   "why": "Yearly access over a long period is the Archive class, the cheapest to store."
+  },
+  {
+   "id": "gcp-s2",
+   "cloud": "Google Cloud",
+   "topic": "Storage",
+   "prompt": "A VM needs a fast boot and data disk.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Persistent Disk",
+     "when": "Block storage for VMs."
+    },
+    {
+     "id": "b",
+     "label": "Cloud Storage",
+     "when": "Object storage."
+    },
+    {
+     "id": "c",
+     "label": "Filestore",
+     "when": "Shared NFS file share."
+    },
+    {
+     "id": "d",
+     "label": "BigQuery",
+     "when": "Analytics warehouse."
+    }
+   ],
+   "answer": "a",
+   "why": "A VM disk is block storage. Cloud Storage is objects accessed through an API."
+  },
+  {
+   "id": "gcp-d1",
+   "cloud": "Google Cloud",
+   "topic": "Database",
+   "prompt": "A global app needs a relational database with strong consistency across regions.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Cloud Spanner",
+     "when": "Globally distributed relational database."
+    },
+    {
+     "id": "b",
+     "label": "Cloud SQL",
+     "when": "Regional managed MySQL, PostgreSQL, SQL Server."
+    },
+    {
+     "id": "c",
+     "label": "Bigtable",
+     "when": "Wide-column store for huge throughput."
+    },
+    {
+     "id": "d",
+     "label": "Firestore",
+     "when": "Document database."
+    }
+   ],
+   "answer": "a",
+   "why": "Strong consistency with horizontal scale across regions is the Spanner use case. Cloud SQL is regional."
+  },
+  {
+   "id": "gcp-d2",
+   "cloud": "Google Cloud",
+   "topic": "Database",
+   "prompt": "Analysts need SQL over petabytes without managing servers.",
+   "options": [
+    {
+     "id": "a",
+     "label": "BigQuery",
+     "when": "Serverless analytics warehouse."
+    },
+    {
+     "id": "b",
+     "label": "Cloud SQL",
+     "when": "Transactional database."
+    },
+    {
+     "id": "c",
+     "label": "Bigtable",
+     "when": "Low-latency key lookups."
+    },
+    {
+     "id": "d",
+     "label": "Memorystore",
+     "when": "In-memory cache."
+    }
+   ],
+   "answer": "a",
+   "why": "Serverless SQL over very large data is BigQuery."
+  },
+  {
+   "id": "gcp-d3",
+   "cloud": "Google Cloud",
+   "topic": "Database",
+   "prompt": "Store time-series sensor data with millions of writes a second and single-key reads.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Bigtable",
+     "when": "Wide-column store for high throughput."
+    },
+    {
+     "id": "b",
+     "label": "Cloud SQL",
+     "when": "Relational, scales up."
+    },
+    {
+     "id": "c",
+     "label": "BigQuery",
+     "when": "Analytics, not low-latency serving."
+    },
+    {
+     "id": "d",
+     "label": "Firestore",
+     "when": "Document store for apps."
+    }
+   ],
+   "answer": "a",
+   "why": "Very high write throughput with key-based access is Bigtable."
+  },
+  {
+   "id": "gcp-n1",
+   "cloud": "Google Cloud",
+   "topic": "Networking",
+   "prompt": "Spread HTTPS traffic across several regions behind one IP address.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Global external Application Load Balancer",
+     "when": "One anycast IP, many regions."
+    },
+    {
+     "id": "b",
+     "label": "Regional internal load balancer",
+     "when": "Inside one region only."
+    },
+    {
+     "id": "c",
+     "label": "Cloud NAT",
+     "when": "Outbound access for private VMs."
+    },
+    {
+     "id": "d",
+     "label": "Cloud VPN",
+     "when": "Encrypted link to your network."
+    }
+   ],
+   "answer": "a",
+   "why": "A global load balancer gives one IP and routes to the closest healthy backend in any region."
+  },
+  {
+   "id": "gcp-n2",
+   "cloud": "Google Cloud",
+   "topic": "Networking",
+   "prompt": "Private VMs without external IPs must download packages from the internet.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Cloud NAT",
+     "when": "Outbound-only access."
+    },
+    {
+     "id": "b",
+     "label": "External IP on each VM",
+     "when": "Exposes each VM."
+    },
+    {
+     "id": "c",
+     "label": "VPC peering",
+     "when": "Connects two VPC networks."
+    },
+    {
+     "id": "d",
+     "label": "Cloud Interconnect",
+     "when": "Private line to your site."
+    }
+   ],
+   "answer": "a",
+   "why": "Cloud NAT provides outbound access without giving VMs public addresses."
+  },
+  {
+   "id": "gcp-m1",
+   "cloud": "Google Cloud",
+   "topic": "Messaging",
+   "prompt": "Ingest millions of events and let several independent systems each receive every event.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Pub/Sub",
+     "when": "Publish and subscribe messaging at scale."
+    },
+    {
+     "id": "b",
+     "label": "Cloud Tasks",
+     "when": "Queue of tasks sent to one handler."
+    },
+    {
+     "id": "c",
+     "label": "Cloud Scheduler",
+     "when": "Cron-style triggers."
+    },
+    {
+     "id": "d",
+     "label": "Workflows",
+     "when": "Orchestrate steps."
+    }
+   ],
+   "answer": "a",
+   "why": "Many independent subscribers each receiving every message is Pub/Sub."
+  },
+  {
+   "id": "gcp-i1",
+   "cloud": "Google Cloud",
+   "topic": "Identity",
+   "prompt": "A VM needs to call the Cloud Storage API without storing a key file.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Attach a service account to the VM",
+     "when": "Credentials come from the metadata server."
+    },
+    {
+     "id": "b",
+     "label": "Download a service account key file",
+     "when": "Long-term secret."
+    },
+    {
+     "id": "c",
+     "label": "Use the project Owner account",
+     "when": "Far too powerful."
+    },
+    {
+     "id": "d",
+     "label": "Share one user login",
+     "when": "Not for applications."
+    }
+   ],
+   "answer": "a",
+   "why": "An attached service account provides short-lived credentials automatically."
+  },
+  {
+   "id": "gcp-i2",
+   "cloud": "Google Cloud",
+   "topic": "Identity",
+   "prompt": "Prevent any project in the organisation from creating public IP addresses on VMs.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Organization Policy constraint",
+     "when": "Guardrail inherited by all projects."
+    },
+    {
+     "id": "b",
+     "label": "IAM role on one project",
+     "when": "Grants, does not restrict."
+    },
+    {
+     "id": "c",
+     "label": "VPC firewall rule",
+     "when": "Filters traffic, not creation."
+    },
+    {
+     "id": "d",
+     "label": "Cloud Armor",
+     "when": "Web application firewall."
+    }
+   ],
+   "answer": "a",
+   "why": "Organisation policies restrict what can be configured, whatever IAM roles exist."
+  },
+  {
+   "id": "az-c1",
+   "cloud": "Azure",
+   "topic": "Compute",
+   "prompt": "Run short event-driven code with no servers to manage.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Azure Functions",
+     "when": "Serverless event-driven code."
+    },
+    {
+     "id": "b",
+     "label": "Virtual Machines",
+     "when": "Servers you manage."
+    },
+    {
+     "id": "c",
+     "label": "App Service",
+     "when": "Managed web app platform."
+    },
+    {
+     "id": "d",
+     "label": "AKS",
+     "when": "Managed Kubernetes."
+    }
+   ],
+   "answer": "a",
+   "why": "Short, event-driven code with usage-based billing is Functions."
+  },
+  {
+   "id": "az-c2",
+   "cloud": "Azure",
+   "topic": "Compute",
+   "prompt": "Host a standard web app and API with built-in scaling and deployment slots, without managing servers.",
+   "options": [
+    {
+     "id": "a",
+     "label": "App Service",
+     "when": "Managed web hosting with slots."
+    },
+    {
+     "id": "b",
+     "label": "Virtual Machines",
+     "when": "You manage the OS."
+    },
+    {
+     "id": "c",
+     "label": "Azure Functions",
+     "when": "Event-driven code."
+    },
+    {
+     "id": "d",
+     "label": "Service Fabric",
+     "when": "Microservices platform."
+    }
+   ],
+   "answer": "a",
+   "why": "A web app with slots and autoscale fits App Service."
+  },
+  {
+   "id": "az-s1",
+   "cloud": "Azure",
+   "topic": "Storage",
+   "prompt": "Store large unstructured files such as images and backups.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Blob Storage",
+     "when": "Object storage."
+    },
+    {
+     "id": "b",
+     "label": "Azure Files",
+     "when": "SMB file shares."
+    },
+    {
+     "id": "c",
+     "label": "Managed Disks",
+     "when": "Disks for VMs."
+    },
+    {
+     "id": "d",
+     "label": "Table Storage",
+     "when": "Simple key-value tables."
+    }
+   ],
+   "answer": "a",
+   "why": "Unstructured files are blobs."
+  },
+  {
+   "id": "az-s2",
+   "cloud": "Azure",
+   "topic": "Storage",
+   "prompt": "Lift-and-shift an on-premises file server that uses SMB shares.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Azure Files",
+     "when": "Managed SMB and NFS shares."
+    },
+    {
+     "id": "b",
+     "label": "Blob Storage",
+     "when": "Object storage by API."
+    },
+    {
+     "id": "c",
+     "label": "Managed Disks",
+     "when": "Single-VM disks."
+    },
+    {
+     "id": "d",
+     "label": "Queue Storage",
+     "when": "Simple message queue."
+    }
+   ],
+   "answer": "a",
+   "why": "An SMB share maps directly to Azure Files."
+  },
+  {
+   "id": "az-d1",
+   "cloud": "Azure",
+   "topic": "Database",
+   "prompt": "A SQL Server application needs a managed database with minimal changes.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Azure SQL Database",
+     "when": "Managed SQL Server engine."
+    },
+    {
+     "id": "b",
+     "label": "Cosmos DB",
+     "when": "Globally distributed NoSQL."
+    },
+    {
+     "id": "c",
+     "label": "Synapse Analytics",
+     "when": "Analytics warehouse."
+    },
+    {
+     "id": "d",
+     "label": "Azure Cache for Redis",
+     "when": "In-memory cache."
+    }
+   ],
+   "answer": "a",
+   "why": "Moving a SQL Server app with few changes points to Azure SQL."
+  },
+  {
+   "id": "az-d2",
+   "cloud": "Azure",
+   "topic": "Database",
+   "prompt": "A worldwide app needs single-digit millisecond reads with multi-region writes.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Cosmos DB",
+     "when": "Globally distributed multi-model database."
+    },
+    {
+     "id": "b",
+     "label": "Azure SQL Database",
+     "when": "Relational, regional by default."
+    },
+    {
+     "id": "c",
+     "label": "Synapse Analytics",
+     "when": "Analytics."
+    },
+    {
+     "id": "d",
+     "label": "Blob Storage",
+     "when": "Objects."
+    }
+   ],
+   "answer": "a",
+   "why": "Multi-region writes with low latency is Cosmos DB."
+  },
+  {
+   "id": "az-n1",
+   "cloud": "Azure",
+   "topic": "Networking",
+   "prompt": "Control which subnets and ports can talk to a VM.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Network security group",
+     "when": "Allow and deny rules by port and source."
+    },
+    {
+     "id": "b",
+     "label": "Azure Firewall",
+     "when": "Central managed firewall for the network."
+    },
+    {
+     "id": "c",
+     "label": "Application Gateway",
+     "when": "Layer 7 load balancer."
+    },
+    {
+     "id": "d",
+     "label": "Traffic Manager",
+     "when": "DNS-based traffic routing."
+    }
+   ],
+   "answer": "a",
+   "why": "NSGs filter traffic at the subnet or NIC. Azure Firewall is the centralised option for the whole network."
+  },
+  {
+   "id": "az-n2",
+   "cloud": "Azure",
+   "topic": "Networking",
+   "prompt": "Route users to the closest healthy region using DNS.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Traffic Manager",
+     "when": "DNS-based routing across regions."
+    },
+    {
+     "id": "b",
+     "label": "Azure Front Door",
+     "when": "Global HTTP entry point with caching."
+    },
+    {
+     "id": "c",
+     "label": "Load Balancer",
+     "when": "Layer 4 inside a region."
+    },
+    {
+     "id": "d",
+     "label": "VPN Gateway",
+     "when": "Encrypted link."
+    }
+   ],
+   "answer": "a",
+   "why": "DNS-level routing between regions is Traffic Manager. Front Door is the HTTP-level choice."
+  },
+  {
+   "id": "az-m1",
+   "cloud": "Azure",
+   "topic": "Messaging",
+   "prompt": "Buffer orders for a slow downstream system with guaranteed delivery and dead-lettering.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Service Bus",
+     "when": "Enterprise messaging with queues and topics."
+    },
+    {
+     "id": "b",
+     "label": "Event Grid",
+     "when": "Event routing at scale."
+    },
+    {
+     "id": "c",
+     "label": "Event Hubs",
+     "when": "Big data event streaming."
+    },
+    {
+     "id": "d",
+     "label": "Logic Apps",
+     "when": "Workflow automation."
+    }
+   ],
+   "answer": "a",
+   "why": "Reliable queues with dead-letter handling are Service Bus."
+  },
+  {
+   "id": "az-i1",
+   "cloud": "Azure",
+   "topic": "Identity",
+   "prompt": "An app in Azure needs to read a Key Vault secret without storing a password.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Managed identity",
+     "when": "Credentials issued by Azure, no secret."
+    },
+    {
+     "id": "b",
+     "label": "Client secret in config",
+     "when": "Long-term secret."
+    },
+    {
+     "id": "c",
+     "label": "A shared admin account",
+     "when": "Over-privileged."
+    },
+    {
+     "id": "d",
+     "label": "A storage key",
+     "when": "Wrong service."
+    }
+   ],
+   "answer": "a",
+   "why": "A managed identity removes the stored secret entirely."
+  },
+  {
+   "id": "az-i2",
+   "cloud": "Azure",
+   "topic": "Identity",
+   "prompt": "Give an intern read-only access to one resource group.",
+   "options": [
+    {
+     "id": "a",
+     "label": "Reader role at the resource group scope",
+     "when": "Least privilege, narrow scope."
+    },
+    {
+     "id": "b",
+     "label": "Owner at the subscription",
+     "when": "Far too broad."
+    },
+    {
+     "id": "c",
+     "label": "Global Administrator",
+     "when": "Directory-wide power."
+    },
+    {
+     "id": "d",
+     "label": "Contributor at the subscription",
+     "when": "Can change things."
+    }
+   ],
+   "answer": "a",
+   "why": "Choose the least powerful role at the narrowest scope."
+  }
+ ],
+ "trees": [
+  {
+   "id": "tree-compute",
+   "title": "Which compute service?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the work run only in response to events and finish in minutes?",
+     "yes": "r-fn",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is your code already in containers?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "q": "Do you need Kubernetes features, or full control of the cluster?",
+     "yes": "r-k8s",
+     "no": "r-ctr"
+    },
+    "n4": {
+     "q": "Do you need to control the operating system?",
+     "yes": "r-vm",
+     "no": "r-paas"
+    }
+   },
+   "results": {
+    "r-fn": {
+     "answer": "A function service",
+     "names": "AWS Lambda · Cloud Functions · Azure Functions",
+     "why": "Event-driven and short means no server to run and no cost while idle."
+    },
+    "r-k8s": {
+     "answer": "Managed Kubernetes",
+     "names": "Amazon EKS · GKE · AKS",
+     "why": "You need the Kubernetes API, so use a managed control plane."
+    },
+    "r-ctr": {
+     "answer": "Serverless containers",
+     "names": "AWS Fargate or App Runner · Cloud Run · Azure Container Apps",
+     "why": "You get containers without operating a cluster."
+    },
+    "r-vm": {
+     "answer": "Virtual machines",
+     "names": "Amazon EC2 · Compute Engine · Azure Virtual Machines",
+     "why": "Full OS control means a VM."
+    },
+    "r-paas": {
+     "answer": "A managed web platform",
+     "names": "Elastic Beanstalk · App Engine · Azure App Service",
+     "why": "You deploy code and the platform runs it."
+    }
+   }
+  },
+  {
+   "id": "tree-storage",
+   "title": "Which storage service?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the data a disk for one virtual machine?",
+     "yes": "r-block",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Must many servers share it as a folder (SMB or NFS)?",
+     "yes": "r-file",
+     "no": "n3"
+    },
+    "n3": {
+     "q": "Is it rarely read and kept for years?",
+     "yes": "r-arch",
+     "no": "r-obj"
+    }
+   },
+   "results": {
+    "r-block": {
+     "answer": "Block storage",
+     "names": "Amazon EBS · Persistent Disk · Azure Managed Disks",
+     "why": "A virtual disk attached to a VM."
+    },
+    "r-file": {
+     "answer": "A shared file service",
+     "names": "Amazon EFS · Filestore · Azure Files",
+     "why": "Many machines can mount the same folder."
+    },
+    "r-arch": {
+     "answer": "An archive storage class",
+     "names": "S3 Glacier · Cloud Storage Archive · Blob Archive tier",
+     "why": "Cheapest to store, slower and costlier to read."
+    },
+    "r-obj": {
+     "answer": "Object storage",
+     "names": "Amazon S3 · Cloud Storage · Azure Blob Storage",
+     "why": "Files and objects accessed by API or URL, at any scale."
+    }
+   }
+  },
+  {
+   "id": "tree-database",
+   "title": "Which database?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Are you running large analytical queries over lots of history?",
+     "yes": "r-dw",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Do you need joins, transactions and a fixed schema?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "q": "Must it scale writes across regions with strong consistency?",
+     "yes": "r-global",
+     "no": "r-rel"
+    },
+    "n4": {
+     "q": "Is access mostly by one key at very high scale?",
+     "yes": "r-kv",
+     "no": "r-doc"
+    }
+   },
+   "results": {
+    "r-dw": {
+     "answer": "A data warehouse",
+     "names": "Amazon Redshift · BigQuery · Azure Synapse",
+     "why": "Built for scanning huge amounts of data."
+    },
+    "r-global": {
+     "answer": "A globally distributed relational database",
+     "names": "Aurora Global Database · Cloud Spanner · Azure SQL Hyperscale or Cosmos DB for PostgreSQL",
+     "why": "Consistency across regions needs a database designed for it."
+    },
+    "r-rel": {
+     "answer": "A managed relational database",
+     "names": "Amazon RDS · Cloud SQL · Azure SQL Database",
+     "why": "Relational features with backups and failover handled for you."
+    },
+    "r-kv": {
+     "answer": "A key-value or wide-column store",
+     "names": "DynamoDB · Bigtable · Cosmos DB",
+     "why": "Fast lookups by key at huge scale."
+    },
+    "r-doc": {
+     "answer": "A document database",
+     "names": "DynamoDB or DocumentDB · Firestore · Cosmos DB",
+     "why": "Flexible records without a fixed schema."
+    }
+   }
+  },
+  {
+   "id": "tree-messaging",
+   "title": "Which messaging service?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Must one message reach many different subscribers?",
+     "yes": "r-pubsub",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is this a continuous, ordered stream of records for analytics?",
+     "yes": "r-stream",
+     "no": "r-queue"
+    }
+   },
+   "results": {
+    "r-pubsub": {
+     "answer": "Publish and subscribe",
+     "names": "Amazon SNS · Pub/Sub · Azure Service Bus topics or Event Grid",
+     "why": "Fan-out to many independent receivers."
+    },
+    "r-stream": {
+     "answer": "A streaming service",
+     "names": "Amazon Kinesis · Pub/Sub with Dataflow · Azure Event Hubs",
+     "why": "Handles continuous high-volume ordered data."
+    },
+    "r-queue": {
+     "answer": "A message queue",
+     "names": "Amazon SQS · Cloud Tasks or Pub/Sub pull · Azure Service Bus queues",
+     "why": "Holds work until a consumer is ready."
+    }
+   }
+  },
+  {
+   "id": "tree-access",
+   "title": "How should this thing get permission?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the caller a person (not a program)?",
+     "yes": "r-person",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Does the program run inside the same cloud?",
+     "yes": "r-role",
+     "no": "r-fed"
+    }
+   },
+   "results": {
+    "r-person": {
+     "answer": "Sign in through your identity provider with a role or group that has least privilege",
+     "names": "IAM Identity Center · Cloud Identity · Microsoft Entra ID",
+     "why": "People should use single sign-on and short sessions."
+    },
+    "r-role": {
+     "answer": "An attached role or identity, with no stored secret",
+     "names": "IAM role · Service account attached to the resource · Managed identity",
+     "why": "The cloud issues short-lived credentials automatically."
+    },
+    "r-fed": {
+     "answer": "Federated, short-lived credentials",
+     "names": "IAM roles with OIDC · Workload Identity Federation · Entra workload identity federation",
+     "why": "Avoid long-term keys for programs outside the cloud."
+    }
+   }
+  },
+  {
+   "id": "tree-network",
+   "title": "How do I connect these networks?",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is one side your own site (office or data centre)?",
+     "yes": "n2",
+     "no": "n3"
+    },
+    "n2": {
+     "q": "Do you need a private, predictable-speed line rather than the internet?",
+     "yes": "r-dedicated",
+     "no": "r-vpn"
+    },
+    "n3": {
+     "q": "Are both sides virtual networks in the same cloud?",
+     "yes": "r-peer",
+     "no": "r-vpn"
+    }
+   },
+   "results": {
+    "r-dedicated": {
+     "answer": "A dedicated private connection",
+     "names": "AWS Direct Connect · Cloud Interconnect · Azure ExpressRoute",
+     "why": "Private line, steady performance, higher cost and lead time."
+    },
+    "r-vpn": {
+     "answer": "An encrypted VPN over the internet",
+     "names": "AWS Site-to-Site VPN · Cloud VPN · Azure VPN Gateway",
+     "why": "Quick and cheap to set up, performance varies."
+    },
+    "r-peer": {
+     "answer": "Virtual network peering",
+     "names": "VPC peering · VPC Network Peering · VNet peering",
+     "why": "Private traffic between networks over the provider backbone."
+    }
+   }
+  }
+ ],
+ "map": [
+  {
+   "concept": "Virtual machine",
+   "aws": "EC2",
+   "gcp": "Compute Engine",
+   "azure": "Virtual Machines",
+   "key": "AWS and Azure sell fixed families. Google also offers custom machine sizes."
+  },
+  {
+   "concept": "Serverless functions",
+   "aws": "Lambda",
+   "gcp": "Cloud Functions / Cloud Run functions",
+   "azure": "Azure Functions",
+   "key": "Azure Functions can keep a warm instance on premium plans. Lambda bills per millisecond."
+  },
+  {
+   "concept": "Serverless containers",
+   "aws": "Fargate / App Runner",
+   "gcp": "Cloud Run",
+   "azure": "Container Apps",
+   "key": "Cloud Run scales to zero by default and is the simplest to start."
+  },
+  {
+   "concept": "Managed Kubernetes",
+   "aws": "EKS",
+   "gcp": "GKE",
+   "azure": "AKS",
+   "key": "GKE has Autopilot mode, where Google manages nodes. AKS does not charge for the control plane on the free tier."
+  },
+  {
+   "concept": "Managed web hosting",
+   "aws": "Elastic Beanstalk",
+   "gcp": "App Engine",
+   "azure": "App Service",
+   "key": "App Service is the most commonly used of the three for ordinary web apps."
+  },
+  {
+   "concept": "Object storage",
+   "aws": "S3",
+   "gcp": "Cloud Storage",
+   "azure": "Blob Storage",
+   "key": "Bucket (AWS, Google) versus container inside a storage account (Azure)."
+  },
+  {
+   "concept": "Block storage",
+   "aws": "EBS",
+   "gcp": "Persistent Disk",
+   "azure": "Managed Disks",
+   "key": "Same idea. Names of the performance tiers differ."
+  },
+  {
+   "concept": "File storage",
+   "aws": "EFS / FSx",
+   "gcp": "Filestore",
+   "azure": "Azure Files",
+   "key": "Azure Files speaks SMB natively; EFS is NFS only."
+  },
+  {
+   "concept": "Archive storage",
+   "aws": "S3 Glacier",
+   "gcp": "Archive storage class",
+   "azure": "Blob Archive tier",
+   "key": "Glacier is a separate set of classes. Google and Azure use a tier or class of the same service."
+  },
+  {
+   "concept": "Managed relational database",
+   "aws": "RDS / Aurora",
+   "gcp": "Cloud SQL / AlloyDB",
+   "azure": "Azure SQL / Database for PostgreSQL and MySQL",
+   "key": "Azure SQL is the SQL Server family. Aurora is AWS's cloud-built engine."
+  },
+  {
+   "concept": "Global relational database",
+   "aws": "Aurora Global Database",
+   "gcp": "Cloud Spanner",
+   "azure": "Azure SQL Hyperscale / Cosmos DB for PostgreSQL",
+   "key": "Spanner is the one with strong consistency and writes across regions."
+  },
+  {
+   "concept": "NoSQL key-value / document",
+   "aws": "DynamoDB",
+   "gcp": "Firestore / Bigtable",
+   "azure": "Cosmos DB",
+   "key": "Cosmos DB offers several APIs. DynamoDB is key-value and document."
+  },
+  {
+   "concept": "Data warehouse",
+   "aws": "Redshift",
+   "gcp": "BigQuery",
+   "azure": "Synapse Analytics",
+   "key": "BigQuery is serverless and billed by data scanned."
+  },
+  {
+   "concept": "In-memory cache",
+   "aws": "ElastiCache",
+   "gcp": "Memorystore",
+   "azure": "Azure Cache for Redis",
+   "key": "All three are managed Redis or Memcached."
+  },
+  {
+   "concept": "Message queue",
+   "aws": "SQS",
+   "gcp": "Cloud Tasks / Pub/Sub",
+   "azure": "Service Bus queues / Storage queues",
+   "key": "Google has no direct SQS equivalent; Pub/Sub with pull is the closest."
+  },
+  {
+   "concept": "Publish and subscribe",
+   "aws": "SNS",
+   "gcp": "Pub/Sub",
+   "azure": "Service Bus topics / Event Grid",
+   "key": "Pub/Sub is both queue and topic in one service."
+  },
+  {
+   "concept": "Event streaming",
+   "aws": "Kinesis / MSK",
+   "gcp": "Pub/Sub / Dataflow",
+   "azure": "Event Hubs",
+   "key": "Event Hubs can accept Kafka clients."
+  },
+  {
+   "concept": "Virtual network",
+   "aws": "VPC",
+   "gcp": "VPC network",
+   "azure": "Virtual Network (VNet)",
+   "key": "AWS and Azure networks are regional. A Google VPC is global."
+  },
+  {
+   "concept": "Firewall rules (instance level)",
+   "aws": "Security group",
+   "gcp": "VPC firewall rule",
+   "azure": "Network security group",
+   "key": "Security groups are stateful and attached to instances. Google rules apply by tag or service account."
+  },
+  {
+   "concept": "Subnet-level filter",
+   "aws": "Network ACL",
+   "gcp": "Hierarchical firewall policy",
+   "azure": "NSG on the subnet",
+   "key": "Network ACLs are stateless, so you must allow return traffic yourself."
+  },
+  {
+   "concept": "Outbound internet for private hosts",
+   "aws": "NAT gateway",
+   "gcp": "Cloud NAT",
+   "azure": "NAT Gateway",
+   "key": "All provide outbound-only access."
+  },
+  {
+   "concept": "Load balancer (HTTP)",
+   "aws": "Application Load Balancer",
+   "gcp": "External Application Load Balancer",
+   "azure": "Application Gateway / Front Door",
+   "key": "Google's is global with one IP. AWS and Azure application load balancers are regional."
+  },
+  {
+   "concept": "DNS",
+   "aws": "Route 53",
+   "gcp": "Cloud DNS",
+   "azure": "Azure DNS",
+   "key": "Route 53 also does health-checked routing. Azure uses Traffic Manager for that."
+  },
+  {
+   "concept": "Content delivery network",
+   "aws": "CloudFront",
+   "gcp": "Cloud CDN",
+   "azure": "Front Door / Azure CDN",
+   "key": "Front Door combines CDN, load balancing and WAF."
+  },
+  {
+   "concept": "Private dedicated link",
+   "aws": "Direct Connect",
+   "gcp": "Cloud Interconnect",
+   "azure": "ExpressRoute",
+   "key": "Same purpose, each with partner and dedicated options."
+  },
+  {
+   "concept": "Identity and access",
+   "aws": "IAM",
+   "gcp": "Cloud IAM",
+   "azure": "Microsoft Entra ID + Azure RBAC",
+   "key": "Azure separates the directory (Entra ID) from resource permissions (RBAC)."
+  },
+  {
+   "concept": "Identity for a workload",
+   "aws": "IAM role",
+   "gcp": "Service account",
+   "azure": "Managed identity",
+   "key": "Prefer these over stored keys in all three clouds."
+  },
+  {
+   "concept": "Guardrails across accounts",
+   "aws": "Service control policies",
+   "gcp": "Organization Policy",
+   "azure": "Azure Policy / management groups",
+   "key": "AWS SCPs limit permissions. Google and Azure policies constrain configuration."
+  },
+  {
+   "concept": "Secrets storage",
+   "aws": "Secrets Manager",
+   "gcp": "Secret Manager",
+   "azure": "Key Vault",
+   "key": "Key Vault also stores keys and certificates."
+  },
+  {
+   "concept": "Key management",
+   "aws": "KMS",
+   "gcp": "Cloud KMS",
+   "azure": "Key Vault / Managed HSM",
+   "key": "Same idea. Check which key types and rotation features you need."
+  },
+  {
+   "concept": "Monitoring and logs",
+   "aws": "CloudWatch",
+   "gcp": "Cloud Monitoring and Logging",
+   "azure": "Azure Monitor",
+   "key": "Azure Monitor combines metrics, logs and alerts under one name."
+  },
+  {
+   "concept": "Audit trail of API calls",
+   "aws": "CloudTrail",
+   "gcp": "Cloud Audit Logs",
+   "azure": "Activity Log",
+   "key": "Google admin-activity logs are on by default."
+  },
+  {
+   "concept": "Infrastructure as code (native)",
+   "aws": "CloudFormation",
+   "gcp": "Deployment Manager / Infrastructure Manager",
+   "azure": "ARM templates / Bicep",
+   "key": "Terraform works on all three and is often preferred."
+  },
+  {
+   "concept": "Billing alerts",
+   "aws": "Budgets",
+   "gcp": "Budgets and alerts",
+   "azure": "Cost Management budgets",
+   "key": "All alert when spend crosses a threshold; none stop spending by default."
+  }
+ ]
+}
