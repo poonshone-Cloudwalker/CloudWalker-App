@@ -86,7 +86,7 @@ VIEWS.home = () => {
     <h2 id="h-ts-continue" class="sr-only">Continue</h2>
     <a class="btn primary ts-continue-btn" href="${cont.href}">${esc(cont.label)}</a>
     <div class="ts-secondary">
-      <a class="btn ts-sprint-btn" href="#/study" aria-label="Start a 5-minute sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-min sprint</a>
+      <a class="btn ts-sprint-btn" href="#/sprint" aria-label="Start a 5-minute sprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-min sprint</a>
       <div class="ts-goal-mini" role="img" aria-label="Daily goal: ${Math.floor(cur)} of ${g.value} ${g.type === 'minutes' ? 'minutes' : 'cards'}">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-divider)" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 26 * ringPct).toFixed(1)} ${(2 * Math.PI * 26).toFixed(1)}" transform="rotate(-90 32 32)"/></svg>
         <span>${Math.floor(cur)}<small>/${g.value}</small></span>
@@ -97,6 +97,7 @@ VIEWS.home = () => {
     <div class="card-head"><h2 id="h-ts-path">Your study path</h2><a class="small" href="#/study-path">Full path</a></div>
     <ol class="ts-path-compact">${path.steps.map((s, i) => `<li class="${i === path.currentIdx ? 'current' : s.done ? 'done' : ''}"><span class="ts-n">${s.done ? '✓' : i + 1}</span><a href="${s.route}">${esc(s.title)}</a></li>`).join('')}</ol>
   </section>
+  ${(() => { const r = typeof rdSummaryLine === 'function' ? rdSummaryLine() : null; return r ? `<section class="card" style="margin-top:16px" aria-labelledby="h-ts-ready"><div class="card-head"><h2 id="h-ts-ready">Exam readiness</h2><a class="small" href="#/readiness">Open</a></div><p><strong>${esc(r.label)}</strong> for ${esc(r.exam)}: ${r.met} of ${r.total} checks met.</p></section>` : ''; })()}
   <section class="card" style="margin-top:16px" aria-labelledby="h-ts-habits">
     <div class="card-head"><h2 id="h-ts-habits">Daily goal</h2><a class="small" href="#/today">Edit goal</a></div>
     <p class="small">${st.todayMet ? 'Goal met today.' : Math.max(0, Math.ceil(g.value - cur)) + ' ' + (g.type === 'minutes' ? 'minutes' : 'cards') + ' to go.'} Streak: <strong>${st.streak} day${st.streak === 1 ? '' : 's'}</strong>.</p>
@@ -237,7 +238,12 @@ registerFeature({
     ];
     /* Preserve any routes we missed (from features registered after our list) */
     const known = new Set(newNav.map(([k]) => k));
-    for (const [k, l, g] of NAV) { if (!known.has(k)) newNav.push([k, l, g || 'Data']); }
+    /* Each one goes at the end of its own group, so a late feature does not start a second "Practice" or "Progress" section. */
+    for (const [k, l, g] of NAV) {
+      if (known.has(k)) continue; const grp = g || 'Data'; let at = -1;
+      for (let i = newNav.length - 1; i >= 0; i--) if (newNav[i][2] === grp) { at = i + 1; break; }
+      if (at < 0) newNav.push([k, l, grp]); else newNav.splice(at, 0, [k, l, grp]);
+    }
     NAV.length = 0; NAV.push(...newNav);
     /* Update bottom nav: 5 groups, each linking to its main route */
     BOTTOM.length = 0; BOTTOM.push(['home', 'Today'], ['study', 'Learn'], ['coach', 'Practice'], ['retention', 'Review'], ['analytics', 'Progress']);

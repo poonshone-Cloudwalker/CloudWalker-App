@@ -111,7 +111,7 @@ function cdActive() { return CD.s || (CD.s = cdData().active && Array.isArray(cd
 function cdAnswer(i) {
   const s = cdActive(); if (!s) return; const id = s.ids[s.idx]; if (s.resp[id]) return;
   const q = Q(id); if (!q || i < 0 || i >= q.options.length) return;
-  const correct = record(id, i, 'learn', Date.now() - CD.shownAt); s.resp[id] = { choice: i, correct };
+  const correct = record(id, i, 'learn', Date.now() - CD.shownAt); s.resp[id] = { choice: i, correct }; try { dzOnAnswer(q, s); } catch (e) { console.error(e); }
   const d = cdData(); const k = q.exam_code + '||' + cdTag(q); const t = (d.tags[k] ||= { seen: 0, missed: 0, last: 0 });
   t.seen++; if (!correct) t.missed++; t.last = Date.now(); d.active = s;
   announce(correct ? 'Correct.' : `Incorrect. The correct answer is ${LETTERS[q.correct_index]}.`);
@@ -159,6 +159,7 @@ function cdSetupView() {
     ${u.kind !== 'mock' ? `<label class="small muted" for="cd-n" style="display:block;margin-top:12px">Number of questions (5–100)</label><input id="cd-n" type="number" min="5" max="100" value="${u.n}" data-input="coach-n" inputmode="numeric" style="max-width:120px">` : ''}
     <p class="small muted" style="margin-top:12px" id="cd-plan">${esc(name(u.exam))}: ${len} question${len === 1 ? '' : 's'}${u.kind === 'mock' ? ' in the proportions of the exam blueprint' : ', new questions first'}.</p>
     <div class="row" style="margin-top:12px"><button class="btn primary" data-action="coach-start">Start</button></div></section>
+  ${typeof dzSettingView === 'function' ? dzSettingView() : ''}
   <section class="card" style="margin-top:16px" aria-labelledby="h-cd-hist"><h2 id="h-cd-hist">Your history for ${esc(u.exam)}</h2>
     ${hist.length ? `<ul class="fc-list">${hist.map(s => `<li><span>${esc(new Date(s.t).toLocaleDateString())}</span> <strong>${s.correct}/${s.total}</strong> <span class="chip">${pct(s.correct, s.total)}%</span> <span class="muted small">${esc(s.title)}</span></li>`).join('')}</ul>` : '<p class="small muted">No sessions yet.</p>'}
     ${weak.length ? `<h3 style="margin:14px 0 6px;font-size:1rem">Concepts you miss most</h3><ul class="fc-list">${weak.map(w => `<li><strong>${esc(w.tag)}</strong> <span class="chip">${w.missed} missed of ${w.seen}</span></li>`).join('')}</ul>` : ''}</section>`;
@@ -173,6 +174,7 @@ function cdRunView() {
     let cls = '', verdict = ''; if (resp) { if (i === q.correct_index) { cls = 'correct'; verdict = 'Correct answer'; } else if (i === resp.choice) { cls = 'wrong'; verdict = 'Your pick'; } }
     return `<button class="opt ${cls}" data-action="coach-answer" data-i="${i}" ${resp ? 'disabled' : ''} aria-describedby="cd-qtext"><span class="key" aria-hidden="true">${LETTERS[i]}</span><span><span class="sr-only">Option ${LETTERS[i]}: </span>${cdRich(o, q.services)}</span><span class="verdict">${verdict}</span></button>`;
   }).join('');
+  const dzStep = typeof dzNeedsStep === 'function' && dzNeedsStep(q, s, resp);
   let fb = '';
   if (resp) {
     const L = LETTERS[q.correct_index]; const note = resp.correct ? '' : cdPickNote(q, resp.choice);
@@ -180,7 +182,7 @@ function cdRunView() {
       <p class="result-line" style="font-weight:700;color:${resp.correct ? 'var(--color-success)' : 'var(--color-error)'}">${resp.correct ? 'Correct!' : `Incorrect — Correct Answer: ${L}`}</p>
       <div class="blk"><p>${cdRich(cdWhy(q), q.services)}</p></div>
       ${resp.correct ? '' : note ? `<div class="blk"><h3>Why ${LETTERS[resp.choice]} is wrong:</h3><p>${cdRich(note, q.services)}</p></div>` : q.distractor_summary ? `<div class="blk"><h3>Why the other options are wrong:</h3><p>${cdRich(q.distractor_summary, q.services)}</p></div>` : ''}
-    </section>`;
+    </section>${typeof dzRevealView === 'function' ? dzRevealView(q, s, resp) : ''}`;
   }
   return `<div class="run-head"><span class="title">${esc(s.title)}</span><span class="spacer"></span><button class="btn sm" data-action="coach-end">End session</button></div>
   <div class="card" id="cd-bar" role="status" aria-label="Session status" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 16px;margin-bottom:14px">
@@ -188,7 +190,7 @@ function cdRunView() {
   <div class="bar" style="margin-bottom:14px" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${s.ids.length}" aria-valuenow="${done.length}"><i style="width:${pct(done.length, s.ids.length)}%"></i></div>
   <article class="card qcard" aria-labelledby="cd-qtext">
     <p class="qtext" id="cd-qtext" tabindex="-1">${cdRich(q.question, q.services)}</p>
-    <div class="options" role="group" aria-label="Answer options">${opts}</div>
+    ${dzStep ? dzStepView(q, s) : `<div class="options" role="group" aria-label="Answer options">${opts}</div>`}
     ${fb}
     <div class="run-foot"><span class="spacer"></span>${resp ? (last ? '<button class="btn primary" id="cd-finish" data-action="coach-next">See results →</button>' : '<button class="btn primary" id="cd-next" data-action="coach-next">Next Question →</button>') : '<span class="small muted">Press <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">Enter</span> for next.</span>'}</div>
   </article>`;
@@ -232,12 +234,17 @@ registerFeature({
     'coach-resume': () => { const a = cdData().active; if (a) { CD.s = a; CD.shownAt = Date.now(); go('coach', 'run'); } },
     'coach-discard': () => { cdData().active = null; CD.s = null; cdSave(); render(); },
     'coach-answer': data => cdAnswer(+data.i),
+    'coach-dz-mark': data => { const s = cdActive(); if (!s) return; const q = Q(s.ids[s.idx]); const st = dzSess(s, q.id); const k = +data.k; if (st.marks[k]) delete st.marks[k]; else st.marks[k] = (dzConstraints(q).find(c => c.k === k) || {}).type || 'Other'; cdSave(); render(); $(`[data-action="coach-dz-mark"][data-k="${k}"]`)?.focus(); },
+    'coach-dz-go': () => { const s = cdActive(); if (!s) return; const q = Q(s.ids[s.idx]); dzSess(s, q.id).done = true; cdSave(); render(); $('#cd-qtext')?.focus(); },
+    'coach-dz-skip': () => { const s = cdActive(); if (!s) return; const q = Q(s.ids[s.idx]); const st = dzSess(s, q.id); st.marks = {}; st.done = true; cdSave(); render(); $('#cd-qtext')?.focus(); },
+    'coach-dz-mode': data => { const d = dzData(); d.mode = data.mode; d.updated = Date.now(); cdSave(); render(); $(`[data-action="coach-dz-mode"][data-mode="${data.mode}"]`)?.focus(); },
     'coach-next': () => cdNext(),
     'coach-end': () => cdEnd(),
     'coach-drill': data => { const sum = cdData().sessions[0]; if (!sum) return; const k = data.kind; cdStart(k, sum.exam, cdBuild(k, sum.exam), `${sum.exam} ${CD_DRILLS[k].label.toLowerCase()}`); },
   },
   inputs: {
     'coach-domain': (data, el) => { CD.ui.domain = el.value; },
+    'coach-dz-type': (data, el) => { const s = cdActive(); if (!s) return; const q = Q(s.ids[s.idx]); dzSess(s, q.id).marks[+el.dataset.k] = el.value; cdSave(); },
     'coach-n': (data, el) => { CD.ui.n = Math.max(5, Math.min(100, Math.round(+el.value) || 20)); const p = $('#cd-plan'); if (p) { const c = examQs(CD.ui.exam).filter(q => CD.ui.kind !== 'domain' || q.domain === CD.ui.domain).length; const n = Math.min(CD.ui.n, c); p.textContent = `${examMetaFor(CD.ui.exam)?.name || CD.ui.exam}: ${n} question${n === 1 ? '' : 's'}, new questions first.`; } },
   },
   onBoot() { const a = S.ws.coach && S.ws.coach.active; if (a && Array.isArray(a.ids) && a.ids.length) CD.s = a; },
@@ -247,6 +254,7 @@ registerFeature({
     for (const s of Array.isArray(x.sessions) ? x.sessions : []) if (s && typeof s.id === 'string' && Number.isFinite(s.t) && s.byDomain && typeof s.byDomain === 'object' && !have.has(s.id)) d.sessions.push(s);
     d.sessions.sort((a, b) => b.t - a.t); d.sessions = d.sessions.slice(0, CD_KEEP);
     for (const [k, v] of Object.entries(x.tags && typeof x.tags === 'object' ? x.tags : {})) if (v && Number.isFinite(v.seen) && Number.isFinite(v.missed) && (v.last || 0) > ((d.tags[k] || {}).last || 0)) d.tags[k] = { seen: v.seen, missed: v.missed, last: v.last || 0 };
+    if (x.dz && typeof x.dz === 'object' && typeof dzData === 'function') { const z = dzData(), y = x.dz; if ((y.updated || 0) > (z.updated || 0)) { if (['auto', 'on', 'off'].includes(y.mode)) z.mode = y.mode; z.updated = y.updated; } if (Number.isFinite(y.count)) z.count = Math.max(z.count, y.count); for (const [k, v] of Object.entries(y.miss && typeof y.miss === 'object' ? y.miss : {})) if (Number.isFinite(v)) z.miss[k] = Math.max(z.miss[k] || 0, v); }
     d.updated = Math.max(d.updated || 0, x.updated || 0);
   },
 });
@@ -256,6 +264,7 @@ document.addEventListener('keydown', e => {
   const r = route(); if (r.name !== 'coach' || r.arg !== 'run' || !cdActive() || $('#dlg').open) return;
   if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(); const s = cdActive(); const answered = !!s.resp[s.ids[s.idx]];
+  if (typeof dzNeedsStep === 'function' && dzNeedsStep(Q(s.ids[s.idx]), s, s.resp[s.ids[s.idx]])) return;
   const i = 'abcd'.indexOf(k) >= 0 && k.length === 1 ? 'abcd'.indexOf(k) : '1234'.indexOf(k) >= 0 && k.length === 1 ? '1234'.indexOf(k) : -1;
   if (i >= 0) { e.preventDefault(); if (!answered) cdAnswer(i); }
   else if (k === 'enter' && answered && !e.target.closest('button,a')) { e.preventDefault(); cdNext(); }

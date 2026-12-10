@@ -12,6 +12,7 @@ const U = '__CW_APP__'; const dir = path.join(__dirname, 'pquizcoach'); fs.rmSyn
   const at = nav.findIndex(n => n[0] === '#/flashcards'); console.log('1 nav: after Flashcards comes', JSON.stringify(nav[at + 1]));
 
   await p.click('#nav a[href="#/coach"]'); await p.waitForTimeout(300);
+  await p.click('[data-action="coach-dz-mode"][data-mode="off"]'); /* the Dissector step has its own test (dissector.js) */
   await p.click('[data-action="coach-exam"][data-exam="CDL"]'); await p.click('[data-action="coach-kind"][data-kind="custom"]');
   await p.fill('#cd-n', '10'); console.log('2 setup plan:', await p.locator('#cd-plan').innerText());
   await p.click('[data-action="coach-start"]'); await p.waitForTimeout(400);

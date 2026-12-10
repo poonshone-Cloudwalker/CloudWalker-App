@@ -1,0 +1,2285 @@
+{
+ "format": "cloudwalker-drills",
+ "version": 1,
+ "drills": [
+  {
+   "id": "aws-iam-role-ec2",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "IAM",
+   "title": "Give a server read-only access to one bucket",
+   "minutes": 10,
+   "goal": "Create a least-privilege role and attach it to an EC2 instance.",
+   "why": "Servers should use a role, not stored keys, and the role should allow only what the job needs.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "IAM › Roles › Create role",
+     "title": "Create the role",
+     "instruction": "Choose who is allowed to use this role. It will be used by a virtual server in your own account.",
+     "fields": [
+      {
+       "id": "trust",
+       "label": "Trusted entity",
+       "type": "select",
+       "options": [
+        {
+         "v": "ec2",
+         "l": "AWS service: EC2",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "lambda",
+         "l": "AWS service: Lambda",
+         "ok": false,
+         "why": "Only Lambda functions could use this role. An EC2 server could not assume it.",
+         "cost": 0
+        },
+        {
+         "v": "acct",
+         "l": "Another AWS account",
+         "ok": false,
+         "why": "That is for sharing access across accounts. Your server is in this account.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Think about what will use the role: a server, a function, or another account?",
+     "hint": "Pick the service that runs virtual servers.",
+     "explain": "The trust policy says which service may assume the role. EC2 uses an instance profile to hand the role to the server.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "IAM › Roles › Add permissions",
+     "title": "Choose the permissions",
+     "instruction": "The server only needs to read files from the bucket reports-bucket.",
+     "fields": [
+      {
+       "id": "perm",
+       "label": "Permissions policy",
+       "type": "select",
+       "options": [
+        {
+         "v": "admin",
+         "l": "AdministratorAccess",
+         "ok": false,
+         "why": "Works, but this is far broader than the job needs. If this server were compromised, the attacker would inherit all of it.",
+         "cost": 0
+        },
+        {
+         "v": "s3full",
+         "l": "AmazonS3FullAccess",
+         "ok": false,
+         "why": "It can read, change and delete every bucket in the account, not just reports-bucket.",
+         "cost": 0
+        },
+        {
+         "v": "scoped",
+         "l": "Custom policy: s3:GetObject and s3:ListBucket on reports-bucket only",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create role",
+     "nudge": "Least privilege means only the actions and resources the task needs.",
+     "hint": "Choose the custom policy that names one bucket and read actions only.",
+     "explain": "A scoped policy limits both what the role can do (read) and what it can touch (one bucket).",
+     "lenient": true
+    },
+    {
+     "id": "s3",
+     "screen": "EC2 › Instance › Actions › Security",
+     "title": "Attach the role to the server",
+     "instruction": "Give the instance the role you just made.",
+     "fields": [
+      {
+       "id": "role",
+       "label": "IAM role",
+       "type": "select",
+       "options": [
+        {
+         "v": "none",
+         "l": "No IAM role",
+         "ok": false,
+         "why": "The server would have no permissions, so it could not read the bucket.",
+         "cost": 0
+        },
+        {
+         "v": "reader",
+         "l": "reports-reader",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "support",
+         "l": "AWSServiceRoleForSupport",
+         "ok": false,
+         "why": "That is a service-linked role AWS uses internally. It is not for your server.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Update IAM role",
+     "nudge": "Find the role you created in the list.",
+     "hint": "Choose reports-reader.",
+     "explain": "The instance profile makes temporary credentials available to the server, so no access keys are stored on it.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "The role can be used by EC2",
+     "step": "s1",
+     "field": "trust",
+     "equals": "ec2",
+     "pass": "EC2 can assume the role.",
+     "fail": "Only the right service should be able to assume it."
+    },
+    {
+     "label": "Permissions are limited to one bucket and read actions",
+     "step": "s2",
+     "field": "perm",
+     "equals": "scoped",
+     "pass": "The role can only read reports-bucket.",
+     "fail": "The role is broader than the job needs. Redo the permissions step."
+    },
+    {
+     "label": "The role is attached to the instance",
+     "step": "s3",
+     "field": "role",
+     "equals": "reader",
+     "pass": "The server has the role.",
+     "fail": "The server has no useful role."
+    }
+   ],
+   "costNote": "IAM roles are free. You pay for the server and for the data it reads.",
+   "docLinks": [
+    {
+     "title": "IAM best practices",
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    },
+    {
+     "title": "IAM roles for Amazon EC2",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-sg-ssh",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "Networking",
+   "title": "Allow SSH from one address only",
+   "minutes": 8,
+   "goal": "Add a security group rule that lets only you connect over SSH.",
+   "why": "Opening remote login to the whole internet is one of the most common and most avoidable mistakes.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "EC2 › Security groups › Inbound rules",
+     "title": "Choose the service",
+     "instruction": "You need to log in to a Linux server.",
+     "fields": [
+      {
+       "id": "type",
+       "label": "Type",
+       "type": "select",
+       "options": [
+        {
+         "v": "ssh",
+         "l": "SSH (TCP 22)",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "rdp",
+         "l": "RDP (TCP 3389)",
+         "ok": false,
+         "why": "RDP is for Windows remote desktop. Linux servers use SSH.",
+         "cost": 0
+        },
+        {
+         "v": "all",
+         "l": "All traffic",
+         "ok": false,
+         "why": "That opens every port. The rule should only open the one you need.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Linux servers are managed with a secure shell.",
+     "hint": "Choose SSH.",
+     "explain": "SSH uses TCP port 22.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "EC2 › Security groups › Inbound rules",
+     "title": "Choose who may connect",
+     "instruction": "Your home IP address is 203.0.113.25.",
+     "fields": [
+      {
+       "id": "src",
+       "label": "Source",
+       "type": "select",
+       "options": [
+        {
+         "v": "any",
+         "l": "Anywhere (0.0.0.0/0)",
+         "ok": false,
+         "why": "Anyone on the internet could try to log in. Automated scanners find open SSH ports within minutes.",
+         "cost": 0
+        },
+        {
+         "v": "me",
+         "l": "My IP (203.0.113.25/32)",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "priv",
+         "l": "10.0.0.0/8",
+         "ok": false,
+         "why": "That is a private range. Your laptop at home is not inside it, so you would be blocked.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Save rule",
+     "nudge": "Which source lets in one person and nobody else?",
+     "hint": "Choose the /32 address, which means exactly one IP.",
+     "explain": "A /32 matches a single address. Security groups are allow lists, so anything not matched is blocked.",
+     "lenient": true
+    },
+    {
+     "id": "s3",
+     "screen": "EC2 › Instance › Security",
+     "title": "Attach the security group",
+     "instruction": "Apply the group to the server.",
+     "fields": [
+      {
+       "id": "sg",
+       "label": "Security group",
+       "type": "select",
+       "options": [
+        {
+         "v": "default",
+         "l": "default",
+         "ok": false,
+         "why": "The default group does not have your SSH rule.",
+         "cost": 0
+        },
+        {
+         "v": "ssh",
+         "l": "ssh-from-my-ip",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Save",
+     "nudge": "Pick the group that has your new rule.",
+     "hint": "Choose ssh-from-my-ip.",
+     "explain": "A security group does nothing until it is attached to an instance or network interface.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "SSH is limited to one address",
+     "step": "s2",
+     "field": "src",
+     "equals": "me",
+     "pass": "Only your address can connect.",
+     "fail": "SSH is open wider than needed. Redo the source step."
+    },
+    {
+     "label": "The group is attached",
+     "step": "s3",
+     "field": "sg",
+     "equals": "ssh",
+     "pass": "The server uses the new group.",
+     "fail": "The new group is not attached."
+    }
+   ],
+   "costNote": "Security groups are free.",
+   "docLinks": [
+    {
+     "title": "Security group rules",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-s3-private",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "Storage",
+   "title": "Create a private bucket",
+   "minutes": 8,
+   "goal": "Set up a bucket that cannot be exposed by accident.",
+   "why": "Public buckets are behind many real data leaks. Safe defaults beat remembering to be careful.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "S3 › Create bucket",
+     "title": "Block public access",
+     "instruction": "Customer invoices will be stored here.",
+     "fields": [
+      {
+       "id": "block",
+       "label": "Block all public access",
+       "type": "toggle",
+       "expect": true,
+       "why": "If this is off, one wrong bucket policy or ACL could expose files to the whole internet.",
+       "help": "Turn on the setting that blocks every kind of public access.",
+       "cost": 0
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Customer data should never be public.",
+     "hint": "Turn on Block all public access.",
+     "explain": "Block Public Access overrides policies and ACLs that would otherwise make data public.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "S3 › Create bucket",
+     "title": "Protect against mistakes",
+     "instruction": "People sometimes overwrite or delete the wrong file.",
+     "fields": [
+      {
+       "id": "ver",
+       "label": "Bucket versioning",
+       "type": "toggle",
+       "expect": true,
+       "why": "Without versioning, an overwritten or deleted file is gone for good.",
+       "help": "Turn it on so old versions are kept.",
+       "cost": 1
+      }
+     ],
+     "submit": "Next",
+     "nudge": "What lets you recover an older copy of a file?",
+     "hint": "Turn on versioning.",
+     "explain": "Versioning keeps every version of an object. Storing extra versions costs a little more.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "S3 › Create bucket",
+     "title": "Record who accesses it",
+     "instruction": "Auditors want to know who read the invoices.",
+     "fields": [
+      {
+       "id": "log",
+       "label": "Server access logging",
+       "type": "toggle",
+       "expect": true,
+       "why": "Without logs you cannot show who accessed the data.",
+       "help": "Turn on access logging.",
+       "cost": 1
+      }
+     ],
+     "submit": "Create bucket",
+     "nudge": "Which setting records requests?",
+     "hint": "Turn on server access logging.",
+     "explain": "Access logs are delivered to another bucket and help with audits and investigations.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "Public access is blocked",
+     "step": "s1",
+     "field": "block",
+     "equals": true,
+     "pass": "The bucket cannot be made public by accident.",
+     "fail": "Public access is not blocked."
+    },
+    {
+     "label": "Old versions are kept",
+     "step": "s2",
+     "field": "ver",
+     "equals": true,
+     "pass": "You can recover from mistakes.",
+     "fail": "Mistakes could not be undone."
+    },
+    {
+     "label": "Access is logged",
+     "step": "s3",
+     "field": "log",
+     "equals": true,
+     "pass": "Requests are recorded.",
+     "fail": "Requests are not recorded."
+    }
+   ],
+   "costNote": "The bucket itself is free. You pay for storage, requests and extra object versions.",
+   "docLinks": [
+    {
+     "title": "Blocking public access to S3",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-budget-alert",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "Cost",
+   "title": "Set a budget alert",
+   "minutes": 8,
+   "goal": "Create a budget that warns you before a surprise bill.",
+   "why": "Learners and teams are often surprised by costs. An alert is the cheapest safety net there is.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Billing › Budgets › Create budget",
+     "title": "Choose the budget type",
+     "instruction": "You want to track how much money you spend.",
+     "fields": [
+      {
+       "id": "type",
+       "label": "Budget type",
+       "type": "select",
+       "options": [
+        {
+         "v": "cost",
+         "l": "Cost budget",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "usage",
+         "l": "Usage budget",
+         "ok": false,
+         "why": "That tracks units like hours or gigabytes, not money.",
+         "cost": 0
+        },
+        {
+         "v": "ri",
+         "l": "Reservation budget",
+         "ok": false,
+         "why": "That tracks use of reserved capacity, which you do not have.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "You want to track dollars.",
+     "hint": "Choose Cost budget.",
+     "explain": "A cost budget compares your spend with an amount you set.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "Billing › Budgets › Set the amount",
+     "title": "Set the amount and period",
+     "instruction": "Your learning budget is $50 a month.",
+     "fields": [
+      {
+       "id": "amt",
+       "label": "Amount and period",
+       "type": "select",
+       "options": [
+        {
+         "v": "50m",
+         "l": "$50, monthly",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "5000m",
+         "l": "$5,000, monthly",
+         "ok": false,
+         "why": "That is far above your budget, so it would never warn you in time.",
+         "cost": 0
+        },
+        {
+         "v": "50y",
+         "l": "$50, annually",
+         "ok": false,
+         "why": "That covers a whole year, not a month.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Match the amount and period in the scenario.",
+     "hint": "Choose $50 monthly.",
+     "explain": "Budgets reset each period, so the period should match how you plan your spending.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "Billing › Budgets › Alerts",
+     "title": "When should it warn you?",
+     "instruction": "You want time to act before you hit the limit.",
+     "fields": [
+      {
+       "id": "thr",
+       "label": "Alert threshold",
+       "type": "select",
+       "options": [
+        {
+         "v": "80",
+         "l": "80% of the budget, actual spend",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "500",
+         "l": "500% of the budget, actual spend",
+         "ok": false,
+         "why": "You would only hear about it after spending five times the budget.",
+         "cost": 0
+        },
+        {
+         "v": "1",
+         "l": "1% of the budget, actual spend",
+         "ok": false,
+         "why": "You would get alerts almost immediately, and soon ignore them.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Early enough to act, late enough to matter.",
+     "hint": "Choose 80%.",
+     "explain": "Alerting at about 80% leaves time to act.",
+     "lenient": true
+    },
+    {
+     "id": "s4",
+     "screen": "Billing › Budgets › Alerts",
+     "title": "Who should be told?",
+     "instruction": "Someone has to see the alert.",
+     "fields": [
+      {
+       "id": "who",
+       "label": "Notify",
+       "type": "select",
+       "options": [
+        {
+         "v": "email",
+         "l": "Email to you",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "none",
+         "l": "Nobody",
+         "ok": false,
+         "why": "A budget with no notification only records the spend. Nobody would hear about it.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create budget",
+     "nudge": "Alerts need a recipient.",
+     "hint": "Choose email.",
+     "explain": "Budgets can also send alerts to chat tools or trigger actions.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "Alert before the limit",
+     "step": "s3",
+     "field": "thr",
+     "equals": "80",
+     "pass": "You get warned with time to act.",
+     "fail": "The alert comes too early or too late."
+    },
+    {
+     "label": "Someone is notified",
+     "step": "s4",
+     "field": "who",
+     "equals": "email",
+     "pass": "The alert reaches you.",
+     "fail": "Nobody would see the alert."
+    }
+   ],
+   "costNote": "The first budgets are free or very low cost.",
+   "docLinks": [
+    {
+     "title": "Managing your costs with AWS Budgets",
+     "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-private-database",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "Networking",
+   "title": "Keep a database private",
+   "minutes": 10,
+   "goal": "Place a database where the internet cannot reach it.",
+   "why": "Databases should be reachable only by the applications that need them.",
+   "baseCost": 15,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "RDS › Create database › Connectivity",
+     "title": "Public access",
+     "instruction": "The database is used only by your application servers.",
+     "fields": [
+      {
+       "id": "pub",
+       "label": "Public access",
+       "type": "select",
+       "options": [
+        {
+         "v": "yes",
+         "l": "Yes",
+         "ok": false,
+         "why": "The database would get a public address that anyone could try to connect to.",
+         "cost": 0
+        },
+        {
+         "v": "no",
+         "l": "No",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Who should be able to reach this database from the internet?",
+     "hint": "Choose No.",
+     "explain": "With public access off, the database has no public address.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "RDS › Create database › Connectivity",
+     "title": "Choose the subnets",
+     "instruction": "Your VPC has a public subnet (with a route to the internet) and a private subnet (no direct route).",
+     "fields": [
+      {
+       "id": "sub",
+       "label": "Subnet group",
+       "type": "select",
+       "options": [
+        {
+         "v": "pub",
+         "l": "public-subnets",
+         "ok": false,
+         "why": "These subnets have a direct internet route, which is not what a database needs.",
+         "cost": 0
+        },
+        {
+         "v": "priv",
+         "l": "private-subnets",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "One subnet has a direct route to the internet. The other does not.",
+     "hint": "Choose private-subnets.",
+     "explain": "A private subnet has no route from the internet gateway.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "RDS › Create database › Security group",
+     "title": "Who may connect",
+     "instruction": "Only your app servers, which use the security group app-sg, need access on port 5432.",
+     "fields": [
+      {
+       "id": "src",
+       "label": "Inbound rule source",
+       "type": "select",
+       "options": [
+        {
+         "v": "any",
+         "l": "0.0.0.0/0",
+         "ok": false,
+         "why": "Every address could try to connect, even if the subnet is private.",
+         "cost": 0
+        },
+        {
+         "v": "app",
+         "l": "app-sg",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "me",
+         "l": "My IP address",
+         "ok": false,
+         "why": "Your laptop does not need direct access to the database.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create database",
+     "nudge": "Allow the application, not people or the world.",
+     "hint": "Choose the app security group as the source.",
+     "explain": "Referencing a security group as the source means only resources in that group can connect.",
+     "lenient": true
+    }
+   ],
+   "checks": [
+    {
+     "label": "No public address",
+     "step": "s1",
+     "field": "pub",
+     "equals": "no",
+     "pass": "The database is not public.",
+     "fail": "The database has a public address."
+    },
+    {
+     "label": "Private subnets",
+     "step": "s2",
+     "field": "sub",
+     "equals": "priv",
+     "pass": "It sits in private subnets.",
+     "fail": "It is in public subnets."
+    },
+    {
+     "label": "Only the app can connect",
+     "step": "s3",
+     "field": "src",
+     "equals": "app",
+     "pass": "Only app-sg can connect.",
+     "fail": "The database accepts connections from more than the app."
+    }
+   ],
+   "costNote": "Database instances are billed by the hour. Delete them when you finish practising.",
+   "docLinks": [
+    {
+     "title": "Working with a DB instance in a VPC",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "aws-rotate-key",
+   "vendor": "AWS",
+   "exams": [
+    "CLF-C02",
+    "SAA-C03",
+    "SCS-C03",
+    "SOA-C03"
+   ],
+   "topic": "IAM",
+   "title": "Retire an unused access key safely",
+   "minutes": 8,
+   "goal": "Find an old access key and shut it down without breaking anything.",
+   "why": "Old keys are a common way in for attackers. Deactivating first lets you undo a mistake.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "IAM › Users › Security credentials",
+     "title": "Find the key to retire",
+     "instruction": "Three keys exist. Which one is unused?",
+     "fields": [
+      {
+       "id": "key",
+       "label": "Access keys",
+       "type": "select",
+       "options": [
+        {
+         "v": "a",
+         "l": "AKIA…A1: last used today",
+         "ok": false,
+         "why": "This key is in active use. Disabling it would break something right now.",
+         "cost": 0
+        },
+        {
+         "v": "b",
+         "l": "AKIA…B2: last used 214 days ago",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "c",
+         "l": "AKIA…C3: last used yesterday",
+         "ok": false,
+         "why": "This key was used yesterday, so it is still needed.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Look at the Last used column.",
+     "hint": "The key not used for over six months.",
+     "explain": "The last-used information helps you find keys nobody uses any more.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "IAM › Users › Access key actions",
+     "title": "Choose the safe first action",
+     "instruction": "You are not 100% sure nothing still uses it.",
+     "fields": [
+      {
+       "id": "act",
+       "label": "Action",
+       "type": "select",
+       "options": [
+        {
+         "v": "deact",
+         "l": "Deactivate",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "del",
+         "l": "Delete",
+         "ok": false,
+         "why": "Deleting cannot be undone. If something still depends on the key, you cannot restore it.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Apply",
+     "nudge": "Which action can you reverse?",
+     "hint": "Choose Deactivate.",
+     "explain": "A deactivated key stops working but can be turned back on. Wait and watch for breakage, then delete.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "IAM › Users › Access key actions",
+     "title": "After a quiet week",
+     "instruction": "Nothing has broken for a week.",
+     "fields": [
+      {
+       "id": "fin",
+       "label": "Next step",
+       "type": "select",
+       "options": [
+        {
+         "v": "keep",
+         "l": "Leave it deactivated forever",
+         "ok": false,
+         "why": "Dead keys left around add clutter and risk. Remove them once you are sure.",
+         "cost": 0
+        },
+        {
+         "v": "del",
+         "l": "Delete the key",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Apply",
+     "nudge": "You have now confirmed nothing needs it.",
+     "hint": "Delete it.",
+     "explain": "Deactivate, wait, then delete keeps the risk low and the clean-up complete.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "The correct key was chosen",
+     "step": "s1",
+     "field": "key",
+     "equals": "b",
+     "pass": "You picked the unused key.",
+     "fail": "You picked a key that was in use."
+    },
+    {
+     "label": "You deactivated before deleting",
+     "step": "s2",
+     "field": "act",
+     "equals": "deact",
+     "pass": "You kept a way back.",
+     "fail": "You chose the step that cannot be undone first."
+    }
+   ],
+   "costNote": "Access keys are free.",
+   "docLinks": [
+    {
+     "title": "Managing access keys for IAM users",
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-iam-vm",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "IAM",
+   "title": "Give a VM read-only access to one bucket",
+   "minutes": 10,
+   "goal": "Create a service account with a narrow role and attach it to a VM.",
+   "why": "Programs and servers should use service accounts with only the access they need.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "IAM & Admin › Service accounts",
+     "title": "Choose the identity type",
+     "instruction": "A program running on a VM needs to read files.",
+     "fields": [
+      {
+       "id": "id",
+       "label": "Identity",
+       "type": "select",
+       "options": [
+        {
+         "v": "sa",
+         "l": "Service account",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "key",
+         "l": "API key",
+         "ok": false,
+         "why": "An API key identifies a project. It does not carry the permissions this workload needs.",
+         "cost": 0
+        },
+        {
+         "v": "user",
+         "l": "Your personal user account",
+         "ok": false,
+         "why": "That is tied to you and has all your access. It breaks when you leave the team.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create",
+     "nudge": "Workloads get their own identity.",
+     "hint": "Choose a service account.",
+     "explain": "Service accounts are identities for applications and VMs, not people.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "Cloud Storage › Bucket › Permissions",
+     "title": "Grant a role",
+     "instruction": "The program only reads files from reports-bucket.",
+     "fields": [
+      {
+       "id": "role",
+       "label": "Role",
+       "type": "select",
+       "options": [
+        {
+         "v": "owner",
+         "l": "Owner on the project",
+         "ok": false,
+         "why": "Works, but this is far broader than the job needs. If this server were compromised, the attacker would inherit all of it.",
+         "cost": 0
+        },
+        {
+         "v": "admin",
+         "l": "Storage Admin on the project",
+         "ok": false,
+         "why": "It can change and delete every bucket in the project, not just read one.",
+         "cost": 0
+        },
+        {
+         "v": "viewer",
+         "l": "Storage Object Viewer on reports-bucket only",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Grant",
+     "nudge": "Smallest role, smallest scope.",
+     "hint": "Choose Storage Object Viewer on the bucket.",
+     "explain": "Granting the role on the bucket, not the project, limits how far the access reaches.",
+     "lenient": true
+    },
+    {
+     "id": "s3",
+     "screen": "Compute Engine › VM › Edit",
+     "title": "Attach it to the VM",
+     "instruction": "Tell the VM to run as the service account.",
+     "fields": [
+      {
+       "id": "sa",
+       "label": "Service account",
+       "type": "select",
+       "options": [
+        {
+         "v": "default",
+         "l": "Compute Engine default service account",
+         "ok": false,
+         "why": "The default account often has broad project access, which is more than this VM needs.",
+         "cost": 0
+        },
+        {
+         "v": "reader",
+         "l": "reports-reader",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Save",
+     "nudge": "Which account has only the viewer role?",
+     "hint": "Choose reports-reader.",
+     "explain": "The VM then gets short-lived credentials for that identity, so no key files are needed.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "A service account is used",
+     "step": "s1",
+     "field": "id",
+     "equals": "sa",
+     "pass": "The workload has its own identity.",
+     "fail": "A person or key is being used."
+    },
+    {
+     "label": "Role is limited to one bucket",
+     "step": "s2",
+     "field": "role",
+     "equals": "viewer",
+     "pass": "Only read access to one bucket.",
+     "fail": "The role is broader than needed. Redo the role step."
+    },
+    {
+     "label": "The VM runs as it",
+     "step": "s3",
+     "field": "sa",
+     "equals": "reader",
+     "pass": "The VM uses the new account.",
+     "fail": "The VM is using a broader account."
+    }
+   ],
+   "costNote": "Service accounts are free. You pay for the VM and the storage.",
+   "docLinks": [
+    {
+     "title": "Service accounts overview",
+     "url": "https://cloud.google.com/iam/docs/service-account-overview"
+    },
+    {
+     "title": "Attach a service account to a VM",
+     "url": "https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-firewall-ssh",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Networking",
+   "title": "Allow SSH from one address only",
+   "minutes": 8,
+   "goal": "Create a VPC firewall rule that lets only you connect.",
+   "why": "Firewall rules should be narrow in who, what and where.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "VPC network › Firewall › Create rule",
+     "title": "Direction and protocol",
+     "instruction": "You need to log in to a VM.",
+     "fields": [
+      {
+       "id": "dir",
+       "label": "Direction of traffic",
+       "type": "select",
+       "options": [
+        {
+         "v": "in",
+         "l": "Ingress",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "out",
+         "l": "Egress",
+         "ok": false,
+         "why": "Egress is traffic leaving the VM. You need traffic coming in.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      },
+      {
+       "id": "proto",
+       "label": "Protocols and ports",
+       "type": "select",
+       "options": [
+        {
+         "v": "t22",
+         "l": "tcp:22",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "t3389",
+         "l": "tcp:3389",
+         "ok": false,
+         "why": "That is Windows remote desktop.",
+         "cost": 0
+        },
+        {
+         "v": "all",
+         "l": "All protocols and ports",
+         "ok": false,
+         "why": "That opens every port.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "You want connections coming in, using secure shell.",
+     "hint": "Ingress and tcp:22.",
+     "explain": "SSH uses TCP port 22.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "VPC network › Firewall › Create rule",
+     "title": "Who and which VMs",
+     "instruction": "Your IP is 203.0.113.25. The VM has the network tag web-server.",
+     "fields": [
+      {
+       "id": "src",
+       "label": "Source IP ranges",
+       "type": "select",
+       "options": [
+        {
+         "v": "any",
+         "l": "0.0.0.0/0",
+         "ok": false,
+         "why": "Anyone on the internet could try to log in.",
+         "cost": 0
+        },
+        {
+         "v": "me",
+         "l": "203.0.113.25/32",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      },
+      {
+       "id": "tgt",
+       "label": "Target",
+       "type": "select",
+       "options": [
+        {
+         "v": "all",
+         "l": "All instances in the network",
+         "ok": false,
+         "why": "Every VM would get this rule, including ones that should not allow SSH.",
+         "cost": 0
+        },
+        {
+         "v": "tag",
+         "l": "Specified target tag: web-server",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create",
+     "nudge": "Narrow the source to you and the target to the one VM.",
+     "hint": "Use your /32 address and the web-server tag.",
+     "explain": "Target tags apply the rule only to VMs that carry the tag.",
+     "lenient": true
+    }
+   ],
+   "checks": [
+    {
+     "label": "Source limited to one address",
+     "step": "s2",
+     "field": "src",
+     "equals": "me",
+     "pass": "Only your address can connect.",
+     "fail": "Anyone could try to log in."
+    },
+    {
+     "label": "Rule applies to the right VM only",
+     "step": "s2",
+     "field": "tgt",
+     "equals": "tag",
+     "pass": "Only the tagged VM is affected.",
+     "fail": "Every VM in the network got the rule."
+    }
+   ],
+   "costNote": "Firewall rules are free.",
+   "docLinks": [
+    {
+     "title": "VPC firewall rules",
+     "url": "https://cloud.google.com/firewall/docs/firewalls"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-fix-public-bucket",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Storage",
+   "title": "Fix a publicly exposed bucket",
+   "minutes": 10,
+   "goal": "Find what made a bucket public, remove it, and stop it happening again.",
+   "why": "Finding and fixing exposure quickly, and preventing repeats, is a core cloud security task.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Cloud Storage › Bucket › Permissions",
+     "title": "Find the cause",
+     "instruction": "Anyone on the internet can download files from this bucket. Which entry on the permissions list is responsible?",
+     "fields": [
+      {
+       "id": "who",
+       "label": "Principal",
+       "type": "select",
+       "options": [
+        {
+         "v": "all",
+         "l": "allUsers: Storage Object Viewer",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "sa",
+         "l": "serviceAccount: app-reader@…: Storage Object Viewer",
+         "ok": false,
+         "why": "This is a specific service account, not the public.",
+         "cost": 0
+        },
+        {
+         "v": "grp",
+         "l": "group:data-team@…: Storage Object Viewer",
+         "ok": false,
+         "why": "This is a named group inside your organisation, not the public.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Which principal means everyone?",
+     "hint": "Choose allUsers.",
+     "explain": "allUsers means anyone on the internet, with or without a Google account.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "Cloud Storage › Bucket › Permissions",
+     "title": "Remove the exposure",
+     "instruction": "Choose the action that closes the hole.",
+     "fields": [
+      {
+       "id": "act",
+       "label": "Action",
+       "type": "select",
+       "options": [
+        {
+         "v": "remove",
+         "l": "Remove the allUsers role",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "rename",
+         "l": "Rename the bucket",
+         "ok": false,
+         "why": "Bucket names are not secrets. The permission would still make it public.",
+         "cost": 0
+        },
+        {
+         "v": "delete",
+         "l": "Delete all the files",
+         "ok": false,
+         "why": "That destroys data instead of fixing the permission.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Apply",
+     "nudge": "Fix the permission, not the data.",
+     "hint": "Remove the allUsers binding.",
+     "explain": "Removing the binding takes away the public access and keeps the data.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "Cloud Storage › Bucket › Configuration",
+     "title": "Stop it happening again",
+     "instruction": "Make it impossible for anyone to grant public access on this bucket.",
+     "fields": [
+      {
+       "id": "pap",
+       "label": "Enforce public access prevention",
+       "type": "toggle",
+       "expect": true,
+       "why": "Without it, someone could add the public permission again.",
+       "help": "Turn on the prevention setting.",
+       "cost": 0
+      }
+     ],
+     "submit": "Save",
+     "nudge": "There is a bucket setting that blocks public access outright.",
+     "hint": "Turn on Enforce public access prevention.",
+     "explain": "Public access prevention blocks allUsers and allAuthenticatedUsers on the bucket.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "The public entry was identified",
+     "step": "s1",
+     "field": "who",
+     "equals": "all",
+     "pass": "You found the cause.",
+     "fail": "The cause was not identified."
+    },
+    {
+     "label": "The exposure was removed",
+     "step": "s2",
+     "field": "act",
+     "equals": "remove",
+     "pass": "Public access is gone.",
+     "fail": "Public access still exists or data was lost."
+    },
+    {
+     "label": "Prevention is on",
+     "step": "s3",
+     "field": "pap",
+     "equals": true,
+     "pass": "It cannot happen again here.",
+     "fail": "Someone could re-open the bucket."
+    }
+   ],
+   "costNote": "These settings are free.",
+   "docLinks": [
+    {
+     "title": "Public access prevention",
+     "url": "https://cloud.google.com/storage/docs/public-access-prevention"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "gcp-stop-idle-vm",
+   "vendor": "Google Cloud",
+   "exams": [
+    "CDL",
+    "ACE",
+    "PCA"
+   ],
+   "topic": "Cost",
+   "title": "Stop an idle VM to cut costs",
+   "minutes": 8,
+   "goal": "Find the VM nobody uses and stop it safely.",
+   "why": "Idle resources are one of the biggest sources of wasted cloud spend.",
+   "baseCost": 240,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Compute Engine › VM instances",
+     "title": "Find the idle VM",
+     "instruction": "Average CPU over the last 14 days: web-1 62%, batch-2 1%, db-1 40%.",
+     "fields": [
+      {
+       "id": "vm",
+       "label": "Which VM looks idle?",
+       "type": "select",
+       "options": [
+        {
+         "v": "web",
+         "l": "web-1",
+         "ok": false,
+         "why": "It is busy at 62% CPU.",
+         "cost": 0
+        },
+        {
+         "v": "batch",
+         "l": "batch-2",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "db",
+         "l": "db-1",
+         "ok": false,
+         "why": "It is working at 40% CPU.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Look for the lowest CPU.",
+     "hint": "Choose batch-2.",
+     "explain": "Low CPU over a long period is a clue, but also check with the owner first.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "Compute Engine › VM instances › batch-2",
+     "title": "Choose the action",
+     "instruction": "You are not certain nobody needs it.",
+     "fields": [
+      {
+       "id": "act",
+       "label": "Action",
+       "type": "select",
+       "options": [
+        {
+         "v": "stop",
+         "l": "Stop",
+         "ok": true,
+         "why": "",
+         "cost": -60
+        },
+        {
+         "v": "del",
+         "l": "Delete",
+         "ok": false,
+         "why": "Deleting is permanent. If it turns out to be needed, the VM and its data may be gone.",
+         "cost": 0
+        },
+        {
+         "v": "resize",
+         "l": "Resize to a larger machine type",
+         "ok": false,
+         "why": "That would cost more, not less.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Apply",
+     "nudge": "Which action can be undone?",
+     "hint": "Choose Stop.",
+     "explain": "A stopped VM has no compute charges, but its disk is still billed. You can start it again later.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "Compute Engine › VM instances › batch-2 › Labels",
+     "title": "Help the owner find it",
+     "instruction": "Make it easy for the owner to notice and decide.",
+     "fields": [
+      {
+       "id": "lab",
+       "label": "Add the label status=idle-review",
+       "type": "toggle",
+       "expect": true,
+       "why": "Without a label, nobody knows why it is stopped, and it may sit there for months.",
+       "help": "Turn on the label.",
+       "cost": 0
+      }
+     ],
+     "submit": "Save",
+     "nudge": "A label is a small note on a resource.",
+     "hint": "Add the label.",
+     "explain": "Labels also let you filter and report on cost.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "The right VM was found",
+     "step": "s1",
+     "field": "vm",
+     "equals": "batch",
+     "pass": "You found the idle VM.",
+     "fail": "A busy VM would have been stopped."
+    },
+    {
+     "label": "A reversible action was used",
+     "step": "s2",
+     "field": "act",
+     "equals": "stop",
+     "pass": "You can start it again.",
+     "fail": "The action cannot be undone."
+    }
+   ],
+   "costNote": "Illustrative numbers. Stopping saves the compute charges. Disks and reserved IP addresses are still billed.",
+   "docLinks": [
+    {
+     "title": "Stop and start a VM",
+     "url": "https://cloud.google.com/compute/docs/instances/stop-start-instance"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-rbac-reader",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "IAM",
+   "title": "Give a team read-only access to one resource group",
+   "minutes": 10,
+   "goal": "Assign the smallest role at the smallest sensible scope to a group.",
+   "why": "Azure access is a role at a scope for a person or group. Each part should be as small as possible.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Resource group › Access control (IAM) › Add role assignment",
+     "title": "Choose the role",
+     "instruction": "The report viewers only need to look at resources.",
+     "fields": [
+      {
+       "id": "role",
+       "label": "Role",
+       "type": "select",
+       "options": [
+        {
+         "v": "owner",
+         "l": "Owner",
+         "ok": false,
+         "why": "Owners can change everything and give others access.",
+         "cost": 0
+        },
+        {
+         "v": "contrib",
+         "l": "Contributor",
+         "ok": false,
+         "why": "Contributors can create, change and delete resources.",
+         "cost": 0
+        },
+        {
+         "v": "reader",
+         "l": "Reader",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Which role lets you look but not touch?",
+     "hint": "Choose Reader.",
+     "explain": "Reader allows viewing resources but not changing them.",
+     "lenient": true
+    },
+    {
+     "id": "s2",
+     "screen": "Access control (IAM) › Add role assignment",
+     "title": "Choose the scope",
+     "instruction": "Their reports live in the resource group rg-reports.",
+     "fields": [
+      {
+       "id": "scope",
+       "label": "Scope",
+       "type": "select",
+       "options": [
+        {
+         "v": "sub",
+         "l": "The whole subscription",
+         "ok": false,
+         "why": "Reader on the whole subscription lets them see everything in it, not just the reports.",
+         "cost": 0
+        },
+        {
+         "v": "rg",
+         "l": "Resource group rg-reports",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Smallest scope that covers the reports.",
+     "hint": "Choose the resource group.",
+     "explain": "Access is inherited downward, so assign at the lowest level that does the job.",
+     "lenient": true
+    },
+    {
+     "id": "s3",
+     "screen": "Access control (IAM) › Add role assignment",
+     "title": "Who gets it",
+     "instruction": "Six people need the access, and people join and leave.",
+     "fields": [
+      {
+       "id": "who",
+       "label": "Assign to",
+       "type": "select",
+       "options": [
+        {
+         "v": "user",
+         "l": "Each person, one by one",
+         "ok": false,
+         "why": "It works, but you must remember to change every assignment when people join or leave.",
+         "cost": 0
+        },
+        {
+         "v": "group",
+         "l": "The group \"Report viewers\"",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Review + assign",
+     "nudge": "Manage groups, not individuals.",
+     "hint": "Choose the group.",
+     "explain": "Assigning to a group means membership changes control access.",
+     "lenient": true
+    }
+   ],
+   "checks": [
+    {
+     "label": "Read-only role",
+     "step": "s1",
+     "field": "role",
+     "equals": "reader",
+     "pass": "Viewers cannot change anything.",
+     "fail": "The role allows changes."
+    },
+    {
+     "label": "Narrow scope",
+     "step": "s2",
+     "field": "scope",
+     "equals": "rg",
+     "pass": "Access stops at the resource group.",
+     "fail": "The scope is wider than needed."
+    },
+    {
+     "label": "Assigned to a group",
+     "step": "s3",
+     "field": "who",
+     "equals": "group",
+     "pass": "Access follows group membership.",
+     "fail": "Access is assigned person by person."
+    }
+   ],
+   "costNote": "Role assignments are free.",
+   "docLinks": [
+    {
+     "title": "What is Azure RBAC?",
+     "url": "https://learn.microsoft.com/azure/role-based-access-control/overview"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-nsg-ssh",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "Networking",
+   "title": "Allow SSH from one address only",
+   "minutes": 8,
+   "goal": "Create a network security group rule that lets only you connect.",
+   "why": "Network security groups filter traffic to and from Azure resources.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Network security group › Inbound security rules › Add",
+     "title": "Source, port and action",
+     "instruction": "Your IP is 203.0.113.25. You need to log in to a Linux VM.",
+     "fields": [
+      {
+       "id": "src",
+       "label": "Source",
+       "type": "select",
+       "options": [
+        {
+         "v": "any",
+         "l": "Any",
+         "ok": false,
+         "why": "Anyone on the internet could try to log in.",
+         "cost": 0
+        },
+        {
+         "v": "ip",
+         "l": "IP addresses: 203.0.113.25",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "vnet",
+         "l": "Service tag: VirtualNetwork",
+         "ok": false,
+         "why": "That means traffic from inside your virtual networks, not your home.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      },
+      {
+       "id": "port",
+       "label": "Destination port ranges",
+       "type": "select",
+       "options": [
+        {
+         "v": "22",
+         "l": "22",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "3389",
+         "l": "3389",
+         "ok": false,
+         "why": "That is Windows remote desktop.",
+         "cost": 0
+        },
+        {
+         "v": "star",
+         "l": "*",
+         "ok": false,
+         "why": "That opens every port.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      },
+      {
+       "id": "act",
+       "label": "Action",
+       "type": "select",
+       "options": [
+        {
+         "v": "allow",
+         "l": "Allow",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "deny",
+         "l": "Deny",
+         "ok": false,
+         "why": "Deny would block you from logging in.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Add",
+     "nudge": "Narrow the source to you, the port to SSH.",
+     "hint": "Your IP, port 22, Allow.",
+     "explain": "Rules are processed by priority. A narrow Allow lets you in and other traffic follows the default rules.",
+     "lenient": true
+    },
+    {
+     "id": "s2",
+     "screen": "Network security group › Network interfaces",
+     "title": "Attach the group",
+     "instruction": "A rule does nothing until it is associated.",
+     "fields": [
+      {
+       "id": "assoc",
+       "label": "Associate with",
+       "type": "select",
+       "options": [
+        {
+         "v": "none",
+         "l": "Nothing",
+         "ok": false,
+         "why": "The rule would not apply to anything.",
+         "cost": 0
+        },
+        {
+         "v": "nic",
+         "l": "The network interface of vm-web",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Associate",
+     "nudge": "Which resource should the rule protect?",
+     "hint": "Choose the network interface of vm-web.",
+     "explain": "You can associate an NSG with a subnet or a network interface.",
+     "lenient": false
+    }
+   ],
+   "checks": [
+    {
+     "label": "Source limited to one address",
+     "step": "s1",
+     "field": "src",
+     "equals": "ip",
+     "pass": "Only your address can connect.",
+     "fail": "Anyone could try to log in."
+    },
+    {
+     "label": "Group is in use",
+     "step": "s2",
+     "field": "assoc",
+     "equals": "nic",
+     "pass": "The VM is protected.",
+     "fail": "The group protects nothing."
+    }
+   ],
+   "costNote": "Network security groups are free.",
+   "docLinks": [
+    {
+     "title": "Network security groups",
+     "url": "https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-storage-private",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "Storage",
+   "title": "Create a private storage account",
+   "minutes": 10,
+   "goal": "Create a storage account that is private, encrypted in transit, and no more costly than needed.",
+   "why": "Safe defaults and the right redundancy keep data protected and bills reasonable.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Storage account › Configuration",
+     "title": "Public access",
+     "instruction": "Customer files are stored here.",
+     "fields": [
+      {
+       "id": "pub",
+       "label": "Allow blob anonymous access",
+       "type": "toggle",
+       "expect": false,
+       "why": "If this is on, a container could be made public for anyone to read.",
+       "help": "Turn the setting off.",
+       "cost": 0
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Customer data should not be anonymously readable.",
+     "hint": "Leave anonymous access off.",
+     "explain": "Disabling anonymous access stops containers from ever being made public.",
+     "lenient": false
+    },
+    {
+     "id": "s2",
+     "screen": "Storage account › Configuration",
+     "title": "Encryption in transit",
+     "instruction": "Data should not travel in plain text.",
+     "fields": [
+      {
+       "id": "tls",
+       "label": "Secure transfer required",
+       "type": "toggle",
+       "expect": true,
+       "why": "Without it, clients could connect over unencrypted HTTP.",
+       "help": "Turn it on.",
+       "cost": 0
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Which setting forces HTTPS?",
+     "hint": "Turn on secure transfer required.",
+     "explain": "The service rejects any request that does not use HTTPS.",
+     "lenient": false
+    },
+    {
+     "id": "s3",
+     "screen": "Storage account › Redundancy",
+     "title": "Choose redundancy",
+     "instruction": "This holds practice data you could recreate. Cost matters more than extra copies.",
+     "fields": [
+      {
+       "id": "red",
+       "label": "Redundancy",
+       "type": "select",
+       "options": [
+        {
+         "v": "lrs",
+         "l": "Locally redundant storage (LRS)",
+         "ok": true,
+         "why": "",
+         "cost": 20
+        },
+        {
+         "v": "grs",
+         "l": "Geo-redundant storage (GRS)",
+         "ok": false,
+         "why": "This keeps a copy in another region, which costs roughly double. Useful for data you cannot recreate.",
+         "cost": 40
+        },
+        {
+         "v": "ragzrs",
+         "l": "Read-access geo-zone-redundant (RA-GZRS)",
+         "ok": false,
+         "why": "It gives the highest protection and the highest price, more than practice data needs.",
+         "cost": 70
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create",
+     "nudge": "Cheapest option that still keeps three copies in one location.",
+     "hint": "Choose LRS.",
+     "explain": "Pick redundancy by how much loss you can accept and what you will pay.",
+     "lenient": true
+    }
+   ],
+   "checks": [
+    {
+     "label": "Anonymous access is off",
+     "step": "s1",
+     "field": "pub",
+     "equals": false,
+     "pass": "No container can be made public.",
+     "fail": "Containers could be made public."
+    },
+    {
+     "label": "HTTPS only",
+     "step": "s2",
+     "field": "tls",
+     "equals": true,
+     "pass": "Traffic is encrypted.",
+     "fail": "Requests may use plain HTTP."
+    },
+    {
+     "label": "Redundancy fits the data",
+     "step": "s3",
+     "field": "red",
+     "equals": "lrs",
+     "pass": "Lowest cost that fits.",
+     "fail": "You are paying for more than the data needs."
+    }
+   ],
+   "costNote": "Illustrative monthly costs. Redundancy options change the price per gigabyte.",
+   "docLinks": [
+    {
+     "title": "Prevent anonymous read access",
+     "url": "https://learn.microsoft.com/azure/storage/blobs/anonymous-read-access-prevent"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  },
+  {
+   "id": "az-lifecycle-rule",
+   "vendor": "Azure",
+   "exams": [
+    "AZ-305"
+   ],
+   "topic": "Cost",
+   "title": "Move old data to cheaper storage",
+   "minutes": 10,
+   "goal": "Create a lifecycle rule that cools and then deletes old files.",
+   "why": "Lifecycle rules save money automatically and enforce how long data is kept.",
+   "baseCost": 0,
+   "steps": [
+    {
+     "id": "s1",
+     "screen": "Storage account › Lifecycle management",
+     "title": "Choose when to cool",
+     "instruction": "Files are read often for the first month, then almost never.",
+     "fields": [
+      {
+       "id": "cool",
+       "label": "Move to cool after",
+       "type": "select",
+       "options": [
+        {
+         "v": "0",
+         "l": "0 days",
+         "ok": false,
+         "why": "You would move files to cool storage immediately, even while they are still read often, which can cost more.",
+         "cost": 0
+        },
+        {
+         "v": "30",
+         "l": "30 days",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "1",
+         "l": "1 day",
+         "ok": false,
+         "why": "Files are still in heavy use, so reads would cost more in cool storage.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Match the 30-day pattern in the scenario.",
+     "hint": "Choose 30 days.",
+     "explain": "Cool storage is cheaper to store and costs more to read. It fits data you rarely touch.",
+     "lenient": true
+    },
+    {
+     "id": "s2",
+     "screen": "Storage account › Lifecycle management",
+     "title": "Choose when to delete",
+     "instruction": "Regulations require you to keep these files for one year.",
+     "fields": [
+      {
+       "id": "del",
+       "label": "Delete after",
+       "type": "select",
+       "options": [
+        {
+         "v": "30",
+         "l": "30 days",
+         "ok": false,
+         "why": "That would delete files you are required to keep.",
+         "cost": 0
+        },
+        {
+         "v": "365",
+         "l": "365 days",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        },
+        {
+         "v": "never",
+         "l": "Never delete",
+         "ok": false,
+         "why": "It is safe but storage keeps growing and costing money.",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Next",
+     "nudge": "Keep as long as required, no longer.",
+     "hint": "Choose 365 days.",
+     "explain": "Deleting too early breaks the rule, and never deleting wastes money.",
+     "lenient": true
+    },
+    {
+     "id": "s3",
+     "screen": "Storage account › Lifecycle management",
+     "title": "Apply to the right files",
+     "instruction": "Only files in the container invoices should follow this rule.",
+     "fields": [
+      {
+       "id": "scope",
+       "label": "Rule scope",
+       "type": "select",
+       "options": [
+        {
+         "v": "all",
+         "l": "All blobs in the account",
+         "ok": false,
+         "why": "Other containers with different needs would also be moved and deleted.",
+         "cost": 0
+        },
+        {
+         "v": "prefix",
+         "l": "Blobs in the container invoices only",
+         "ok": true,
+         "why": "",
+         "cost": 0
+        }
+       ],
+       "help": ""
+      }
+     ],
+     "submit": "Create rule",
+     "nudge": "Limit the rule to the data it is meant for.",
+     "hint": "Choose the invoices container.",
+     "explain": "A filter keeps a rule from touching data it should not.",
+     "lenient": true
+    }
+   ],
+   "checks": [
+    {
+     "label": "Cooled after 30 days",
+     "step": "s1",
+     "field": "cool",
+     "equals": "30",
+     "pass": "Costs drop once files go quiet.",
+     "fail": "The timing does not match how files are used."
+    },
+    {
+     "label": "Kept for the required year",
+     "step": "s2",
+     "field": "del",
+     "equals": "365",
+     "pass": "You keep data as long as required.",
+     "fail": "The delete time does not match the rule."
+    },
+    {
+     "label": "Scoped to one container",
+     "step": "s3",
+     "field": "scope",
+     "equals": "prefix",
+     "pass": "Other data is untouched.",
+     "fail": "The rule affects more than intended."
+    }
+   ],
+   "costNote": "Cool storage has lower storage cost and higher access cost. Illustrative only.",
+   "docLinks": [
+    {
+     "title": "Optimize costs by automatically managing the data lifecycle",
+     "url": "https://learn.microsoft.com/azure/storage/blobs/lifecycle-management-overview"
+    }
+   ],
+   "origin": "generated-practice",
+   "reviewStatus": "draft"
+  }
+ ]
+}
