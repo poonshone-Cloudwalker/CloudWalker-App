@@ -211,7 +211,7 @@ VIEWS.privacy = () => `<div class="page-head"><div><h1>Privacy</h1><p class="mut
 NAV.push(['about', 'About & privacy', 'Data']);
 ICON.about = '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>';
 ICON.content = '<path d="M4 5h16M4 12h10M4 19h7"/><path d="M15 16l2 2 4-4"/>';
-NAV.splice(NAV.findIndex(n => n[0] === 'library') + 1, 0, ['content', 'Content review', 'Certify']);
+NAV.splice(NAV.findIndex(n => n[0] === 'library') + 1, 0, ['content', 'Content review', 'Learn']);
 
 /* Owner edits are applied before every render (cheap: skipped unless edits or the workspace changed). */
 const _renderP3 = render; render = function () { try { applyContentEdits(); } catch (e) { console.error(e); } _renderP3(); };
