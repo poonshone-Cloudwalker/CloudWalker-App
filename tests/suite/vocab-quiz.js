@@ -19,7 +19,7 @@ const U = '__CW_APP__'; const dir = path.join(__dirname, 'pvocab'); fs.rmSync(di
   await p.goto(U + '#/vocab'); await p.waitForTimeout(300);
   console.log('6 setup: exam options:', await p.locator('#vq-exam option').count(), '| CDL available:', (await p.locator('#vq-exam option[value="CDL"]').count()) === 1, '| progress line:', (await p.locator('#vq-prog').innerText()).slice(0, 22), '| no review button yet:', (await p.locator('[data-action="vocab-review"]').count()) === 0);
   await p.selectOption('#vq-exam', 'CDL'); await p.click('[data-action="vocab-start"]'); await p.waitForTimeout(300);
-  const gl = seed.filter(t => t.exams.includes('CDL')); const find = async () => { const txt = await p.locator('#vq-prompt').innerText(); const byDef = gl.find(t => txt.includes(t.definition)); return byDef ? { t: byDef, dir: 'def' } : { t: gl.find(t => txt.startsWith('What does ' + t.term)), dir: 'term' }; };
+  const gl = seed.filter(t => t.exams.includes('CDL')); const find = async () => { const txt = await p.locator('#vq-prompt').innerText(); const norm = s => s.replace(/\s+/g, ' ').trim(); const nt = norm(txt); const byDef = gl.filter(t => nt.includes(norm(t.definition))).sort((a, b) => b.definition.length - a.definition.length)[0]; return byDef ? { t: byDef, dir: 'def' } : { t: gl.filter(t => nt.startsWith('What does ' + norm(t.term) + ' ') || nt.startsWith('What does ' + norm(t.term) + '?')).sort((a, b) => b.term.length - a.term.length)[0], dir: 'term' }; };
   console.log('7 round: counter:', await p.locator('#vq-pos').innerText(), '| exam chip:', (await p.locator('.run-head .chip').nth(1).innerText()));
   const dirs = new Set(); let missedTerm = null;
   for (let k = 0; k < 10; k++) {
