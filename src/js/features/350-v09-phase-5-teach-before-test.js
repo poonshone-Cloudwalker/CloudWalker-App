@@ -279,7 +279,43 @@ const FOUNDATIONS = [
   L('fnd-11', 'FOUND', 'Reading an error message', 'Reading an error message', ['Error messages are the most useful clue you will get, and most people skim past them. Read the whole message slowly and look for four things: what was being attempted (the action), what it was attempted on (the resource), who or what tried (the identity), and the reason given. For example, "User ana is not authorized to perform storage.read on bucket reports" names all four.', 'Then sort the error into a family. "Not found" means the name, region, or path is wrong. "Access denied" or "forbidden" means the identity lacks permission or a policy blocks it. "Timed out" usually means the network path is blocked. "Invalid" or "expired" credentials mean the identity itself is the problem. Copy the exact text, change one thing at a time, and check the logs for the same request. Searching the exact error words together with the service name often finds the cause quickly.'], [['Message says the resource was not found', 'Check the name, region, and account', 'Add permissions'], ['Message says access denied', 'Check the identity and policies', 'Open the firewall'], ['Request timed out', 'Check network rules and routes', 'Rotate the password']], ['Do not change several things at once; you will not know which one fixed it.', 'A wrong region produces "not found" that looks like a missing resource.', 'Never paste secrets or keys when sharing an error for help.'], [])
 ];
 /* Three quick checks per foundations lesson: original practice items, drafts. */
-const FQ = (id, lesson, question, options, correct, why) => ({ id, exam_code: 'FOUND', exam: 'FOUND', domain: '0. Cloud foundations', subdomain: lesson, question_type: 'concept', difficulty: 'easy', question, options, correct_index: correct, correct_rationale: why, distractor_summary: '', services: [], tags: ['foundations'], origin: 'generated-practice', reviewStatus: 'draft', lessonId: lesson });
+/* Why the other options are wrong, one short note per foundations question. */
+const FQ_NOT = {
+ "fnd-q-01": "UDP does not guarantee delivery or order, DNS looks up names, and ARP maps IP addresses to hardware addresses on a local network.",
+ "fnd-q-02": "Port 80 is plain HTTP, 22 is SSH, and 25 is mail (SMTP).",
+ "fnd-q-03": "Encryption is done by protocols such as TLS, turning names into addresses is DNS, and storing backups is the job of storage services.",
+ "fnd-q-04": "65,536 addresses is a /16, 16 is a /28, and 1,024 is a /22.",
+ "fnd-q-05": "8.8.8.0/24 and 1.1.1.0/24 are public addresses used by well-known DNS services, and 203.0.113.0/24 is reserved for documentation examples, not private use.",
+ "fnd-q-06": "A /24 has 256 addresses, a /20 has 4,096, and a /16 has 65,536, all larger than the 16 in a /28.",
+ "fnd-q-07": "MX names mail servers, TXT holds text such as verification and email-policy records, and CNAME points one name at another name.",
+ "fnd-q-08": "DNS records can be changed at any time, browsers do use DNS, and nothing needs a reboot. Cached answers are the usual cause of the delay.",
+ "fnd-q-09": "An A record maps a name to an IPv4 address, AAAA maps a name to an IPv6 address, and MX names mail servers.",
+ "fnd-q-10": "Authorization decides what you may do after sign-in, encryption protects data, and auditing records what happened.",
+ "fnd-q-11": "Authentication proves who you are, accounting records what you did, and encryption protects data.",
+ "fnd-q-12": "Giving everyone admin, giving no one access, or granting access by seniority all ignore what the task actually needs.",
+ "fnd-q-13": "Block storage is usually attached to one server like a disk, object storage is reached over the web instead of mounted as a folder, and a cache is temporary fast storage.",
+ "fnd-q-14": "Block storage and local disks are sized per server and cost more at large scale, and memory is fast but temporary and expensive.",
+ "fnd-q-15": "Cold classes can store any file type, writing is not their main catch, and they keep the same high durability as other classes.",
+ "fnd-q-16": "Serverless functions, SaaS, and managed databases hide the operating system from you.",
+ "fnd-q-17": "Virtual machines, bare-metal servers, and on-premises servers need you to size and manage the servers yourself.",
+ "fnd-q-18": "A data center is far larger than a container, containers share the host's operating system instead of packaging one, and cables are unrelated.",
+ "fnd-q-19": "Customers do not secure the provider's buildings, an auditor only checks them, and the provider is responsible, so \"nobody\" is wrong.",
+ "fnd-q-20": "The provider secures the infrastructure, but your data access rules are yours to set. An internet registry manages addresses and domains, and vendor support does not set your access.",
+ "fnd-q-21": "Providers' physical locks are rarely the cause, and encryption and multifactor authentication reduce breach risk.",
+ "fnd-q-22": "Data coming in is usually free, and reading the pricing page or creating an account costs nothing.",
+ "fnd-q-23": "Spot capacity is cheap but can be taken back, the free tier is limited and short, and on-demand pricing is full price with no commitment.",
+ "fnd-q-24": "By default, budget alerts do not stop spending, delete resources, or lower prices.",
+ "fnd-q-25": "Everyone reading and writing would be 666, owner read-only would be 400, and group-only write would be 020.",
+ "fnd-q-26": "Giving everyone read access makes the file more open, deleting the key removes key-based login instead of fixing the permissions, and the executable bit is not the problem.",
+ "fnd-q-27": "The other sets are not the permission values. Using 4, 2, and 1 means each combination adds up to a different number.",
+ "fnd-q-28": "2xx means success, 5xx means a server error, and 1xx is informational.",
+ "fnd-q-29": "A virtual machine is a computer, a storage class is a price and performance tier for data, and a firewall filters traffic.",
+ "fnd-q-30": "The provider does not email an engineer for each click, the console is not a simulation, and no new data center is built.",
+ "fnd-q-31": "Not found means the resource is missing, a timeout means no answer arrived in time, and out of memory means a resource ran out.",
+ "fnd-q-32": "Prices, monitor brightness, and whether data is encrypted do not decide whether a command can find a resource.",
+ "fnd-q-33": "Changing many settings at once hides which change mattered, ignoring the message and rebooting hides the cause, and deleting everything destroys work and evidence."
+};
+const FQ = (id, lesson, question, options, correct, why) => ({ id, exam_code: 'FOUND', exam: 'FOUND', domain: '0. Cloud foundations', subdomain: lesson, question_type: 'concept', difficulty: 'easy', question, options, correct_index: correct, correct_rationale: why, distractor_summary: FQ_NOT[id] || '', services: [], tags: ['foundations'], origin: 'generated-practice', reviewStatus: 'draft', lessonId: lesson });
 const FOUND_QS = [
   FQ('fnd-q-01', 'fnd-1', 'Which protocol delivers data reliably and in order?', ['TCP', 'UDP', 'DNS', 'ARP'], 0, 'TCP confirms delivery and keeps data in order; UDP trades that for speed.'),
   FQ('fnd-q-02', 'fnd-1', 'Which port does HTTPS usually use?', ['443', '80', '22', '25'], 0, 'HTTPS normally listens on 443; 80 is plain HTTP, 22 is SSH, and 25 is mail.'),

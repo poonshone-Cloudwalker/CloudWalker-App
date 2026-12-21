@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-ace-option-length",
- "packVersion": "2026.11.14",
+ "packVersion": "2026.12.211",
  "title": "ACE answer-length fix (198 questions)",
  "publishedAt": "2026-11-17",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "1432d6ec28ba20528abeada5e0181624517510f4fbf921232e898b9e4f88d572"
+  "value": "2f6911be0c4b94b610ca3f1efad8d673b1570b7181739f70bedf0bbf9aada3be"
  },
  "content": {
   "exams": [],
@@ -1446,8 +1446,8 @@
      "A2 accelerator-optimized machines, which attach GPUs to the workload."
     ],
     "correct_index": 1,
-    "correct_rationale": "Memory-optimized M-series machines provide the very large memory footprints required by in-memory databases like SAP HANA. E2 has limited memory, compute-optimized families favor CPU performance, and accelerator-optimized families are built for GPUs.",
-    "distractor_summary": "",
+    "correct_rationale": "Memory-optimized M-series machines provide the very large memory footprints required by in-memory databases like SAP HANA.",
+    "distractor_summary": "E2 has limited memory, compute-optimized families favor CPU performance, and accelerator-optimized families are built for GPUs.",
     "section": 6,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -1604,8 +1604,8 @@
      "Use Firestore in Datastore mode for the accounts."
     ],
     "correct_index": 0,
-    "correct_rationale": "Spanner provides globally distributed, strongly consistent relational transactions with horizontal scaling and a 99.999% multi-region SLA. Cloud SQL scales vertically and its read replicas are asynchronous, Bigtable isn't relational, and Firestore isn't a relational SQL database.",
-    "distractor_summary": "",
+    "correct_rationale": "Spanner provides globally distributed, strongly consistent relational transactions with horizontal scaling and a 99.999% multi-region SLA.",
+    "distractor_summary": "Cloud SQL scales vertically and its read replicas are asynchronous, Bigtable isn't relational, and Firestore isn't a relational SQL database.",
     "section": 6,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -2276,8 +2276,8 @@
      "`gcloud compute instances create api-01 --zone=us-central1-a --image-family=debian-12 --image-project=debian-cloud --network-tier=STANDARD --no-address` overall."
     ],
     "correct_index": 1,
-    "correct_rationale": "Using `--image-family` with `--image-project` selects the latest image in the family, and `--no-address` prevents an external IP. Option A references an image name that doesn't exist and assigns an external IP by default, VMs are zonal so `--region` isn't valid, and changing the network tier still assigns an external IP.",
-    "distractor_summary": "",
+    "correct_rationale": "Using `--image-family` with `--image-project` selects the latest image in the family, and `--no-address` prevents an external IP.",
+    "distractor_summary": "Option A references an image name that doesn't exist and assigns an external IP by default, VMs are zonal so `--region` isn't valid, and changing the network tier still assigns an external IP.",
     "section": 7,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -2360,8 +2360,8 @@
      "`--no-restart-on-failure` only, with no other maintenance setting overall."
     ],
     "correct_index": 2,
-    "correct_rationale": "VMs with attached GPUs generally can't live-migrate, so the host maintenance policy must be `TERMINATE`, while automatic restart brings them back after maintenance. `MIGRATE` fails for these GPU VMs, preemptible VMs don't restart automatically, and disabling restart contradicts the requirement.",
-    "distractor_summary": "",
+    "correct_rationale": "VMs with attached GPUs generally can't live-migrate, so the host maintenance policy must be `TERMINATE`, while automatic restart brings them back after maintenance.",
+    "distractor_summary": "`MIGRATE` fails for these GPU VMs, preemptible VMs don't restart automatically, and disabling restart contradicts the requirement.",
     "section": 7,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3794,8 +3794,8 @@
      "Use Deployment Manager Jinja examples for the landing zone of the company by default."
     ],
     "correct_index": 2,
-    "correct_rationale": "The Cloud Foundation Toolkit provides Google-maintained Terraform modules and blueprints for common foundations such as projects, networks, and IAM. The other options require writing and maintaining most of the logic yourself, and Deployment Manager isn't the recommended IaC path.",
-    "distractor_summary": "",
+    "correct_rationale": "The Cloud Foundation Toolkit provides Google-maintained Terraform modules and blueprints for common foundations such as projects, networks, and IAM.",
+    "distractor_summary": "The other options require writing and maintaining most of the logic yourself, and Deployment Manager isn't the recommended IaC path.",
     "section": 8,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -4514,8 +4514,8 @@
      "Export the table to Cloud Storage first to find the size of the query across the subscriptions."
     ],
     "correct_index": 1,
-    "correct_rationale": "A dry run estimates the bytes processed without running the query, which determines on-demand cost. `LIMIT` usually doesn't reduce bytes scanned, checking after running doesn't prevent cost, and exporting doesn't estimate query cost.",
-    "distractor_summary": "",
+    "correct_rationale": "A dry run estimates the bytes processed without running the query, which determines on-demand cost.",
+    "distractor_summary": "`LIMIT` usually doesn't reduce bytes scanned, checking after running doesn't prevent cost, and exporting doesn't estimate query cost.",
     "section": 9,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -4697,8 +4697,8 @@
      "Reserve a static internal IP address in the subnet and assign it to the database VM."
     ],
     "correct_index": 3,
-    "correct_rationale": "Static internal IP addresses remain reserved in the subnet and can be reassigned to a recreated VM. External IPs expose the database, ephemeral internal IPs don't persist across recreation, and Cloud NAT handles outbound internet traffic.",
-    "distractor_summary": "",
+    "correct_rationale": "Static internal IP addresses remain reserved in the subnet and can be reassigned to a recreated VM.",
+    "distractor_summary": "External IPs expose the database, ephemeral internal IPs don't persist across recreation, and Cloud NAT handles outbound internet traffic.",
     "section": 9,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5103,8 +5103,8 @@
      "Run `gcloud projects add-iam-policy-binding PROJECT_ID --member=group:sre@example.com --role=roles/logging.viewer` for that binding."
     ],
     "correct_index": 3,
-    "correct_rationale": "`add-iam-policy-binding` adds a single binding while preserving the rest of the policy. `set-iam-policy` replaces the whole policy, which can wipe other bindings if the file is incomplete or stale, and predefined roles can't be edited to add members.",
-    "distractor_summary": "",
+    "correct_rationale": "`add-iam-policy-binding` adds a single binding while preserving the rest of the policy.",
+    "distractor_summary": "`set-iam-policy` replaces the whole policy, which can wipe other bindings if the file is incomplete or stale, and predefined roles can't be edited to add members.",
     "section": 10,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5999,8 +5999,8 @@
      "Run `gcloud config set account service-account@project.iam.gserviceaccount.com` for the app."
     ],
     "correct_index": 2,
-    "correct_rationale": "`application-default login` sets up Application Default Credentials that client libraries use automatically. `gcloud auth login` authorizes the gcloud CLI itself, creating keys is what should be avoided, and setting the gcloud account doesn't configure client library credentials.",
-    "distractor_summary": "",
+    "correct_rationale": "`application-default login` sets up Application Default Credentials that client libraries use automatically.",
+    "distractor_summary": "`gcloud auth login` authorizes the gcloud CLI itself, creating keys is what should be avoided, and setting the gcloud account doesn't configure client library credentials.",
     "section": 10,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -6030,8 +6030,8 @@
      "Grant Service Account User on the `web-sa` service account only."
     ],
     "correct_index": 3,
-    "correct_rationale": "Service accounts are also resources, so Service Account User can be granted on a single account, preventing the team from acting as privileged accounts like `billing-export-sa`. A project-level grant allows acting as all 20 accounts, and Admin or Owner is far broader.",
-    "distractor_summary": "",
+    "correct_rationale": "Service accounts are also resources, so Service Account User can be granted on a single account, preventing the team from acting as privileged accounts like `billing-export-sa`.",
+    "distractor_summary": "A project-level grant allows acting as all 20 accounts, and Admin or Owner is far broader.",
     "section": 10,
     "difficulty_source": "inferred",
     "origin": "reserve",

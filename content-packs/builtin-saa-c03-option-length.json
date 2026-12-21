@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-saa-c03-option-length",
- "packVersion": "2026.11.11",
+ "packVersion": "2026.12.211",
  "title": "SAA-C03 answer-length fix (196 questions)",
  "publishedAt": "2026-11-17",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "e96a24ffe3cd49b646295829d8f81e97af793b683f2740ec31ffdf32dbdf8e62"
+  "value": "6fa55b38e7dbb236f4dd2999558e8c436d44bf81aff7b83c85a01c1334c785ec"
  },
  "content": {
   "exams": [],
@@ -303,8 +303,8 @@
      "S3 Object Lock must be disabled on the bucket before the cross-account role can read objects."
     ],
     "correct_index": 1,
-    "correct_rationale": "Cross-account access requires permission on both sides: the resource policy in Account A and an identity policy in Account B. Public access isn't needed, Transfer Acceleration affects speed, and Object Lock doesn't block reads.",
-    "distractor_summary": "",
+    "correct_rationale": "Cross-account access requires permission on both sides: the resource policy in Account A and an identity policy in Account B.",
+    "distractor_summary": "Public access isn't needed, Transfer Acceleration affects speed, and Object Lock doesn't block reads.",
     "section": 23,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -661,8 +661,8 @@
      "Store the secrets in plaintext environment variables instead of calling the Secrets Manager API."
     ],
     "correct_index": 2,
-    "correct_rationale": "Interface endpoints give private connectivity to AWS services such as Secrets Manager and KMS within the VPC. Gateway endpoints exist only for S3 and DynamoDB, egress-only gateways are for IPv6 internet access, and plaintext secrets are insecure.",
-    "distractor_summary": "",
+    "correct_rationale": "Interface endpoints give private connectivity to AWS services such as Secrets Manager and KMS within the VPC.",
+    "distractor_summary": "Gateway endpoints exist only for S3 and DynamoDB, egress-only gateways are for IPv6 internet access, and plaintext secrets are insecure.",
     "section": 23,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -759,8 +759,8 @@
      "Network ACLs in each VPC, with rules that match the destination domain names of the traffic."
     ],
     "correct_index": 0,
-    "correct_rationale": "AWS Network Firewall provides managed stateful inspection, IPS, and domain filtering, and Transit Gateway routing can steer traffic through a central inspection VPC. Security groups and NACLs lack IPS and domain filtering, and WAF protects HTTP applications rather than VPC traffic.",
-    "distractor_summary": "",
+    "correct_rationale": "AWS Network Firewall provides managed stateful inspection, IPS, and domain filtering, and Transit Gateway routing can steer traffic through a central inspection VPC.",
+    "distractor_summary": "Security groups and NACLs lack IPS and domain filtering, and WAF protects HTTP applications rather than VPC traffic.",
     "section": 23,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -1218,8 +1218,8 @@
      "AWS CloudHSM, which provides single-tenant HSMs the bank controls exclusively."
     ],
     "correct_index": 3,
-    "correct_rationale": "CloudHSM provides dedicated, customer-controlled HSMs with standard interfaces such as PKCS#11 for applications like Oracle TDE. KMS AWS managed keys aren't exclusively customer-controlled, Secrets Manager stores secrets rather than providing HSMs, and SSE-S3 is S3 encryption.",
-    "distractor_summary": "",
+    "correct_rationale": "CloudHSM provides dedicated, customer-controlled HSMs with standard interfaces such as PKCS#11 for applications like Oracle TDE.",
+    "distractor_summary": "KMS AWS managed keys aren't exclusively customer-controlled, Secrets Manager stores secrets rather than providing HSMs, and SSE-S3 is S3 encryption.",
     "section": 24,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -1416,8 +1416,8 @@
      "Make the bucket public and rely on hard-to-guess prefix names to limit each application's view."
     ],
     "correct_index": 2,
-    "correct_rationale": "Access points simplify managing access to shared datasets by giving each application its own endpoint and policy, and they can be restricted to a VPC. Copies duplicate data, access keys add credential risk, and public access is insecure.",
-    "distractor_summary": "",
+    "correct_rationale": "Access points simplify managing access to shared datasets by giving each application its own endpoint and policy, and they can be restricted to a VPC.",
+    "distractor_summary": "Copies duplicate data, access keys add credential risk, and public access is insecure.",
     "section": 24,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -2640,8 +2640,8 @@
      "Amazon CloudFront with the TCP traffic forwarded to the origin servers behind the distribution."
     ],
     "correct_index": 2,
-    "correct_rationale": "NLBs operate at Layer 4 with very high throughput and low latency, and support static Elastic IPs per AZ. ALBs are for HTTP(S), Classic Load Balancers are legacy, and CloudFront is a CDN for HTTP content.",
-    "distractor_summary": "",
+    "correct_rationale": "NLBs operate at Layer 4 with very high throughput and low latency, and support static Elastic IPs per AZ.",
+    "distractor_summary": "ALBs are for HTTP(S), Classic Load Balancers are legacy, and CloudFront is a CDN for HTTP content.",
     "section": 25,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3036,8 +3036,8 @@
      "An Application Load Balancer in each Region with an alias record for the clients."
     ],
     "correct_index": 0,
-    "correct_rationale": "Global Accelerator provides static anycast IPs, supports TCP and UDP, uses the AWS backbone, and fails over quickly without relying on DNS. CloudFront is for HTTP content, DNS failover depends on client caching, and ALBs don't support UDP or provide global static IPs.",
-    "distractor_summary": "",
+    "correct_rationale": "Global Accelerator provides static anycast IPs, supports TCP and UDP, uses the AWS backbone, and fails over quickly without relying on DNS.",
+    "distractor_summary": "CloudFront is for HTTP content, DNS failover depends on client caching, and ALBs don't support UDP or provide global static IPs.",
     "section": 26,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3070,8 +3070,8 @@
      "An S3 bucket mounted as a block device on each instance, shared through the bucket."
     ],
     "correct_index": 1,
-    "correct_rationale": "EFS Regional file systems store data across multiple AZs and are mountable concurrently from instances in each AZ. EBS volumes with rsync are complex and inconsistent, instance store is ephemeral, and S3 isn't a POSIX block device.",
-    "distractor_summary": "",
+    "correct_rationale": "EFS Regional file systems store data across multiple AZs and are mountable concurrently from instances in each AZ.",
+    "distractor_summary": "EBS volumes with rsync are complex and inconsistent, instance store is ephemeral, and S3 isn't a POSIX block device.",
     "section": 26,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3314,8 +3314,8 @@
      "Pilot light: replicate core data to the DR Region, with application servers off and launched from AMIs."
     ],
     "correct_index": 3,
-    "correct_rationale": "Pilot light keeps critical data live and the rest ready to start, balancing low cost with an RTO of hours and a low RPO. Daily backups miss the RPO, and active-active or full warm standby cost more than needed.",
-    "distractor_summary": "",
+    "correct_rationale": "Pilot light keeps critical data live and the rest ready to start, balancing low cost with an RTO of hours and a low RPO.",
+    "distractor_summary": "Daily backups miss the RPO, and active-active or full warm standby cost more than needed.",
     "section": 26,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3734,8 +3734,8 @@
      "Storage optimized I instances, with the model kept on the local NVMe storage."
     ],
     "correct_index": 2,
-    "correct_rationale": "Inferentia-based instances are purpose-built for cost-effective, high-performance ML inference with the Neuron SDK. General purpose, memory-optimized, and storage-optimized instances lack ML accelerators and deliver lower inference efficiency.",
-    "distractor_summary": "",
+    "correct_rationale": "Inferentia-based instances are purpose-built for cost-effective, high-performance ML inference with the Neuron SDK.",
+    "distractor_summary": "General purpose, memory-optimized, and storage-optimized instances lack ML accelerators and deliver lower inference efficiency.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3955,8 +3955,8 @@
      "Keep gp2 and increase the volume size to 4 TiB to reach the IOPS."
     ],
     "correct_index": 0,
-    "correct_rationale": "gp3 volumes let you set IOPS and throughput independently of capacity, avoiding overprovisioned storage. st1 and sc1 are HDD volumes for sequential throughput with low IOPS, and scaling gp2 size wastes storage.",
-    "distractor_summary": "",
+    "correct_rationale": "gp3 volumes let you set IOPS and throughput independently of capacity, avoiding overprovisioned storage.",
+    "distractor_summary": "st1 and sc1 are HDD volumes for sequential throughput with low IOPS, and scaling gp2 size wastes storage.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3986,8 +3986,8 @@
      "sc1 volumes striped across several devices for low-cost cold storage on the database."
     ],
     "correct_index": 2,
-    "correct_rationale": "io2 Block Express delivers very high IOPS, sub-millisecond latency, and the highest durability among EBS volumes. gp3 tops out at lower IOPS, and st1 and sc1 are HDD volumes unsuitable for transactional databases.",
-    "distractor_summary": "",
+    "correct_rationale": "io2 Block Express delivers very high IOPS, sub-millisecond latency, and the highest durability among EBS volumes.",
+    "distractor_summary": "gp3 tops out at lower IOPS, and st1 and sc1 are HDD volumes unsuitable for transactional databases.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -4017,8 +4017,8 @@
      "Magnetic (standard) volumes, a previous-generation type for infrequently accessed data."
     ],
     "correct_index": 1,
-    "correct_rationale": "st1 volumes provide high sequential throughput at low cost for big data and log processing. io2 and high-IOPS gp3 cost more for random I/O performance that isn't needed, and previous-generation magnetic volumes offer lower performance.",
-    "distractor_summary": "",
+    "correct_rationale": "st1 volumes provide high sequential throughput at low cost for big data and log processing.",
+    "distractor_summary": "io2 and high-IOPS gp3 cost more for random I/O performance that isn't needed, and previous-generation magnetic volumes offer lower performance.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -4496,8 +4496,8 @@
      "Amazon RDS full-text indexes on a copy of the product catalog stored in a MySQL database instance."
     ],
     "correct_index": 2,
-    "correct_rationale": "OpenSearch provides full-text search with relevance, fuzzy matching, facets, and autocomplete, and it can be synchronized from DynamoDB. Scans are slow and lack search features, Athena isn't designed for interactive search, and RDS full-text features are limited at this scale.",
-    "distractor_summary": "",
+    "correct_rationale": "OpenSearch provides full-text search with relevance, fuzzy matching, facets, and autocomplete, and it can be synchronized from DynamoDB.",
+    "distractor_summary": "Scans are slow and lack search features, Athena isn't designed for interactive search, and RDS full-text features are limited at this scale.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5126,8 +5126,8 @@
      "AWS DataSync agents installed at each partner location to copy the daily files."
     ],
     "correct_index": 0,
-    "correct_rationale": "Transfer Family provides managed SFTP, FTPS, and FTP endpoints that store files in S3 or EFS with flexible authentication, so partners keep using SFTP. An EC2 server requires management, presigned URLs change the partner workflow, and DataSync isn't an SFTP endpoint.",
-    "distractor_summary": "",
+    "correct_rationale": "Transfer Family provides managed SFTP, FTPS, and FTP endpoints that store files in S3 or EFS with flexible authentication, so partners keep using SFTP.",
+    "distractor_summary": "An EC2 server requires management, presigned URLs change the partner workflow, and DataSync isn't an SFTP endpoint.",
     "section": 27,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5320,8 +5320,8 @@
      "Move all volumes to instance store so that the unattached volumes cost nothing at all."
     ],
     "correct_index": 0,
-    "correct_rationale": "Removing unused volumes and snapshots eliminates waste, and lifecycle policies automate creation and retention to prevent recurrence. io2 increases cost, keeping everything wastes money, and instance store is ephemeral.",
-    "distractor_summary": "",
+    "correct_rationale": "Removing unused volumes and snapshots eliminates waste, and lifecycle policies automate creation and retention to prevent recurrence.",
+    "distractor_summary": "io2 increases cost, keeping everything wastes money, and instance store is ephemeral.",
     "section": 28,
     "difficulty_source": "inferred",
     "origin": "reserve",

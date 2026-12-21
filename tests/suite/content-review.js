@@ -9,6 +9,8 @@ const errs=[]; const txt=async p=>(await p.locator('main').innerText());
  console.log('  footer:',/Not affiliated with or endorsed by AWS, Microsoft, Google, CompTIA, or HashiCorp/.test(await p.locator('.app-foot').innerText()));
  // a question with no distractor summary
  await p.click('[data-action="p3-issue"][data-v="no-distractor"]');await p.waitForTimeout(400);
+ /* Every built-in question now explains its wrong options, so this list can be empty; fall back to a list that always has items. */
+ if(!(await p.locator('.cr-item').count())){await p.click('[data-action="p3-issue"][data-v="needs-review"]');await p.waitForTimeout(400);}
  const firstId=await p.locator('.cr-item .faint').first().innerText(); console.log('2 first no-distractor id:',firstId);
  await p.locator('.cr-item [data-action="open-q"]').first().click();await p.waitForTimeout(500);
  await p.click('[data-action="dlg-reveal"]');await p.waitForTimeout(300);t=await txt(p);

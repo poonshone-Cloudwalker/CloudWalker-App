@@ -1,13 +1,13 @@
 {
  "format": "cloudwalker-content-pack",
  "packId": "builtin-az305-option-length",
- "packVersion": "2026.11.12",
+ "packVersion": "2026.12.211",
  "title": "AZ-305 answer-length fix (200 questions)",
  "publishedAt": "2026-11-17",
  "minAppSchema": 1,
  "checksum": {
   "alg": "SHA-256",
-  "value": "701c988e31ff51aedbbc35ddd156544b2f498ffea9f26eeac6f576adfa51249e"
+  "value": "a3e2373347a63a54f9948c83dfb0467b000a31c8654c6fcec872de96adae6df3"
  },
  "content": {
   "exams": [],
@@ -624,8 +624,8 @@
      "Create new cloud-only accounts for all of the users and retire the old accounts."
     ],
     "correct_index": 0,
-    "correct_rationale": "Staged Rollout lets selected groups use cloud authentication while the domain stays federated, enabling a controlled migration off AD FS. An abrupt shutdown risks outages, a second farm increases infrastructure, and new accounts disrupt users and access.",
-    "distractor_summary": "",
+    "correct_rationale": "Staged Rollout lets selected groups use cloud authentication while the domain stays federated, enabling a controlled migration off AD FS.",
+    "distractor_summary": "An abrupt shutdown risks outages, a second farm increases infrastructure, and new accounts disrupt users and access.",
     "section": 17,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -2851,8 +2851,8 @@
      "Enable Microsoft Defender for SQL on the servers to detect threats and anomalies."
     ],
     "correct_index": 3,
-    "correct_rationale": "Defender for SQL provides advanced threat protection alerts and vulnerability assessment for Azure SQL. Geo-replication and read scale-out address availability and performance, and firewall rules don't detect anomalous behavior.",
-    "distractor_summary": "",
+    "correct_rationale": "Defender for SQL provides advanced threat protection alerts and vulnerability assessment for Azure SQL.",
+    "distractor_summary": "Geo-replication and read scale-out address availability and performance, and firewall rules don't detect anomalous behavior.",
     "section": 19,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3099,8 +3099,8 @@
      "Bounded staleness with a lag of one second behind the latest write."
     ],
     "correct_index": 2,
-    "correct_rationale": "Session consistency guarantees read-your-writes within a client session with low latency and high availability, and it's the default for Cosmos DB. Strong adds latency and limits multi-region write scenarios, Eventual doesn't guarantee read-your-writes, and bounded staleness is stricter and costlier than needed.",
-    "distractor_summary": "",
+    "correct_rationale": "Session consistency guarantees read-your-writes within a client session with low latency and high availability, and it's the default for Cosmos DB.",
+    "distractor_summary": "Strong adds latency and limits multi-region write scenarios, Eventual doesn't guarantee read-your-writes, and bounded staleness is stricter and costlier than needed.",
     "section": 19,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -3425,8 +3425,8 @@
      "Azure Table Storage, with tables mounted as file systems for the application."
     ],
     "correct_index": 2,
-    "correct_rationale": "Azure NetApp Files provides high-performance, low-latency NFS and SMB volumes with snapshots and replication, and it's certified for SAP HANA. Standard Azure Files and blob NFS don't meet these performance characteristics, and Table Storage isn't a file system.",
-    "distractor_summary": "",
+    "correct_rationale": "Azure NetApp Files provides high-performance, low-latency NFS and SMB volumes with snapshots and replication, and it's certified for SAP HANA.",
+    "distractor_summary": "Standard Azure Files and blob NFS don't meet these performance characteristics, and Table Storage isn't a file system.",
     "section": 19,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -4228,8 +4228,8 @@
      "Use Azure Site Recovery in place of backup for the critical VMs here."
     ],
     "correct_index": 0,
-    "correct_rationale": "The Enhanced policy supports multiple backups per day and is required for Trusted Launch VMs, meeting a four-hour RPO. Manual backups are error-prone, custom scripts lack management and retention features, and Site Recovery provides replication for DR rather than point-in-time backup retention.",
-    "distractor_summary": "",
+    "correct_rationale": "The Enhanced policy supports multiple backups per day and is required for Trusted Launch VMs, meeting a four-hour RPO.",
+    "distractor_summary": "Manual backups are error-prone, custom scripts lack management and retention features, and Site Recovery provides replication for DR rather than point-in-time backup retention.",
     "section": 20,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5437,8 +5437,8 @@
      "Use Azure Traffic Manager in place of Application Gateway for the web tier."
     ],
     "correct_index": 1,
-    "correct_rationale": "The v2 SKU supports zone redundancy and autoscaling, keeping the gateway available through a zone failure. v1 lacks zone support and autoscaling, per-zone gateways with DNS add complexity, and Traffic Manager doesn't provide WAF or Layer 7 features.",
-    "distractor_summary": "",
+    "correct_rationale": "The v2 SKU supports zone redundancy and autoscaling, keeping the gateway available through a zone failure.",
+    "distractor_summary": "v1 lacks zone support and autoscaling, per-zone gateways with DNS add complexity, and Traffic Manager doesn't provide WAF or Layer 7 features.",
     "section": 20,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -5516,8 +5516,8 @@
      "About 99.99%, because the SQL database SLA covers the web app as well across the subscriptions."
     ],
     "correct_index": 0,
-    "correct_rationale": "For serially dependent components, SLAs multiply (0.9995 × 0.9999 ≈ 0.9994), so the composite SLA is below each component's SLA. Taking the highest or lowest component SLA misstates it, and adding SLAs is incorrect.",
-    "distractor_summary": "",
+    "correct_rationale": "For serially dependent components, SLAs multiply (0.9995 × 0.9999 ≈ 0.9994), so the composite SLA is below each component's SLA.",
+    "distractor_summary": "Taking the highest or lowest component SLA misstates it, and adding SLAs is incorrect.",
     "section": 20,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -7746,8 +7746,8 @@
      "Use Azure Bastion for all of the application access by the remote employees."
     ],
     "correct_index": 0,
-    "correct_rationale": "Point-to-site VPN with Microsoft Entra authentication provides client connectivity with Conditional Access and MFA. Site-to-site VPN from home routers is impractical, public IPs expose resources, and Bastion is for administrative RDP and SSH rather than general application access.",
-    "distractor_summary": "",
+    "correct_rationale": "Point-to-site VPN with Microsoft Entra authentication provides client connectivity with Conditional Access and MFA.",
+    "distractor_summary": "Site-to-site VPN from home routers is impractical, public IPs expose resources, and Bastion is for administrative RDP and SSH rather than general application access.",
     "section": 22,
     "difficulty_source": "inferred",
     "origin": "reserve",
@@ -7832,8 +7832,8 @@
      "Use network security groups to route the paths to the two backend pools overall."
     ],
     "correct_index": 1,
-    "correct_rationale": "Application Gateway provides regional Layer 7 load balancing with path-based routing, end-to-end TLS, and WAF. Standard Load Balancer is Layer 4, Traffic Manager is DNS-based, and NSGs filter traffic without routing.",
-    "distractor_summary": "",
+    "correct_rationale": "Application Gateway provides regional Layer 7 load balancing with path-based routing, end-to-end TLS, and WAF.",
+    "distractor_summary": "Standard Load Balancer is Layer 4, Traffic Manager is DNS-based, and NSGs filter traffic without routing.",
     "section": 22,
     "difficulty_source": "inferred",
     "origin": "reserve",
