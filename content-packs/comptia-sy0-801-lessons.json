@@ -1,0 +1,1277 @@
+{
+ "format": "cloudwalker-content-pack",
+ "packId": "comptia-sy0-801-lessons",
+ "packVersion": "2026.12.214",
+ "title": "CompTIA Security+ V8 (SY0-801) lessons",
+ "publishedAt": "2026-12-21",
+ "minAppSchema": 1,
+ "checksum": {
+  "alg": "SHA-256",
+  "value": "801202e7b41237eb954b6c8c5dfc0e453517c1ba3e469b9e1047fe4a94ebcc2b"
+ },
+ "content": {
+  "exams": [],
+  "questions": [],
+  "lessons": [
+   {
+    "id": "les-sy801-1-1",
+    "exam": "SY0-801",
+    "domain": "1. General Security Concepts",
+    "title": "1.1 Controls, the CIA triad and zero trust",
+    "body": [
+     "Security+ starts with what a control is for. Confidentiality keeps data from people who should not see it, integrity keeps it from being changed without notice, and availability keeps it usable. Authentication proves who you are, authorization decides what you may do, and accounting records what you did. Non-repudiation means a person cannot credibly deny an action, which is what digital signatures and tamper-evident logs give you.",
+     "Controls are described two ways. Categories say who or what runs the control: technical (a firewall), managerial (a risk assessment), operational (a guard or a procedure) and physical (a lock). Types say when it acts: preventive stops an event, deterrent discourages it, detective notices it, corrective fixes it afterward, compensating stands in when the normal control is not possible, and directive tells people what to do. One control can fit several types, so read what the question asks about.",
+     "Zero trust assumes no user or device is trusted because of where it sits on the network. A policy decision point decides on each request using identity, device health and context, and a policy enforcement point carries out that decision. Least privilege, defense in depth, gap analysis and separation of duties all support the same idea: limit what any one failure or person can do."
+    ],
+    "decisions": [
+     [
+      "A camera is installed to discourage theft and record what happens",
+      "Deterrent and detective physical control",
+      "Corrective technical control"
+     ],
+     [
+      "A required control cannot be deployed, so a different one is used temporarily",
+      "Compensating control",
+      "Directive control"
+     ],
+     [
+      "Every request is checked against identity and device health, wherever it comes from",
+      "Zero trust with a policy decision point",
+      "A trusted internal network"
+     ],
+     [
+      "A signer must not be able to deny sending a message",
+      "Non-repudiation through a digital signature",
+      "Confidentiality through encryption alone"
+     ],
+     [
+      "No single employee should be able to both request and approve a payment",
+      "Separation of duties",
+      "Job rotation"
+     ]
+    ],
+    "traps": [
+     "Treating a category (technical) and a type (preventive) as the same thing.",
+     "Assuming a firewall is only preventive; logging firewalls also detect.",
+     "Confusing authentication (who you are) with authorization (what you can do)."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-1-2",
+    "exam": "SY0-801",
+    "domain": "1. General Security Concepts",
+    "title": "1.2 Change management and its security impact",
+    "body": [
+     "Change management exists so that a fix does not become an outage or a new hole. A request is approved by the right owners, its impact is analyzed, and it is tested before it reaches production. The questions to ask are what could break, who is affected, and how to undo it if it goes wrong.",
+     "A backout plan returns systems to the last good state. A maintenance window limits the disruption to an agreed time, and stakeholders are told in advance. Some changes need downtime, restarts or service interruption, and legacy applications may break after a change, so testing comes first.",
+     "A change is not finished until documentation catches up. Update network diagrams, policies and procedures, and the configuration records, and keep version control for configuration files and code. Unrecorded changes lead to drift, and drift leads to audit findings and slow incident response."
+    ],
+    "decisions": [
+     [
+      "A patch could break a business application",
+      "Test it first and prepare a backout plan",
+      "Deploy to all production systems at once"
+     ],
+     [
+      "A change needs a service restart that users will notice",
+      "Schedule it in a maintenance window and notify stakeholders",
+      "Run it during peak hours to see real load"
+     ],
+     [
+      "A firewall rule was changed and the diagram is now wrong",
+      "Update the diagram and procedures as part of the change",
+      "Leave the diagram until the next audit"
+     ],
+     [
+      "Management wants to know how a change might affect other systems",
+      "Impact analysis",
+      "Penetration test"
+     ]
+    ],
+    "traps": [
+     "Skipping approval for an emergency fix and never recording it afterward.",
+     "Testing in production instead of a test environment.",
+     "Forgetting dependencies, so a change to one system breaks another."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-1-3",
+    "exam": "SY0-801",
+    "domain": "1. General Security Concepts",
+    "title": "1.3 Cryptographic solutions",
+    "body": [
+     "Symmetric encryption uses one shared key and is fast, so it protects bulk data. Asymmetric encryption uses a public and private key pair, which solves key distribution and enables signatures. In practice the two are combined: an asymmetric exchange agrees on a symmetric session key. AES is the standard symmetric choice, RSA and elliptic curve are common asymmetric choices.",
+     "Hashing produces a fixed-size digest that cannot be reversed, which proves integrity but does not hide data. A salt is random data added before hashing a password so identical passwords produce different hashes and precomputed tables fail. A digital signature is a hash encrypted with the sender's private key, giving integrity, authentication and non-repudiation. Key stretching slows brute force against passwords.",
+     "A PKI binds public keys to identities through certificates issued by a certificate authority. Know the pieces: CSR, certificate revocation lists and OCSP, root and intermediate CAs, and wildcard certificates. Keys are protected in a TPM, HSM or key management service, and key escrow lets a trusted party recover them. Obfuscation, steganography and tokenization hide or replace data but are not substitutes for encryption."
+    ],
+    "decisions": [
+     [
+      "A large file must be encrypted quickly for storage",
+      "Symmetric encryption such as AES",
+      "Asymmetric encryption such as RSA"
+     ],
+     [
+      "Stored passwords should resist precomputed lookup tables",
+      "Hash with a unique salt",
+      "Encrypt with a shared key"
+     ],
+     [
+      "A recipient must be sure the message came from the sender and was not changed",
+      "Digital signature",
+      "Hash alone"
+     ],
+     [
+      "A certificate was compromised and must stop being trusted",
+      "Revoke it and publish through a CRL or OCSP",
+      "Wait for it to expire"
+     ],
+     [
+      "Keys must be generated and stored in tamper-resistant hardware",
+      "HSM",
+      "Plain text configuration file"
+     ]
+    ],
+    "traps": [
+     "Saying hashing is encryption; a hash cannot be reversed.",
+     "Using the public key to sign; signing uses the private key.",
+     "Assuming a salt is secret; its job is uniqueness, not secrecy."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-1",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.1 Threats, vulnerabilities and risk language",
+    "body": [
+     "A threat is something that can cause harm, a vulnerability is a weakness it can use, and risk is the likelihood and impact of that happening. Questions often hinge on the difference: a missing patch is a vulnerability, the attacker exploiting it is the threat, and the possible data loss is the impact.",
+     "Threat intelligence comes from open and closed sources, and it is only useful when it is relevant and timely. Vulnerabilities are tracked with CVE identifiers and scored with CVSS, which rates severity from 0 to 10, but severity is not the same as risk to your organization. A critical score on an isolated test system may rank below a medium score on an internet-facing server.",
+     "Prioritize by exposure, exploitability, asset value and available compensating controls. Zero-day vulnerabilities have no patch yet, so layered controls and monitoring matter more than waiting for a fix."
+    ],
+    "decisions": [
+     [
+      "A public identifier is needed for a specific known flaw",
+      "CVE",
+      "CVSS"
+     ],
+     [
+      "A team wants a standard severity rating for a flaw",
+      "CVSS score",
+      "Threat actor profile"
+     ],
+     [
+      "A flaw is being exploited and no patch exists",
+      "Zero-day, so use compensating controls and monitoring",
+      "Wait for the patch before acting"
+     ],
+     [
+      "Two flaws share a severity score; one is on an internet-facing server",
+      "Fix the exposed one first",
+      "Fix whichever was found first"
+     ]
+    ],
+    "traps": [
+     "Equating a high CVSS score with high business risk.",
+     "Confusing the threat (the actor) with the vulnerability (the weakness).",
+     "Treating threat feeds as accurate without checking relevance."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-2",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.2 Threat actors and their motivations",
+    "body": [
+     "Actors are compared by three things: how much funding and skill they have, whether they are inside or outside the organization, and what they want. Nation-states have high resources and aim for espionage or disruption. Organized crime wants money. Hacktivists want to make a point. Unskilled attackers use tools others wrote. Insiders already have access and may be malicious or careless.",
+     "Motivation drives the likely attack. Financial gain points to ransomware, fraud and data theft. Espionage points to quiet, long-term access. Service disruption points to denial of service. Revenge points to insiders. Ethical considerations matter too: a person testing without permission is not a penetration tester, whatever they intend.",
+     "Shadow IT is employees using unapproved systems, which creates blind spots for the security team. It is a risk created by people with good intentions, which is why it appears under insider and internal threats."
+    ],
+    "decisions": [
+     [
+      "A well-funded group quietly stays in a network for months to steal designs",
+      "Nation-state",
+      "Unskilled attacker"
+     ],
+     [
+      "A person runs a downloaded exploit kit without understanding it",
+      "Unskilled attacker",
+      "Organized crime"
+     ],
+     [
+      "Attackers deface a website to support a political cause",
+      "Hacktivist",
+      "Insider threat"
+     ],
+     [
+      "Employees use an unapproved file sharing service for work",
+      "Shadow IT",
+      "Advanced persistent threat"
+     ]
+    ],
+    "traps": [
+     "Assuming insiders are always malicious.",
+     "Mixing up hacktivists (cause) with criminals (money).",
+     "Forgetting that skill and funding are separate attributes."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-3",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.3 Threat vectors and attack surfaces",
+    "body": [
+     "A vector is the path an attacker uses to reach a target. Common ones are messages (email, SMS, instant messaging), QR codes, files and attachments, vulnerable software, unsecured networks, remote and wireless access, removable media, the supply chain, and physical access. The question to ask is how the attacker got in, and which control sits on that path.",
+     "Social engineering is a vector built on persuasion. Phishing arrives by email, smishing by text, vishing by voice. Business email compromise impersonates an executive or vendor to move money. Watering hole attacks infect sites a target group visits. The defense is a mix of filtering, verification procedures and training.",
+     "Supply chain attacks reach you through a trusted vendor or software update, so vendor assessment and signed code matter. IoT and OT devices are common weak points because they are rarely patched. Wireless and Bluetooth add proximity-based attacks, and removable media can carry malware past the network perimeter."
+    ],
+    "decisions": [
+     [
+      "An employee scans a printed code and lands on a fake login page",
+      "QR code phishing",
+      "Smishing"
+     ],
+     [
+      "A trusted vendor's update contains malicious code",
+      "Supply chain attack",
+      "Brute force"
+     ],
+     [
+      "Attackers compromise a site that a target group regularly visits",
+      "Watering hole",
+      "Spear phishing"
+     ],
+     [
+      "A found USB drive is plugged into a workstation",
+      "Removable media vector",
+      "Wireless vector"
+     ]
+    ],
+    "traps": [
+     "Treating every phishing variant as email-only.",
+     "Thinking supply chain risk ends once a vendor is approved.",
+     "Ignoring IoT and OT as entry points."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-4",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.4 Vulnerability types and attack surface",
+    "body": [
+     "Vulnerabilities come from software, hardware, configuration and people. Unsupported and unpatched systems have known flaws and no fixes. Open service ports, default credentials and excessive permissions are misconfigurations. Stale credentials and orphaned accounts give access nobody is watching.",
+     "Application flaws include injection, cross-site scripting, buffer overflows and race conditions. They exist because input was trusted, memory was handled badly, or timing was not controlled. Hardware flaws such as firmware bugs, end-of-life devices and side channels are harder to fix. Public repositories and storage buckets expose secrets when permissions are loose.",
+     "Large language models add a new part of the attack surface because prompts, plug-ins and the data they can reach become inputs an attacker can influence. Reducing the attack surface means closing what you do not need: disable unused services, remove accounts, patch, segment, and restrict who can reach what."
+    ],
+    "decisions": [
+     [
+      "A server has telnet and SMB open to the internet but needs neither",
+      "Close the unused ports and services",
+      "Add a stronger password to telnet"
+     ],
+     [
+      "A device runs software the vendor no longer patches",
+      "Replace it or isolate it",
+      "Leave it, since it works"
+     ],
+     [
+      "A bucket of backups is readable by anyone with the link",
+      "Fix the access policy and review exposure",
+      "Rename the bucket"
+     ],
+     [
+      "A former employee's account is still active",
+      "Disable it and review for stale accounts",
+      "Wait for the password to expire"
+     ]
+    ],
+    "traps": [
+     "Assuming default configurations are secure.",
+     "Believing only external-facing systems matter.",
+     "Fixing the symptom, such as a password, and not the exposed service."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-5",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.5 Indicators of malicious activity",
+    "body": [
+     "An indicator of compromise is evidence that something bad has happened or is happening. Read the pattern, not a single event. Malware shows up as unexplained CPU or disk use, files encrypted or renamed, new processes or scheduled tasks, and outbound connections to unknown hosts. Physical attacks show up as tampered devices, cloned cards and unauthorized access.",
+     "Network indicators include traffic spikes for denial of service, unusual outbound volume to a new destination, and on-path attacks that show certificate warnings or duplicate addresses. Credential attacks leave repeated failures, impossible travel, logins at odd hours, and account lockouts. Application attacks leave injection strings, odd parameters and unexpected errors.",
+     "Log context separates false positives from real findings. One failed login is normal; thousands across many accounts from one source is password spraying. Indicators tell you what to investigate and which response applies."
+    ],
+    "decisions": [
+     [
+      "Many accounts each show a few failed logins from one source",
+      "Password spraying",
+      "Brute force on one account"
+     ],
+     [
+      "A user signs in from two countries within minutes",
+      "Impossible travel, likely compromised credentials",
+      "Normal VPN use"
+     ],
+     [
+      "Files are renamed and a note demands payment",
+      "Ransomware",
+      "Spyware"
+     ],
+     [
+      "A workstation keeps sending data to an unknown host at night",
+      "Possible exfiltration or command and control",
+      "A scheduled backup"
+     ]
+    ],
+    "traps": [
+     "Treating one alert as proof without context.",
+     "Mixing up spraying (many accounts, few tries) with brute force (one account, many tries).",
+     "Ignoring physical indicators."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-2-6",
+    "exam": "SY0-801",
+    "domain": "2. Threats, Vulnerabilities, and Attacks",
+    "title": "2.6 Risks of using AI",
+    "body": [
+     "Artificial intelligence adds its own threats. Prompt injection tricks a model into following instructions hidden in input or retrieved content, and jailbreaking tries to bypass its safety rules. Data poisoning corrupts training or retrieval data so outputs change. Evasion crafts inputs that a model misclassifies. Hallucination is confident but wrong output, and bias can produce unfair results.",
+     "Data risks matter as much. Users may paste sensitive data into a public model, which creates privacy and data loss problems. Models connected to tools can be pushed into running code or taking actions, and sessions can be hijacked. Explainability, accountability and ethics concern whether decisions can be justified and who answers for them.",
+     "Controls follow the risk: acceptable use policy, approved tools, input and output filtering, least privilege for any agent or plug-in, human review of important output, logging, and vetting training and retrieval sources. Treat model output as untrusted input to other systems."
+    ],
+    "decisions": [
+     [
+      "Hidden text in a web page tells a chatbot to reveal confidential data",
+      "Prompt injection",
+      "Data poisoning"
+     ],
+     [
+      "A user pastes customer records into a public chatbot",
+      "Data loss and privacy risk, so set policy and approved tools",
+      "Hallucination"
+     ],
+     [
+      "Training data is deliberately altered to change model behavior",
+      "Data poisoning",
+      "Jailbreaking"
+     ],
+     [
+      "A model gives a fluent but invented citation",
+      "Hallucination, so require human verification",
+      "Evasion"
+     ],
+     [
+      "An AI agent can delete records through a plug-in",
+      "Least privilege and human approval for actions",
+      "Give it administrator rights for convenience"
+     ]
+    ],
+    "traps": [
+     "Trusting model output without checking it.",
+     "Confusing prompt injection (input) with poisoning (training or retrieval data).",
+     "Giving an AI agent more access than the task needs."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-3-1",
+    "exam": "SY0-801",
+    "domain": "3. Security Architecture",
+    "title": "3.1 Architecture models and their security trade-offs",
+    "body": [
+     "Each model moves who is responsible for what. On premises gives full control and full burden. Cloud uses a shared responsibility model: the provider secures the facilities and underlying platform, and the customer secures its data, identities and configuration. Hybrid mixes both and needs consistent policy across them. Infrastructure as code makes builds repeatable and reviewable, but a mistake in a template is copied everywhere.",
+     "Other models bring their own trade-offs. Microservices and containers isolate functions but multiply interfaces to secure. Serverless removes servers you manage but not your code or permissions. Industrial control and SCADA systems favor availability and often cannot be patched easily, so they are isolated. An air-gapped network has no connection to others, which reduces exposure but not insider or removable media risk.",
+     "Evaluate a model by asking about availability, resilience, cost, scalability, ease of recovery, patch speed, and how much control you have. A single point of failure and an unmanaged third party are the recurring weaknesses."
+    ],
+    "decisions": [
+     [
+      "A customer must configure access to its own cloud storage",
+      "The customer, under shared responsibility",
+      "The cloud provider"
+     ],
+     [
+      "Environments must be built the same way every time and reviewed",
+      "Infrastructure as code",
+      "Manual configuration"
+     ],
+     [
+      "Control systems that cannot be patched easily need protection",
+      "Isolate or segment them",
+      "Connect them to the internet for updates"
+     ],
+     [
+      "A network with no external connection still has a risk",
+      "Removable media and insiders",
+      "Internet attacks"
+     ]
+    ],
+    "traps": [
+     "Assuming the provider secures everything in the cloud.",
+     "Thinking air-gapped means immune.",
+     "Forgetting that a flawed template is replicated at scale."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-3-2",
+    "exam": "SY0-801",
+    "domain": "3. Security Architecture",
+    "title": "3.2 Securing the infrastructure",
+    "body": [
+     "Place devices by what they do. Firewalls sit at boundaries between zones, an IPS sits inline and can block, an IDS watches and alerts. A jump server gives controlled access into a protected zone. Security zones such as an internet-facing perimeter, an internal network and a restricted area keep a breach in one from spreading to another. Zero trust adds a check at every request.",
+     "Remote access should use encrypted tunnels, multifactor authentication and posture checks. A secure access service edge or security service edge moves these controls to the cloud. Service accounts and privileged accounts need extra care: limit their rights, rotate credentials, and log their use.",
+     "Failure modes matter. Fail-open lets traffic pass when a device fails, which keeps things running but loses protection. Fail-closed blocks traffic, which keeps protection but loses availability. Choose by what the system protects: a life-safety door fails open, a firewall protecting data fails closed."
+    ],
+    "decisions": [
+     [
+      "An inline device must block detected attacks automatically",
+      "IPS",
+      "IDS"
+     ],
+     [
+      "Administrators need controlled access into a protected network",
+      "Jump server with MFA",
+      "Direct remote desktop from the internet"
+     ],
+     [
+      "A firewall fails and must still protect sensitive data",
+      "Fail-closed",
+      "Fail-open"
+     ],
+     [
+      "A fire exit must work when power fails",
+      "Fail-open",
+      "Fail-closed"
+     ]
+    ],
+    "traps": [
+     "Putting an IDS where blocking is required.",
+     "Giving service accounts interactive logon and shared passwords.",
+     "Treating fail-open as always safer."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-3-3",
+    "exam": "SY0-801",
+    "domain": "3. Security Architecture",
+    "title": "3.3 Protecting data",
+    "body": [
+     "Start by knowing the data. Types include regulated, trade secret, intellectual property, legal and financial information. States are at rest, in transit and in use, and each needs a control: disk or database encryption at rest, TLS in transit, and access controls and secure enclaves in use. Classification labels such as public, internal, confidential and restricted decide the handling rules.",
+     "Methods reduce exposure. Encryption makes data unreadable without a key. Masking hides part of a value, tokenization replaces it with a stand-in, hashing proves integrity, and obfuscation and segmentation limit access. Data loss prevention watches for sensitive data leaving, and geographic restrictions keep data in approved regions.",
+     "Roles clarify accountability: the owner decides classification and access, the custodian or steward runs the controls, the controller decides why data is processed, and the processor handles it on the controller's behalf. Data has a life cycle from creation to disposal, and disposal must be secure."
+    ],
+    "decisions": [
+     [
+      "A card number must be usable for processing without storing the real value",
+      "Tokenization",
+      "Hashing"
+     ],
+     [
+      "Data on a laptop must be protected if the laptop is lost",
+      "Full-disk encryption",
+      "TLS"
+     ],
+     [
+      "Sensitive files must be stopped from leaving by email",
+      "Data loss prevention",
+      "Antivirus"
+     ],
+     [
+      "Someone must decide who may access a data set",
+      "Data owner",
+      "Data custodian"
+     ]
+    ],
+    "traps": [
+     "Mixing up masking (hides display) with tokenization (replaces the value).",
+     "Forgetting data in use.",
+     "Assuming classification is the same as encryption."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-3-4",
+    "exam": "SY0-801",
+    "domain": "3. Security Architecture",
+    "title": "3.4 Resilience and recovery",
+    "body": [
+     "Resilience is staying up, and recovery is coming back. Redundancy removes single points of failure through clustering, load balancing, RAID and multiple power or network paths. Recovery sites range from cold (space only) through warm (partly equipped) to hot (ready quickly). Geographic dispersion protects against regional events.",
+     "Backups follow the 3-2-1 idea: multiple copies, on different media, one offsite. Full, incremental and differential backups trade backup time against restore time. Immutable and offline copies protect against ransomware. A backup you have not restored is an assumption, so test restores, failover and the recovery plan.",
+     "Metrics set the targets. RTO is how long you can be down, RPO is how much data you can lose, MTTR is average repair time, and MTBF is average time between failures. Capacity planning and a high availability design should be based on these targets, not on guesses."
+    ],
+    "decisions": [
+     [
+      "A business can lose at most 15 minutes of data",
+      "RPO of 15 minutes",
+      "RTO of 15 minutes"
+     ],
+     [
+      "Ransomware could encrypt every connected backup",
+      "Keep immutable or offline copies",
+      "Keep more online copies"
+     ],
+     [
+      "A site must be ready to take over within minutes",
+      "Hot site",
+      "Cold site"
+     ],
+     [
+      "A team wants to know recovery really works",
+      "Test restores and failover",
+      "Review the backup schedule"
+     ]
+    ],
+    "traps": [
+     "Confusing RTO (time) with RPO (data).",
+     "Counting a backup as protection without a restore test.",
+     "Keeping all copies in the same site."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-1",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.1 Mitigating controls and secure configuration",
+    "body": [
+     "Mitigation is layered. Segmentation and access control lists limit movement. Hardening removes what is not needed: default accounts, unused services, open ports, and software. Patching closes known flaws. Application allow lists run only approved software, and isolation or sandboxing contains suspicious code. Deception tools such as honeypots detect and study attackers.",
+     "Network and endpoint tools add coverage. Firewalls and web application firewalls filter traffic, IDS and IPS detect and block, DNS and content filtering stop known bad destinations, and EDR and XDR watch endpoints and correlate events. Network access control checks a device before it joins. Secrets scanning finds credentials in code.",
+     "Email authentication reduces spoofing: SPF lists which servers may send for a domain, DKIM signs messages, and DMARC tells receivers what to do when checks fail. Mobile device management applies policy to phones and tablets. Configuration baselines let you spot drift."
+    ],
+    "decisions": [
+     [
+      "A domain should say which servers may send its email",
+      "SPF",
+      "DKIM"
+     ],
+     [
+      "A suspicious file should run where it cannot harm production",
+      "Sandbox",
+      "Allow list"
+     ],
+     [
+      "A device must be checked for patches before joining the network",
+      "Network access control",
+      "Port scanning"
+     ],
+     [
+      "Source code may contain passwords",
+      "Secrets scanning",
+      "Content filtering"
+     ],
+     [
+      "A decoy system is used to detect intruders",
+      "Honeypot",
+      "Firewall"
+     ]
+    ],
+    "traps": [
+     "Thinking one control is enough; the answer is layers.",
+     "Confusing IDS (alerts) with IPS (blocks).",
+     "Leaving default credentials in place."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-2",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.2 Hardware, software and data asset management",
+    "body": [
+     "You cannot protect what you have not inventoried. Asset management covers acquisition, assignment to an owner, tracking, classification, and disposal. Procurement should consider security requirements and the vendor's support. Enumeration and inventory tools find what is on the network, including unmanaged devices.",
+     "Retired assets are a risk. Sanitize media before reuse or disposal: overwriting, cryptographic erasure, or physical destruction when the data is sensitive. Certificates of destruction document it. Data retention rules decide how long records are kept and when they are removed.",
+     "Software assets need the same care. Track versions and end-of-life dates, and remove software that is no longer supported. Orphaned and unmanaged devices often show up as shadow IT."
+    ],
+    "decisions": [
+     [
+      "A drive with sensitive data must never be recoverable",
+      "Physical destruction with a certificate",
+      "Quick format"
+     ],
+     [
+      "A device on the network is not in the inventory",
+      "Investigate and bring it under management",
+      "Ignore it"
+     ],
+     [
+      "Software reaches vendor end of life",
+      "Plan replacement and remove it",
+      "Keep running it as is"
+     ]
+    ],
+    "traps": [
+     "Believing deleting or formatting removes data.",
+     "Forgetting to assign an owner to each asset.",
+     "Not tracking end-of-life dates."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-3",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.3 Vulnerability management",
+    "body": [
+     "The cycle is identify, analyze, prioritize, remediate, and verify. Scanners find known flaws, and credentialed scans give more accurate results than uncredentialed ones. Cloud posture management finds misconfigurations in cloud services, and code review and static and dynamic analysis find application flaws. Bug bounty programs invite outside researchers to report.",
+     "Prioritize with severity, exploitability, exposure and business impact, not severity alone. Options for each finding are patching, a compensating control, accepting the risk with approval, or an exception with an end date. After remediation, rescan to confirm the fix actually worked.",
+     "Distinguish false positives (reported but not real) from false negatives (real but missed). Report to the right owners and track against deadlines."
+    ],
+    "decisions": [
+     [
+      "A scan must give more accurate results about installed software",
+      "Credentialed scan",
+      "Uncredentialed scan"
+     ],
+     [
+      "A flaw cannot be patched right away",
+      "Apply a compensating control and document the exception",
+      "Ignore it"
+     ],
+     [
+      "A fix has been applied",
+      "Rescan to verify",
+      "Close the ticket"
+     ],
+     [
+      "Misconfigurations in cloud storage must be found continuously",
+      "Cloud security posture management",
+      "Port scan from outside"
+     ]
+    ],
+    "traps": [
+     "Prioritizing by CVSS alone.",
+     "Closing findings without verification.",
+     "Mixing up false positives and false negatives."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-4",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.4 Alerting and monitoring",
+    "body": [
+     "Monitoring turns logs and telemetry into alerts. A SIEM collects and correlates events from many sources and raises alerts, and a SOAR tool can act on them. Agent-based monitoring runs software on the device, while agentless collection reads from the network or APIs. Benchmarks and baselines show what normal is so deviations stand out.",
+     "Common sources are syslog, NetFlow, SNMP traps, endpoint logs, firewall logs, and application logs. SCAP and similar standards describe configurations so compliance can be checked automatically. Tuning matters: too many alerts cause fatigue and missed events, and too few miss attacks.",
+     "Archiving and retention keep data for investigations and compliance. Quarantine and alert handling define what happens once something is detected. Each alert should have an owner and an action."
+    ],
+    "decisions": [
+     [
+      "Events from many systems must be correlated into alerts",
+      "SIEM",
+      "Syslog alone"
+     ],
+     [
+      "Traffic volume and top talkers must be reviewed",
+      "NetFlow",
+      "SNMP trap"
+     ],
+     [
+      "Analysts are overwhelmed by low-value alerts",
+      "Tune alert rules and thresholds",
+      "Disable alerting"
+     ],
+     [
+      "Automatic response actions must run when an alert fires",
+      "SOAR",
+      "Vulnerability scanner"
+     ]
+    ],
+    "traps": [
+     "Collecting logs without anyone reviewing them.",
+     "Skipping baselines, so nothing looks abnormal.",
+     "Confusing SIEM (correlate) with SOAR (respond)."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-5",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.5 Identity and access management",
+    "body": [
+     "Identity lifecycle: provision accounts when someone joins, change rights when they move, and deprovision when they leave. Least privilege and periodic access reviews prevent privilege creep. Access models include role-based, rule-based, mandatory and discretionary, and each answers who decides access.",
+     "Federation lets one organization trust another's authentication. SAML and OpenID Connect handle sign-in and OAuth handles delegated authorization. Single sign-on reduces password fatigue. Multifactor authentication combines something you know, have, or are, and passkeys replace passwords with cryptographic keys bound to a device.",
+     "Privileged access needs special controls: just-in-time access that expires, session logging, and separate admin accounts. Password rules favor length and screening for breached passwords over forced rotation."
+    ],
+    "decisions": [
+     [
+      "Users need to sign in to a partner's app with their company login",
+      "Federation with SAML or OpenID Connect",
+      "Separate local accounts"
+     ],
+     [
+      "An administrator needs elevated rights only for one task",
+      "Just-in-time access",
+      "Permanent admin rights"
+     ],
+     [
+      "Rights should follow job function",
+      "Role-based access control",
+      "Discretionary access control"
+     ],
+     [
+      "Employees change departments",
+      "Adjust access and review for privilege creep",
+      "Add the new rights and keep the old"
+     ]
+    ],
+    "traps": [
+     "Leaving old rights in place after a transfer.",
+     "Confusing authentication (SAML sign-in) with authorization (OAuth).",
+     "Treating SMS codes as equal to hardware keys."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-6",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.6 Automation and orchestration",
+    "body": [
+     "Automation does a task without a person. Orchestration coordinates several automated tasks across systems. Good uses are user provisioning, resource scaling, ticket creation, continuous integration and delivery, security scans in the pipeline, and enforcing baselines. Benefits are speed, consistency, fewer errors and freeing analysts for judgment.",
+     "Risks are real. A flawed automation spreads a mistake quickly, complexity builds technical debt, and a single script can become a single point of failure. Use guardrails: peer review, testing, least privilege for the automation account, approval for risky actions, and logging.",
+     "AI capabilities now appear in operations. Agentic AI can take multi-step actions, chatbots handle requests, and predictive analysis flags likely problems. Treat them as accounts with limited rights and keep a human in the loop for changes with impact."
+    ],
+    "decisions": [
+     [
+      "Many routine account setup tasks must be consistent",
+      "Automate provisioning",
+      "Do it manually"
+     ],
+     [
+      "A pipeline must catch flaws before release",
+      "Add security scans to CI/CD",
+      "Test after release"
+     ],
+     [
+      "An automation script has broad admin rights",
+      "Reduce to least privilege and add review",
+      "Leave it, since it is internal"
+     ],
+     [
+      "An AI agent can change firewall rules",
+      "Require human approval for impactful changes",
+      "Allow unrestricted changes"
+     ]
+    ],
+    "traps": [
+     "Automating a broken process.",
+     "Giving automation accounts excessive rights.",
+     "Skipping testing because the tool is automated."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-7",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.7 Incident response",
+    "body": [
+     "The incident response cycle is preparation, detection and analysis, containment, eradication, recovery, and lessons learned. Preparation is the plan, team, tools and training. Detection confirms an event is an incident. Containment limits spread, eradication removes the cause, and recovery restores service and verifies it.",
+     "Containment choices depend on the situation: isolate a host from the network, disable an account, or block an address. Do not turn off a system if volatile evidence is needed. Communicate through a defined plan and follow legal or regulatory notification rules.",
+     "Exercises build skill: tabletop exercises discuss a scenario, simulations and walkthroughs test the plan, and the post-incident review feeds back improvements. Root cause analysis finds why it happened, not just what."
+    ],
+    "decisions": [
+     [
+      "A compromised host is spreading malware",
+      "Contain by isolating it",
+      "Reinstall immediately"
+     ],
+     [
+      "The team wants to practice the plan with a discussion",
+      "Tabletop exercise",
+      "Penetration test"
+     ],
+     [
+      "The incident is over and a review is held",
+      "Lessons learned",
+      "Containment"
+     ],
+     [
+      "The malware has been removed and systems are returned to service",
+      "Recovery",
+      "Eradication"
+     ]
+    ],
+    "traps": [
+     "Rebuilding before capturing evidence.",
+     "Mixing up eradication (remove cause) with recovery (restore).",
+     "Skipping lessons learned."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-4-8",
+    "exam": "SY0-801",
+    "domain": "4. Security Operations",
+    "title": "4.8 Data and artifacts in investigations",
+    "body": [
+     "Investigators rely on logs and artifacts: firewall, application, endpoint, operating system, network and metadata logs, packet captures and vulnerability scan output. Each shows part of the story, and combining them builds a timeline. Dashboards and automated reports help but do not replace looking at the underlying data.",
+     "Evidence needs integrity. Hashing proves a copy matches the original, chain of custody records who handled it and when, and time synchronization keeps timestamps consistent across sources. Collect volatile data first (memory) and then less volatile data (disk). Legal hold prevents deletion of relevant records.",
+     "Involve the right parties early: legal, human resources and management where employees or regulated data are involved. Preserve the originals and work on copies."
+    ],
+    "decisions": [
+     [
+      "A disk image must be shown to be unchanged",
+      "Hash the image and compare",
+      "Rename the file"
+     ],
+     [
+      "Logs from different systems do not line up",
+      "Synchronize time sources",
+      "Ignore the offsets"
+     ],
+     [
+      "Both memory and disk need to be collected",
+      "Memory first, since it is volatile",
+      "Disk first"
+     ],
+     [
+      "Records may be needed for litigation",
+      "Apply a legal hold",
+      "Follow normal deletion"
+     ]
+    ],
+    "traps": [
+     "Working on original evidence.",
+     "Gaps in chain of custody.",
+     "Assuming dashboards replace raw logs."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-1",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.1 Governance and compliance artifacts",
+    "body": [
+     "Governance sets direction through documents with different jobs. Policies state what must be done and why, at a high level, and are approved by management. Standards set measurable requirements, procedures give step-by-step instructions, and guidelines advise. Baselines define the minimum configuration. Playbooks and runbooks describe how to respond to a given situation.",
+     "Specific policies include acceptable use, information security, business continuity, disaster recovery, incident response, change management, and software development. External considerations include regulatory, legal, industry and local or geographic requirements. Governance structures such as boards, committees and defined roles for owners, controllers and processors assign accountability.",
+     "Monitoring and revision keep documents current. A policy that is not reviewed, communicated and enforced is only paper."
+    ],
+    "decisions": [
+     [
+      "A document gives step-by-step instructions to configure a server",
+      "Procedure",
+      "Policy"
+     ],
+     [
+      "A document sets a measurable minimum, such as password length",
+      "Standard",
+      "Guideline"
+     ],
+     [
+      "Management states that sensitive data must be protected",
+      "Policy",
+      "Procedure"
+     ],
+     [
+      "Staff need to know what use of company systems is allowed",
+      "Acceptable use policy",
+      "Incident response plan"
+     ]
+    ],
+    "traps": [
+     "Mixing up policy (what and why) with procedure (how).",
+     "Writing policies and never reviewing them.",
+     "Treating guidelines as mandatory."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-2",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.2 Risk management",
+    "body": [
+     "Risk management identifies, assesses, treats and monitors risk. Assessments can be qualitative (high, medium, low) or quantitative (money). Single loss expectancy is asset value times exposure factor, annualized rate of occurrence is how often per year, and annualized loss expectancy is SLE times ARO. A risk register records each risk, owner, rating and treatment.",
+     "Treatment options are avoid (stop the activity), mitigate (reduce likelihood or impact), transfer (insurance or contract), and accept (with approval). Risk appetite is how much risk the organization is willing to take overall, and risk tolerance is the acceptable variation around it. Residual risk remains after treatment.",
+     "A business impact analysis identifies critical functions and sets recovery targets such as RTO and RPO, and it informs continuity planning. Risk is reassessed when conditions change."
+    ],
+    "decisions": [
+     [
+      "A loss of 50,000 is expected twice a year",
+      "ALE of 100,000",
+      "ALE of 25,000"
+     ],
+     [
+      "A company buys cyber insurance for a risk",
+      "Transfer",
+      "Mitigate"
+     ],
+     [
+      "Management decides a low risk is acceptable and documents it",
+      "Accept",
+      "Avoid"
+     ],
+     [
+      "A team identifies critical business functions and recovery targets",
+      "Business impact analysis",
+      "Penetration test"
+     ]
+    ],
+    "traps": [
+     "Confusing ALE (SLE x ARO) with SLE.",
+     "Treating insurance as eliminating risk instead of transferring the cost.",
+     "Forgetting residual risk."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-3",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.3 Third-party risk",
+    "body": [
+     "Vendors, suppliers and partners extend your attack surface. Assess before you sign: due diligence, questionnaires, security attestations, and right-to-audit clauses. Ongoing monitoring continues after the contract starts, because a vendor's posture changes.",
+     "Agreements set expectations. A service level agreement defines performance and availability, a memorandum of understanding records intent, a master service agreement sets general terms, a statement of work defines specific tasks, and a non-disclosure agreement protects information. A business partners agreement covers shared responsibilities.",
+     "Include requirements for incident notification, data handling, and what happens at the end of the contract. Conflict of interest and vendor concentration are also risks."
+    ],
+    "decisions": [
+     [
+      "A contract defines uptime and response time commitments",
+      "Service level agreement",
+      "Non-disclosure agreement"
+     ],
+     [
+      "A company wants the ability to verify a vendor's controls",
+      "Right-to-audit clause",
+      "Marketing brief"
+     ],
+     [
+      "Specific deliverables and timelines for a project are defined",
+      "Statement of work",
+      "Memorandum of understanding"
+     ],
+     [
+      "A vendor's security changes over time",
+      "Continuous monitoring",
+      "One-time assessment"
+     ]
+    ],
+    "traps": [
+     "Assessing a vendor once and never again.",
+     "Mixing up MSA (general terms) and SOW (specific work).",
+     "Forgetting to plan for the end of the contract."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-4",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.4 Security compliance",
+    "body": [
+     "Compliance means meeting laws, regulations and contractual rules. Consequences of non-compliance include fines, sanctions, loss of license, reputational damage and loss of business. Compliance reporting shows internal and external stakeholders that requirements are met, and monitoring checks it continuously.",
+     "Privacy rules give people rights over their data and put duties on organizations, such as notice, consent, access, correction and deletion. Know the roles of data controller and processor. Legal holds and retention schedules control how long data is kept and when it must be preserved.",
+     "Due diligence and due care are related ideas: due diligence is investigating before acting, and due care is acting responsibly on an ongoing basis. Attestation and acknowledgement record that someone has reviewed and agreed to a requirement."
+    ],
+    "decisions": [
+     [
+      "A regulation gives people the right to request deletion of their data",
+      "Privacy compliance",
+      "Availability control"
+     ],
+     [
+      "Litigation is expected and relevant records exist",
+      "Legal hold",
+      "Normal retention schedule"
+     ],
+     [
+      "An organization investigates a vendor before signing",
+      "Due diligence",
+      "Due care"
+     ],
+     [
+      "An organization shows regulators that it meets requirements",
+      "Compliance reporting",
+      "Penetration testing"
+     ]
+    ],
+    "traps": [
+     "Confusing due care with due diligence.",
+     "Assuming compliance equals security.",
+     "Forgetting that retention has both a minimum and a maximum."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-5",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.5 Audits and assessments",
+    "body": [
+     "Audits check controls against a standard or policy. Internal audits are done by the organization, external audits by independent parties, and assessments can be self or independent. Attestation is a formal statement by the auditor about the results. Findings are tracked until fixed.",
+     "Penetration testing simulates an attack to find exploitable weaknesses. Rules of engagement define scope, timing and methods. Environment knowledge varies: unknown (black box) tests start with little information, known (white box) tests start with full information, and partially known (gray box) tests sit between. Reconnaissance can be passive or active.",
+     "Frameworks help structure analysis. MITRE ATT&CK describes attacker tactics and techniques, the Cyber Kill Chain describes stages of an intrusion, and the Diamond Model relates adversary, infrastructure, capability and victim. Gap analysis compares current state to a target."
+    ],
+    "decisions": [
+     [
+      "Testers are given no information about the target",
+      "Unknown environment test",
+      "Known environment test"
+     ],
+     [
+      "A team wants to catalog attacker techniques to map detections",
+      "MITRE ATT&CK",
+      "Risk register"
+     ],
+     [
+      "An independent party audits controls",
+      "External audit",
+      "Self-assessment"
+     ],
+     [
+      "The scope, timing and limits of a test are agreed beforehand",
+      "Rules of engagement",
+      "Findings report"
+     ]
+    ],
+    "traps": [
+     "Testing without written authorization.",
+     "Treating a vulnerability scan as a penetration test.",
+     "Mixing up the frameworks."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   },
+   {
+    "id": "les-sy801-5-6",
+    "exam": "SY0-801",
+    "domain": "5. Security Program Management and Oversight",
+    "title": "5.6 Security awareness",
+    "body": [
+     "People are both a risk and a control. Awareness programs teach users to recognize phishing, handle data, report incidents, and follow policy. Training should fit the role, with extra content for administrators, executives and developers, and it should be repeated, since one session fades.",
+     "Phishing campaigns test and teach. Track metrics such as click rate and report rate, and make reporting easy and blameless. Anomalous behavior recognition covers risky, unexpected and unintentional behavior, such as tailgating or using personal devices for work.",
+     "Culture matters: leaders follow the same rules, rewards encourage reporting, and onboarding covers security from day one. Measure effectiveness and adjust."
+    ],
+    "decisions": [
+     [
+      "Staff must learn to spot and report suspicious messages",
+      "Phishing awareness training with simulations",
+      "A longer password policy"
+     ],
+     [
+      "Administrators need more than general training",
+      "Role-based training",
+      "The same course for all"
+     ],
+     [
+      "Someone follows an employee through a secure door",
+      "Tailgating, so train staff to challenge",
+      "Normal courtesy"
+     ],
+     [
+      "A user reports a suspicious email",
+      "Reward reporting and respond quickly",
+      "Warn the user for not noticing sooner"
+     ]
+    ],
+    "traps": [
+     "Punishing people who report mistakes.",
+     "Training once and never repeating.",
+     "Measuring completion rather than behavior."
+    ],
+    "links": [
+     {
+      "title": "Security+ Certification V8 (New Version) | CompTIA",
+      "url": "https://www.comptia.org/en/certifications/security/v8/"
+     }
+    ],
+    "origin": "generated-practice",
+    "reviewStatus": "draft"
+   }
+  ],
+  "labs": [],
+  "examProfiles": {}
+ }
+}
