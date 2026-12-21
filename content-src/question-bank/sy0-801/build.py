@@ -83,14 +83,14 @@ objs = collections.Counter(next(t for t in q["tags"] if t.startswith("obj-")) fo
 PROFILE = {"name": "CompTIA Security+ (V8)", "vendor": "CompTIA", "cloud": "neutral", "level": "associate",
   "questions": 90, "questionRange": None, "questionsAreMax": True, "durationMin": 90, "passScore": 750, "scale": "100\u2013900",
   "priceUSD": None, "status": "active",
-  "statusNote": "Launched November 17, 2026 and recommended by CompTIA. SY0-701 (V7) stays available in English until June 11, 2027. The practice questions here are additions for what is new in V8, such as the AI objective, so use the SY0-701 bank for the rest.",
+  "statusNote": "Launched November 17, 2026 and recommended by CompTIA. SY0-701 (V7) stays available in English until June 11, 2027. This bank is the V8 additions (such as the AI objective) plus questions carried over from SY0-701 that still apply, so install both SY0-801 question packs.",
   "domains": [["General security concepts", 16], ["Threats, vulnerabilities, and attacks", 24], ["Security architecture", 19], ["Security operations", 27], ["Security program management and oversight", 14]],
   "sourceUrl": "https://www.comptia.org/en/certifications/security/v8/", "guideUrl": None, "lastVerified": "2026-12-21", "verified": True}
 EXAMS = [{"code": "SY0-801", "name": "CompTIA Security+ (V8)", "vendor": "CompTIA", "tier": "associate", "id_prefix": "comptia-sy801",
           "domain_weights": {"1": 16, "2": 24, "3": 19, "4": 27, "5": 14}}]
 content = {"exams": EXAMS, "questions": qs, "examProfiles": {"SY0-801": PROFILE}}
 canon = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-pack = {"format": "cloudwalker-content-pack", "packId": PACK_ID, "packVersion": "2026.12.201",
+pack = {"format": "cloudwalker-content-pack", "packId": PACK_ID, "packVersion": "2026.12.212",
         "title": "CompTIA Security+ V8 (SY0-801) additions pack",
         "publishedAt": "2026-12-21", "minAppSchema": 1,
         "checksum": {"alg": "SHA-256", "value": hashlib.sha256(canon.encode("utf-8")).hexdigest()},
