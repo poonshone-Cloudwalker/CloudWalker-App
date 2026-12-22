@@ -43,7 +43,7 @@ function lessonView(id) {
   const links = (l.links || []).map(k => typeof k === 'string' ? DOCS[k] : (k && safeUrl(k.url) ? [k.title, k.url] : null)).filter(Boolean);
   const checks = (st.checks || []).slice(-5).reverse();
   const nx = nextLessonAfter(id); const pool = lessonCheckIds(l).length;
-  return `<div class="run-head"><a class="btn sm ghost" href="#/lessons">← Lessons</a><span class="title">${esc(l.title)}</span></div>
+  return `<div class="run-head"><a class="btn sm ghost" href="#/lessons">← Lessons</a><span class="title">${esc(l.title)}</span>${typeof pvBadge === 'function' ? pvBadge(id) : ''}</div>
   <article class="card les-article" aria-labelledby="h-les">
     <div class="qmeta"><span class="chip">${esc(isF ? 'Cloud foundations' : l.exam)}</span><span class="chip">${esc(l.domain)}</span>${rv === 'approved' ? '<span class="chip ok-chip">Reviewed</span>' : rv === 'needs-review' ? '<span class="chip warn-chip">Needs review</span>' : '<span class="chip warn-chip">Draft · generated practice</span>'}<span class="chip">${Math.ceil(lessonWords(l) / 200)} min read</span>${statusChip(id)}</div>
     <h1 id="h-les" style="margin-top:10px">${esc(l.title)}</h1>
