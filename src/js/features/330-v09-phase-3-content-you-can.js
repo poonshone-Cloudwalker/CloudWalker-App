@@ -101,7 +101,7 @@ explainPanel = function (q, correct) {
     ${q.common_traps.length ? `<div class="blk"><h3>Common traps</h3><p>${q.common_traps.map(rich).join('; ')}</p></div>` : ''}
     ${q.prerequisites.length ? `<div class="blk"><h3>Prerequisites</h3><p>${q.prerequisites.map(rich).join(', ')}</p></div>` : ''}
     <div class="blk"><h3>Official documentation</h3>${q.docLinks.length ? `<ul>${q.docLinks.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join('')}</ul>` : '<p class="small muted">No documentation links have been added for this question yet.</p>'}</div>
-    <p class="small muted q-prov">Difficulty: ${diffLine(q)} · Exam guide version: ${esc(q.examGuideVersion || 'not recorded')} · Last reviewed: ${esc(q.lastReviewed || 'not yet')} · ${esc(statusLabel(q.reviewStatus))} · ${esc(originLabel(q.origin))}</p>
+    <p class="small muted q-prov">Difficulty: ${diffLine(q)} · Exam guide version: ${esc(q.examGuideVersion || 'not recorded')} · Last reviewed: ${esc(q.lastReviewed || 'not yet')} · ${esc(statusLabel(q.reviewStatus))} · ${esc(originLabel(q.origin))}${typeof pvBadge === 'function' ? ' ' + pvBadge(q.id) : ''}</p>
     <div class="row" style="margin-top:8px">${rep ? `<span class="chip warn-chip">Reported (${rep} open)</span>` : ''}<button class="btn sm ghost" data-action="p3-report" data-id="${esc(q.id)}">Report a problem</button></div>
     ${correct === false ? relatedLinks(q) : ''}
   </section>`;
