@@ -54,7 +54,7 @@ registerFeature({
   views: { bootcamp: arg => {
     const [a, b] = String(arg || '').split('/'); if (a !== 'library' || !b) BCUI.scrolled = ''; if (a !== 'tracker') BCUI.importMsg = null;
     if (a === 'lab') return bcLabView(decodeURIComponent(b || ''));
-    if (a === 'library') return bcLibraryView(Number(b) >= 1 && Number(b) <= 9 ? Number(b) : 0);
+    if (a === 'library') return bcLibraryView(Number(b) >= 1 && Number(b) <= BC_LEVEL_COUNT ? Number(b) : 0);
     if (a === 'tracker') return bcTrackerView(); if (a === 'portfolio') return bcPortfolioView(); if (a === 'recommend') return bcRecommendView(); if (a === 'guide') return bcGuideView();
     return bcDashboardView();
   } },

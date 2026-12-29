@@ -3,8 +3,8 @@
  * generated from the curriculum by tools/bootcamp-extract.js and arrive here as BC_*_DOC constants (see the
  * manifest). This file checks them once and builds the lookup the pages use. If the check fails, the
  * Bootcamp pages show what is wrong and the rest of the app carries on. Lab ids are permanent:
- * "1.01"–"9.08" for the 72 briefs, "E1"–"E9" for the nine exemplars. Never renumber them. */
-const BC_DOCS = { levels: BC_LEVELS_DOC, labs: [BC_LABS_01, BC_LABS_02, BC_LABS_03, BC_LABS_04, BC_LABS_05, BC_LABS_06, BC_LABS_07, BC_LABS_08, BC_LABS_09], exemplars: BC_EXEMPLARS_DOC, rubric: BC_RUBRIC_DOC, framework: BC_FRAMEWORK_DOC, mapping: BC_MAPPING_DOC };
+ * "1.01"–"10.08" for the 80 briefs, "E1"–"E10" for the ten exemplars. Never renumber them. */
+const BC_DOCS = { levels: BC_LEVELS_DOC, labs: [BC_LABS_01, BC_LABS_02, BC_LABS_03, BC_LABS_04, BC_LABS_05, BC_LABS_06, BC_LABS_07, BC_LABS_08, BC_LABS_09, BC_LABS_10], exemplars: BC_EXEMPLARS_DOC, rubric: BC_RUBRIC_DOC, framework: BC_FRAMEWORK_DOC, mapping: BC_MAPPING_DOC };
 const BC_STATUSES = [['not-started', 'Not started'], ['in-progress', 'In progress'], ['blocked', 'Blocked'], ['passed', 'Passed'], ['rework', 'Rework']];
 const BC_STATUS_LABEL = Object.fromEntries(BC_STATUSES);
 const BC_EVIDENCE = [['code', 'Code or config completed'], ['tests', 'Tests completed'], ['validation', 'Validation run and passing (make validate)'], ['drill', 'Failure drill completed'], ['adr', 'ADR added'], ['runbook', 'Runbook added'], ['incident', 'Incident report added'], ['report', 'REPORT.md added'], ['cleanup', 'Cleanup proof added'], ['artifact', 'Portfolio artifact ready'], ['sanitized', 'Sanitized for public sharing']];
@@ -12,9 +12,10 @@ const BC_PORTFOLIO_STATES = [['private', 'Private only'], ['needs-sanitization',
 const BC_PORTFOLIO_LABEL = Object.fromEntries(BC_PORTFOLIO_STATES);
 const BC_VENDORS = [['local', 'Local / offline'], ['aws', 'AWS'], ['gcp', 'Google Cloud'], ['azure', 'Azure'], ['multi-cloud', 'Multi-cloud']];
 const BC_VENDOR_LABEL = Object.fromEntries(BC_VENDORS);
-const BC_DOMAIN_LABEL = { linux: 'Linux', diagnostics: 'Diagnostics', networking: 'Networking', security: 'Security', iam: 'Identity and access', data: 'Data', automation: 'Automation', iac: 'Infrastructure as code', containers: 'Containers', 'ci-cd': 'CI/CD', reliability: 'Reliability', observability: 'Observability', incident: 'Incidents', finops: 'FinOps', architecture: 'Architecture', migration: 'Migration', platform: 'Platform', governance: 'Governance', 'multi-cloud': 'Multi-cloud', leadership: 'Leadership', communication: 'Communication' };
+const BC_DOMAIN_LABEL = { ai: 'AI systems', linux: 'Linux', diagnostics: 'Diagnostics', networking: 'Networking', security: 'Security', iam: 'Identity and access', data: 'Data', automation: 'Automation', iac: 'Infrastructure as code', containers: 'Containers', 'ci-cd': 'CI/CD', reliability: 'Reliability', observability: 'Observability', incident: 'Incidents', finops: 'FinOps', architecture: 'Architecture', migration: 'Migration', platform: 'Platform', governance: 'Governance', 'multi-cloud': 'Multi-cloud', leadership: 'Leadership', communication: 'Communication' };
 const BC_CLOUD_LABEL = { 'local-only': 'Local only', 'optional-cloud': 'Optional sandbox' };
-const BC_ID_RX = /^(\d\.0[1-8]|E[1-9])$/;
+const BC_LEVEL_COUNT = 10;
+const BC_ID_RX = /^((?:[1-9]|10)\.0[1-8]|E(?:[1-9]|10))$/;
 let BC = null;
 
 /* Structural check of the content documents. Returns a list of plain-language problems; empty means usable. */
@@ -23,7 +24,7 @@ function bcCheckContent(D) {
   const isStr = v => typeof v === 'string' && v.trim().length > 0, isArr = Array.isArray;
   if (!need(D && typeof D === 'object', 'The bootcamp content is missing.')) return errs;
   const levels = D.levels && D.levels.levels;
-  if (need(isArr(levels) && levels.length === 9, 'bootcamp-levels.json: expected 9 levels.')) levels.forEach((l, i) => {
+  if (need(isArr(levels) && levels.length === BC_LEVEL_COUNT, `bootcamp-levels.json: expected ${BC_LEVEL_COUNT} levels.`)) levels.forEach((l, i) => {
     need(l && l.level === i + 1, `bootcamp-levels.json: level ${i + 1} is out of order or missing its number.`);
     need(l && isStr(l.title) && isStr(l.outcome), `bootcamp-levels.json: level ${i + 1} needs a title and an outcome.`);
     need(l && isArr(l.lab_ids) && l.lab_ids.length === 8 && isStr(l.exemplar_id), `bootcamp-levels.json: level ${i + 1} needs 8 lab ids and an exemplar id.`);
@@ -32,7 +33,7 @@ function bcCheckContent(D) {
   const checkLab = (r, file, kind, level) => {
     const at = `${file}: ${r && r.id ? 'lab ' + r.id : 'a lab'}`;
     if (!need(r && typeof r === 'object', `${file}: a lab entry is not an object.`)) return;
-    need(isStr(r.id) && BC_ID_RX.test(r.id), `${at} has an id that is not a permanent lab id (1.01–9.08 or E1–E9).`);
+    need(isStr(r.id) && BC_ID_RX.test(r.id), `${at} has an id that is not a permanent lab id (1.01–10.08 or E1–E10).`);
     need(!seen.has(r.id), `${at} appears twice.`); seen.add(r.id);
     need(r.kind === kind, `${at} should have kind "${kind}".`);
     need(r.level === level, `${at} should be in level ${level}.`);
@@ -42,12 +43,12 @@ function bcCheckContent(D) {
     need(['local-only', 'optional-cloud'].includes(r.cloud_mode), `${at} has an unknown cloud_mode.`);
     all.push(r);
   };
-  if (need(isArr(D.labs) && D.labs.length === 9, 'Expected 9 lab files, one per level.')) D.labs.forEach((doc, i) => {
-    const file = `bootcamp-labs-level-0${i + 1}.json`;
+  if (need(isArr(D.labs) && D.labs.length === BC_LEVEL_COUNT, `Expected ${BC_LEVEL_COUNT} lab files, one per level.`)) D.labs.forEach((doc, i) => {
+    const file = `bootcamp-labs-level-${String(i + 1).padStart(2, '0')}.json`;
     if (need(doc && isArr(doc.labs) && doc.labs.length === 8, `${file}: expected 8 lab briefs.`)) doc.labs.forEach(r => checkLab(r, file, 'lab', i + 1));
   });
   const ex = D.exemplars && D.exemplars.exemplars;
-  if (need(isArr(ex) && ex.length === 9, 'bootcamp-exemplars.json: expected 9 exemplars.')) ex.forEach((r, i) => checkLab(r, 'bootcamp-exemplars.json', 'exemplar', i + 1));
+  if (need(isArr(ex) && ex.length === BC_LEVEL_COUNT, `bootcamp-exemplars.json: expected ${BC_LEVEL_COUNT} exemplars.`)) ex.forEach((r, i) => checkLab(r, 'bootcamp-exemplars.json', 'exemplar', i + 1));
   if (isArr(levels)) for (const l of levels) for (const id of [...(l.lab_ids || []), l.exemplar_id]) need(seen.has(id), `bootcamp-levels.json: level ${l.level} lists ${id}, which is not in the lab files.`);
   const R = D.rubric || {};
   need(isArr(R.dimensions) && R.dimensions.length === 7 && R.dimensions.every(d => isStr(d.key) && isStr(d.tracker_field) && isStr(d.label)), 'bootcamp-rubric.json: expected 7 scoring dimensions with key, tracker_field and label.');

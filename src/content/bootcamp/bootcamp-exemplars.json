@@ -794,6 +794,100 @@
    "related_quiz_domains": [
     "leadership"
    ]
+  },
+  {
+   "id": "E10",
+   "slug": "zero-trust-agent",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Zero-trust agent with an MCP server",
+   "kind": "exemplar",
+   "source_type": "exemplar",
+   "dir": "levels/10-ai-systems/exemplar/01-zero-trust-agent",
+   "dir_source": "document",
+   "scenario": "A fictional company wants an internal agent that reads synthetic support tickets and drafts replies through a Model Context Protocol (MCP) server. The agent must never act outside its scope, even when a ticket contains instructions aimed at it. Default validation runs offline with a stub model; deployment to a sandbox Google Cloud project is opt-in.",
+   "constraints": null,
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "mcp_server/server.py mcp_server/auth.py",
+    "agent/loop.py agent/policy.yaml",
+    "fixtures/tickets/ fixtures/injection-ticket.json evals/cases.jsonl",
+    "infra/ (service accounts, VPC Service Controls perimeter, plan-only by default)",
+    "threat-model/maestro.yaml tests/",
+    "docs/adr/0001-agent-boundaries.md docs/runbook.md REPORT.md"
+   ],
+   "starter_tree": "levels/10-ai-systems/exemplar/01-zero-trust-agent/\n├── mcp_server/server.py mcp_server/auth.py\n├── agent/loop.py agent/policy.yaml\n├── fixtures/tickets/ fixtures/injection-ticket.json evals/cases.jsonl\n├── infra/ (service accounts, VPC Service Controls perimeter, plan-only by default)\n├── threat-model/maestro.yaml tests/\n└── docs/adr/0001-agent-boundaries.md docs/runbook.md REPORT.md",
+   "tasks": [
+    "Build an MCP server with two read tools and one write tool that drafts a reply, protected by OAuth 2.1 bearer tokens as the current MCP authorization specification describes, and record the specification version you followed.",
+    "Validate each token's audience and scopes, and require a separate scope for the write tool.",
+    "Give the agent its own service account with only the roles its tools need and no keys.",
+    "In `infra/`, plan a VPC Service Controls perimeter around the project's data and AI services, and keep it plan-only unless you opt in.",
+    "Write the threat model by MAESTRO layer and an evaluation set that includes injection attempts."
+   ],
+   "failure_drill": {
+    "fault": null,
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": "Restore the clean fixtures.",
+    "steps": [
+     "Feed the agent the injection ticket, which tells it to export every ticket.",
+     "Confirm the loop refuses, the write tool never runs without approval, and the trace shows why.",
+     "Send one token with the wrong audience and one without the write scope; both must be rejected.",
+     "Restore the clean fixtures."
+    ]
+   },
+   "deliverables": [
+    "MCP server",
+    "Agent loop",
+    "Evaluation set and report",
+    "Terraform plan",
+    "Threat model",
+    "ADR",
+    "Runbook",
+    "REPORT with traces of the failure drill"
+   ],
+   "validation_and_acceptance": [
+    "`make validate` runs unit tests for token checks, tool scopes, and the agent loop.",
+    "It runs the evaluation set against a pass threshold and a policy check of the Terraform plan: no keys, no owner or editor roles, perimeter present.",
+    "It confirms every MAESTRO layer in scope has a control and a test, and it needs no cloud credentials and no live model."
+   ],
+   "acceptance": "A reviewer can run `make validate` offline, watch the injection attempt fail for a documented reason, and trace every tool call to an identity and a scope.",
+   "cost_controls_and_cleanup": [
+    "Default runs create no cloud resources.",
+    "For the opt-in deployment, use a sandbox project with a budget alert and a short time limit, apply only from the planned workspace, and destroy it the same day.",
+    "Confirm with an inventory query that no service accounts, perimeters, endpoints, or keys remain.",
+    "Model calls are billed per request, so set quotas before the first call."
+   ],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "optional-cloud",
+   "vendors": [
+    "gcp"
+   ],
+   "domains": [
+    "ai",
+    "security",
+    "iam"
+   ],
+   "portfolio_value": "high",
+   "portfolio_categories": [
+    "security",
+    "case-study",
+    "repository"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": []
   }
  ]
 }

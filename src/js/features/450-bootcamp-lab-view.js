@@ -40,7 +40,7 @@ function bcRecordSection(lab, r) {
 }
 function bcLabView(id) {
   if (!bcContent().ok) return bcErrorView('library');
-  const lab = bcLab(id); if (!lab) return bcHead('Bootcamp', '', 'library') + emptyState('Lab not found', `There is no lab with the id "${id}". Lab ids are 1.01 to 9.08, and E1 to E9 for the exemplars.`, '<a class="btn" href="#/bootcamp/library">Open the library</a>');
+  const lab = bcLab(id); if (!lab) return bcHead('Bootcamp', '', 'library') + emptyState('Lab not found', `There is no lab with the id "${id}". Lab ids are 1.01 to 10.08, and E1 to E10 for the exemplars.`, '<a class="btn" href="#/bootcamp/library">Open the library</a>');
   const r = bcRec(lab.id); const F = BC.framework; const C = F.operating_contract; const lv = bcLevel(lab.level); const isEx = lab.kind === 'exemplar';
   const i = BC.labs.indexOf(lab); const prev = BC.labs[i - 1], next = BC.labs[i + 1];
   const d = lab.failure_drill; const certs = bcRelatedCerts(lab); const weak = bcWeakAreas().filter(w => w.topics.some(t => lab.related_quiz_domains.includes(t.key)));

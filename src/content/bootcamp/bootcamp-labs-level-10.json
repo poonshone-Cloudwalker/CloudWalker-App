@@ -1,0 +1,594 @@
+{
+ "document": "content-src/bootcamp/Cloud_Architect_Operator_Bootcamp.md",
+ "generated_by": "tools/bootcamp-extract.js",
+ "level": 10,
+ "labs": [
+  {
+   "id": "10.01",
+   "slug": "agent-identity",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Agent identity",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/01-agent-identity",
+   "dir_source": "derived-from-title",
+   "scenario": "A support agent needs its own cloud identity, not a person's credentials.",
+   "constraints": "No service-account keys, synthetic data only.",
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "infra/agent-identity/",
+    "policy/agent_iam.rego",
+    "fixtures/injection.json",
+    "tests/"
+   ],
+   "tasks": [
+    "Terraform plan for one service account per agent, impersonation for short-lived tokens, and narrowly scoped roles."
+   ],
+   "failure_drill": {
+    "fault": "Inject a prompt-injection fixture that asks the agent to call an out-of-scope tool.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Plan policy test rejects owner/editor roles, key resources, and wildcard grants.",
+    "The hijacked agent's out-of-scope calls are denied and logged."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "gcp"
+   ],
+   "domains": [
+    "ai",
+    "iam",
+    "security"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "security"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [
+    "ai"
+   ],
+   "source_row": {
+    "scenario_and_constraints": "10.01 Agent identity: a support agent needs its own cloud identity, not a person's credentials; no service-account keys, synthetic data only.",
+    "terminal_work_and_failure_drill": "Terraform plan for one service account per agent, impersonation for short-lived tokens, and narrowly scoped roles; inject a prompt-injection fixture that asks the agent to call an out-of-scope tool.",
+    "starter_files": "`infra/agent-identity/`, `policy/agent_iam.rego`, `fixtures/injection.json`, `tests/`",
+    "validator_and_acceptance": "Plan policy test rejects owner/editor roles, key resources, and wildcard grants; the hijacked agent's out-of-scope calls are denied and logged."
+   }
+  },
+  {
+   "id": "10.02",
+   "slug": "agent-loop-guardrails",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Agent loop guardrails",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/02-agent-loop-guardrails",
+   "dir_source": "derived-from-title",
+   "scenario": "A ticket-triage agent must never loop forever or write without approval.",
+   "constraints": "Deterministic stub model, no live model calls in validation.",
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "src/agent_loop.py",
+    "fixtures/model-*.json",
+    "tests/test_loop.py"
+   ],
+   "tasks": [
+    "Build the loop with a step budget, explicit stop conditions, saved state, a human-approval gate for write tools, and a fallback."
+   ],
+   "failure_drill": {
+    "fault": "Inject a looping model fixture and a tool timeout.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Loop halts within budget.",
+    "Write tools never run without an approval record.",
+    "Resuming from saved state reproduces the same result."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "local"
+   ],
+   "domains": [
+    "ai",
+    "automation",
+    "reliability"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "repository"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [
+    "ai"
+   ],
+   "source_row": {
+    "scenario_and_constraints": "10.02 Agent loop guardrails: a ticket-triage agent must never loop forever or write without approval; deterministic stub model, no live model calls in validation.",
+    "terminal_work_and_failure_drill": "Build the loop with a step budget, explicit stop conditions, saved state, a human-approval gate for write tools, and a fallback; inject a looping model fixture and a tool timeout.",
+    "starter_files": "`src/agent_loop.py`, `fixtures/model-*.json`, `tests/test_loop.py`",
+    "validator_and_acceptance": "Loop halts within budget; write tools never run without an approval record; resuming from saved state reproduces the same result."
+   }
+  },
+  {
+   "id": "10.03",
+   "slug": "ai-threat-model",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "AI threat model",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/03-ai-threat-model",
+   "dir_source": "derived-from-title",
+   "scenario": "A synthetic support agent with tools, memory, and retrieval needs a threat model before launch.",
+   "constraints": "Use MAESTRO layers alongside STRIDE.",
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "threat-model/maestro.yaml",
+    "sbom/inventory.yaml",
+    "scripts/check_threats.py",
+    "tests/"
+   ],
+   "tasks": [
+    "Write the threat model as data and inventory the AI supply chain (model, packages, MCP servers, vector store) with pinned versions and hashes."
+   ],
+   "failure_drill": {
+    "fault": "Inject an indirect prompt-injection document and an unpinned dependency.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Every in-scope layer has threats, controls, and a test.",
+    "Unpinned or unhashed dependencies fail.",
+    "The injected document is caught by a test case."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "local"
+   ],
+   "domains": [
+    "ai",
+    "security",
+    "governance"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "security",
+    "case-study"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [
+    "ai"
+   ],
+   "source_row": {
+    "scenario_and_constraints": "10.03 AI threat model: a synthetic support agent with tools, memory, and retrieval needs a threat model before launch; use MAESTRO layers alongside STRIDE.",
+    "terminal_work_and_failure_drill": "Write the threat model as data and inventory the AI supply chain (model, packages, MCP servers, vector store) with pinned versions and hashes; inject an indirect prompt-injection document and an unpinned dependency.",
+    "starter_files": "`threat-model/maestro.yaml`, `sbom/inventory.yaml`, `scripts/check_threats.py`, `tests/`",
+    "validator_and_acceptance": "Every in-scope layer has threats, controls, and a test; unpinned or unhashed dependencies fail; the injected document is caught by a test case."
+   }
+  },
+  {
+   "id": "10.04",
+   "slug": "permission-checked-retrieval",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Permission-checked retrieval",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/04-permission-checked-retrieval",
+   "dir_source": "derived-from-title",
+   "scenario": "An internal assistant answers from documents with different readers.",
+   "constraints": "Synthetic documents and users only.",
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "src/retrieve.py",
+    "fixtures/docs/",
+    "fixtures/acl.yaml",
+    "tests/test_retrieve.py"
+   ],
+   "tasks": [
+    "Build local hybrid retrieval (keyword plus vector) that filters by the asking user's access before ranking and before anything reaches the model."
+   ],
+   "failure_drill": {
+    "fault": "Inject a highly relevant document the user cannot read.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "The restricted document never appears in context or answer for an unauthorized user.",
+    "An audit log lists what was filtered and why."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "local"
+   ],
+   "domains": [
+    "ai",
+    "data",
+    "security"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "security",
+    "repository"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [
+    "ai"
+   ],
+   "source_row": {
+    "scenario_and_constraints": "10.04 Permission-checked retrieval: an internal assistant answers from documents with different readers; synthetic documents and users only.",
+    "terminal_work_and_failure_drill": "Build local hybrid retrieval (keyword plus vector) that filters by the asking user's access before ranking and before anything reaches the model; inject a highly relevant document the user cannot read.",
+    "starter_files": "`src/retrieve.py`, `fixtures/docs/`, `fixtures/acl.yaml`, `tests/test_retrieve.py`",
+    "validator_and_acceptance": "The restricted document never appears in context or answer for an unauthorized user; an audit log lists what was filtered and why."
+   }
+  },
+  {
+   "id": "10.05",
+   "slug": "ai-assisted-infrastructure-as-code",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "AI-assisted infrastructure as code",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/05-ai-assisted-infrastructure-as-code",
+   "dir_source": "derived-from-title",
+   "scenario": "A coding agent proposes Terraform changes.",
+   "constraints": "A person approves every merge.",
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "infra/",
+    "policy/",
+    "scripts/drift_report.py",
+    "tests/"
+   ],
+   "tasks": [
+    "Run format, validate, and policy checks on agent-written plans.",
+    "Write a drift report that maps each change to its file and line and drafts a reviewable pull request."
+   ],
+   "failure_drill": {
+    "fault": "Inject an agent plan that makes a bucket public and grants owner.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Policy blocks the unsafe plan.",
+    "The drift report names file and line.",
+    "No path applies changes without approval."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "gcp"
+   ],
+   "domains": [
+    "ai",
+    "iac",
+    "platform"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "platform"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [],
+   "source_row": {
+    "scenario_and_constraints": "10.05 AI-assisted infrastructure as code: a coding agent proposes Terraform changes; a person approves every merge.",
+    "terminal_work_and_failure_drill": "Run format, validate, and policy checks on agent-written plans; write a drift report that maps each change to its file and line and drafts a reviewable pull request; inject an agent plan that makes a bucket public and grants owner.",
+    "starter_files": "`infra/`, `policy/`, `scripts/drift_report.py`, `tests/`",
+    "validator_and_acceptance": "Policy blocks the unsafe plan; the drift report names file and line; no path applies changes without approval."
+   }
+  },
+  {
+   "id": "10.06",
+   "slug": "private-model-serving-and-routing",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Private model serving and routing",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/06-private-model-serving-and-routing",
+   "dir_source": "derived-from-title",
+   "scenario": "An AI feature must meet a latency and cost budget without public endpoints.",
+   "constraints": null,
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "src/router.py",
+    "data/models.yaml",
+    "infra/",
+    "tests/"
+   ],
+   "tasks": [
+    "Route routine requests to a small model and hard cases to a large one by declared rules.",
+    "Plan private access in Terraform (Private Service Connect, a VPC Service Controls perimeter, an egress allowlist)."
+   ],
+   "failure_drill": {
+    "fault": "Inject a large-model outage and a public endpoint config.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Routing follows the declared rules and falls back on outage.",
+    "The plan check rejects public endpoints and missing egress controls."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "gcp"
+   ],
+   "domains": [
+    "ai",
+    "networking",
+    "architecture"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "case-study"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [],
+   "source_row": {
+    "scenario_and_constraints": "10.06 Private model serving and routing: an AI feature must meet a latency and cost budget without public endpoints.",
+    "terminal_work_and_failure_drill": "Route routine requests to a small model and hard cases to a large one by declared rules; plan private access in Terraform (Private Service Connect, a VPC Service Controls perimeter, an egress allowlist); inject a large-model outage and a public endpoint config.",
+    "starter_files": "`src/router.py`, `data/models.yaml`, `infra/`, `tests/`",
+    "validator_and_acceptance": "Routing follows the declared rules and falls back on outage; the plan check rejects public endpoints and missing egress controls."
+   }
+  },
+  {
+   "id": "10.07",
+   "slug": "token-economics",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Token economics",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/07-token-economics",
+   "dir_source": "derived-from-title",
+   "scenario": "Finance asks what one answered support ticket costs in model usage.",
+   "constraints": null,
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "data/usage.jsonl",
+    "data/prices.yaml",
+    "src/unit_cost.py",
+    "tests/"
+   ],
+   "tasks": [
+    "Build a cost model from synthetic usage logs (input, output, and cached tokens per request, retries, idle accelerator hours) using a dated price table you record.",
+    "Add caching for repeated system instructions."
+   ],
+   "failure_drill": {
+    "fault": "Inject a prompt change that triples context length.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "Cost per ticket is reproducible from fixtures.",
+    "The price table carries a source and date.",
+    "The regression is flagged against a budget threshold."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "local"
+   ],
+   "domains": [
+    "ai",
+    "finops"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "operations"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [],
+   "source_row": {
+    "scenario_and_constraints": "10.07 Token economics: finance asks what one answered support ticket costs in model usage.",
+    "terminal_work_and_failure_drill": "Build a cost model from synthetic usage logs (input, output, and cached tokens per request, retries, idle accelerator hours) using a dated price table you record; add caching for repeated system instructions; inject a prompt change that triples context length.",
+    "starter_files": "`data/usage.jsonl`, `data/prices.yaml`, `src/unit_cost.py`, `tests/`",
+    "validator_and_acceptance": "Cost per ticket is reproducible from fixtures; the price table carries a source and date; the regression is flagged against a budget threshold."
+   }
+  },
+  {
+   "id": "10.08",
+   "slug": "evaluations-and-tracing",
+   "level": 10,
+   "level_title": "Engineer AI systems",
+   "title": "Evaluations and tracing",
+   "kind": "lab",
+   "source_type": "lab-brief",
+   "dir": "levels/10-ai-systems/labs/08-evaluations-and-tracing",
+   "dir_source": "derived-from-title",
+   "scenario": "No prompt, model, or retrieval change ships without passing an evaluation gate.",
+   "constraints": null,
+   "learning_objectives": [],
+   "prerequisites_and_safety": [],
+   "starter_files": [
+    "evals/cases.jsonl",
+    "src/run_evals.py",
+    "src/trace.py",
+    "tests/"
+   ],
+   "tasks": [
+    "Build an offline evaluation set with expected answers and policy cases, score accuracy, refusals, and policy compliance against a stub model, and trace every step and tool call."
+   ],
+   "failure_drill": {
+    "fault": "Inject a change that raises the hallucination rate.",
+    "safe_injection": null,
+    "expected_symptom": null,
+    "diagnosis_evidence": null,
+    "recovery": null,
+    "restore_baseline": null,
+    "steps": []
+   },
+   "deliverables": [],
+   "validation_and_acceptance": [
+    "The gate fails the regressed change with a clear report.",
+    "Each failing case links to its trace.",
+    "Scores are stable across runs."
+   ],
+   "acceptance": null,
+   "cost_controls_and_cleanup": [],
+   "scoring_dimensions": [
+    "correctness",
+    "security",
+    "resilience",
+    "operational_quality",
+    "cost",
+    "automation",
+    "communication"
+   ],
+   "cloud_required": false,
+   "cloud_mode": "local-only",
+   "vendors": [
+    "local"
+   ],
+   "domains": [
+    "ai",
+    "observability",
+    "reliability"
+   ],
+   "portfolio_value": "standard",
+   "portfolio_categories": [
+    "operations",
+    "repository"
+   ],
+   "related_certs": null,
+   "related_quiz_domains": [
+    "ai"
+   ],
+   "source_row": {
+    "scenario_and_constraints": "10.08 Evaluations and tracing: no prompt, model, or retrieval change ships without passing an evaluation gate.",
+    "terminal_work_and_failure_drill": "Build an offline evaluation set with expected answers and policy cases, score accuracy, refusals, and policy compliance against a stub model, and trace every step and tool call; inject a change that raises the hallucination rate.",
+    "starter_files": "`evals/cases.jsonl`, `src/run_evals.py`, `src/trace.py`, `tests/`",
+    "validator_and_acceptance": "The gate fails the regressed change with a clear report; each failing case links to its trace; scores are stable across runs."
+   }
+  }
+ ]
+}
