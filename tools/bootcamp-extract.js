@@ -29,25 +29,25 @@ const para = (block, label) => { const l = block.find(x => x.startsWith(`**${lab
 
 /* ---------- 1. roadmap → levels */
 const roadmap = tableRows(section('## 1. Curriculum roadmap', '**Suggested pacing'));
-if (roadmap.length !== 9) die(`expected 9 roadmap rows, found ${roadmap.length}`);
+const NL = roadmap.length; if (NL < 9) die(`expected at least 9 roadmap rows, found ${NL}`);
 const structure = section('## 2. Directory structure', '## 3.').join('\n');
-const levelDirs = {}; for (const m of structure.matchAll(/(0\d)-([a-z0-9-]+)\/[^\n]*?exemplar\/(\d\d-[a-z0-9-]+)/g)) levelDirs[+m[1]] = { dir: `${m[1]}-${m[2]}`, exemplar_dir: m[3] };
-for (const m of structure.matchAll(/(0\d)-([a-z0-9-]+)\/ \(labs\/01\.\.08, exemplar\/(\d\d-[a-z0-9-]+)\)/g)) levelDirs[+m[1]] = { dir: `${m[1]}-${m[2]}`, exemplar_dir: m[3] };
+const levelDirs = {}; for (const m of structure.matchAll(/(\d\d)-([a-z0-9-]+)\/[^\n]*?exemplar\/(\d\d-[a-z0-9-]+)/g)) levelDirs[+m[1]] = { dir: `${m[1]}-${m[2]}`, exemplar_dir: m[3] };
+for (const m of structure.matchAll(/(\d\d)-([a-z0-9-]+)\/ \(labs\/01\.\.08, exemplar\/(\d\d-[a-z0-9-]+)\)/g)) levelDirs[+m[1]] = { dir: `${m[1]}-${m[2]}`, exemplar_dir: m[3] };
 const l1 = structure.match(/(01-[a-z-]+)\/\n[\s\S]*?labs\/(01-[a-z-]+)\/ \.\.\. labs\/(08-[a-z-]+)\/\n[\s\S]*?exemplar\/(01-[a-z0-9-]+)\//);
 if (l1) levelDirs[1] = { dir: l1[1], exemplar_dir: l1[4], known_lab_dirs: { '1.01': l1[2], '1.08': l1[3] } };
-for (let n = 1; n <= 9; n++) if (!levelDirs[n]) die(`no directory found for level ${n}`);
+for (let n = 1; n <= NL; n++) if (!levelDirs[n]) die(`no directory found for level ${n}`);
 
 /* ---------- 5. catalog → lab briefs */
 const catalogIntro = section('## 5. Lab catalog', '### Level 1').filter(Boolean).join(' ');
 const labsByLevel = {}; const levelCatalogTitle = {};
-for (let n = 1; n <= 9; n++) {
+for (let n = 1; n <= NL; n++) {
   const head = lines.find(l => l.startsWith(`### Level ${n} — `)); if (!head) die(`missing catalog heading for level ${n}`);
   levelCatalogTitle[n] = head.replace(`### Level ${n} — `, '').trim();
-  const rows = tableRows(section(head, n < 9 ? `### Level ${n + 1} — ` : '## 6.'));
+  const rows = tableRows(section(head, n < NL ? `### Level ${n + 1} — ` : '## 6.'));
   if (rows.length !== 8) die(`level ${n}: expected 8 lab rows, found ${rows.length}`);
   labsByLevel[n] = rows.map(([c1, c2, c3, c4], i) => {
     if (c4 === undefined) die(`level ${n} row ${i + 1}: expected 4 columns`);
-    const m = c1.match(/^(\d\.\d\d) ([^:]+): (.+)$/); if (!m) die(`cannot read lab id/title from "${c1.slice(0, 60)}"`);
+    const m = c1.match(/^(\d+\.\d\d) ([^:]+): (.+)$/); if (!m) die(`cannot read lab id/title from "${c1.slice(0, 60)}"`);
     const [, id, title, rest] = m; if (id !== `${n}.0${i + 1}`) die(`unexpected id ${id} in level ${n}`);
     const sc = splitTop(rest, '; ');
     const clauses = splitTop(c2, '; '); const hasInject = clauses.some(c => /^(inject|induce)\b/i.test(c)); const isDrill = c => (hasInject ? /^(inject|induce)\b/i : /^simulate\b/i).test(c); /* "simulate" is the fault only when no clause injects one */
@@ -69,11 +69,11 @@ for (let n = 1; n <= 9; n++) {
 }
 
 /* ---------- 6. exemplars */
-const exIntro = section('## 6. Nine complete example labs', '### Exemplar 1').filter(Boolean).join(' ');
+const exIntro = section('## 6. ', '### Exemplar 1').filter(Boolean).join(' ');
 const exemplars = [];
-for (let n = 1; n <= 9; n++) {
+for (let n = 1; n <= NL; n++) {
   const head = lines.find(l => l.startsWith(`### Exemplar ${n} — `)); if (!head) die(`missing exemplar ${n}`);
-  const block = section(head, n < 9 ? `### Exemplar ${n + 1} — ` : '## 7.');
+  const block = section(head, n < NL ? `### Exemplar ${n + 1} — ` : '## 7.');
   const title = head.replace(`### Exemplar ${n} — `, '').trim();
   const t0 = block.indexOf('**Starter tree**'); const c0 = block.indexOf('```text', t0); const c1 = block.indexOf('```', c0 + 1);
   if (t0 < 0 || c0 < 0 || c1 < 0) die(`exemplar ${n}: starter tree not found`);
@@ -99,7 +99,7 @@ for (let n = 1; n <= 9; n++) {
 /* ---------- classification + mapping → shared fields */
 const topicsOf = id => MAP.topics.filter(t => t.labs.includes(id)).map(t => t.key);
 const finish = r => { const c = CLASS[r.id]; if (!c) die(`no classification for ${r.id}`);
-  const lv = roadmap[r.level - 1][0].replace(/^\d\.\s*/, '');
+  const lv = roadmap[r.level - 1][0].replace(/^\d+\.\s*/, '');
   return { id: r.id, slug: r.slug, level: r.level, level_title: lv, title: r.title, kind: r.kind, source_type: r.source_type, dir: r.dir, dir_source: r.dir_source,
     scenario: r.scenario, constraints: r.constraints, learning_objectives: r.learning_objectives, prerequisites_and_safety: r.prerequisites_and_safety,
     starter_files: r.starter_files, ...(r.starter_tree ? { starter_tree: r.starter_tree } : {}), tasks: r.tasks, failure_drill: r.failure_drill,
@@ -107,14 +107,14 @@ const finish = r => { const c = CLASS[r.id]; if (!c) die(`no classification for 
     scoring_dimensions: SCORING, cloud_required: false, cloud_mode: c.cloud_mode, vendors: c.vendors, domains: c.domains,
     portfolio_value: r.kind === 'exemplar' ? 'high' : 'standard', portfolio_categories: c.portfolio_categories,
     related_certs: null, related_quiz_domains: topicsOf(r.id), ...(r.source_row ? { source_row: r.source_row } : {}) }; };
-for (const id of Object.keys(CLASS)) if (!/^E\d$/.test(id) && !labsByLevel[+id[0]].some(l => l.id === id) || /^E\d$/.test(id) && !exemplars.some(e => e.id === id)) die(`classification lists unknown lab ${id}`);
+for (const id of Object.keys(CLASS)) if (!/^E\d+$/.test(id) && !labsByLevel[+id.split('.')[0]].some(l => l.id === id) || /^E\d+$/.test(id) && !exemplars.some(e => e.id === id)) die(`classification lists unknown lab ${id}`);
 const allIds = new Set([...Object.values(labsByLevel).flat().map(l => l.id), ...exemplars.map(e => e.id)]);
 for (const t of MAP.topics) for (const id of t.labs) if (!allIds.has(id)) die(`mapping topic ${t.key} lists unknown lab ${id}`);
 for (const [k, ids] of Object.entries(MAP.vendor_labs)) if (k !== '_about') for (const id of ids) if (!allIds.has(id)) die(`mapping vendor ${k} lists unknown lab ${id}`);
 
 /* ---------- levels */
 const levels = roadmap.map(([lv, outcome, tools, evidence], i) => { const n = i + 1; const ex = exemplars[i];
-  return { level: n, title: lv.replace(/^\d\.\s*/, ''), catalog_title: levelCatalogTitle[n], outcome, main_tools: splitTop(tools, ', ').map(s => s.replace(/`/g, '')),
+  return { level: n, title: lv.replace(/^\d+\.\s*/, ''), catalog_title: levelCatalogTitle[n], outcome, main_tools: splitTop(tools, ', ').map(s => s.replace(/`/g, '')),
     promotion_evidence: (p => p.length > 1 ? p : splitTop(evidence, ', '))(splitTop(evidence, '; ')), dir: `levels/${levelDirs[n].dir}`, lab_ids: labsByLevel[n].map(l => l.id), exemplar_id: ex.id, exemplar_title: ex.title, lab_brief_count: labsByLevel[n].length }; });
 
 /* ---------- rubric (section 4) */
@@ -165,9 +165,9 @@ const SOURCE = { document: 'content-src/bootcamp/Cloud_Architect_Operator_Bootca
 const write = (name, obj) => { const s = JSON.stringify(obj, null, 1) + '\n'; if (/\\u[0-9a-fA-F]{4}/.test(s)) die(`${name} would contain a \\u escape`); fs.writeFileSync(path.join(OUT, name), s); return s.length; };
 let bytes = 0;
 bytes += write('bootcamp-levels.json', { ...SOURCE, levels });
-for (let n = 1; n <= 9; n++) bytes += write(`bootcamp-labs-level-0${n}.json`, { ...SOURCE, level: n, labs: labsByLevel[n].map(finish) });
+for (let n = 1; n <= NL; n++) bytes += write(`bootcamp-labs-level-${String(n).padStart(2, '0')}.json`, { ...SOURCE, level: n, labs: labsByLevel[n].map(finish) });
 bytes += write('bootcamp-exemplars.json', { ...SOURCE, exemplars: exemplars.map(finish) });
 bytes += write('bootcamp-rubric.json', { ...SOURCE, ...rubric });
 bytes += write('bootcamp-framework.json', { ...SOURCE, ...framework });
 bytes += write('bootcamp-cert-mapping.json', { source: 'content-src/bootcamp/cert-mapping.json', ...MAP });
-console.log(`Wrote 14 files to src/content/bootcamp (${Math.round(bytes / 1024)} KB): 9 levels, ${Object.values(labsByLevel).flat().length} lab briefs, ${exemplars.length} exemplars.`);
+console.log(`Wrote ${NL + 5} files to src/content/bootcamp (${Math.round(bytes / 1024)} KB): ${NL} levels, ${Object.values(labsByLevel).flat().length} lab briefs, ${exemplars.length} exemplars.`);

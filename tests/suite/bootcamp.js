@@ -1,6 +1,6 @@
 /* Bootcamp (src/js/features/410–490-bootcamp-*.js, src/content/bootcamp/) in the real build:
  *  1 one offline file: content embedded, nothing fetched      6 import into a fresh device; merge by lab id, newer wins
- *  2 content loads; 9 levels × (8 briefs + 1 exemplar)          7 malformed progress files fail clearly and change nothing
+ *  2 content loads; 10 levels × (8 briefs + 1 exemplar)          7 malformed progress files fail clearly and change nothing
  *  3 exemplars are distinguishable from briefs                  8 malformed content: build stops (bad JSON) or the pages
  *  4 the tracker record: status, scores, gate, evidence,          show the problem (bad structure) while the app keeps working
  *    text fields, keyboard focus, saving across a restart      9 recommendations from weak quiz domains and focus topics
@@ -18,7 +18,7 @@ const go = async (p, h) => { await p.goto(U + h); await p.waitForTimeout(350); }
   /* 1. one offline file */
   const html = fs.readFileSync(APP, 'utf8');
   console.log('1 single file:', fs.readdirSync(path.dirname(APP)).filter(f => f.endsWith('.html')).length, 'html file | external scripts:', (html.match(/<script[^>]+src=/g) || []).length,
-    '| bootcamp documents embedded:', (html.match(/const BC_[A-Z0-9_]+_?DOC = |const BC_LABS_0\d = /g) || []).length, '| lab ids embedded:', new Set(html.match(/"id": "(\d\.0[1-8]|E[1-9])"/g)).size);
+    '| bootcamp documents embedded:', (html.match(/const BC_[A-Z0-9_]+_?DOC = |const BC_LABS_\d\d = /g) || []).length, '| lab ids embedded:', new Set(html.match(/"id": "(\d{1,2}\.0[1-8]|E\d{1,2})"/g)).size);
 
   let ctx = await chromium.launchPersistentContext(dirA, { viewport: { width: 1280, height: 1000 }, acceptDownloads: true }); let p = ctx.pages()[0]; watch(p);
   const remote = []; p.on('request', r => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:') && !u.startsWith('blob:') && !/fonts\.(googleapis|gstatic)\.com|api\.fontshare\.com/.test(u)) remote.push(u); }); /* the app's web fonts are optional and fall back offline */
@@ -93,7 +93,7 @@ const go = async (p, h) => { await p.goto(U + h); await p.waitForTimeout(350); }
     '1.04': { status: 'rework', updated: r104.updated - 60000, reviewer_notes: 'older copy' },
     '2.03': { status: 'passed', updated: r104.updated + 60000, score_security: 4, future_field: { kept: true } },
     '3.01': { status: 'in-progress', updated: now, portfolio: 'public-safe' },
-    '10.01': { status: 'in-progress', updated: now },
+    '11.01': { status: 'in-progress', updated: now },
     '4.01': { status: 'done', updated: now }, '4.02': { status: 'passed', updated: now, score_cost: 7 } }, prefs: { focus_topics: ['networking'], updated: now }, extra_section: { from: 'newer app' } } };
   await go(p, '#/bootcamp/tracker'); await importFile(p, '#bc-import-file', JSON.stringify(merge)); await p.waitForTimeout(600);
   console.log('  merge:', (await txt(p, '#bc-import-result')).replace(/\n/g, ' | '));

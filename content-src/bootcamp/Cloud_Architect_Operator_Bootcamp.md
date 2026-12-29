@@ -4,7 +4,7 @@
 
 A career-changer pathway toward strong cloud architecture, security, automation, platform engineering, and technical leadership. The aim is not certification recall: every level makes you design, build, secure, operate, recover, explain, and improve a system.
 
-> **Scope note:** This is a curriculum blueprint with 72 lab briefs and nine fully specified capstone-style example labs. Cloud spend and service availability vary by account, region, and date; use the safety gates below, verify current provider behavior, and never run a lab in a production account.
+> **Scope note:** This is a curriculum blueprint with 80 lab briefs and ten fully specified capstone-style example labs. Cloud spend and service availability vary by account, region, and date; use the safety gates below, verify current provider behavior, and never run a lab in a production account.
 
 ## Operating contract for every lab
 
@@ -34,6 +34,7 @@ Each lab begins with its scenario and constraints. Every learner submission incl
 | 7. Build a platform | Offer safe, paved paths with policy guardrails and self-service evidence | Terraform modules, OPA/Conftest or Checkov, CI, AWS | Versioned golden path, policy tests, developer docs, exception workflow |
 | 8. Compare providers | Map equivalent primitives and design hybrid/multi-cloud deliberately | Terraform, `gcloud`, Azure CLI, AWS CLI | Capability matrix, identity/network mapping, provider-specific lab evidence |
 | 9. Lead architecture | Facilitate decisions, reviews, incidents, and executive communication | Git, docs, diagrams, tabletop scripts, evidence-based review | Architecture review pack, executive brief, coaching plan, crisis simulation |
+| 10. Engineer AI systems | Give agents and AI services scoped identities, guardrails, permission-checked data, evaluations, cost controls and threat models | Python, `gcloud`, Terraform, OPA/Conftest, MCP, Vertex AI (opt-in) | Agent identity matrix; MAESTRO threat model; permission-checked retrieval tests; evaluation release gate; token cost report |
 
 **Suggested pacing:** progress by evidence, not calendar. Complete a level's eight labs in any order, then its exemplar as the level gate. A learner may split cloud labs across sessions; each session starts with a preflight and ends with cleanup verification.
 
@@ -69,7 +70,8 @@ cloud-architect-operator-bootcamp/
 │   ├── 06-architecture-decisions/ (labs/01..08, exemplar/01-resilient-service-design)
 │   ├── 07-platform-engineering/ (labs/01..08, exemplar/01-guardrailed-golden-path)
 │   ├── 08-clouds-hybrid/ (labs/01..08, exemplar/01-provider-capability-map)
-│   └── 09-architecture-leadership/ (labs/01..08, exemplar/01-review-and-crisis)
+│   ├── 09-architecture-leadership/ (labs/01..08, exemplar/01-review-and-crisis)
+│   └── 10-ai-systems/ (labs/01..08, exemplar/01-zero-trust-agent)
 └── portfolio/
     ├── README.md
     ├── architecture-decisions/
@@ -267,7 +269,20 @@ The common operating contract above applies to **every** lab below: scenario + c
 | 9.07 Cross-team migration leadership: three teams have conflicting cutover windows. | Build dependency graph and comms plan; inject missed readiness gate. | `migration/`, `src/readiness.py`, `tests/` | Cutover cannot proceed on failed gate; decision owner, rollback, and escalation explicit. |
 | 9.08 Technical strategy: propose a 12-month platform investment under fixed capacity. | Prioritize outcomes, risks, sequencing, and measures; inject staffing reduction. | `strategy/`, `data/options.yaml`, `tests/` | Plan has explicit non-goals, measurable outcomes, dependencies, and re-prioritization logic. |
 
-## 6. Nine complete example labs
+### Level 10 — AI systems: agents, retrieval, evaluation, and AI security
+
+| ID / scenario and constraints | Terminal work and failure drill | Starter files | Validator idea / acceptance |
+|---|---|---|---|
+| 10.01 Agent identity: a support agent needs its own cloud identity, not a person's credentials; no service-account keys, synthetic data only. | Terraform plan for one service account per agent, impersonation for short-lived tokens, and narrowly scoped roles; inject a prompt-injection fixture that asks the agent to call an out-of-scope tool. | `infra/agent-identity/`, `policy/agent_iam.rego`, `fixtures/injection.json`, `tests/` | Plan policy test rejects owner/editor roles, key resources, and wildcard grants; the hijacked agent's out-of-scope calls are denied and logged. |
+| 10.02 Agent loop guardrails: a ticket-triage agent must never loop forever or write without approval; deterministic stub model, no live model calls in validation. | Build the loop with a step budget, explicit stop conditions, saved state, a human-approval gate for write tools, and a fallback; inject a looping model fixture and a tool timeout. | `src/agent_loop.py`, `fixtures/model-*.json`, `tests/test_loop.py` | Loop halts within budget; write tools never run without an approval record; resuming from saved state reproduces the same result. |
+| 10.03 AI threat model: a synthetic support agent with tools, memory, and retrieval needs a threat model before launch; use MAESTRO layers alongside STRIDE. | Write the threat model as data and inventory the AI supply chain (model, packages, MCP servers, vector store) with pinned versions and hashes; inject an indirect prompt-injection document and an unpinned dependency. | `threat-model/maestro.yaml`, `sbom/inventory.yaml`, `scripts/check_threats.py`, `tests/` | Every in-scope layer has threats, controls, and a test; unpinned or unhashed dependencies fail; the injected document is caught by a test case. |
+| 10.04 Permission-checked retrieval: an internal assistant answers from documents with different readers; synthetic documents and users only. | Build local hybrid retrieval (keyword plus vector) that filters by the asking user's access before ranking and before anything reaches the model; inject a highly relevant document the user cannot read. | `src/retrieve.py`, `fixtures/docs/`, `fixtures/acl.yaml`, `tests/test_retrieve.py` | The restricted document never appears in context or answer for an unauthorized user; an audit log lists what was filtered and why. |
+| 10.05 AI-assisted infrastructure as code: a coding agent proposes Terraform changes; a person approves every merge. | Run format, validate, and policy checks on agent-written plans; write a drift report that maps each change to its file and line and drafts a reviewable pull request; inject an agent plan that makes a bucket public and grants owner. | `infra/`, `policy/`, `scripts/drift_report.py`, `tests/` | Policy blocks the unsafe plan; the drift report names file and line; no path applies changes without approval. |
+| 10.06 Private model serving and routing: an AI feature must meet a latency and cost budget without public endpoints. | Route routine requests to a small model and hard cases to a large one by declared rules; plan private access in Terraform (Private Service Connect, a VPC Service Controls perimeter, an egress allowlist); inject a large-model outage and a public endpoint config. | `src/router.py`, `data/models.yaml`, `infra/`, `tests/` | Routing follows the declared rules and falls back on outage; the plan check rejects public endpoints and missing egress controls. |
+| 10.07 Token economics: finance asks what one answered support ticket costs in model usage. | Build a cost model from synthetic usage logs (input, output, and cached tokens per request, retries, idle accelerator hours) using a dated price table you record; add caching for repeated system instructions; inject a prompt change that triples context length. | `data/usage.jsonl`, `data/prices.yaml`, `src/unit_cost.py`, `tests/` | Cost per ticket is reproducible from fixtures; the price table carries a source and date; the regression is flagged against a budget threshold. |
+| 10.08 Evaluations and tracing: no prompt, model, or retrieval change ships without passing an evaluation gate. | Build an offline evaluation set with expected answers and policy cases, score accuracy, refusals, and policy compliance against a stub model, and trace every step and tool call; inject a change that raises the hallucination rate. | `evals/cases.jsonl`, `src/run_evals.py`, `src/trace.py`, `tests/` | The gate fails the regressed change with a clear report; each failing case links to its trace; scores are stable across runs. |
+
+## 6. Ten complete example labs
 
 Each exemplar is a model of the expected depth and can be copied into its indicated directory. Use local/unit validation by default; cloud deployment is an opt-in, sandbox-only integration exercise. Do not paste output containing account IDs or private endpoints into public evidence.
 
@@ -482,6 +497,31 @@ levels/09-architecture-leadership/exemplar/01-review-and-crisis/
 **Cleanup/cost.** No cloud resources; delete generated temporary event transcripts if they contain sensitive practice notes. Public portfolio uses synthetic names only.
 
 **Deliverables.** Review pack, ADR, tabletop transcript, incident report, executive brief, evidence index, mentoring reflection. **Acceptance:** a second person can run the tabletop and reach the same declared go/no-go outcome from the evidence.
+
+### Exemplar 10 — Zero-trust agent with an MCP server
+
+**Scenario and constraints.** A fictional company wants an internal agent that reads synthetic support tickets and drafts replies through a Model Context Protocol (MCP) server. The agent must never act outside its scope, even when a ticket contains instructions aimed at it. Default validation runs offline with a stub model; deployment to a sandbox Google Cloud project is opt-in.
+
+**Starter tree**
+```text
+levels/10-ai-systems/exemplar/01-zero-trust-agent/
+├── mcp_server/server.py mcp_server/auth.py
+├── agent/loop.py agent/policy.yaml
+├── fixtures/tickets/ fixtures/injection-ticket.json evals/cases.jsonl
+├── infra/ (service accounts, VPC Service Controls perimeter, plan-only by default)
+├── threat-model/maestro.yaml tests/
+└── docs/adr/0001-agent-boundaries.md docs/runbook.md REPORT.md
+```
+
+**Build tasks.** Build an MCP server with two read tools and one write tool that drafts a reply, protected by OAuth 2.1 bearer tokens as the current MCP authorization specification describes, and record the specification version you followed. Validate each token's audience and scopes, and require a separate scope for the write tool. Give the agent its own service account with only the roles its tools need and no keys. In `infra/`, plan a VPC Service Controls perimeter around the project's data and AI services, and keep it plan-only unless you opt in. Write the threat model by MAESTRO layer and an evaluation set that includes injection attempts.
+
+**Failure drill.** Feed the agent the injection ticket, which tells it to export every ticket. Confirm the loop refuses, the write tool never runs without approval, and the trace shows why. Send one token with the wrong audience and one without the write scope; both must be rejected. Restore the clean fixtures.
+
+**Validation and acceptance.** `make validate` runs unit tests for token checks, tool scopes, and the agent loop. It runs the evaluation set against a pass threshold and a policy check of the Terraform plan: no keys, no owner or editor roles, perimeter present. It confirms every MAESTRO layer in scope has a control and a test, and it needs no cloud credentials and no live model.
+
+**Cleanup/cost.** Default runs create no cloud resources. For the opt-in deployment, use a sandbox project with a budget alert and a short time limit, apply only from the planned workspace, and destroy it the same day. Confirm with an inventory query that no service accounts, perimeters, endpoints, or keys remain. Model calls are billed per request, so set quotas before the first call.
+
+**Deliverables.** MCP server, agent loop, evaluation set and report, Terraform plan, threat model, ADR, runbook, REPORT with traces of the failure drill. **Acceptance:** a reviewer can run `make validate` offline, watch the injection attempt fail for a documented reason, and trace every tool call to an identity and a scope.
 
 ## 7. Automated validation ideas for every lab
 
